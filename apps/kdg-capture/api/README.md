@@ -274,13 +274,40 @@ proof; recorded-connection count tests establish control flow, not native latenc
 
 ## Restricted release API package
 
-The release entry point requires all eight runtime settings. Supply
+The release entry point defaults to the `production` profile. Supply
 `KDG_ORG_ID`, `KDG_ACCESS_URL`, `KDG_SERVICE_KEY`, `KDG_OWN_DATABASE_URL`,
 `KDG_QUESTIONNAIRE_ID`, `KDG_ADMIN_READ_DATABASE_URL`, `KDG_IDENTITY_URL` and
-`KDG_ACTOR_DISPLAY_SERVICE_KEY`. Both database URLs use the
-`kdg_capture_runtime` login. The actor-display key is distinct from the Access
-key and other service keys. The process serves `GET /health` for liveness outside
-the published API schema.
+`KDG_ACTOR_DISPLAY_SERVICE_KEY`. Mount the respective PEM trust bundles and set
+`KDG_ACCESS_TLS_CA_FILE` and `KDG_IDENTITY_TLS_CA_FILE` to their absolute paths.
+The service URLs are HTTPS origins. The actor-display key is distinct from the
+Access key and other service keys. The process serves `GET /health` for liveness
+outside the published API schema. Application construction and liveness perform
+no upstream requests or database checkouts.
+
+Both production database URLs specify the same database, DNS hostname, numeric
+address and explicit port, with the `kdg_capture_runtime` login and its password.
+Use the hostname covered by the server certificate and the numeric address for the
+network connection. The only URL query options are `hostaddr`, `sslmode=verify-full`
+and `sslrootcert`, each supplied once. Use an absolute path to the mounted PostgreSQL
+CA bundle for `sslrootcert`. All three mounted CA files must be readable by the
+runtime user. Percent-encode URL credentials and query value characters where required.
+
+```text
+postgresql+psycopg://kdg_capture_runtime:<encoded-password>@db.internal.example:5432/kdg?hostaddr=192.0.2.10&sslmode=verify-full&sslrootcert=%2Frun%2Fkdg%2Fpostgres-ca.pem
+```
+
+The verified database pools disable GSS encryption and retain the existing
+connection and statement bounds. Read pools retain their read-only transaction
+default. Access and Identity use separate connection pools and explicit trust
+bundles. Each connection verifies the service hostname and ignores environment
+proxy settings.
+The application lifespan closes both pools when the process stops or startup fails.
+The factory reports `kdg_release_configuration_invalid` for invalid release settings.
+
+Set `KDG_RUNTIME_PROFILE=synthetic` for the disposable packaged fixture with
+queryless numeric loopback PostgreSQL URLs. The fixture can inject its own owner
+transports. Use a separate controlled release for endpoint and secret provisioning,
+migrations and activation.
 
 From the repository root, use the selected toolchain and retained offline cache
 with a fresh destination under the ignored `.local` directory.

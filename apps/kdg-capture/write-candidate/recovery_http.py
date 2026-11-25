@@ -1,22 +1,21 @@
 """Explicit candidate-only recovery API: no exported app or active startup import.
 
-One numeric database host excludes DNS/failover waits. Queue/driver phase bounds
+One numeric database address excludes DNS/failover waits. Queue/driver phase bounds
 are finite; cancellation/expiry waits for worker unwind rather than abandoning
 connection ownership. No engine checkout occurs during construction or before Access.
 """
 import asyncio
 from contextlib import asynccontextmanager
-from ipaddress import ip_address
 import re
 
 from fastapi import FastAPI, Request
 from sqlalchemy import create_engine
-from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.pool import QueuePool
 from starlette.concurrency import run_in_threadpool
 
 from safe_errors import ErrorEnvelope, install_safe_errors, response
+from runtime_database import database_connection
 import operation_recovery as recovery
 
 write = recovery.write
@@ -45,19 +44,13 @@ class PrivateResponses:
 
 def _engine(database_url, *, engine_factory=None):
     try:
-        url = make_url(database_url)
-        if (url.drivername not in ('postgresql','postgresql+psycopg') or url.query
-            or not url.username or not url.password or not url.database or not url.host
-            or (url.port is not None and not 1 <= url.port <= 65535)):
-            raise ValueError('invalid_database_policy')
-        ip_address(url.host)
-        return (engine_factory or create_engine)(url.set(drivername='postgresql+psycopg'),
+        url, connect_args = database_connection(database_url)
+        connect_args['options'] = '-c default_transaction_read_only=on -c statement_timeout=5000 -c lock_timeout=2000'
+        return (engine_factory or create_engine)(url,
             poolclass=QueuePool, pool_size=5, max_overflow=0, pool_timeout=.25,
             pool_pre_ping=False, pool_recycle=-1, hide_parameters=True,
-            isolation_level='READ COMMITTED', connect_args=dict(
-                connect_timeout=3, hostaddr=url.host, port=url.port or 5432, passfile='/dev/null',
-                options='-c default_transaction_read_only=on -c statement_timeout=5000 -c lock_timeout=2000'))
-    except (ValueError, TypeError, SQLAlchemyError):
+            isolation_level='READ COMMITTED', connect_args=connect_args)
+    except (ValueError, TypeError, OSError, SQLAlchemyError):
         raise RuntimeError('kdg_recovery_database_configuration_invalid') from None
 
 
