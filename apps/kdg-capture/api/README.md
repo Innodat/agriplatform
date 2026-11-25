@@ -271,3 +271,42 @@ places the volatile lock expression after UUID sorting because that expression i
 a sort/group/distinct key. Existing namespace/version and coordinator locks remain.
 Actual load success is established separately by the coordinator's restricted native
 proof; recorded-connection count tests establish control flow, not native latency.
+
+## Restricted release API package
+
+The release entry point requires all eight runtime settings. Supply
+`KDG_ORG_ID`, `KDG_ACCESS_URL`, `KDG_SERVICE_KEY`, `KDG_OWN_DATABASE_URL`,
+`KDG_QUESTIONNAIRE_ID`, `KDG_ADMIN_READ_DATABASE_URL`, `KDG_IDENTITY_URL` and
+`KDG_ACTOR_DISPLAY_SERVICE_KEY`. Both database URLs use the
+`kdg_capture_runtime` login. The actor-display key is distinct from the Access
+key and other service keys. The process serves `GET /health` for liveness outside
+the published API schema.
+
+From the repository root, use the selected toolchain and retained offline cache
+with a fresh destination under the ignored `.local` directory.
+
+```sh
+selected="$PWD/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload"
+cache="$PWD/platform/deployment/.local/python-baseline-qualification/cache"
+mkdir -p "$PWD/.local/kdg-api-package"
+proof=$(mktemp -d "$PWD/.local/kdg-api-package/proof.XXXXXX")
+context="$proof/context"
+python3 -I -B apps/kdg-capture/deployment/package_runtime.py \
+  --python "$selected/python/bin/python3.15" --uv "$selected/uv/uv" \
+  --cache "$cache" --output "$context"
+python3 -I -B apps/kdg-capture/deployment/verify_runtime.py \
+  --root apps/kdg-capture --context "$context"
+```
+
+The standalone verifier anchors the source binding to the authoritative checkout
+before image build. Build from the verified context using
+`"$context/binding/deployment/Dockerfile"`, the locally cached pinned base, and
+disabled build networking. The Docker recipe rechecks the context for consistency
+and imports the API, Uvicorn and the psycopg binary runtime from the relocated
+payload as UID 65532. The API runs as that UID with access logs disabled.
+Production target binding and controlled migrations follow the release process.
+
+```sh
+docker build --pull=false --network none \
+  -f "$context/binding/deployment/Dockerfile" "$context"
+```
