@@ -1,0 +1,9 @@
+# Supported project defaults; BMAD selects bounded Terra tasks explicitly.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+model_verbosity = "low"
+
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "high"
+max_concurrent_threads_per_session = 5

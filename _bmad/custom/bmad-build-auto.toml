@@ -1,8 +1,23 @@
 [workflow]
-persistent_facts = ["file:platform/docs/development/bmad-codex-usage.md"]
+persistent_facts = ["file:platform/docs/development/bmad-codex-usage.md", "file:platform/builder-studio/BMAD.md"]
+activation_steps_append = ["For app stories, use platform/builder-studio/BMAD.md instead of any stock generic tracker or story-key lookup before dispatch, and for the start and review transitions.", "For Leave delivery or factory-investigation work, read {project-root}/platform/docs/development/factory-improvement-study.md and {project-root}/_bmad-output/implementation-artifacts/factory-improvement-status.md. Reconcile current evidence, report the active test/result/next action, and advance the authorized study alongside delivery without restarting approved work. Other tasks do not load the study."]
+on_complete = """
+After the normal terminal result and available spec status update, run once:
+python3 "{project-root}/tools/codex_usage.py" report --spec "{spec_file}" --write --quiet
+This observes available local root/descendant usage and the spec status; it never proves
+acceptance or billing. If no spec exists or collection is unavailable, note that briefly
+and preserve the terminal result; do not retry in a loop or block product delivery.
+For Leave or factory-study work, follow the factory-improvement-study protocol: update
+the current state with actual result/coverage and the next action, preserving earlier
+session evidence. Include Testing, Result, Effect on Leave and Next in the normal
+terminal response. Do not run the usage reader a second time for this update.
+"""
 implementation_handoff = """
+After the spec becomes in-progress, invoke the app sprint start hook from
+platform/builder-studio/BMAD.md for {spec_file} before delegating implementation.
+
 Choose the delegated implementation settings from the spec's actual scope. Default
-to model gpt-6.1-sol with reasoning effort high. Use model gpt-6.1-terra with reasoning
+to model gpt-6.2-sol with reasoning effort high. Use model gpt-6.1-terra with reasoning
 effort medium only for a small bounded task with clear inputs and verification.
 Authorization, migrations, concurrency, service contracts and release/recovery always
 use Sol High. Uncertainty defaults to Sol High. Set both values explicitly in the

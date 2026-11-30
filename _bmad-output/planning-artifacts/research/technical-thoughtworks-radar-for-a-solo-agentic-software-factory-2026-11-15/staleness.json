@@ -1,0 +1,72 @@
+{
+  "today": "2026-11-15",
+  "claims": [
+    {
+      "ref": 2,
+      "claim": "Thoughtworks warns about documentation sprawl including BMAD; no local comparative effectiveness established.",
+      "class": "ai-landscape",
+      "pub_date": "2026-11-04",
+      "recheck": "2027-02-04",
+      "stale": false
+    },
+    {
+      "ref": 5,
+      "claim": "Frontier-only usage is cautioned; task-level routing economics require local outcomes.",
+      "class": "ai-landscape",
+      "pub_date": "2026-11-04",
+      "recheck": "2027-02-04",
+      "stale": false
+    },
+    {
+      "ref": 6,
+      "claim": "Targeted mutation testing is Adopt; its local cost and fault-detection benefit remain unmeasured.",
+      "class": "practice",
+      "pub_date": "2026-11-04",
+      "recheck": "2028-11-04",
+      "stale": false
+    },
+    {
+      "ref": 17,
+      "claim": "VictoriaMetrics offers single-node metrics operation and Prometheus API integration; corroborated by Thoughtworks and vendor documentation.",
+      "class": "architecture",
+      "pub_date": "2026-11-04",
+      "recheck": "2028-11-04",
+      "stale": false
+    },
+    {
+      "ref": 30,
+      "claim": "VictoriaLogs is a log store with a Trial Radar recommendation; Thoughtworks and vendor documentation corroborate its role, not local savings.",
+      "class": "architecture",
+      "pub_date": "2026-11-04",
+      "recheck": "2028-11-04",
+      "stale": false
+    },
+    {
+      "ref": 36,
+      "claim": "mise supports shared tool and task configuration; Radar experience and product docs corroborate the capability, not toolchain equivalence here.",
+      "class": "architecture",
+      "pub_date": "2026-11-04",
+      "recheck": "2028-11-04",
+      "stale": false
+    },
+    {
+      "ref": 38,
+      "claim": "ODCS describes producer-consumer dataset contracts; Radar and the Bitol standard corroborate scope; actual-data testing uses separate tooling.",
+      "class": "architecture",
+      "pub_date": "2026-11-04",
+      "recheck": "2028-11-04",
+      "stale": false
+    },
+    {
+      "ref": 40,
+      "claim": "OpenCode is an Adopt coding harness with model/provider selection; Radar and product documentation corroborate the role, not local quality or savings.",
+      "class": "ai-landscape",
+      "pub_date": "2026-11-04",
+      "recheck": "2027-02-04",
+      "stale": false
+    }
+  ],
+  "stale_count": 0,
+  "earliest_recheck": "2027-02-04",
+  "no_window_classes": []
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "lens": "adversarial",
+    "location": "AGENTS.md:24",
+    "trigger_condition": "Agent context says implemented CLI, generation tests and validation do not exist.",
+    "guard_snippet": "Refresh managed context through its owning workflow and cite current supported profiles.",
+    "potential_consequence": "Workers repeat discovery or propose a duplicate generator."
+  },
+  {
+    "lens": "adversarial",
+    "location": "platform/builder-cli/src/reference-renderer.ts:15; platform/builder-cli/src/owned-write-renderer.ts:21",
+    "trigger_condition": "Upstream generated source changes the unchecked literal strings used by composing renderers.",
+    "guard_snippet": "Use checked insertion points or assert expected replacement counts, retaining output runtime proofs.",
+    "potential_consequence": "Router, error-contract or packaging modifications can silently stop applying."
+  },
+  {
+    "lens": "adversarial",
+    "location": "platform/builder-cli/src/shell-renderer.ts:15; platform/builder-cli/src/scaffold-install.ts:578",
+    "trigger_condition": "An owner needs custom web dependencies or package scripts in its managed manifest.",
+    "guard_snippet": "Qualify an owner dependency/script extension or explicit manifest ownership strategy.",
+    "potential_consequence": "Ordinary domain development conflicts with regeneration or requires builder changes."
+  },
+  {
+    "lens": "adversarial",
+    "location": "platform/builder-cli/src/scaffold-install.ts:555",
+    "trigger_condition": "A generated owner changes recipe identity, template version, pattern selection or managed file membership.",
+    "guard_snippet": "Define explicit supported scaffold upgrades preserving owner files and history.",
+    "potential_consequence": "Current deliberate identity/membership restrictions refuse general evolution."
+  },
+  {
+    "lens": "adversarial",
+    "location": "apps/reference/web/src/App.tsx:7; platform/builder-cli/templates/application/reference/web/src/App.tsx:7",
+    "trigger_condition": "Access returns identity.actor_setup_required, identity.person_link_required or identity.verification_required.",
+    "guard_snippet": "Map actual stable IDs to owner setup messages and verify rendered outcomes.",
+    "potential_consequence": "Recognized setup failures show a generic service retry message."
+  },
+  {
+    "lens": "adversarial",
+    "location": "platform/builder-cli/src/shell-renderer.ts:34",
+    "trigger_condition": "A downstream worker expects generation to install a lock-consistent runnable workspace.",
+    "guard_snippet": "Make the existing dependency adoption and verification sequence executable and discoverable.",
+    "potential_consequence": "Repeated root workspace/lock, API dependency and client setup creates avoidable worker effort."
+  },
+  {
+    "lens": "adversarial",
+    "location": "platform/builder-cli/src/recipe.ts:38; platform/builder-cli/src/owned-write-renderer.ts:9",
+    "trigger_condition": "A worker renames the authenticated Reference recipe for a different business owner.",
+    "guard_snippet": "Retain fail-closed owner restrictions and qualify neutral compositions through authorized consumers.",
+    "potential_consequence": "The intentional bounded profile refuses generation; whole-app copy would preserve Reference policy."
+  },
+  {
+    "lens": "adversarial",
+    "location": "platform/ui-core/README.md:3; apps/reference/web/vite.config.ts:17",
+    "trigger_condition": "Workers assume Reference establishes a shared shadcn/Tailwind frontend.",
+    "guard_snippet": "Document current CSS baseline and prove future UI compilation with its real consumer.",
+    "potential_consequence": "Workers adopt retired Tailwind templates or rely on unimplemented primitives."
+  },
+  {
+    "lens": "adversarial",
+    "location": "_bmad-output/implementation-artifacts/leave-sprint-status.yaml:38",
+    "trigger_condition": "Local Reference acceptance is treated as completion of all Epic1 foundations.",
+    "guard_snippet": "Keep actual Leave entry, hosted verification and draft lifecycle gates explicit.",
+    "potential_consequence": "Unproven workflows are delegated as routine established patterns."
+  },
+  {
+    "lens": "verification-gap",
+    "location": ".github/workflows/production.yml:54",
+    "trigger_condition": "Scaffold or Reference changes reach existing CI without running generation/Reference acceptance.",
+    "guard_snippet": "Add affected builder checks and independently installed fresh-consumer proof to automated verification.",
+    "potential_consequence": "Template regressions can pass current deployment and Scribeswell/PtS checks.",
+    "gap_shape": "broken-verification-gap",
+    "consumer": "platform/builder-cli/src/generate.ts:50; apps/reference/web",
+    "evidence": "Both current workflow files read; searched prove-reference.mjs, reference_native_fixture and test:generation:reference. No CI invocation found. Read public/Reference generation tests; they require separate invocation. Native evidence explicitly claims no external CI run."
+  },
+  {
+    "lens": "verification-gap",
+    "location": "platform/builder-cli/scripts/reference_native_fixture.py:30",
+    "trigger_condition": "A clean worker attempts Reference proof with documented selected tools.",
+    "guard_snippet": "Expose reproducible prerequisites or validated explicit fixture references through existing environment tools.",
+    "potential_consequence": "Dated private fixtures and fixed database/topology require manual environment reconstruction.",
+    "gap_shape": "other",
+    "consumer": "platform/builder-cli/scripts/prove-reference.mjs:55",
+    "evidence": "Fixture runner lines30-33 read dated private JSON and assert exact source database/loopback identity; lines92/142 add dated Auth/discovery inputs. The real native assertions exist; portability is the gap."
+  },
+  {
+    "lens": "verification-gap",
+    "location": "platform/builder-cli/scripts/prove-reference.mjs:23",
+    "trigger_condition": "A supplied npm other than12.2.0 completes Reference installation.",
+    "guard_snippet": "Assert the selected npm version and retain its observed version before resolution.",
+    "potential_consequence": "A passed proof can use a version outside its prescribed toolchain.",
+    "gap_shape": "regression-gap",
+    "consumer": "platform/builder-cli/scripts/prove-reference.mjs:37",
+    "evidence": "Reference validates Node/Python/uv and hashes npm but does not assert its version. Public application proof lines73-74 does. Existing wrong-npm application guard tests cover the older runner, not Reference; reviewed Reference outcome tests cover cleanup."
+  }
+]

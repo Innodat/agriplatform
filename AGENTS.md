@@ -21,7 +21,7 @@ A TypeScript/React and Python/FastAPI workspace with Supabase-backed application
 - Leave product truth and tracker: `apps/leave/docs/features.md` and `apps/leave/docs/implementation-plan.md`
 - Leave-specific decisions: `apps/leave/docs/architecture/decisions/README.md`
 - Agriplatform safeguards under transition: `platform/prompts/README.md`
-- Application scaffolding: `platform/builder-cli/`; verify what exists before using it because the CLI, generation tests, and validation commands are not implemented yet.
+- For scaffold work, start at `platform/builder-cli/README.md` and its pattern catalogue; the TypeScript CLI supports bounded public application shells, PostgreSQL service foundations and the Reference profile. Use the documented selected toolchain and verify the supported profile before generating.
 
 ## Running and verifying
 
@@ -37,6 +37,92 @@ A TypeScript/React and Python/FastAPI workspace with Supabase-backed application
 - Never hand-edit files carrying a generated-file warning; update the owning generator or template.
 
 <!-- /bmad:context -->
+
+## Project-wide conversation shorthand
+
+The user uses `yn` to mean “yes, next” throughout this repository, across applications,
+services and planning or development work. Treat it as agreement with the immediately
+preceding concrete proposal and continue to the next appropriate step within the current
+authorized scope. It does not expand that proposal's scope or satisfy unrelated open
+approvals, readiness gates or permission requirements.
+
+## Implementation approval for Leave continuation
+
+For Leave delivery and the accompanying Access proof work, proceed with implementation
+within the authorized scope once its applicable BMAD readiness criteria are met. The
+user withdrew the blanket requirement for a separate implementation approval on
+2026-11-18. On 2026-11-22 the user gave standing native execution approval for
+the local synthetic Leave editor-opening performance investigation, including the
+short and full-window dedicated 500-employee diagnostics, the matched
+dedicated-versus-pooled comparison, the ordinary 500- and 1,000-employee proof,
+and corrected successors within those local proof scopes. For each eligible run,
+record the standing approval against its verified packet digest and fresh one-use
+nonce and proceed without another chat confirmation. Keep the existing workloads,
+isolation, stop conditions and custody requirements. Native work outside the standing
+scopes documented here requires separate authority. Phase 1 Leave product readiness
+and existing release authority continue to apply.
+
+On 2026-11-23 the user approved one invocation of the PostgreSQL overlap worker
+packet `f4d89e30476f864db8a04983` and gave standing approval for corrected
+successors of this same isolated local PostgreSQL overlap diagnostic. Apply it
+only to the synthetic two-request Access control with its existing isolation,
+workload, resource limits, stop conditions and custody rules. Bind the standing
+approval to each verified packet digest and fresh one-use nonce before execution.
+Proceed without another chat confirmation for eligible packets. Execution
+environment approval, other native scopes and release authority still apply.
+
+On 2026-11-25 the user authorized E1-D4 packet `proof-lqycf3hp` and gave
+standing approval across future sessions for equivalent bounded local synthetic
+Leave implementation acceptance. For a BMAD-ready story within authorized Leave
+delivery, apply this to the guarded local correctness fixture and corrected
+successors using synthetic data, isolated owner services, the restricted runtime,
+and reviewed resource limits, stop conditions and custody. Verify each packet and
+record the standing authorization against its exact digest and fresh one-use nonce
+before execution. Proceed without another chat confirmation for eligible packets.
+Preserve execution-environment approval, epic-end human review, hosted and device
+verification, and release authority. Materially different native targets, workloads
+or resource scopes require their own authority.
+
+On 2026-11-25 the user approved local image-build packet
+`e0c9ebc8a6acfaebe7a380140b28d06b` and gave standing approval across future
+sessions for equivalent build-only runs for Leave and its pilot owner images.
+Verify the exact source, tools and cached base, then record the standing
+approval against each verified packet digest and fresh one-use nonce.
+Proceed without another chat confirmation for eligible packets. Keep the local
+daemon, build-step network isolation, reviewed resource and disk bounds,
+stop conditions and custody. This scope covers building local images.
+Execution-environment approval, workload qualification, registry publication,
+hosted activation and other release authority continue to apply.
+
+On 2026-11-25 the user approved the packaged migration qualification packet
+`43b8affb7ef183c5c655d2d69996c849` and gave standing approval for future bounded
+local packet runs within authorized Leave delivery and its pilot-owner verification.
+This covers the local synthetic hosted-profile migration, packaged HTTP and Studies
+qualification and their corrected successors when the reviewed packet uses fresh
+isolated workstation fixtures, synthetic data, and scoped owner credentials. Bind
+standing approval to each verified digest and fresh one-use nonce before executing.
+Run eligible packets without another chat confirmation. Preserve reviewed workloads,
+network and resource limits, disk admission, stop conditions, and evidence custody.
+Execution-environment approval, BMAD readiness, production data or services, hosted
+verification, publication, and release authority retain their existing scope.
+
+### Leave epic delivery cadence
+
+On 2026-11-25 the user asked to minimize stops during an epic. Continue across
+story boundaries, sprint review status, routine test failures, repairs and eligible
+native proofs. Record material checkpoints and give brief progress updates while
+continuing the work. The normal stopping point is the integrated epic-end human
+review. When an existing gate requires user action, continue independent authorized
+work and batch remaining requests where practical. Stop early only when a required
+decision, authority or external dependency prevents further meaningful work.
+Keep BMAD readiness, ATDD, independent verification, custody, hosted and device
+verification, and release gates in effect.
+
+On 2026-11-25 the user accepted Chrome DevTools Device Mode for Leave's
+iPhone and Samsung mobile verification before production rollout. Test on
+physical mobile devices with the user after rollout. Record emulated and
+physical results separately. The existing hosted provider, assistive,
+migration, recovery and release gates continue to apply.
 
 ## Organization terminology and shared employment
 
@@ -54,6 +140,11 @@ master or access another owner's tables. Shared employment is not authorization.
 places optional manual supervisor, department and location assignments with shared
 employment; preserve organization scope, history and application workflow snapshots.
 Shared location does not replace Leave work profiles.
+[ADR-0060](platform/docs/architecture/decisions/0060-application-owned-pending-supervisor-approval-transfer.md)
+partially supersedes ADR-0041's Leave-routing clause: disclosed effective supervisor
+changes transfer unfinished supervisor steps to the eligible replacement under Leave
+ADR-0147. Preserve current authority, completed decisions, selected final approvers
+and owner boundaries; use existing activity/audit and actual decision attribution.
 Follow [ADR-0042](platform/docs/architecture/decisions/0042-person-account-employment-and-legacy-adoption.md):
 separate person/account identity, permit accountless employment, retain one employment
 relationship per person/organization with historical periods, and adopt existing
@@ -310,3 +401,37 @@ behavior over custom checks of internal structures; promote proven reusable fixt
 and tests with their first consumer. Add guards for concrete failure cases with
 behavioral evidence. Existing release safety, authorization and tenant protections remain
 binding; test doubles do not establish actual database permissions or rollback.
+
+## Local session disk hygiene
+
+The user authorized cleanup of disposable session resources after repeated disk-full
+interruptions. For disk-intensive local proofs, check both Linux free space and the
+Windows backing drive when running under WSL; Linux's virtual capacity alone is not
+the available host space. Reuse the selected qualified toolchain where the qualification
+contract permits, instead of retaining another payload copy for each run. Do not rerun
+completed qualification for freshness.
+
+After terminal consuming verification and recording results, container exit/OOM state
+and relevant source/image identities, remove successful disposable fixtures and their
+exclusively owned synthetic volumes. Retain receipts, logs, reviews and source preimages;
+retain interrupted or failed
+fixtures while an unresolved investigation needs them. Record cleanup explicitly so old
+"stopped and retained" observations are not mistaken for current resource inventory.
+This user direction supersedes indefinite retention of successful disposable fixtures.
+Preserve active services, application databases/uploads, release/recovery images and
+unrelated repositories' resources. Do not use blanket volume/system pruning. Report
+reclaimed host space separately from Linux space or bytes reported by filesystem trim.
+
+## Agent-driven factory improvement during Leave delivery
+
+Use the [Machon software delivery values](platform/docs/development/software-delivery-values.md)
+when evaluating SDLC improvements across client applications and the platform.
+
+The user authorized agents to drive and report the factory-improvement investigation
+alongside Leave across fresh sessions. On Leave or factory-study work, read
+[the study protocol](platform/docs/development/factory-improvement-study.md) and
+[current experiment/results](_bmad-output/implementation-artifacts/factory-improvement-status.md).
+Resume the next authorized action, preserve session/evidence boundaries, and update the
+record at material results and handoffs. Include current test, result, Leave impact and
+next action in normal progress/completion reports; do not wait for user reminders.
+Keep product work and its existing readiness/acceptance rules authoritative.

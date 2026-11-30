@@ -1,0 +1,22 @@
+{
+  "today": "2026-10-29",
+  "claims": [
+    {
+      "claim": "Official model rates and availability observed2026-10-29; observation date used for review scheduling only",
+      "class": "pricing",
+      "pub_date": "2026-10-29",
+      "recheck": "2026-11-29",
+      "stale": false
+    },
+    {
+      "claim": "Repository source/tracker inspection observed2026-10-29; refresh whenever affected inputs change",
+      "class": "repository",
+      "pub_date": "2026-10-29",
+      "recheck": "2026-11-29",
+      "stale": false
+    }
+  ],
+  "stale_count": 0,
+  "earliest_recheck": "2026-11-29",
+  "no_window_classes": []
+}

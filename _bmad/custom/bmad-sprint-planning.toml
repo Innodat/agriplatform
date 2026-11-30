@@ -1,0 +1,3 @@
+[workflow]
+persistent_facts = ["file:platform/builder-studio/BMAD.md"]
+activation_steps_append = ["For application planning, resolve the owning apps/<app> directory and use its app-prefixed tracker for every generate, status, validate and confirmed fix command. Wrap generate and confirmed repair in the shared tracker lock. Use the paths, command and scope rule in platform/builder-studio/BMAD.md. Apply the ordinary readiness and repair gates."]

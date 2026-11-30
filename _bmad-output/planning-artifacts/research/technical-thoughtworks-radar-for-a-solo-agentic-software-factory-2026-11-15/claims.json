@@ -1,0 +1,86 @@
+[
+  {
+    "ref": 2,
+    "claim": "Thoughtworks warns about documentation sprawl including BMAD; no local comparative effectiveness established.",
+    "class": "ai-landscape",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 5,
+    "claim": "Frontier-only usage is cautioned; task-level routing economics require local outcomes.",
+    "class": "ai-landscape",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 6,
+    "claim": "Targeted mutation testing is Adopt; its local cost and fault-detection benefit remain unmeasured.",
+    "class": "practice",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 13,
+    "claim": "BMAD current docs allow direct small builds; installed oneshot route confirms local availability, not independent outcome evidence.",
+    "class": "compatibility",
+    "pub_date": null
+  },
+  {
+    "ref": 17,
+    "claim": "VictoriaMetrics offers single-node metrics operation and Prometheus API integration; corroborated by Thoughtworks and vendor documentation.",
+    "class": "architecture",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 18,
+    "claim": "Grafana can visualize metrics from the selected backend; Grafana fundamentals and VictoriaMetrics integration documentation corroborate roles.",
+    "class": "architecture",
+    "pub_date": null
+  },
+  {
+    "ref": 21,
+    "claim": "MetricsQL documents intentional differences from PromQL; behavior not independently benchmarked here.",
+    "class": "compatibility",
+    "pub_date": null
+  },
+  {
+    "ref": 29,
+    "claim": "OpenSpec default artifacts, customization and optional verification are documented; canonical-spec integration and cost remain unproven locally.",
+    "class": "compatibility",
+    "pub_date": null
+  },
+  {
+    "ref": 30,
+    "claim": "VictoriaLogs is a log store with a Trial Radar recommendation; Thoughtworks and vendor documentation corroborate its role, not local savings.",
+    "class": "architecture",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 36,
+    "claim": "mise supports shared tool and task configuration; Radar experience and product docs corroborate the capability, not toolchain equivalence here.",
+    "class": "architecture",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 38,
+    "claim": "ODCS describes producer-consumer dataset contracts; Radar and the Bitol standard corroborate scope; actual-data testing uses separate tooling.",
+    "class": "architecture",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 40,
+    "claim": "OpenCode is an Adopt coding harness with model/provider selection; Radar and product documentation corroborate the role, not local quality or savings.",
+    "class": "ai-landscape",
+    "pub_date": "2026-11-04"
+  },
+  {
+    "ref": 42,
+    "claim": "Google publishes Flash-Lite 3.1 and 3.5 paid standard token rates; no local invoice, acceptance quality or savings validation.",
+    "class": "pricing",
+    "pub_date": null
+  },
+  {
+    "ref": 35,
+    "claim": "OpenObserve currently advertises full-access OSS identities and Enterprise HA requirements for SSO/RBAC; exact release behavior not locally verified.",
+    "class": "compatibility",
+    "pub_date": null
+  }
+]
