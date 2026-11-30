@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "owner_id": "example_shell",
+  "owner_kind": "application",
+  "display_name": "Example Shell",
+  "local": {
+    "api_origin": "http://127.0.0.1:58380",
+    "web_port": 58381
+  },
+  "sources": [
+    "platform/docs/architecture/decisions/0059-schema-validated-scaffold-configuration.md"
+  ],
+  "contracts": [
+    "platform/docs/architecture/contracts/scaffold-environment-and-generation.md"
+  ],
+  "patterns": [
+    "api.owner-http.v1",
+    "web.react-shell.v1",
+    "errors.safe-envelope.v1",
+    "saving.none.v1",
+    "web.app-launcher.v1"
+  ],
+  "extensions": [],
+  "deployment_manifest": "apps/example-shell/deployment/manifest.json",
+  "launcher": {
+    "directory_origin": "http://127.0.0.1:8001"
+  }
+}

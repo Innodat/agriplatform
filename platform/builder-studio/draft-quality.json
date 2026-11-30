@@ -1,0 +1,46 @@
+{
+  "measured_at": "2026-11-22T19:10:27+00:00",
+  "coverage_version": "7.17.4",
+  "ruff_version": "ruff 0.16.3",
+  "inputs": {
+    "apps/leave/api/drafts.py": "aaa31006c54b7802e85ca8c3e476d22d456e1749e1ecc97b748017528f8e8eca",
+    "apps/leave/api/draft_context.py": "3146f33b353823c48d7cb93daa829f28b30075b1bbaeaf888cfabc395ba36f76",
+    "apps/leave/api/draft_choices.py": "db83dfbb90f8e90faeab10faacf8fbb686686de6be2f3ca952b86857575ba570",
+    "apps/leave/api/tests/test_drafts.py": "f49e0f800ba5f2d1ac0ca58799489e4ba9009f38b17359e0a9a7dca2a85af328",
+    "apps/leave/api/tests/test_draft_context.py": "786517f229a98ed68de2cbb8014f04add8674cfcf3bca5f2de3369fbbc428059",
+    "apps/leave/api/tests/test_draft_choices.py": "2c759836c4c6135ff8bb9c89800adeefd47cedec916d4c79bf110b177ddcbd44",
+    "apps/leave/api/tests/test_draft_input.py": "f72a867694de0e3c0345dea90861b18f8cf3364bfc03d8e163ac087527db2871"
+  },
+  "methods": [
+    {
+      "file": "apps/leave/api/draft_context.py",
+      "method": "prepare",
+      "line": 41,
+      "complexity": 15,
+      "branches": 20,
+      "covered": 16
+    },
+    {
+      "file": "apps/leave/api/drafts.py",
+      "method": "DraftRepository.start",
+      "line": 231,
+      "complexity": 11,
+      "branches": 18,
+      "covered": 0
+    },
+    {
+      "file": "apps/leave/api/drafts.py",
+      "method": "DraftRepository.save",
+      "line": 267,
+      "complexity": 13,
+      "branches": 22,
+      "covered": 0
+    }
+  ],
+  "tests": {
+    "tests": 97,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

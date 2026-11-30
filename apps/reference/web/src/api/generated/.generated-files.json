@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "identity": {
+    "generator": "platform-api-client",
+    "template": "hey-api-0.99.0-types-v1",
+    "recipe": "d3e06e4788695ffaa9ce45bcc8d62724af3870669d43ea340ea9d6342d976d3d",
+    "source": "afbc121a2cf884b4c4f3bc2b8a63241b22f93d733e688ead7404c18140cc22e2"
+  },
+  "files": {
+    "index.ts": {
+      "classification": "generated",
+      "sha256": "9b4d3665a482b036e9de45a4a512158ffc4eb417ce441b33cb536c29d6f79e42"
+    },
+    "types.gen.ts": {
+      "classification": "generated",
+      "sha256": "894f3131cef6148b03d1fa0521cb29a3a0f4d4c925f35d266d3c72b229509c0c"
+    }
+  }
+}

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Application lifecycle · Machon Builder Studio</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1b302a;
+        --nav: #19352e;
+        --teal: #14634f;
+        --line: #d8e0d8;
+        --paper: #f7f8f4;
+        --pale: #e6efe7;
+        --muted: #52655c;
+        font: 16px/1.55 "Source Sans 3", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 0.22em;
+      }
+      a:focus-visible, summary:focus-visible {
+        outline: 3px solid #bf7525;
+        outline-offset: 3px;
+      }
+      a:hover {
+        color: #8c471d;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      aside {
+        background: var(--nav);
+        color: #f0f5ee;
+        padding: 32px 21px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      aside a {
+        color: #e5f0e8;
+        text-decoration: none;
+      }
+      aside a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+      .brand {
+        font-size: 1.12rem;
+        font-weight: 680;
+        letter-spacing: -0.035em;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .brand i {
+        font: italic 700 2rem/0.95 Georgia, serif;
+        color: #c7e58d;
+      }
+      .navlabel {
+        display: block;
+        color: #b6cac1;
+        font-size: 0.76rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin: 1.1rem 0.65rem 0.5rem;
+      }
+      .navlinks {
+        display: grid;
+        gap: 0.25rem;
+      }
+      .navlinks a {
+        padding: 0.48rem 0.65rem;
+        border-radius: 5px;
+      }
+      .navlinks a[aria-current="page"] {
+        background: #335348;
+        color: white;
+      }
+      .charter {
+        margin-top: auto;
+        font-size: 0.85rem;
+        padding: 0.7rem;
+      }
+      .charter .source {
+        color: #d6e5d8;
+      }
+      main {
+        min-width: 0;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 28px clamp(20px, 4.8vw, 80px) 68px;
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .bar strong {
+        color: var(--ink);
+      }
+      h1, h2, h3, p, dl, figure {
+        margin: 0;
+      }
+      h1, h2 {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+        margin: 30px 0 10px;
+      }
+      h2 {
+        font-size: 1.65rem;
+        margin: 28px 0 12px;
+      }
+      h3 {
+        font-size: 1.02rem;
+        margin: 0.3em 0 0.45em;
+      }
+      p {
+        max-width: 78ch;
+        margin: 0.45em 0 0.8em;
+      }
+      .lead {
+        color: var(--muted);
+        max-width: 70ch;
+      }
+      .note, figcaption, small {
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .hero {
+        padding: 20px 24px;
+        border-left: 4px solid var(--teal);
+        background: var(--pale);
+        margin: 24px 0;
+      }
+      .hero h2 {
+        margin: 0 0 8px;
+      }
+      .hero p {
+        margin: 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 10rem 1fr;
+        gap: 1rem;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .row dt {
+        font-weight: 620;
+      }
+      .row dd {
+        margin: 0;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 12px 0;
+      }
+      .source, .links a {
+        font-size: 0.9rem;
+      }
+      .missing {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .twocol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+      }
+      .owners {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .owners li {
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .owners a {
+        font-size: 0.86rem;
+      }
+      .diagram {
+        margin: 22px 0 18px;
+        padding: 22px;
+        background: #eef2ed;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: grid;
+        grid-template-columns: minmax(95px, 1fr) auto minmax(90px, 1fr) minmax(165px, 1.75fr);
+        align-items: center;
+        gap: 8px;
+      }
+      .node, .branch a {
+        display: block;
+        text-decoration: none;
+        background: white;
+        border: 1px solid #b4c7b9;
+        border-radius: 5px;
+        color: var(--ink);
+        padding: 0.65em;
+        text-align: center;
+        font-weight: 630;
+      }
+      .node:hover, .branch a:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      .arrow, .branch span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .arrow {
+        text-align: center;
+      }
+      .branch {
+        display: grid;
+        gap: 10px;
+      }
+      .branch div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 6px;
+      }
+      .branch span {
+        text-align: right;
+      }
+      .diagram a:focus {
+        outline: 3px solid #4e8b67;
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--ink);
+        font-weight: 620;
+      }
+      summary span {
+        font-weight: 400;
+      }
+      details ul {
+        overflow-wrap: anywhere;
+      }
+      details p {
+        margin: 0.65rem 0;
+      }
+      details:target {
+        background: var(--pale);
+      }
+      .case {
+        border-top: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .case h3 {
+        margin-top: 0;
+      }
+      .timeline {
+        list-style: none;
+        padding: 0 0 0 1.1rem;
+        margin-left: 0.4rem;
+        border-left: 2px solid var(--line);
+      }
+      .timeline li { position: relative; padding: 0 0 0.9rem 0.35rem; }
+      .timeline li::before {
+        content: ""; position: absolute; left: -1.45rem; top: 0.45rem;
+        width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--teal);
+      }
+      .timeline details { padding-top: 0.2rem; }
+      .timeline small { display: block; }
+      .view-filter { display: inline-flex; align-items: center; gap: 0.4rem; }
+      .epic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 9px; margin: 20px 0; }
+      .epic-grid a { display: grid; align-content: start; gap: 5px; padding: 0.8rem; border: 1px solid var(--line); border-radius: 5px; text-decoration: none; color: var(--ink); }
+      .epic-grid a[aria-current="true"] { background: var(--pale); border-color: var(--teal); }
+      .epic-grid span, .story-list small { font-size: 0.83rem; color: var(--muted); }
+      .story-list { list-style: none; padding: 0; }
+      .story-list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .story-list li:target { background: var(--pale); }
+      .story-list strong { color: var(--teal); margin-right: 0.4em; }
+      .story-list small { display: block; }
+      .signal { display: inline-block; font-weight: 650; border-radius: 4px; padding: 2px 8px; }
+      .signal.warn { color: #783f12; background: #f9e8d3; }
+      .signal.good { color: #245438; background: #deeddf; }
+      .signal.neutral { color: #3c4950; background: #eaeef0; }
+      #signals td, #signals th { overflow-wrap: anywhere; }
+      .badge {
+        font: 600 0.78rem/1.5 system-ui;
+        color: #305644;
+        background: #e0ebe1;
+        padding: 3px 9px;
+        border-radius: 4px;
+      }
+      .state-failed {
+        background: #f4e4d6;
+        color: #774019;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+        margin: 12px 0;
+      }
+      td, th {
+        text-align: left;
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .captures {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .captures img {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      figcaption {
+        margin-top: 6px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 880px) {
+        .diagram {
+          grid-template-columns: 1fr;
+          justify-items: stretch;
+        }
+        .arrow br {
+          display: none;
+        }
+        .branch div {
+          grid-template-columns: 1fr 1fr;
+        }
+        .shell {
+          grid-template-columns: 200px minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 670px) {
+        .shell {
+          display: block;
+        }
+        aside {
+          padding: 14px 18px;
+          gap: 9px;
+        }
+        .navlabel, .charter {
+          display: none;
+        }
+        .navlinks {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 2px;
+        }
+        .navlinks a {
+          font-size: 0.83rem;
+          padding: 0.35rem 0.48rem;
+        }
+        .twocol, .row {
+          grid-template-columns: 1fr;
+          gap: 0.2rem;
+        }
+        main {
+          padding: 16px 18px 40px;
+        }
+        .bar {
+          gap: 4px;
+        }
+        .captures {
+          grid-template-columns: 1fr;
+        }
+        .diagram {
+          padding: 14px;
+        }
+        th, td {
+          font-size: 0.86rem;
+        }
+        .hero {
+          padding: 15px;
+        }
+      }
+      textarea {
+        width: 100%;
+        max-width: 76ch;
+        display: block;
+        background: white;
+        color: var(--ink);
+        padding: 0.7rem;
+      }
+      button {
+        font: inherit;
+        color: white;
+        background: var(--teal);
+        border: 0;
+        border-radius: 4px;
+        padding: 0.45em 0.85em;
+        cursor: pointer;
+        margin: 0.65em 0;
+      }
+      $delivery_css
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <a class="brand" href="#lifecycle"><i aria-hidden="true">m</i><span>Machon<small>Builder Studio</small></span></a>
+        <nav aria-label="Studio workspace">
+          <span class="navlabel">Factory</span><div class="navlinks">
+            <a href="#lifecycle">Application lifecycle</a><a href="#catalogue">Catalogue</a><a href="#strategies">Strategy library</a>
+          </div>
+          <span class="navlabel">Leave</span><div class="navlinks">
+            <a href="#roadmap">Roadmap</a><a href="#signals">Quality signals</a><a href="#overview">E1 checkpoint</a><a href="#journey">Delivery journey</a><a href="#architecture">Architecture</a><a
+              href="#verification"
+            >Verification</a>
+            <a href="#investigation">Investigations</a><a href="#captures">Browser captures</a>
+          </div>
+        </nav>
+        <div class="charter">$link_charter</div>
+      </aside>
+      <main>
+        <div class="bar">
+          <strong id="location">Leave / E1</strong><span>Factory record updated <time
+              data-field="recorded"
+            >$recorded</time><span id="refresh-status"></span></span>
+        </div>
+        <section id="lifecycle" class="panel">
+          <header class="delivery-title"><div><h1>Application lifecycle</h1><p>Overall progress for mapped applications and the named delivery for other apps.</p></div><button type="button" id="refresh-deliveries" hidden>↻ &nbsp;Refresh</button></header>
+          <div class="delivery-tools">
+            <div class="delivery-tabs" role="group" aria-label="Filter applications">
+              <button type="button" data-view="all" aria-pressed="true">All apps <b></b></button>
+              <button type="button" data-view="active" aria-pressed="false">In progress <b></b></button>
+              <button type="button" data-view="blocked" aria-pressed="false">Blocked <b></b></button>
+              <button type="button" data-view="verified" aria-pressed="false">Verified <b></b></button>
+            </div>
+            <label class="app-search"><span aria-hidden="true">⌕</span><input type="search" aria-label="Find application" placeholder="Find application"></label>
+          </div>
+          <div class="delivery-board"><div class="delivery-columns delivery-line" aria-hidden="true"><span>Application / scope</span><span class="track"><span>Plan<span class="long">ning</span></span><span>Dev<span class="long">elopment</span></span><span>Test<span class="long">ing</span></span><span>Release</span><span>Verify<span class="long"> prod.</span></span></span><span>Status</span></div>
+          <div id="delivery-rows">$delivery_rows</div>
+          <p class="empty-deliveries" id="filter-empty" hidden>No applications match this view. <button type="button" id="reset-deliveries">Clear filters</button></p></div>
+          <footer class="delivery-legend" aria-label="Stage states"><span><i class="stage-dot done">✓</i> Complete</span><span><i class="stage-dot active">•</i> In progress</span><span><i class="stage-dot partial">◐</i> Partial evidence</span><span><i class="stage-dot todo"></i> To do</span><span><i class="stage-dot blocked">!</i> Blocked</span><span><i class="stage-dot unknown">–</i> Unreported</span></footer>
+          <span class="sr-only" role="status" id="delivery-status"></span>
+        </section>
+        <section id="roadmap" class="panel" hidden>
+          <h1>Leave roadmap</h1>
+          <p class="lead">Choose an epic to see its stories, delivery states and dependencies.</p>
+          <div class="links"><a href="#overview">Current E1 checkpoint →</a><a href="#signals">Quality signals · $risk_label →</a></div>
+          <div class="epic-grid" aria-label="Leave epics">$epic_cards</div>
+          $epic_panels
+          <div class="links">$link_sprint $link_story_map</div>
+        </section>
+        <section id="signals" class="panel" hidden>
+          <h1>Quality signals</h1>
+          <div class="case"><h2>Draft API change risk</h2>
+            <p><span class="signal $risk_state">$risk_label</span></p>
+            <p>Methods above complexity 10, scored using branch coverage from four focused test modules. A score of 30 or higher flags a method for inspection.</p>
+            $risk_detail
+            <p class="note">The focused tests use repository doubles. Database and integration runs can exercise additional branches.</p>
+            <div class="links">$link_draft_quality $link_api_evidence</div>
+          </div>
+          <div class="case"><h2>Test and workload outcomes</h2>
+            <p><span class="signal $test_state">$test_label</span></p><small>$test_detail</small>
+            <p>$short_sample. <a href="#journey">Inspect the performance attempts →</a></p>
+          </div>
+          <div class="case"><h2>Model evidence · Access resolver controls</h2>
+            $model_sample
+            <p class="note">One measured work item. A model comparison needs similar tasks, acceptance criteria and repair costs.</p>
+          </div>
+        </section>
+        <section id="overview" class="panel" hidden>
+          <h1>Leave E1</h1>
+          <p class="lead">Employee draft preparation, saving and recovery.</p>
+          <div class="hero">
+            <h2>Current checkpoint</h2>
+            <p data-field="question">$question</p>
+          </div>
+          <dl>
+            <div class="row">
+              <dt>Latest result</dt>
+              <dd data-field="result">$result</dd>
+            </div>
+            <div class="row">
+              <dt>Still open</dt>
+              <dd data-field="dependency">$dependency</dd>
+            </div>
+            <div class="row">
+              <dt>Next action</dt>
+              <dd data-field="next">$next</dd>
+            </div>
+          </dl>
+          <div class="links"><a href="#roadmap">What remains in E1–E8 →</a><a href="#journey">See the delivery journey →</a> $link_handoff $link_study</div>
+          <details>
+            <summary>Take this checkpoint to an agent</summary>
+            <p class="note">Copy this question and its source paths into a local agent session.</p>
+            <textarea
+              id="investigation-question"
+              aria-label="Investigation question and source records"
+              rows="6"
+              readonly
+            ></textarea>
+            <button type="button" id="copy-question">Copy question and sources</button><span
+              role="status"
+              id="copy-status"
+            ></span>
+          </details>
+          <h2>Follow a draft save</h2>
+          <p>Two tabs edit the same draft. Can an older save overwrite a newer one?</p>
+          <div class="links">
+            <a href="#node-api">Inspect the revision decision →</a><a href="#browser-tests"
+            >See the browser checks →</a>
+          </div>
+        </section>
+        <section id="catalogue" class="panel" hidden>
+          <h1>Factory catalogue</h1>
+          <p class="lead">
+            Leave E1 is the first Studio workspace. Other entries open the owner’s record.
+          </p>
+          <div class="twocol">$catalogue</div>
+          <div class="links">$link_charter</div>
+        </section>
+        <section id="architecture" class="panel" hidden>
+          <h1>Revision-safe draft saving</h1>
+          <p class="lead">
+            Select a component to see its responsibility and the decision or evidence behind it.
+          </p>
+          <div
+            class="diagram"
+            aria-label="Leave editor sends draft and revision to the Leave API. The API calls Access and People and writes the Leave database."
+          >
+            <a class="node" href="#node-editor">Leave editor</a><span class="arrow"
+            >Save input<br> →</span><a class="node" href="#node-api">Leave API</a>
+            <div class="branch">
+              <div><span>Check access →</span><a href="#node-access">Access</a></div>
+              <div><span>Employment →</span><a href="#node-people">People</a></div>
+              <div><span>Commit save →</span><a href="#node-db">Leave database</a></div>
+            </div>
+          </div>
+          <details id="node-editor">
+            <summary>Leave editor</summary>
+            <p>
+              Serialize saves within each tab. Preserve newer typing when an earlier acknowledgement
+              arrives.
+            </p>
+            <div class="links">$link_autosave <a href="#browser-tests">Browser checks →</a></div>
+          </details>
+          <details id="node-api">
+            <summary>Leave API and the revision decision</summary>
+            <p>
+              Compare the expected revision before saving. A stale writer gets a conflict and can
+              review the saved draft while its local edits are preserved.
+            </p>
+            <div class="links">$link_autosave $link_revisions $link_api_evidence</div>
+          </details>
+          <details id="node-access">
+            <summary>Access</summary>
+            <p>
+              Check the caller’s current organization membership, application admission and
+              capability.
+            </p>
+            <div class="links">$link_access $link_api_evidence</div>
+          </details>
+          <details id="node-people">
+            <summary>People</summary>
+            <p>Provide the organization-scoped employment facts used in draft preparation.</p>
+            <div class="links">$link_employment $link_persistence</div>
+          </details>
+          <details id="node-db">
+            <summary>Leave database</summary>
+            <p>
+              Commit the input, revision, actor attribution and operation receipt together. The
+              receipt lets a retry recover the original outcome.
+            </p>
+            <div class="links">$link_persistence $link_api_evidence</div>
+          </details>
+          <div class="links">$link_spine</div>
+        </section>
+        <section id="journey" class="panel" hidden>
+          <h1>Delivery journey</h1>
+          <div class="hero"><h2>Still ahead</h2><p>E1 · $e1_summary</p><a href="#roadmap">Explore remaining stories and E2–E8 →</a></div>
+          <p class="lead">Selected Leave E1 checkpoints in the order they happened. Expand a result for its scope and evidence.</p>
+          <label class="view-filter"><input id="performance-filter" type="checkbox"> Performance only</label>
+          <ol id="journey-events" class="timeline">$journey_events</ol>
+          <p id="no-performance" hidden>No performance attempts available in this checkout.</p>
+          <div class="hero"><h2>Current acceptance gate</h2><p data-field="dependency">$dependency</p></div>
+          <div class="links">$link_handoff <a href="#scenarios">Planned checks →</a></div>
+        </section>
+        <section id="strategies" class="panel" hidden>
+          <h1>Strategy library</h1>
+          <p class="lead">Choose a strategy to see the risk it addresses and the work where it was used.</p>
+          $strategy_library
+          <details>
+            <summary>When should findings prompt a model comparison?</summary>
+            <p>Look for repeated, confirmed defects from the same kind of implementation work. Compare models on similar tasks with the same review and acceptance criteria. Include repair time, cost and defects found after acceptance.</p>
+            <p>A failing test that catches an intentional mutation demonstrates test sensitivity. A workload overrun needs diagnosis before anyone can attribute it to the implementation.</p>
+          </details>
+        </section>
+        <section id="verification" class="panel" hidden>
+          <h1>Verification</h1>
+          <p class="lead">Open a strategy under a work item to see what it found, what changed and how the outcome was checked.</p>
+          <div class="links"><a href="#strategies">Browse strategies →</a><a href="#journey">View performance attempts in sequence →</a></div>
+          <h2>Evidence by work item</h2>
+          $work_assurance
+          <h2>Acceptance plan</h2>
+          <details id="scenarios">
+            <summary>Planned scenarios and test stages</summary>$plan_rows<div class="links">
+              $link_plan
+            </div>
+          </details>
+          <h2>Recorded results</h2>
+          <details id="browser-tests">
+            <summary>Browser integration · $browser_result</summary>
+            <p>
+              Draft editor correctness on the maintained and freshly generated targets, November 8.
+            </p>
+            <ul>$browser_checks</ul>
+            <div class="links">
+              $link_editor_evidence <a href="#captures">Browser captures →</a>
+            </div>
+          </details>
+        </section>
+        <section id="investigation" class="panel" hidden>
+          <h1>Build investigation</h1>
+          <p class="lead">Recorded ordinary qualification attempt · November 22 · proof-Vqo8Vp</p>
+          <div class="hero">
+            <h2>Draft opening under load</h2><span class="badge state-$run_class"
+            >$run_status</span><p>$run_facts</p>
+          </div>
+          <h2>Recorded phases</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Employees</th>
+                <th>Phase</th>
+                <th>Offered</th>
+                <th>Acknowledged</th>
+              </tr>
+            </thead>
+            <tbody>$run_rows</tbody>
+          </table>
+          <div class="links">$link_outcome $link_attribution $link_opening</div>
+          <h2>Latest investigation checkpoint</h2>
+          <p data-field="question">$question</p>
+          <p data-field="next">$next</p>
+          <div class="links">$link_study</div>
+        </section>
+        <section id="captures" class="panel" hidden>
+          <h1>Browser captures</h1>
+          <p class="lead">
+            Playwright screenshots of the synthetic Leave editor from the November 8 correctness
+            run. Open a capture at full resolution.
+          </p>
+          <div class="captures">$captures</div>
+          <div class="links">$link_editor_evidence</div>
+        </section>
+      </main>
+    </div>
+    <script>
+      const questionBox = document.getElementById("investigation-question");
+      function buildQuestion() {
+        questionBox.value = [
+          "Investigate the recorded Leave E1 checkpoint using the local repository.",
+          document.querySelector('[data-field="question"]').textContent,
+          "Reported result: " + document.querySelector('[data-field="result"]').textContent,
+          "Trace the observed behavior to its source. Identify what is still unknown.",
+          "Sources: apps/leave/docs/activation-next-session.md and _bmad-output/implementation-artifacts/factory-improvement-status.md",
+        ].join("\n");
+      }
+      document.getElementById("copy-question").addEventListener("click", async () => {
+        const feedback = document.getElementById("copy-status");
+        try {
+          await navigator.clipboard.writeText(questionBox.value);
+          feedback.textContent = " Copied";
+        } catch {
+          questionBox.focus();
+          questionBox.select();
+          feedback.textContent = " Text selected for copying";
+        }
+      });
+      async function refreshCheckpoint() {
+        if (document.hidden) return;
+        try {
+          const reply = await fetch("/checkpoint", { cache: "no-store" });
+          if (!reply.ok) throw new Error();
+          const record = await reply.json();
+          for (const item of document.querySelectorAll("[data-field]")) {
+            item.textContent = record[item.dataset.field];
+          }
+          buildQuestion();
+          document.getElementById("refresh-status").textContent = "";
+        } catch {
+          document.getElementById("refresh-status").textContent = " · Refresh unavailable";
+        }
+      }
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        window.setInterval(refreshCheckpoint, 30000);
+        document.addEventListener("visibilitychange", refreshCheckpoint);
+      }
+      buildQuestion();
+      document.getElementById("performance-filter").addEventListener("change", (event) => {
+        for (const item of document.querySelectorAll("#journey-events li")) {
+          item.hidden = event.target.checked && item.dataset.kind !== "performance";
+        }
+        document.getElementById("no-performance").hidden = !event.target.checked
+          || !!document.querySelector('#journey-events [data-kind="performance"]');
+      });
+      function showPanel() {
+        const target = document.getElementById(location.hash.slice(1));
+        const panel = target?.closest(".panel") || document.getElementById("lifecycle");
+        for (const section of document.querySelectorAll(".panel")) {
+          section.hidden = section !== panel;
+        }
+        if (panel.id === "roadmap") {
+          const selected = target?.closest("[data-epic-detail]") || panel.querySelector("[data-epic-detail]");
+          for (const epic of panel.querySelectorAll("[data-epic-detail]")) epic.hidden = epic !== selected;
+          for (const choice of panel.querySelectorAll("[data-epic-link]")) {
+            if (choice.dataset.epicLink === selected?.id) choice.setAttribute("aria-current", "true");
+            else choice.removeAttribute("aria-current");
+          }
+        }
+        for (let group = target?.closest("details"); group; group = group.parentElement.closest("details")) group.open = true;
+        for (const item of document.querySelectorAll("nav a")) {
+          if (item.hash === "#" + panel.id) item.setAttribute("aria-current", "page");
+          else item.removeAttribute("aria-current");
+        }
+        document.getElementById("location").textContent = ["lifecycle", "catalogue", "strategies"].includes(panel.id)
+          ? "Factory / " + panel.querySelector("h1").textContent
+          : ["roadmap", "signals"].includes(panel.id) ? "Leave" : "Leave / E1";
+        document.title = panel.querySelector("h1").textContent + " · Machon Builder Studio";
+        if (target && target !== panel && target.closest(".panel")) {
+          target.scrollIntoView({ block: "nearest" });
+        } else window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", showPanel);
+      showPanel();
+      $delivery_js
+    </script>
+  </body>
+</html>

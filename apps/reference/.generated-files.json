@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "identity": {
+    "generator": "builder-v1",
+    "template": "reference-v1",
+    "recipe": "0a444cfea999f65ed0e7f3191eb320237dd7ae019c2634a7a7faeb1e43635869",
+    "source": "fd279f49001d1939b1c17e9af9b952aa0476dca9956bce6b4ff7b1a19783deb3"
+  },
+  "files": {
+    "api/main.py": {
+      "classification": "seed",
+      "sha256": "75572132c44d75e30d4d054aa10f5f393f38f7c70ed85249076b2bc3a276f0b0"
+    },
+    "api/export_openapi.py": {
+      "classification": "seed",
+      "sha256": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69"
+    },
+    "api/safe_errors.py": {
+      "classification": "generated",
+      "sha256": "6cc7acda0fb39def0a87c15fc0a46149c64f4af3e982d7cfb619260d617ff11c"
+    },
+    "api/pyproject.toml": {
+      "classification": "seed",
+      "sha256": "fd022595f500c1f127ae91661d31d663548b7df0fd29983b3da9ae1548489b9e"
+    },
+    "api/tests/test_runtime.py": {
+      "classification": "generated",
+      "sha256": "559e761384b4016e2c14317eccfde821f0c49118293fbc414d69b75c958ecdb2"
+    },
+    "api/README.md": {
+      "classification": "generated",
+      "sha256": "9f87d4735f7545bf50476d60a70929f256d131fc72ec66f9dfca590e18b234fa"
+    },
+    "api/AGENTS.md": {
+      "classification": "generated",
+      "sha256": "4f21819eb323a6f4983eba93458c2a97b50bc24617778b24565c50dff56df815"
+    },
+    "web/index.html": {
+      "classification": "generated",
+      "sha256": "db6e2feb2c40c7bae6454da1f6bf71e5ef00600794b938718f498fac7145a153"
+    },
+    "web/package.json": {
+      "classification": "generated",
+      "sha256": "7bbb643ad25af9387b6b3a97176d988d36c4770a56b94e36980261ade4b8eb7a"
+    },
+    "web/tsconfig.json": {
+      "classification": "generated",
+      "sha256": "a1252fcdbc8d45a976804c7072f734414b07a2c20315a9751f6ab4a9b0deb990"
+    },
+    "web/src/App.tsx": {
+      "classification": "seed",
+      "sha256": "315f306c4cc120655274e3b87c2b25e711ebfc10baff64ad577ec136d35aa14c"
+    },
+    "web/src/api/health.ts": {
+      "classification": "seed",
+      "sha256": "0cb5fe9bd813b5cc8b1ac88ab040eba0c97bc59c43d323e10ebd19bf6b5e0ef9"
+    },
+    "web/src/main.tsx": {
+      "classification": "seed",
+      "sha256": "ddbb92ad191bd554c28268220d9fdcbaa5906f30786530b55823f7049aa17e6a"
+    },
+    "web/src/styles.css": {
+      "classification": "seed",
+      "sha256": "03881b3c3f33ad4c8d69133b3e6f709ae876162338ff45fd50c141517ffdd511"
+    },
+    "web/scripts/test-health.mjs": {
+      "classification": "generated",
+      "sha256": "6377de6aa5ce4bfec63e722c56175902e6bad19139ff58673adda2caa56a54bd"
+    },
+    "web/scripts/browser-smoke.mjs": {
+      "classification": "generated",
+      "sha256": "615d232ee3acf138161ba15a4d14038995516ce241531b4bcd446ad2dd1f70d6"
+    },
+    "web/scripts/proof-support.mjs": {
+      "classification": "generated",
+      "sha256": "a75bec24bdf2219822750c9b67e08265b9ced2126407e327ce4261398c2b6a21"
+    },
+    "web/scripts/report-progress.mjs": {
+      "classification": "generated",
+      "sha256": "0a12d962f46d99d9c6e2098da6e31dcc4f60e546b12b76b62df25b87ad626ff4"
+    },
+    "web/src/launcher-session.ts": {
+      "classification": "seed",
+      "sha256": "f6e8f1895961e29f247f0287e2e3aeb9e5e32252ff2e74d78d9e78bd6940e704"
+    },
+    "web/src/Launcher.tsx": {
+      "classification": "generated",
+      "sha256": "3805d180d9d4e0b81fc545b91e28dee884d5a8ccde643ae2aa8ea635bd5fd739"
+    },
+    "web/vite.config.ts": {
+      "classification": "generated",
+      "sha256": "d5d67772b592b0954d7b8e16a1f5e3c52861db2b2d2d2f309a0dd19d7d2023e1"
+    },
+    "api/start.py": {
+      "classification": "generated",
+      "sha256": "d9b36d9268e75334d46df4864d235f8578da834d6ebfa59378b4a707c1184ee4"
+    },
+    "local.json": {
+      "classification": "seed",
+      "sha256": "17fb76f2d4bcc6469264a01d54543224e74152af5e46ad841e46c87c84584b0a"
+    },
+    "local.example.json": {
+      "classification": "generated",
+      "sha256": "17fb76f2d4bcc6469264a01d54543224e74152af5e46ad841e46c87c84584b0a"
+    },
+    "SCAFFOLD.md": {
+      "classification": "generated",
+      "sha256": "eaf67f050fe9e80abc934292d08e309737f6a620e53c1cc8f14bec63552aee15"
+    },
+    "web/README.md": {
+      "classification": "generated",
+      "sha256": "eee0142bfbb6cf47b19239ccfb892172a21153186b9107b39d6907bb5f6af2d9"
+    },
+    "AGENTS.md": {
+      "classification": "generated",
+      "sha256": "9be101f7fcec94d401b59103c7e8006b59e279fa6b7541de91925a9ef19ed3c2"
+    },
+    "generation-inputs.json": {
+      "classification": "generated",
+      "sha256": "e08dc3444869343ed28fe5c9607eb458f23eee0a9622ce4b6aecdecaaa800a40"
+    },
+    "api/caller_context.py": {
+      "classification": "generated",
+      "sha256": "d7ef2c878f9a435ad49637db427cb61d458603acee2ae9f037388a243b76c692"
+    },
+    "api/outbound_http.py": {
+      "classification": "generated",
+      "sha256": "718d3b3773b7baee48469ad3da30e6e72abd535f3a50f43165ed28328c8097c7"
+    },
+    "api/runtime_database.py": {
+      "classification": "generated",
+      "sha256": "7d63a074e8a03c4741c4dca42e89a4e87ebf778df1b805379667f8997f3b501b"
+    },
+    "api/migrate.py": {
+      "classification": "generated",
+      "sha256": "01cc81b64350b6adf9096dea3fc55fb7bc548a37593c7b8a7a6ed2252826ab5c"
+    },
+    "api/alembic.ini": {
+      "classification": "generated",
+      "sha256": "cc3adf4c2870b38afa204e0c54bc1edd5aaf137bcbc32a062a921948cd0e9319"
+    },
+    "api/migrations/env.py": {
+      "classification": "seed",
+      "sha256": "e86fa269e721dc7f9a77c7cee8f06629407241761211618b1be91d1831907d66"
+    },
+    "api/migrations/script.py.mako": {
+      "classification": "seed",
+      "sha256": "279902f4984e843cac28e91694c671bc8cb084f245d9a5b9ca940de9df2de063"
+    },
+    "api/migrations/versions/0001_baseline.py": {
+      "classification": "seed",
+      "sha256": "d44c056d9d0cf2e8156c1b3c5e10f9499585c9339b29e0169ee814749bd81c3f"
+    },
+    "api/package_production.py": {
+      "classification": "generated",
+      "sha256": "3871c702b285473f95f8f099f5cb4c874b58ca72dcbc66a04e994b1253faf17a"
+    },
+    "api/verify_bundle.py": {
+      "classification": "generated",
+      "sha256": "e6789a4af787cbed18b46672609c82f6214dc40c76e96c363788574229e403e5"
+    },
+    "api/tests/test_packaging.py": {
+      "classification": "generated",
+      "sha256": "044ef40f20f17c740e0a1698414c55b44cee502b879496e56bc2fcb4f3a9b8fb"
+    },
+    "deployment/Dockerfile": {
+      "classification": "generated",
+      "sha256": "93624f0b32b6f4f8ec6f466efde8ec7f44b2e049ac6f9172ff0ba69b10ab8d32"
+    },
+    "deployment/Migrations.Dockerfile": {
+      "classification": "generated",
+      "sha256": "719b6d1fd25d9981debf079526c9681a14f1b998216f01dc46d12c1f9922f26a"
+    },
+    "api/owned_migration.py": {
+      "classification": "generated",
+      "sha256": "c248afb92411a2dacd93ab0a6c636067a9bf7e157bbc07640d7fa17467f3916c"
+    },
+    "api/tests/test_owned_migration.py": {
+      "classification": "generated",
+      "sha256": "8ecddde356cd4a97316ffd67551eb2944440e51334c02827174759b2f12dc25c"
+    },
+    "api/native_migration_checks.py": {
+      "classification": "generated",
+      "sha256": "cbfbdacf7b54d1bcb13bd4a5644ca5a6fcb7c978514d1722514960540fc1bc21"
+    },
+    "api/tests/test_native_migration_checks.py": {
+      "classification": "generated",
+      "sha256": "a56d7fcdbcedebea491d3967ff927b36c37b47a45920f63e358367533a36c80b"
+    },
+    "api/.dockerignore": {
+      "classification": "generated",
+      "sha256": "c33b3ec6f0a879444339beac97523c58e12e9a3e3fd4c05e4cb6c679f99335f0"
+    },
+    "deployment/manifest.json": {
+      "classification": "generated",
+      "sha256": "267e85cf2bf52a99c828a48eb233f82101b72d56bb8141df28f96ddaeb2d1b2e"
+    },
+    "deployment/Dockerfile.dockerignore": {
+      "classification": "seed",
+      "sha256": "6feff2b7f79e91598e935ab5968a0897c4e622ff99504e1e4c8aaa10e5e704d9"
+    },
+    "deployment/Migrations.Dockerfile.dockerignore": {
+      "classification": "seed",
+      "sha256": "6feff2b7f79e91598e935ab5968a0897c4e622ff99504e1e4c8aaa10e5e704d9"
+    },
+    "deployment/migration-group.example.json": {
+      "classification": "generated",
+      "sha256": "9280874f94fbf5c75e1c1f4cd752e841128e38a629f69de311431740c8c18830"
+    },
+    "api/runtime.env.example": {
+      "classification": "generated",
+      "sha256": "5b1ded750d3c95a305e26f3270259baddce7a4d6be465fbf0ef405fe6ed0a59d"
+    },
+    "api/migration.env.example": {
+      "classification": "generated",
+      "sha256": "0ee8f188ce6171451d204f336a700629407fb0033b3282cd5ee9e764d0fea960"
+    },
+    "api/contracts.py": {
+      "classification": "seed",
+      "sha256": "59aec63d02865e92a823e12ae0abb69d8d2f3c3a4410b8f8c72a5b8ebd482ebf"
+    },
+    "api/access_client.py": {
+      "classification": "seed",
+      "sha256": "b2a2ec28cf1d52508f80e7426d7c116fea57eed2ab1971eb7a58968bd9617332"
+    },
+    "api/keys.py": {
+      "classification": "seed",
+      "sha256": "2507f047bccac2badb01da454b9d1aaae1fe3aae37e4f14d42cb149747134bfa"
+    },
+    "api/repository.py": {
+      "classification": "seed",
+      "sha256": "8c33b95907fa417b6b70f10e5f5feac596f965a8b4fa285a2dd0f75a3dd1e998"
+    },
+    "api/migrations/versions/0002_owned_record.py": {
+      "classification": "seed",
+      "sha256": "76ac5261de2f4e39c3414098e3f13eddc5117f5c8616f98eb5a9b3d598be6313"
+    },
+    "api/tools/prepare_roles.sql": {
+      "classification": "seed",
+      "sha256": "bcdb88ba08ab72bb0efa2ee0bb3e1eccf34a8dd1b4775bbf45601cc575cdf90b"
+    },
+    "api/tests/test_owned_write.py": {
+      "classification": "seed",
+      "sha256": "e7b0b2fa5affa39b742f1472344beb40f95e9b890a6907163c1c01ec085b5a00"
+    },
+    "api/transaction_context.py": {
+      "classification": "generated",
+      "sha256": "e46244916563bb8111e65675cb1d992778a6c076dc247c4b1fa12b7d9cc47ce7"
+    },
+    "api/async_transaction_context.py": {
+      "classification": "generated",
+      "sha256": "41d029bef326eeaf52f4dc5f8b3b7ce8f059e2f0bee043455cf1c88e0f743c01"
+    },
+    "api/command_fingerprint.py": {
+      "classification": "generated",
+      "sha256": "a59216e02fa263fcdcfa996a3c620a23c8800965e7db91830d266588e44fa965"
+    },
+    "api/tests/test_transaction_context.py": {
+      "classification": "generated",
+      "sha256": "78ee7eb8391f26872c1e1f7ea0a3de8f890f3f7bd0e93df38d2e3f31cd3b6e46"
+    },
+    "api/tests/test_async_transaction_context.py": {
+      "classification": "generated",
+      "sha256": "d48023c7b2313d9c5400af1fbd134ba5a23802bdcbb8fdb21ebc7eb356ce7139"
+    },
+    "api/tests/test_command_fingerprint.py": {
+      "classification": "generated",
+      "sha256": "bd734d69d3fdb0f400f4d7acf5647d93ff22d81d405c312180cadea7b13b43d2"
+    },
+    "api/reference_entry.py": {
+      "classification": "seed",
+      "sha256": "34db1c8d2d9b65bc2ad1fcabdc25353b77e59562a361456bc61f7297affada67"
+    },
+    "api/tests/test_reference_entry.py": {
+      "classification": "seed",
+      "sha256": "8b5c0b6610c047b93233126d0c3e8ce05e8fe4629005737b8c1c8169c1858190"
+    },
+    "web/src/reference-session.ts": {
+      "classification": "seed",
+      "sha256": "b450c9865fb7a06753f79090369b8aecaad7647a68228cfcc33f020fc1613bbc"
+    },
+    "web/src/auth-provider-transport.ts": {
+      "classification": "seed",
+      "sha256": "be95e707f8a33ca4181ac4e0286ffe606f2a79bf93e71f71a1a512eb1e3658ad"
+    },
+    "web/src/reference-controller.ts": {
+      "classification": "seed",
+      "sha256": "a0545ca44173204814ce368277b1c70a3ff6945594efb66622349e2b2a563e6b"
+    },
+    "web/src/api/reference.ts": {
+      "classification": "seed",
+      "sha256": "ff3c9b33b93d94577c9d188175efa2272a8a0c9ce14198265d9919d0d6c6d540"
+    },
+    ".gitignore": {
+      "classification": "seed",
+      "sha256": "e1f901b68146b7c4a4ae03a978ccc5ef8d87822cbbd548e2e7e8b0303d230368"
+    },
+    "web/scripts/test-reference.mjs": {
+      "classification": "generated",
+      "sha256": "2d5c5b256bd58746d5029eb77b66ab4a2ca2dfb3d0385044d3e5d401c25596c7"
+    },
+    "web/src/auth/lifecycle.ts": {
+      "classification": "generated",
+      "sha256": "f275a40ce583b79a4b7b559d9ad5dd3aab275b37096e43a7ab8677c56f9136ac"
+    },
+    "web/src/auth/use-lifecycle.ts": {
+      "classification": "generated",
+      "sha256": "702566828afec077516ab4f45209342e68f7028bdc31be77159875bc737374b1"
+    },
+    "web/scripts/test-auth-lifecycle.mjs": {
+      "classification": "generated",
+      "sha256": "134de9ac3f48e627239d9033492a1fa6916660e84b8504110afe94d600438165"
+    }
+  }
+}

@@ -17,7 +17,7 @@ const templates = [
 export function renderApplication(input: unknown, root: string): Record<string, ServiceFile> {
  if (!validateRecipe(input,root)) throw new Error('application_bootstrap_unsupported');
  const recipe=recipeSchema.parse(input);
- if(recipe.owner_kind!=='application'||recipe.extensions.length!==0) throw new Error('application_bootstrap_unsupported');
+ if(recipe.owner_kind!=='application'||recipe.extensions.length!==0||recipe.display_name!==undefined||recipe.local!==undefined) throw new Error('application_bootstrap_unsupported');
  const files: Record<string,ServiceFile>=Object.fromEntries(templates.map(([path,classification])=>[path,{
   classification,content:readFileSync(new URL(`../templates/application/${path}`,import.meta.url),'utf8').replaceAll('{{OWNER}}',recipe.owner_id),
  }]));

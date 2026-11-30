@@ -1,0 +1,27 @@
+{
+  "id": "reference",
+  "depends_on": [],
+  "dockerfile": "apps/reference/deployment/Dockerfile",
+  "env_file": "reference.env",
+  "health_path": "/health",
+  "migration": {
+    "owner": "reference",
+    "config": "apps/reference/api/alembic.ini",
+    "url_env": "REFERENCE_MIGRATION_DATABASE_URL",
+    "role": "reference_migrator"
+  },
+  "required_env": [
+    "REFERENCE_DATABASE_URL",
+    "REFERENCE_ACCESS_ORIGIN",
+    "REFERENCE_SERVICE_KEY",
+    "REFERENCE_FINGERPRINT_ACTIVE_KEY_ID",
+    "REFERENCE_FINGERPRINT_KEYS"
+  ],
+  "database_roles": {
+    "REFERENCE_DATABASE_URL": "reference_runtime"
+  },
+  "smoke_env": {
+    "REFERENCE_DATABASE_URL": "postgresql+psycopg://reference_runtime:fixture@localhost/fixture"
+  },
+  "smoke_artifacts": []
+}

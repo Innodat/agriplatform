@@ -338,7 +338,7 @@ function write(root: string, path: string, base64: string, exclusive = false) {
     unlinkSync(staged);
   } else renameSync(staged, target);
 }
-function restore(root: string) {
+function restore(root: string, expectedIdentity?: Identity, dryRun = false) {
   const state = join(root, stateName);
   safe(state, "directory");
   if (
@@ -395,18 +395,15 @@ function restore(root: string) {
   } catch {
     fail("recovery_uncertain");
   }
-  if (
-    before &&
-    (Object.keys(before.files).sort().join("\n") !==
-      Object.keys(after.files).sort().join("\n") ||
-      JSON.stringify(before.extensions) !== JSON.stringify(after.extensions) ||
-      ["generator", "template", "recipe"].some(
-        (key) =>
-          before!.identity[key as keyof Identity] !==
-          after.identity[key as keyof Identity]
-      ))
-  )
-    fail("recovery_uncertain");
+  if(before){
+    const nextOwnership = withoutNewProgressReporter(before, after);
+    const same=JSON.stringify(Object.keys(before.files).sort())===JSON.stringify(Object.keys(nextOwnership.files).sort())&&JSON.stringify(before.extensions)===JSON.stringify(after.extensions)&&["generator","template","recipe"].every(key=>before!.identity[key as keyof Identity]===after.identity[key as keyof Identity]);
+    const inputs=changes.find(c=>c.path==='generation-inputs.json');
+    const approved=inputs?.old!==null&&inputs!==undefined&&(leaveContextTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveChoicesTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveDraftsTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveDraftInputTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveDraftEditorTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveEditorOpeningTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveOrganizationSwitchTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveDraftDiscardTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString())||leaveDraftReturnTransition(before,nextOwnership,Buffer.from(inputs.old!,'base64').toString(),Buffer.from(inputs.next,'base64').toString()));
+    if(!same&&!approved)fail("recovery_uncertain");
+  }
+  if (expectedIdentity && ["generator", "template", "recipe"].some(key =>
+    after.identity[key as keyof Identity] !== expectedIdentity[key as keyof Identity])) fail("identity_invalid");
   const expected = Object.entries(after.files)
     .filter(
       ([path, e]) => e.classification === "generated" || !before?.files[path]
@@ -465,6 +462,7 @@ function restore(root: string) {
       } finally { handle.closeSync(); }
     }
   } catch { fail("recovery_uncertain"); }
+  if (dryRun) return;
   // Every affected file and import directory is now known. Never erase unknown bytes.
   for (const c of [...changes].reverse()) {
     if (c.old === null) {
@@ -482,12 +480,16 @@ function cleanup(root: string) {
   rmSync(join(root, lockName), { recursive: true });
 }
 /** Explicit dead-writer recovery. Unknown/live locks and changed targets are refused. */
-function recoverInternal(output: string) {
+function recoverInternal(output: string, expectedIdentity?: Identity) {
   const root = resolve(output);
   safe(root, "directory");
   safe(join(root, lockName), "directory");
   safe(join(root, stateName), "directory");
   recoveryClaim(root);
+  if (expectedIdentity && existsSync(join(root, lockName)) && existsSync(join(root, stateName))) {
+    if (owner(root)) fail("busy");
+    restore(root, expectedIdentity, true);
+  }
   const claim = join(root, recoveryName);
   try {
     mkdirSync(claim, { mode: 0o700 });
@@ -511,7 +513,7 @@ function recoverInternal(output: string) {
     fail("busy");
   }
   if (!existsSync(join(root, stateName))) fail("recovery_uncertain");
-  restore(root);
+  restore(root, expectedIdentity);
   cleanup(root);
   rmSync(claim, { recursive: true });
 }
@@ -531,62 +533,149 @@ function checkInternal(output: string) {
       fail("conflict");
   }
 }
-/** Narrow test seam runs only after a replacement; production callers omit it. */
-function installInternal(
-  output: string,
-  files: Record<string, ServiceFile>,
-  identity: Identity,
-  fault?: { afterWrite: (count: number) => void },
-  extensions?: ExtensionInput
-) {
-  const root = resolve(output);
-  available(root);
-  if (!identityValid(identity)) fail("identity_invalid");
+/** Complete read-only plan shared by check and the locked installer. */
+// One reviewed additive Leave transition; no arbitrary recipe/file-set adoption.
+function leaveContextTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ try {
+  if(before.identity.generator!=='builder-v1'||after.identity.generator!=='builder-v1'||before.identity.template!=='leave-entry-v1'||after.identity.template!=='leave-entry-v1'||JSON.stringify(before.extensions)!==JSON.stringify(after.extensions))return false;
+  const previous=JSON.parse(oldInputs).recipe,next=JSON.parse(nextInputs).recipe;
+  if(hash(JSON.stringify(previous))!==before.identity.recipe||hash(JSON.stringify(next))!==after.identity.recipe||previous.owner_id!=='leave'||next.owner_id!=='leave'||!previous.patterns.includes('web.leave-entry.v1')||previous.patterns.includes('api.leave-context.v1')||!next.patterns.includes('api.leave-context.v1'))return false;
+  const normalized=structuredClone(next);normalized.patterns=normalized.patterns.filter((p:string)=>p!=='api.leave-context.v1');
+  const contracts=['apps/leave/docs/architecture/contracts/e1-work-timezone-configuration.md','apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md','platform/docs/architecture/contracts/identity-access-employment-e1.md'];
+  normalized.contracts=normalized.contracts.filter((p:string)=>previous.contracts.includes(p)||!contracts.includes(p));
+  if(JSON.stringify(normalized)!==JSON.stringify(previous))return false;
+  const added=['api/draft_context.py','api/people_client.py','api/work_timezone.py','api/migrations/versions/0003_draft_context.py','api/tests/test_draft_context.py','web/src/DraftContext.tsx','web/src/context-controller.ts','web/scripts/test-context.mjs'];
+  return Object.keys(before.files).every(p=>after.files[p]?.classification===before.files[p]!.classification)&&JSON.stringify(Object.keys(after.files).filter(p=>!before.files[p]).sort())===JSON.stringify(added.sort());
+ }catch{return false;}
+}
+function leaveChoicesTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ try {
+  if(before.identity.generator!=='builder-v1'||after.identity.generator!=='builder-v1'||before.identity.template!=='leave-entry-v1'||after.identity.template!=='leave-entry-v1'||JSON.stringify(before.extensions)!==JSON.stringify(after.extensions))return false;
+  const previous=JSON.parse(oldInputs).recipe,next=JSON.parse(nextInputs).recipe;
+  if(hash(JSON.stringify(previous))!==before.identity.recipe||hash(JSON.stringify(next))!==after.identity.recipe||previous.owner_id!=='leave'||next.owner_id!=='leave'||!previous.patterns.includes('api.leave-context.v1')||previous.patterns.includes('api.leave-choices.v1')||!next.patterns.includes('api.leave-choices.v1'))return false;
+  const normalized=structuredClone(next);normalized.patterns=normalized.patterns.filter((p:string)=>p!=='api.leave-choices.v1');
+  const contracts=['apps/leave/docs/architecture/contracts/e1-draft-choice-resolution.md','platform/docs/architecture/contracts/e1-controlled-provisioning-and-evidence.md'];
+  normalized.contracts=normalized.contracts.filter((p:string)=>previous.contracts.includes(p)||!contracts.includes(p));
+  if(JSON.stringify(normalized)!==JSON.stringify(previous))return false;
+  const added=['api/draft_choices.py','api/leave_operator.py','api/operator_cli.py','api/migrations/versions/0004_draft_choices.py','api/tests/test_draft_choices.py','api/tests/test_leave_operator.py','web/src/DraftChoices.tsx','web/src/draft-input.ts','web/src/choice-selection.ts','web/src/choices-controller.ts','web/scripts/test-choices.mjs'];
+  return Object.keys(before.files).every(p=>after.files[p]?.classification===before.files[p]!.classification)&&JSON.stringify(Object.keys(after.files).filter(p=>!before.files[p]).sort())===JSON.stringify(added.sort());
+ }catch{return false;}
+}
+function leaveDraftsTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ try {
+  if(before.identity.generator!=='builder-v1'||after.identity.generator!=='builder-v1'||before.identity.template!=='leave-entry-v1'||after.identity.template!=='leave-entry-v1'||JSON.stringify(before.extensions)!==JSON.stringify(after.extensions))return false;
+  const previous=JSON.parse(oldInputs).recipe,next=JSON.parse(nextInputs).recipe;
+  if(hash(JSON.stringify(previous))!==before.identity.recipe||hash(JSON.stringify(next))!==after.identity.recipe||previous.owner_id!=='leave'||next.owner_id!=='leave'||!previous.patterns.includes('api.leave-choices.v1')||previous.patterns.includes('api.leave-drafts.v1')||!next.patterns.includes('api.leave-drafts.v1'))return false;
+  const normalized=structuredClone(next);normalized.patterns=normalized.patterns.filter((p:string)=>p!=='api.leave-drafts.v1');
+  const contracts:string[]=[];
+  normalized.contracts=normalized.contracts.filter((p:string)=>previous.contracts.includes(p)||!contracts.includes(p));
+  if(JSON.stringify(normalized)!==JSON.stringify(previous))return false;
+  const added=["api/drafts.py", "api/command_fingerprint.py", "api/migrations/versions/0005_drafts.py", "api/tests/test_drafts.py", "web/src/MyLeave.tsx", "web/src/draft-controller.ts", "web/scripts/test-drafts.mjs"];
+  return Object.keys(before.files).every(p=>after.files[p]?.classification===before.files[p]!.classification)&&JSON.stringify(Object.keys(after.files).filter(p=>!before.files[p]).sort())===JSON.stringify(added.sort());
+ }catch{return false;}
+}
+function leaveDraftInputTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ try {
+  if(before.identity.generator!=='builder-v1'||after.identity.generator!=='builder-v1'||before.identity.template!=='leave-entry-v1'||after.identity.template!=='leave-entry-v1'||JSON.stringify(before.extensions)!==JSON.stringify(after.extensions))return false;
+  const previous=JSON.parse(oldInputs).recipe,next=JSON.parse(nextInputs).recipe;
+  if(hash(JSON.stringify(previous))!==before.identity.recipe||hash(JSON.stringify(next))!==after.identity.recipe||previous.owner_id!=='leave'||next.owner_id!=='leave'||!previous.patterns.includes('api.leave-drafts.v1')||previous.patterns.includes('api.leave-draft-input.v1')||!next.patterns.includes('api.leave-draft-input.v1'))return false;
+  const normalized=structuredClone(next);normalized.patterns=normalized.patterns.filter((p:string)=>p!=='api.leave-draft-input.v1');
+  const contracts:string[]=[];
+  normalized.contracts=normalized.contracts.filter((p:string)=>previous.contracts.includes(p)||!contracts.includes(p));
+  if(JSON.stringify(normalized)!==JSON.stringify(previous))return false;
+  const added=['api/migrations/versions/0006_draft_input_version.py','api/tests/test_draft_input.py','web/scripts/test-draft-input.mjs'];
+  return Object.keys(before.files).every(p=>after.files[p]?.classification===before.files[p]!.classification)&&JSON.stringify(Object.keys(after.files).filter(p=>!before.files[p]).sort())===JSON.stringify(added.sort());
+ }catch{return false;}
+}
+function leaveDraftEditorTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ try {
+  if(before.identity.generator!=='builder-v1'||after.identity.generator!=='builder-v1'||before.identity.template!=='leave-entry-v1'||after.identity.template!=='leave-entry-v1'||JSON.stringify(before.extensions)!==JSON.stringify(after.extensions))return false;
+  const previous=JSON.parse(oldInputs).recipe,next=JSON.parse(nextInputs).recipe;
+  if(hash(JSON.stringify(previous))!==before.identity.recipe||hash(JSON.stringify(next))!==after.identity.recipe||previous.owner_id!=='leave'||next.owner_id!=='leave'||!previous.patterns.includes('api.leave-draft-input.v1')||previous.patterns.includes('web.leave-draft-editor.v1')||!next.patterns.includes('web.leave-draft-editor.v1'))return false;
+  const normalized=structuredClone(next);normalized.patterns=normalized.patterns.filter((p:string)=>p!=='web.leave-draft-editor.v1');
+  const contracts:string[]=[];
+  normalized.contracts=normalized.contracts.filter((p:string)=>previous.contracts.includes(p)||!contracts.includes(p));
+  if(JSON.stringify(normalized)!==JSON.stringify(previous))return false;
+  const added=['web/src/DraftEditor.tsx','web/src/draft-editor-controller.ts','web/scripts/test-draft-editor.mjs'];
+  return Object.keys(before.files).every(p=>after.files[p]?.classification===before.files[p]!.classification)&&JSON.stringify(Object.keys(after.files).filter(p=>!before.files[p]).sort())===JSON.stringify(added.sort());
+ }catch{return false;}
+}
+function leaveEditorOpeningTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ try {
+  if(before.identity.generator!=='builder-v1'||after.identity.generator!=='builder-v1'||before.identity.template!=='leave-entry-v1'||after.identity.template!=='leave-entry-v1'||JSON.stringify(before.extensions)!==JSON.stringify(after.extensions))return false;
+  const previous=JSON.parse(oldInputs).recipe,next=JSON.parse(nextInputs).recipe;
+  if(hash(JSON.stringify(previous))!==before.identity.recipe||hash(JSON.stringify(next))!==after.identity.recipe||previous.owner_id!=='leave'||next.owner_id!=='leave'||!previous.patterns.includes('web.leave-draft-editor.v1')||previous.patterns.includes('web.leave-editor-opening.v1')||!next.patterns.includes('web.leave-editor-opening.v1'))return false;
+  const normalized=structuredClone(next);normalized.patterns=normalized.patterns.filter((p:string)=>p!=='web.leave-editor-opening.v1');
+  const contracts:string[]=['apps/leave/docs/architecture/contracts/e1-editor-opening.md','platform/docs/architecture/decisions/0066-composed-form-opening-data.md'];
+  normalized.contracts=normalized.contracts.filter((p:string)=>previous.contracts.includes(p)||!contracts.includes(p));
+  if(JSON.stringify(normalized)!==JSON.stringify(previous))return false;
+  const added=['api/tests/test_editor_opening.py','web/scripts/test-editor-opening.mjs'];
+  return Object.keys(before.files).every(p=>after.files[p]?.classification===before.files[p]!.classification)&&JSON.stringify(Object.keys(after.files).filter(p=>!before.files[p]).sort())===JSON.stringify(added.sort());
+ }catch{return false;}
+}
+function leaveOrganizationSwitchTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ return leavePatternTransition(before,after,oldInputs,nextInputs,'web.leave-organization-switch.v1','web.leave-editor-opening.v1',[]);
+}
+function leaveDraftDiscardTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ return leavePatternTransition(before,after,oldInputs,nextInputs,'web.leave-draft-discard.v1','web.leave-organization-switch.v1',['api/tests/test_draft_discard.py']);
+}
+function leaveDraftReturnTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string):boolean {
+ return leavePatternTransition(before,after,oldInputs,nextInputs,'web.leave-draft-return.v1','web.leave-draft-discard.v1',[]);
+}
+function leavePatternTransition(before:Manifest,after:Manifest,oldInputs:string,nextInputs:string,pattern:string,requires:string,added:string[]):boolean {
+ try {
+  if(before.identity.generator!=='builder-v1'||after.identity.generator!=='builder-v1'||before.identity.template!=='leave-entry-v1'||after.identity.template!=='leave-entry-v1'||JSON.stringify(before.extensions)!==JSON.stringify(after.extensions))return false;
+  const previous=JSON.parse(oldInputs).recipe,next=JSON.parse(nextInputs).recipe;
+  if(hash(JSON.stringify(previous))!==before.identity.recipe||hash(JSON.stringify(next))!==after.identity.recipe||previous.owner_id!=='leave'||next.owner_id!=='leave')return false;
+  if(!previous.patterns.includes(requires)||previous.patterns.includes(pattern)||!next.patterns.includes(pattern))return false;
+  const normalized={...next,patterns:next.patterns.filter((value:string)=>value!==pattern)};
+  if(JSON.stringify(normalized)!==JSON.stringify(previous))return false;
+  return Object.keys(before.files).every(path=>after.files[path]?.classification===before.files[path]!.classification)
+   &&JSON.stringify(Object.keys(after.files).filter(path=>!before.files[path]).sort())===JSON.stringify(added.sort());
+ }catch{return false;}
+}
+const progressReporter = "web/scripts/report-progress.mjs";
+const progressProfiles = new Set(["shell-v1", "owned-write-v1", "reference-v1", "leave-entry-v1"]);
+
+/** Ignore this generated addition only while comparing a prior application's ownership. */
+function withoutNewProgressReporter(before: Manifest, after: Manifest): Manifest {
   if (
-    !plain(files) ||
-    !Object.keys(files).length ||
-    Object.keys(files).length > 1000
-  )
-    fail("map_invalid");
+    before.identity.generator !== "builder-v1" ||
+    after.identity.generator !== "builder-v1" ||
+    before.identity.template !== after.identity.template ||
+    !progressProfiles.has(before.identity.template) ||
+    before.files[progressReporter] ||
+    after.files[progressReporter]?.classification !== "generated" ||
+    ["generation-inputs.json", "web/package.json"].some(path =>
+      before.files[path]?.classification !== "generated" ||
+      after.files[path]?.classification !== "generated"
+    ) ||
+    Object.keys(before.files).some(path => before.files[path]!.classification !== after.files[path]?.classification) ||
+    before.extensions?.imports.some(entry => overlaps(entry.destination, progressReporter))
+  ) return after;
+  const files = { ...after.files };
+  delete files[progressReporter];
+  return { ...after, files };
+}
+function prospectivePlan(root: string, files: Record<string, ServiceFile>, identity: Identity, extensions?: ExtensionInput, adoptLeaveContext=false, adoptLeaveChoices=false, adoptLeaveDrafts=false, adoptLeaveDraftInput=false, adoptLeaveDraftEditor=false, adoptLeaveEditorOpening=false, adoptLeaveOrganizationSwitch=false, adoptLeaveDraftDiscard=false, adoptLeaveDraftReturn=false) {
+  if (!identityValid(identity)) fail("identity_invalid");
+  if (!plain(files) || !Object.keys(files).length || Object.keys(files).length > 1000) fail("map_invalid");
   const paths = Object.keys(files);
   for (const path of paths) {
     const file = files[path];
-    if (
-      !pathValid(path) ||
-      !plain(file) ||
-      !exact(file, ["classification", "content"]) ||
-      !["seed", "generated"].includes(file.classification) ||
-      typeof file.content !== "string" ||
-      paths.some((p) => p.startsWith(path + "/"))
-    )
-      fail("map_invalid");
+    if (!pathValid(path) || !plain(file) || !exact(file, ["classification", "content"]) ||
+        !["seed", "generated"].includes(file.classification) || typeof file.content !== "string" ||
+        paths.some(p => p.startsWith(path + "/"))) fail("map_invalid");
     safe(join(root, path), "file");
   }
-  mkdirSync(root, { recursive: true, mode: 0o700 });
-  try {
-    mkdirSync(join(root, lockName), { mode: 0o700 });
-  } catch {
-    fail("busy");
-  }
-  let journalReady = false,
-    stateCreated = false;
-  try {
-    writeFileSync(
-      join(root, lockName, "owner.json"),
-      JSON.stringify({ pid: process.pid }),
-      { mode: 0o600, flag: "wx" }
-    );
-    // Recheck after lock acquisition: recovery may have claimed between preflight and mkdir.
-    recoveryClaim(root);
     const previous = load(root);
     if (previous) {
-      for (const key of ["generator", "template", "recipe"] as const)
-        if (previous.identity[key] !== identity[key]) fail("identity_invalid");
-      if (
-        Object.keys(previous.files).sort().join("\n") !==
-        paths.sort().join("\n")
-      )
-        fail("ownership_invalid");
+      const proposed:Manifest={schema_version:1,identity,files:Object.fromEntries(paths.map(p=>[p,{classification:files[p]!.classification,sha256:hash(files[p]!.content)}])),...(previous.extensions?{extensions:previous.extensions}:{})};
+      const nextOwnership = withoutNewProgressReporter(previous, proposed);
+      const same=["generator","template","recipe"].every(key=>previous.identity[key as keyof Identity]===identity[key as keyof Identity])&&JSON.stringify(Object.keys(previous.files).sort())===JSON.stringify(Object.keys(nextOwnership.files).sort());
+      const oldInputs=Buffer.from(read(join(root,'generation-inputs.json'))??'','base64').toString(),nextInputs=files['generation-inputs.json']?.content??'';
+      const approved=adoptLeaveContext&&leaveContextTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveChoices&&leaveChoicesTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveDrafts&&leaveDraftsTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveDraftInput&&leaveDraftInputTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveDraftEditor&&leaveDraftEditorTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveEditorOpening&&leaveEditorOpeningTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveOrganizationSwitch&&leaveOrganizationSwitchTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveDraftDiscard&&leaveDraftDiscardTransition(previous,nextOwnership,oldInputs,nextInputs)||adoptLeaveDraftReturn&&leaveDraftReturnTransition(previous,nextOwnership,oldInputs,nextInputs);
+      if(!same&&!approved){if(["generator","template","recipe"].some(key=>previous.identity[key as keyof Identity]!==identity[key as keyof Identity]))fail("identity_invalid");fail("ownership_invalid");}
     }
     const imported = extensionPlan(root, paths, extensions, previous);
     const next: Manifest = {
@@ -629,6 +718,61 @@ function installInternal(
         "base64"
       ),
     });
+  return changes;
+}
+export function preflightScaffold(output: string, files: Record<string, ServiceFile>, identity: Identity, extensions?: ExtensionInput, adoptLeaveContext=false, adoptLeaveChoices=false, adoptLeaveDrafts=false, adoptLeaveDraftInput=false, adoptLeaveDraftEditor=false, adoptLeaveEditorOpening=false, adoptLeaveOrganizationSwitch=false, adoptLeaveDraftDiscard=false, adoptLeaveDraftReturn=false) {
+  return safeCall(() => { const root = resolve(output); available(root); prospectivePlan(root, files, identity, extensions,adoptLeaveContext,adoptLeaveChoices,adoptLeaveDrafts,adoptLeaveDraftInput,adoptLeaveDraftEditor,adoptLeaveEditorOpening,adoptLeaveOrganizationSwitch,adoptLeaveDraftDiscard,adoptLeaveDraftReturn); });
+}
+/** Narrow test seam runs only after a replacement; production callers omit it. */
+function installInternal(
+  output: string,
+  files: Record<string, ServiceFile>,
+  identity: Identity,
+  fault?: { afterWrite: (count: number) => void },
+  extensions?: ExtensionInput,
+  adoptLeaveContext=false, adoptLeaveChoices=false, adoptLeaveDrafts=false, adoptLeaveDraftInput=false, adoptLeaveDraftEditor=false, adoptLeaveEditorOpening=false, adoptLeaveOrganizationSwitch=false, adoptLeaveDraftDiscard=false, adoptLeaveDraftReturn=false
+) {
+  const root = resolve(output);
+  available(root);
+  if (!identityValid(identity)) fail("identity_invalid");
+  if (
+    !plain(files) ||
+    !Object.keys(files).length ||
+    Object.keys(files).length > 1000
+  )
+    fail("map_invalid");
+  const paths = Object.keys(files);
+  for (const path of paths) {
+    const file = files[path];
+    if (
+      !pathValid(path) ||
+      !plain(file) ||
+      !exact(file, ["classification", "content"]) ||
+      !["seed", "generated"].includes(file.classification) ||
+      typeof file.content !== "string" ||
+      paths.some((p) => p.startsWith(path + "/"))
+    )
+      fail("map_invalid");
+    safe(join(root, path), "file");
+  }
+  prospectivePlan(root, files, identity, extensions,adoptLeaveContext,adoptLeaveChoices,adoptLeaveDrafts,adoptLeaveDraftInput,adoptLeaveDraftEditor,adoptLeaveEditorOpening,adoptLeaveOrganizationSwitch,adoptLeaveDraftDiscard,adoptLeaveDraftReturn);
+  mkdirSync(root, { recursive: true, mode: 0o700 });
+  try {
+    mkdirSync(join(root, lockName), { mode: 0o700 });
+  } catch {
+    fail("busy");
+  }
+  let journalReady = false,
+    stateCreated = false;
+  try {
+    writeFileSync(
+      join(root, lockName, "owner.json"),
+      JSON.stringify({ pid: process.pid }),
+      { mode: 0o600, flag: "wx" }
+    );
+    // Recheck after lock acquisition: recovery may have claimed between preflight and mkdir.
+    recoveryClaim(root);
+    const changes = prospectivePlan(root, files, identity, extensions,adoptLeaveContext,adoptLeaveChoices,adoptLeaveDrafts,adoptLeaveDraftInput,adoptLeaveDraftEditor,adoptLeaveEditorOpening,adoptLeaveOrganizationSwitch,adoptLeaveDraftDiscard,adoptLeaveDraftReturn);
     // Full bytes and previous bytes are staged durably in the local journal before replacement.
     mkdirSync(join(root, stateName), { mode: 0o700 });
     stateCreated = true;
@@ -686,8 +830,8 @@ function safeCall<T>(action: () => T): T {
     fail("io_failed");
   }
 }
-export function recoverScaffold(output: string) {
-  return safeCall(() => recoverInternal(output));
+export function recoverScaffold(output: string, expectedIdentity?: Identity) {
+  return safeCall(() => recoverInternal(output, expectedIdentity));
 }
 export function checkScaffold(output: string) {
   return safeCall(() => checkInternal(output));
@@ -697,7 +841,8 @@ export function installScaffold(
   files: Record<string, ServiceFile>,
   identity: Identity,
   fault?: { afterWrite: (count: number) => void },
-  extensions?: ExtensionInput
+  extensions?: ExtensionInput,
+  adoptLeaveContext=false, adoptLeaveChoices=false, adoptLeaveDrafts=false, adoptLeaveDraftInput=false, adoptLeaveDraftEditor=false, adoptLeaveEditorOpening=false, adoptLeaveOrganizationSwitch=false, adoptLeaveDraftDiscard=false, adoptLeaveDraftReturn=false
 ) {
-  return safeCall(() => installInternal(output, files, identity, fault, extensions));
+  return safeCall(() => installInternal(output, files, identity, fault, extensions,adoptLeaveContext,adoptLeaveChoices,adoptLeaveDrafts,adoptLeaveDraftInput,adoptLeaveDraftEditor,adoptLeaveEditorOpening,adoptLeaveOrganizationSwitch,adoptLeaveDraftDiscard,adoptLeaveDraftReturn));
 }

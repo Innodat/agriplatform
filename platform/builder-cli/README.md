@@ -1,3 +1,191 @@
+# Authorized Leave entry — E1-A1
+
+`examples/leave-entry.json` and `apps/leave.scaffold.json` select the bounded
+`web.leave-entry.v1` owner composition. The normal generator creates the Leave API,
+selection migration, Microsoft PKCE SDK adapter and protected shell using neutral
+HTTP/Auth/migration/packaging templates. It does not copy the Reference application,
+add Reference records or relax its owner restrictions. Leave domain policy stays in
+preserved owner seeds; managed files must be changed through their templates.
+
+Use the selected Node26.11.1/npm12.2.0/Python3.15.0/uv0.13.1 toolchain:
+
+```sh
+npm run generate --workspace platform/builder-cli -- --config apps/leave.scaffold.json --output apps/leave --check
+npm run generate --workspace platform/builder-cli -- --config apps/leave.scaffold.json --output apps/leave --regenerate
+npm run test:generation:leave --workspace platform/builder-cli
+npm run prove:leave --workspace platform/builder-cli
+```
+
+The proof retains fresh output, independent Python locks, exact commands, source
+hashes, genuine synthetic provider/SDK/Access/database integration, controlled OAuth
+cases and owned shutdown under `platform/deployment/.local/e1-a1/`. Qualification-only
+synthetic credential bootstrap is separate from the app's Microsoft UI. These results
+do not prove Entra, physical devices or hosted activation. See
+[local A1 evidence](../../apps/leave/docs/testing/e1-a1-evidence.md) for requirements,
+actual results and external gates. No draft or submission behavior is generated.
+
+Browser Back recovery has a separate static-browser regression that requires an
+actual back/forward-cache restoration. With the selected Node on PATH, set
+`SCAFFOLD_CHROMIUM` to the installed **full Chromium** executable and run
+`node --test platform/builder-cli/tests/leave-back-cache.test.mjs` from repository
+root. The default is Playwright's installed full Chromium. The test deliberately
+removes Playwright's cache-disabling flag, uses local HTTP doubles without request
+interception, and asserts `pageshow.persisted` plus original-document identity.
+A headless-shell reload cannot satisfy this proof. Existing routed OAuth tests retain
+their reload/callback scope; neither controlled test qualifies Microsoft sign-in.
+
+## Delivery reporting for generated web packages
+
+The ordinary generated `npm run build`, `npm run type-check` and `npm run test:*`
+commands report app-scoped execution when run in the owning `apps/<app>` checkout
+with Builder Studio available. The app folder is the scope identity, including
+underscores when present. Run the original npm script and set
+`STUDIO_PROGRESS_STORY` only when the check exercises the named tracker story.
+The first approved BMAD story declares `application` and its exact `story_key`.
+Existing generated apps adopt reporting through their ordinary `--regenerate`
+command. Use `--check` to preview the update. Regeneration preserves app-owned
+Studio evidence. See
+[Builder Studio reporting](../builder-studio/README.md#report-local-builds-and-checks).
+
+
+# Reference owned create/read backend — E1-WRITE
+
+E1-PTS-ADOPT promotes its proven native file-session/context transport to
+`@platform/ui-business`'s `createNativeFileClient`; the application keeps its own
+auth refresh/logout, domain resource association and localized recovery. The
+current generator profiles do not generate private-file APIs, session tables,
+corpus bindings or provider/stream fixture engines. A consuming profile must add
+its owner authorization/contracts and native acceptance before generation can
+claim those capabilities. Existing shared Content HTTP streaming/client and
+deployment renderer remain the owner boundaries; no poetry/corpus policy is
+copied into generic templates. See [the owner runbook](../../apps/pts/docs/ACCOUNT_ADOPTION.md)
+for qualification and all five delivery impacts.
+
+The existing generator accepts `examples/owned-write-reference.json` as a bounded
+opt-in application profile: `backend: {database: "postgresql17"}` and the additional
+`api.owned-create-read.v1` / `db.owner-migrations.v1` patterns. Only the isolated
+`reference` owner and its declared contract are supported. The existing health-only
+application and service profiles keep their scopes. This profile adds no browser journey;
+E1-REF owns authenticated browser acceptance.
+
+Use the normal `src/generate.ts --config <recipe> --output <target>` command with
+`--check` or `--regenerate`. The owner API lives under `api/`; contracts, routes,
+policy, migrations and tests are preserved seeds. Neutral transaction context,
+scoped operation locking and fingerprint helpers and their tests are managed copies.
+Owner extensions survive regeneration; modified managed copies stop regeneration.
+
+Create/read/recovery recheck current organization-scoped Reference capabilities through
+Access HTTP. Runtime has restricted PostgreSQL SELECT/INSERT authority, forced RLS,
+server attribution and atomic compact outcomes. Identical retries recover the committed
+receipt; changed accepted input under that operation key is rejected. Missing recovery
+results remain unresolved. Explicit retained fingerprint keys stay in protected runtime
+configuration, outside recipes, images and logs. Controlled migrations use separate
+credentials before activation, through the existing release coordinator.
+
+`scripts/prove-owned-write.mjs` requires explicit `OWNED_WRITE_PYTHON`, `SCAFFOLD_UV`
+and `UV_CACHE_DIR`. It retains both generated targets, independent locks, exact check
+outputs and failed attempts under `platform/deployment/.local/e1-write/`. Native checks
+guard the approved disposable Leave topology and create fresh scratch databases;
+retained owner databases are never reset. The narrow Reference profile passed the
+two-target source-bound native proof; final production packaging and independent
+delivery review are recorded separately. General authenticated application patterns
+remain candidates. See
+[the delivery evidence](../../apps/leave/docs/testing/e1-write-evidence.md).
+
+# Public PostgreSQL service foundation — E1-SERVICE
+
+The same `generate --config … --output … [--check|--regenerate]` command supports
+`examples/service-postgresql.json`. Output must match its declared `services/<owner>`
+manifest path. It emits health only, independent Python dependencies, explicit loopback
+startup, fail-closed injected caller verification, typed user/scope assertions and bounded
+outbound HTTP with a 1 MiB response limit and HTTPS outside exact loopback development.
+Ordinary Alembic revisions use the generated configuration and revision template. Installed
+tests permit explicit owner extensions and run after customization in the qualification. These hooks do not establish current Access or service authentication.
+Organization-authenticated applications and domain behavior remain later deliveries.
+
+The owner maintains pyproject.toml as a preserved seed and resolves its own uv.lock. Runtime and controlled Alembic migration use separate
+credentials and processes; the empty baseline owns only its private migration ledger.
+Prepared roles/schema are explicit setup. API startup never migrates. Generated SCAFFOLD.md
+contains the actual startup and migration commands. The installer preserves owner seeds,
+custom behavior and documentation through regeneration under the same P1 safeguards.
+
+API and migration Dockerfiles use repository-root build context and separate production-only
+bundles containing selected Python3.15; they run as a restricted non-root user. The generated
+package_production.py command uses explicit selected Python/uv/cache inputs and the frozen
+owner lock offline, preserves failures and refuses an existing bundle. Both image builds
+check current source membership, byte and mode provenance; interpreter global packages
+are excluded and owner imports cannot replace framework or standard-library modules.
+Explicit archival and repeat packaging preserves prior artifacts and owner history. Build bundles
+are qualification artifacts, not checked-in virtualenvs. Generated manifests/group examples
+are inputs to the existing deployment adapter; generation never registers production.
+For a new Machon application, record its approved hostname and hosting mode
+in the deployment registry and run the shared `app-domain` release step.
+[Application subdomain workflow](../deployment/README.md#application-subdomains).
+
+`node platform/builder-cli/scripts/prove-public-service.mjs` uses explicit SCAFFOLD_UV,
+SCAFFOLD_PYTHON and UV_CACHE_DIR, plus SCAFFOLD_SERVICE_OWNER and optional
+SCAFFOLD_SERVICE_FIXTURE. Native qualification requires the private fixture, guarded against
+the running disposable Leave target/run/container/network; without it native coverage is
+not established. Retained proofs record source/tool/output identities and production-only
+bundle checks. [Delivery evidence](../../apps/leave/docs/testing/e1-service-scaffold-evidence.md)
+records actual native/container/adapter verification and remaining limits.
+
+# Public application shell — E1-P1
+
+The normal `generate` command creates a health-only React/FastAPI foundation using
+four shell patterns: `api.owner-http.v1`, `web.react-shell.v1`,
+`errors.safe-envelope.v1` and `saving.none.v1`. Authenticated application recipes remain
+candidates and are refused by this command. The explicit service profile below is supported. Earlier candidate descriptions
+below retain their original scope; a shell does not establish application admission.
+
+From repository root with Node26.11.1/npm12.2.0:
+
+```sh
+npm run generate --workspace platform/builder-cli -- --config platform/builder-cli/examples/application-shell.json --output apps/example-shell --check
+npm run generate --workspace platform/builder-cli -- --config platform/builder-cli/examples/application-shell.json --output apps/example-shell
+npm run generate --workspace platform/builder-cli -- --config platform/builder-cli/examples/application-shell.json --output apps/example-shell --regenerate
+```
+
+Version1 recipes retain owner/reference/extension/manifest selections. Public shell
+recipes additionally require `display_name` and `local` (explicit loopback `api_origin`
+and a distinct `web_port`, both ports1024–65535). See the exported schema and public
+acceptance fixture and examples/application-shell.json for the full structure. Choose
+unused local ports before starting the example. Output must match `apps/<owner_id>` (or
+its hyphenated form); disposable proof targets use that owner path beneath
+`platform/deployment/.local/`. Symlinks, escapes, source overlaps and conflicting
+paths are refused. `--check` performs a read-only prospective plan. It can inspect an
+existing generated output; initial generation requires `--regenerate` to modify it.
+Only one optional mode is accepted. There is no public candidate bypass.
+
+Existing documentation is preserved, including a root README. Generated guidance
+lives in SCAFFOLD.md, AGENTS.md and the web/API README files; conflicting destinations
+are reported. Seeds and imported extensions become owner code and survive regeneration.
+Managed files belong to the builder; edits there cause a conflict. Interrupted writes
+retain the existing installer journal and require explicit guarded recovery through
+regeneration. No automatic directory removal or migration reversal is performed.
+
+Generation does not install dependencies or edit the root lock. Add the generated web
+workspace to the owning root manifest/lock as part of adoption; use that root's locked
+install. The API owns its independently resolved uv.lock and Python environment.
+Generated guidance describes export/client checks, focused tests, build and local
+startup. local.json is a preserved owner seed; local.example.json is its initial
+example. API startup and Vite reject invalid local configuration. The empty API
+migration layout records its owner and controlled-release rules; startup creates no
+schema or tables and uses no database/deployment credential.
+
+`node platform/builder-cli/scripts/prove-public-application.mjs` qualifies actual public
+output with existing explicit SCAFFOLD_NPM/SCAFFOLD_UV/SCAFFOLD_PYTHON/
+SCAFFOLD_CHROMIUM/SCAFFOLD_NPM_CACHE/UV_CACHE_DIR paths, as in the pinned tool examples
+below. It preserves a fresh `platform/deployment/.local/scaffold-public/proof-*`
+workspace and proof.json after tool/cache preflight succeeds, including later failures. Tool/cache preflight refusals create no proof artifact. It compares two outputs, preserves docs
+and edits, extends a copied root lock offline, performs ordinary npm-ci under pinned
+npm policy, independently locks/installs/tests the API, tests invalid startup (also
+optimized Python), runs the documented API entry and client/type/build checks, and
+loads desktop/mobile Chromium with real own-API health and outage checks. This does
+not qualify other browser engines/devices, Auth, Entra, persistence or deployment.
+
+---
+
 Current Auth maintenance, 2026-10-23: [the Auth parity record](AUTH_PATTERN_EVIDENCE.md)
 adds a neutral lifecycle/React hook and generated behavioral tests to the active application
 renderer. KDG uses managed copies checked against the current templates, including tests.
@@ -15,8 +203,8 @@ typed scope checks and optional organization navigation; never force every appli
 through membership or infer public API authority from tables. Prove account and
 organization variants in first-consumer fixtures before promotion. Not implemented.
 
-**Status:** Read-only P1/SERVICE recipe preflight plus an internal disposable service
-and application bootstrap harnesses. Public generation remains undelivered; all patterns stay candidates.
+**Historical bootstrap status:** The sections below describe the earlier internal candidate
+harnesses. Current public application and service support is described above.
 
 ## Disposable service bootstrap
 
@@ -867,3 +1055,264 @@ The deterministic optional compatibility program is
 `P -I -B platform/builder-cli/tests/check_operation_lock_compatibility.py`, using the
 approved WRITE-test environment's existing rfc8785 oracle. The emitted helper has no
 runtime dependency on that serializer.
+
+### Optional private owner-fixture custody (E1-PEOPLE)
+
+`examples/owner-fixtures/private_json.py` is build/test support for explicit owner
+qualification fixtures. It reads a bounded0600regular single-link file without following
+symlinks, checks descriptor/path identity, rejects duplicate keys/non-JSON constants and
+bounds the parsed structure. Exclusive private publication preserves retained inputs and
+failed evidence. It has no endpoint, target defaults, lifecycle/provisioning logic or
+credential discovery. Consumers retain their own guarded target and owner policy.
+
+People's `services/people/tests/qualify_native.py` consumes this helper with explicit
+private fixture/cohort/output paths. Its domain tests retain People-owned constraints,
+authority, revision, event and outcome semantics. Run the neutral custody checks with the
+selected pinned Python and pytest:
+
+```
+python -m pytest platform/builder-cli/tests/test_private_fixture_json.py
+```
+
+The generated migration/safe-HTTP fixtures already cover controlled migrations and failed
+stream/background diagnostics. People preserves those fixtures unchanged and proved why
+owner middleware must preserve the raw ASGI stream contract. No employment DTO, admission
+policy, operator authority or People SQL is promoted into default templates.
+
+### Optional current application launcher (E1-LAUNCHER)
+
+`examples/application-launcher.json` adds exactly `web.app-launcher.v1` and
+`launcher.directory_origin` to the four-pattern public health shell. Both recipe and
+public dispatch enforce composition independently. No Auth/write profile is enabled.
+The generated neutral wrapper consumes the shared current-state client/hook; its
+create-once `web/src/launcher-session.ts` defaults to anonymous and must be bound by
+the consuming Auth story. Existing App.tsx owner edits remain preserved on regeneration.
+
+Run selected Node with `platform/builder-cli/tests/launcher-generation.test.mjs` and
+`platform/builder-cli/scripts/prove-launcher.mjs`. The latter requires absolute
+SCAFFOLD_NPM/SCAFFOLD_PYTHON/SCAFFOLD_NPM_CACHE settings, installs two disposable public
+shells offline using an isolated extension of the root lock, supplies explicit fixture
+sessions, type-checks/builds both and runs actual Chromium state/race/viewport journeys.
+It preserves root manifests/lock and generated owner seeds. See Leave launcher evidence
+for actual qualified inputs and limits; this is no E1-REF authentication acceptance.
+
+## Authenticated Reference
+
+`examples/authenticated-reference.json` defines the bounded Reference composition: the
+proven six-pattern WRITE backend plus `auth.organization-account.fixed.v1` and
+`web.reference-records.v1`, optionally the existing validated launcher. The maintained
+owner recipe is `apps/reference.scaffold.json`; use the ordinary generator once its
+catalogue qualification is recorded. The internal proof harness can bootstrap a
+candidate without a public bypass switch. Ordinary provider sign-in and current
+Reference organization discovery own entry; create/read/lookup still recheck Access.
+
+Run `scripts/prove-reference.mjs` with explicit selected tools and offline caches. It
+keeps fresh proof targets, private fixture custody, exact-input response-loss and
+current-access evidence. The same browser assertions run against maintained and
+regenerated applications. Never claim unit mocks as native authorization evidence.
+See `apps/reference/README.md` and Leave E1-REF evidence for owner commands and results.
+
+
+### Optional Leave preparation context
+
+Add only `api.leave-context.v1` to the bounded Leave-entry recipe. Fresh generation
+emits domain-owned context/People/timezone seeds, Leave0003, leased context presentation
+and focused acceptance tests. Entry-only generation keeps its earlier output scope.
+The maintained owner adopts the exact entry→context transition with:
+
+```
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --regenerate --adopt-leave-context
+```
+
+The flag permits only this additive Leave pattern and its three approved context contract
+references; other recipe/file ownership changes remain refused. Existing owner seeds
+are preserved and require deliberate owner integration. Managed composition updates use
+the existing installer journal and its caught/killed recovery protections. Regeneration
+without the flag refuses the transition; ordinary later regeneration uses no adoption flag.
+New proof: `node platform/builder-cli/scripts/prove-leave-context.mjs`. It exercises both
+maintained and fresh opted-in targets, real restricted service logins and source-bound
+local Auth/Access/People/PostgreSQL/browser/package behavior. Retained A1/adoption/profile
+proofs are not rerun. This optional domain composition does not promote Leave policy
+or DTOs into generic shared runtime code. See Leave's context evidence for actual results.
+
+### Optional Leave Choices composition
+
+`api.leave-choices.v1` requires `api.leave-context.v1`. It adds the bounded published
+choice read, restricted Leave configuration CLI, migration0004 and controlled input-v1
+type/duration controls. Leave owns these semantics; no shared domain UI is introduced.
+Use public `--regenerate --adopt-leave-choices` for the exact additive transition.
+Existing owner seeds are preserved and must receive deliberate integration; unrelated
+recipe changes are rejected. Entry-only and Context-only outputs retain their scope.
+
+The first consumer is `apps/leave.scaffold.json`; run
+`node --test platform/builder-cli/tests/leave-choices-generation.test.mjs` and the
+selected-toolchain `scripts/prove-leave-choices.mjs`. The consuming proof distinguishes
+configuration receipts from actual API/rendered controls. Full draft saving is D1/D2;
+hosted A1/VERIFY/provider/device evidence remains open.
+
+Optional Leave D1: `api.leave-drafts.v1` requires Choices and adds atomic explicit
+create/resume, current reads and compact outcome recovery. Existing owners adopt only
+with `--regenerate --adopt-leave-drafts`; normal regeneration preserves owner seeds.
+The exact additive transition is also checked during caught/killed recovery. Integrate
+owner seed changes deliberately. Run `tests/leave-drafts-generation.test.mjs` and the
+new `scripts/prove-leave-drafts.mjs`; [owner evidence](../../apps/leave/docs/testing/e1-d1-evidence.md)
+distinguishes actual local proof from hosted/provider/device and later editing gates.
+
+Optional Leave D2-A: `api.leave-draft-input.v1` requires D1 and adds only complete
+input save/read preservation, compact save outcomes and strict client discrimination.
+Use `--regenerate --adopt-leave-draft-input` for its exact additive transition;
+existing owner seeds stay preserved. Migration0006 closes demonstrated alternate-write
+version coercion without changing0005. Run
+`node --test platform/builder-cli/tests/leave-draft-input-generation.test.mjs` and
+`node platform/builder-cli/scripts/prove-leave-draft-input.mjs` with the selected tools.
+The new native HTTP/PG proof includes both delayed-save orderings, atomic rollback,
+current source/authority/deadline races and explicit interruption evidence. It adds no
+editor, autosave, Close, discard or submission surface. See
+[owner evidence](../../apps/leave/docs/testing/e1-d2-a-evidence.md); full E1 and hosted
+provider/device gates stay open.
+
+The optional `web.leave-draft-editor.v1` composes on `api.leave-draft-input.v1` and
+adds Leave's browser editor as owner seeds, with generated focused tests and commands.
+Existing owners must explicitly regenerate with `--adopt-leave-draft-editor`; this
+admits only the exact additive recipe transition and preserves all existing seeds.
+Review/update the existing owner integration seeds deliberately. Caught and killed
+adoption recovers the preceding bytes through the normal preservation journal.
+Predecessor compositions exclude dependent later patterns when deriving recipes.
+
+Run selected Node with `platform/builder-cli/scripts/prove-leave-draft-editor.mjs` for
+the new maintained/fresh browser and two-scale workload consumer. During implementation,
+`--correctness-only` runs the browser matrix and labels performance pending. This does
+not replay completed backend migration/package/image qualification. Pattern status and
+actual evidence live in `apps/leave/docs/testing/e1-d2-b-evidence.md`; local engines do
+not qualify devices, Entra, hosted VERIFY or full E1.
+
+Use focused owner/harness tests while editing. For relevant latency-sensitive changes,
+add `--short-regression --reuse-prepared=proof-PUfRbt` to the editor proof command
+(or another compatible retained original prepared fixture). This requires qualified
+local dependencies and retained synthetic provisioning; it is not clean-checkout setup.
+It builds current maintained/fresh production-mode assets and runs20real sessions at
+500employees/100000outcomes,30s warmup/60s measurement,240saves and12Open/Close.
+Save2s/Open3s/Close3s p95 limits and normal5s/editor cadence remain unchanged. Twelve
+journeys make p95/p99 the observed maximum: this is a coarse development screen and
+always leaves performance_qualified=false. Calibration-only `--short-slow-baseline`
+adds exact preserved pre-TLS modules in proof-owned copies. The default command retains
+both500/1000scales,120s warmup/600s measurement per scale,2400saves and at least100
+Open/Close per scale. Run that full checkpoint for performance-sensitive changes and
+before qualification claims; a short pass never establishes long-term stability.
+See the owner evidence for actual counts, total invocation costs, calibration limits,
+source/asset custody and disclosed proof observation instrumentation.
+
+
+The editor pattern is now qualified for `leave-local-draft-browser-editor-only`.
+The separate full TLS checkpoint and current post-review correctness/short source
+freezes are distinguished in the evidence. Current short outcomes include a genuine
+Close3436ms NONPASS and one predeclared repeat PASS with Open2993ms;12journeys make
+p95/p99 the maximum. Preserve this sensitivity, all raw outcomes and unchanged full
+criteria. Local qualification does not imply stable headroom or hosted/full-E1 acceptance.
+
+# Composed Leave editor opening — opt-in follow-up
+
+`web.leave-editor-opening.v1` requires `web.leave-draft-editor.v1`. It adds the owner
+`GET .../drafts/{draft_id}/editor` contract and seeds its bounded options in the editor.
+Existing draft/context/choices/save routes remain compatible. The implementation and
+results are owned by [Leave's opening contract](../../apps/leave/docs/architecture/contracts/e1-editor-opening.md)
+and [evidence](../../apps/leave/docs/testing/e1-editor-opening-evidence.md), under
+[platform ADR-0066](../docs/architecture/decisions/0066-composed-form-opening-data.md).
+
+Add the pattern and its owner contract/ADR references to the thin recipe. Adopt an
+existing qualified editor composition with the selected Node executable:
+
+```sh
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --regenerate --adopt-leave-editor-opening
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --check
+node --test --test-isolation=none platform/builder-cli/tests/leave-editor-opening-generation.test.mjs
+```
+
+The exact transition preserves all existing owner seeds, including customized API and
+UI files. Owners deliberately apply the corresponding new seed variants to their owned
+implementation; adoption does not silently overwrite their customization. Managed tests,
+package scripts and generated guidance update through the installer. Caught and killed
+adoption use the same verified rollback/recovery path. Every predecessor template stays
+available with its previous API/UI composition.
+
+The opening route composes the existing Leave data and choices without a schema
+migration. The active draft editor seed now checks Current Session and the combined
+Leave read and manage decision before People. Activate the additive Access operation
+before the updated Leave API and roll Leave back first in recovery. The predecessor
+Context and pre-editor profiles retain their existing upstream contract. Run
+`tests/test_draft_context.py` against the rendered API to check its selected
+contract. Generation produces local source files.
+The optional browser DOM readiness measurement supplements the unchanged runner Open/
+save/Close criteria. Short windows retain `performance_qualified=false`; consult the
+owner evidence for all attempts and the separate full checkpoint.
+
+## Leave editor organization switching
+
+`web.leave-organization-switch.v1` adds in-editor switching to the composed
+`web.leave-editor-opening.v1` profile. It uses the shared task header and exit
+confirmation with Leave's existing source Save, audited target selection and
+independent source access check.
+
+Use the selected Node executable to adopt the pattern after adding it to an existing
+editor-opening recipe.
+
+```sh
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --regenerate --adopt-leave-organization-switch
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --check
+node --test platform/builder-cli/tests/leave-organization-switch-generation.test.mjs
+node --test platform/builder-cli/tests/leave-organization-switch-browser.test.mjs
+```
+
+Adoption preserves owner seeds. Apply the changes to `App.tsx`, `DraftContext.tsx`,
+`DraftEditor.tsx`, `draft-controller.ts`, `leave-controller.ts` and `leave-session.ts`
+from the organization-switch template. Fresh generation includes those seeds and the focused
+selection recovery tests. The Chromium checks exercise browser behavior with
+synthetic HTTP and session responses. Native correctness uses the separate D3 proof.
+
+## Leave editor draft discard
+
+`web.leave-draft-discard.v1` adds confirmed whole-draft discard to the Leave
+organization-switch profile. Fresh generation includes the guarded API route,
+editor recovery, and discard acceptance tests. The existing migration head
+already supports the closed row and immutable operation evidence.
+
+Use the selected Node executable for adoption and verification from the repository
+root.
+
+```sh
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --regenerate --adopt-leave-draft-discard
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --check
+node --test --test-isolation=none platform/builder-cli/tests/leave-draft-discard-generation.test.mjs
+node --test --test-isolation=none platform/builder-cli/tests/leave-draft-discard-browser.test.mjs
+```
+
+Adoption adds the discard API test and updates generated guidance while preserving
+existing owner seeds. Apply the D4 runtime and test seed changes to those files
+deliberately, then export the owner's OpenAPI and generate browser types. Set
+`LEAVE_DISCARD_WEB_DIR` to the absolute path of the fresh generated web root to
+run the same controlled Chromium journey against it. PostgreSQL and actual
+owner-service verification use the separate native proof.
+
+## Leave draft return after sign-in
+
+`web.leave-draft-return.v1` extends the Leave discard profile. It renews a
+paused draft session with the pinned SDK and checks current organization and
+draft access before resuming the same editor. Interactive Microsoft sign-in
+uses the existing one-use OAuth transaction. After an authorized return,
+Leave reads the current saved draft and its revision. The existing owner
+API, schema and task components support this profile.
+
+Use the selected Node executable from the repository root.
+
+```sh
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --regenerate --adopt-leave-draft-return
+node platform/builder-cli/src/generate.ts --config apps/leave.scaffold.json --output apps/leave --check
+node --test --test-isolation=none platform/builder-cli/tests/leave-draft-return-generation.test.mjs
+node --test --test-isolation=none platform/builder-cli/tests/leave-session-browser.test.mjs
+```
+
+Apply the draft-return overlay to existing owner seeds deliberately after
+adoption. Set `LEAVE_SESSION_WEB_DIR` to the absolute path of a fresh web root
+with the selected workspace dependencies to repeat the same controlled
+Chromium and SDK matrix. Hosted Microsoft sign-in and device checks have
+their own evidence requirements. [Session recovery ADR](../docs/architecture/decisions/0032-session-recovery-and-return-navigation.md)

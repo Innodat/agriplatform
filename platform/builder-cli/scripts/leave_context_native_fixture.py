@@ -1,0 +1,309 @@
+"""New source-bound E1-CONTEXT native/browser/package qualification on a fresh clone.
+
+Imports only repository-owned fixture startup/custody helpers. Retained private files
+are explicit synthetic credentials/baselines, never an ignored implementation source.
+"""
+import argparse,asyncio,hashlib,importlib.util,json,os,secrets,socket,subprocess,sys,uuid,shutil
+from pathlib import Path
+from datetime import datetime,timezone
+import httpx,psycopg
+from psycopg import sql
+from sqlalchemy import create_engine
+from sqlalchemy.engine import make_url
+ROOT=Path(__file__).resolve().parents[3]
+sys.path[:0]=[str(ROOT),str(ROOT/'services/access'),str(ROOT/'services/access/tests'),str(ROOT/'services/access/identity-migrations'),str(ROOT/'platform/builder-cli/examples/owner-fixtures')]
+from identity_native_guard import guard,RUN
+from private_json import read_private_json,write_new_private_json
+def module(name,path):
+    spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+def raw(url):return url.replace('postgresql+psycopg:','postgresql:',1)
+def private(path,value):write_new_private_json(path,json.loads(json.dumps(value,default=str)))
+def port():
+    with socket.socket() as s:s.bind(('127.0.0.1',0));return s.getsockname()[1]
+
+def verify_employment_settings_scope(admin_url,runtime_url,org,profile,employments,actor,out):
+    """Original runtime login must see only its populated own-employment rows."""
+    assignments=[str(uuid.uuid4()) for _ in employments]
+    with psycopg.connect(raw(admin_url)) as c:
+        c.execute("SELECT set_config('app.actor_id',%s,true)",(actor,))
+        for assignment,employment in zip(assignments,employments):
+            c.execute('INSERT INTO leave.employment_settings(id,org_id,employment_id,profile_id,effective_from) VALUES(%s,%s,%s,%s,%s)',(assignment,org,employment,profile,'2020-01-01T00:00:00Z'))
+    observations=[]
+    with psycopg.connect(raw(runtime_url)) as c:
+        assert c.execute('SELECT session_user,current_user').fetchone()==('leave_runtime','leave_runtime')
+        c.execute("SELECT set_config('app.org_id',%s,true),set_config('app.mode','own_read',true)",(org,))
+        # Missing means the setting has never been established on this connection.
+        assert c.execute('SELECT id FROM leave.employment_settings').fetchall()==[]
+        observations.append(dict(scope='missing',visible=[]))
+        for scope,expected in [(employments[0],[uuid.UUID(assignments[0])]),(employments[1],[uuid.UUID(assignments[1])]),(str(uuid.uuid4()),[]),('',[]),('malformed',[])]:
+            c.execute("SELECT set_config('app.employment_id',%s,true)",(scope,))
+            visible=[r[0] for r in c.execute('SELECT id FROM leave.employment_settings ORDER BY id')]
+            assert visible==expected
+            other=employments[1] if scope==employments[0] else employments[0]
+            assert c.execute('SELECT id FROM leave.employment_settings WHERE employment_id=%s',(other,)).fetchall()==[]
+            observations.append(dict(scope=scope,visible=list(map(str,visible))))
+    private(out/'employment-settings-rls.json',dict(login='leave_runtime',org_id=org,assignments=assignments,observations=observations))
+
+def verify_configuration_boundaries(admin_url,runtime_url,org,employment,actor,out):
+    """Exercise the consuming SQL query on adjacent retained UTC intervals."""
+    from datetime import timedelta
+    from types import SimpleNamespace
+    sys.path.insert(0,str(ROOT/'apps/leave/api'))
+    from transaction_context import Budget
+    from work_timezone import ConfigurationRepository
+    profile=str(uuid.uuid4());versions=[str(uuid.uuid4()) for _ in range(3)];assignments=[str(uuid.uuid4()) for _ in range(3)]
+    middle=datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)
+    starts=[middle-timedelta(days=30),middle-timedelta(days=1),middle+timedelta(days=1)]
+    zones=['Africa/Johannesburg','Pacific/Honolulu','Asia/Tokyo']
+    with psycopg.connect(raw(admin_url)) as c:
+        c.execute("SELECT set_config('app.actor_id',%s,true)",(actor,))
+        c.execute('INSERT INTO leave.work_profile(id,org_id,display_name) VALUES(%s,%s,%s)',(profile,org,'Retained UTC boundary profile'))
+        for index in range(3):
+            until=starts[index+1] if index<2 else None
+            c.execute('INSERT INTO leave.work_profile_version(id,org_id,profile_id,effective_from,effective_until,work_timezone) VALUES(%s,%s,%s,%s,%s,%s)',(versions[index],org,profile,starts[index],until,zones[index]))
+            c.execute('INSERT INTO leave.employment_settings(id,org_id,employment_id,profile_id,effective_from,effective_until) VALUES(%s,%s,%s,%s,%s,%s)',(assignments[index],org,employment,profile,starts[index],until))
+    context=SimpleNamespace(decision=SimpleNamespace(authorization_scope=SimpleNamespace(org_id=org),actor_id=actor))
+    async def observe():
+        observations=[];repository=ConfigurationRepository(runtime_url)
+        for boundary,index in [(starts[1],0),(starts[2],1)]:
+            for instant,selected in [(boundary-timedelta(microseconds=1),index),(boundary,index+1)]:
+                value=await repository.timezone(context,employment,Budget(),instant)
+                assert value.zone==zones[selected] and value.notice is None
+                assert value.evidence['version']['id']==versions[selected] and value.evidence['assignment']['id']==assignments[selected]
+                observations.append(dict(at=instant.isoformat(),zone=value.zone,notice=value.notice,version_id=versions[selected],assignment_id=assignments[selected]))
+        return observations
+    observations=asyncio.run(observe())
+    private(out/'configuration-repository-boundaries.json',dict(login='leave_runtime',org_id=org,employment_id=employment,observations=observations))
+
+def main(args):
+    os.umask(0o077);guard();out=Path(args.output).resolve()/'native';assert out.is_relative_to(ROOT/'platform/deployment/.local/e1-context') and not out.exists();out.mkdir(parents=True,mode=0o700)
+    targets=[Path(args.first).resolve(),Path(args.second).resolve()];previous=Path(args.previous).resolve()
+    assert targets[0]==ROOT/'apps/leave' and targets[1].is_relative_to(ROOT/'platform/deployment/.local/e1-context') and previous.is_relative_to(ROOT/'platform/deployment/.local/e1-context')
+    infra=module('_context_provider_setup',ROOT/'apps/pts/tests/integration_fixture.py')
+    fixture=infra.Fixture.__new__(infra.Fixture);fixture.out=out;fixture.nonce=uuid.uuid4().hex;fixture.containers=[];fixture.processes=[];fixture.checks=[];fixture.refresh_cleanup_reference=False
+    fixture.session_owner=module('_context_session_setup',ROOT/'services/access/tests/qualify_current_session.py');fixture.guard=guard
+    def target_sources():
+        return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for t in targets for folder in ('api','web/src','web/scripts','deployment') for p in sorted((t/folder).rglob('*')) if p.is_file() and not any(v in ('.venv','__pycache__','.pytest_cache','runtime-bundle') for v in p.relative_to(t).parts)}
+    source_before=target_sources();private(out/'targets-before.json',source_before)
+    result={'status':'incomplete','checks':fixture.checks,'scope':'fresh synthetic context only','restricted_logins':{},'shutdown':None}
+    def save():
+        (out/'result.json').write_text(json.dumps(result,indent=2,default=str)+'\n')
+    def command(label,argv,cwd=ROOT,environment=None,expected=0,umask=-1):
+        result['phase']=label;save()
+        r=subprocess.run(list(map(str,argv)),cwd=cwd,env={'PATH':'/usr/bin:/bin','LC_ALL':'C.UTF-8','PYTHONDONTWRITEBYTECODE':'1',**(environment or {})},capture_output=True,timeout=300,umask=umask)
+        (out/(label+'.log')).write_bytes(r.stdout+r.stderr);private(out/(label+'.json'),{'argv':list(map(str,argv)),'exit_code':r.returncode,'output_sha256':hashlib.sha256(r.stdout+r.stderr).hexdigest()});assert r.returncode==expected,label+'_failed';return r
+    def start(path,env,label):
+        chosen=port();log=open(out/(label+'.log'),'xb');p=subprocess.Popen([str(path/'.venv/bin/python') if (path/'.venv/bin/python').exists() else sys.executable,'-m','uvicorn','main:app','--host','127.0.0.1','--port',str(chosen),'--no-access-log','--log-level','warning'],cwd=path,env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8',**env},stdout=log,stderr=log);fixture.processes.append((p,log));origin='http://127.0.0.1:'+str(chosen);fixture.wait(origin);return origin
+    save()
+    try:
+        # Genuine provider startup and owner migration setup only. No historical
+        # adoption/profile/current-session qualification suite is invoked.
+        fixture.provider();frame=fixture.frame;urls={name:make_url(value).set(drivername='postgresql+psycopg').render_as_string(hide_password=False) for name,value in frame['urls'].items()};subjects=fixture.subjects
+        result['fixture_inputs']={'source_template_database':frame['template'],'provider_setup_evidence':str(fixture.provider_out.relative_to(ROOT)),'auth_baseline':json.loads((fixture.provider_out/'provider-baseline-source.json').read_text())}
+        import identity_operator,access_operator
+        receipts=[]
+        with psycopg.connect(raw(urls['admin'])) as c:
+            orgs=[str(r[0]) for r in c.execute('SELECT id FROM identity.org ORDER BY id LIMIT 2')];assert len(orgs)==2
+            executor=str(c.execute("SELECT executor_actor_id FROM identity.operator_principals WHERE database_login='identity_operator'").fetchone()[0]);access_executor=str(c.execute("SELECT executor_actor_id FROM access.operator_principals WHERE database_login='access_operator'").fetchone()[0])
+        def operate(owner,kind,payload,org=None):
+            body=dict(schema_version=1,operation_id=str(uuid.uuid4()),command=kind,scope={'kind':'organization','org_id':org} if org else {'kind':'platform'},payload=payload,reason_code='synthetic_fixture',evidence_ref='fixture:leave-context:'+fixture.nonce)
+            e=create_engine(urls[owner+'_operator'],hide_parameters=True)
+            try:
+                with e.connect() as c:r=(identity_operator if owner=='identity' else access_operator).execute(c,json.dumps(body).encode())
+            finally:e.dispose()
+            from dataclasses import asdict
+            receipts.append(dict(owner=owner,command=body,receipt=asdict(r)));return r
+        for index,subject in enumerate(subjects):
+            person=str(uuid.uuid4());actor=str(uuid.uuid4());subject.update(person_id=person,actor_id=actor)
+            with psycopg.connect(raw(urls['identity'])) as c:
+                for kind in ('account_actor.ensure','person.create','account.link_person'):
+                    c.execute("INSERT INTO identity.operator_authorities(id,database_login,command,scope_kind,target_account_id,enabled,created_by,updated_by) VALUES(%s,'identity_operator',%s,'platform',%s,true,%s,%s) ON CONFLICT DO NOTHING",(uuid.uuid4(),kind,subject['account'] if kind!='person.create' else None,executor,executor))
+            operate('identity','account_actor.ensure',dict(account_id=subject['account'],actor_id=actor,display_name='Synthetic context account',expected_absent=True))
+            operate('identity','person.create',dict(person_id=person,expected_absent=True));operate('identity','account.link_person',dict(account_id=subject['account'],person_id=person,actor_id=actor,expected_absent=True))
+            for org in orgs:
+                with psycopg.connect(raw(urls['identity'])) as c:c.execute("INSERT INTO identity.operator_authorities(id,database_login,command,scope_kind,org_id,target_account_id,enabled,created_by,updated_by) VALUES(%s,'identity_operator','membership.join','organization',%s,%s,true,%s,%s)",(uuid.uuid4(),org,subject['account'],executor,executor))
+                membership=str(operate('identity','membership.join',dict(account_id=subject['account'],expected_previous_membership_id=None,is_owner=False),org).result.target.membership_id);subject.setdefault('memberships',{})[org]=membership
+                with psycopg.connect(raw(urls['access'])) as c:
+                    for kind in ('grant.assign','grant.revoke'):c.execute("INSERT INTO access.operator_authorities(id,database_login,command,scope_kind,org_id,application_id,target_account_id,enabled,created_by,updated_by) VALUES(%s,'access_operator',%s,'organization',%s,'leave',%s,true,%s,%s)",(uuid.uuid4(),kind,org,subject['account'],access_executor,access_executor))
+                for permission in ('leave.request.own.read','leave.request.own.manage'):
+                    if index<2:operate('access','grant.assign',dict(account_id=subject['account'],membership_id=membership,permission=permission,expected_absent=True),org)
+        for org,name in zip(orgs,('Synthetic charitable organization','Synthetic for-profit organization')):
+            with psycopg.connect(raw(urls['identity'])) as c:c.execute('UPDATE identity.org SET name=%s WHERE id=%s',(name,org))
+            with psycopg.connect(raw(urls['access'])) as c:
+                c.execute("INSERT INTO access.operator_authorities(id,database_login,command,scope_kind,org_id,application_id,enabled,created_by,updated_by) VALUES(%s,'access_operator','organization_application.configure','organization',%s,'leave',true,%s,%s) ON CONFLICT DO NOTHING",(uuid.uuid4(),org,access_executor,access_executor))
+            with psycopg.connect(raw(urls['admin'])) as c:current=c.execute("SELECT enabled,revision FROM access.organization_applications WHERE org_id=%s AND app_id='leave'",(org,)).fetchone()
+            if not current or not current[0]:operate('access','organization_application.configure',dict(app_id='leave',enabled=True,**({'expected_revision':str(current[1])} if current else {'expected_absent':True})),org)
+        custody=read_private_json(ROOT/'platform/deployment/.local/e1-a1-role-custody.json');admin=make_url(urls['admin'])
+        leave_urls={role:admin.set(drivername='postgresql+psycopg',username=role,password=custody[role]).render_as_string(hide_password=False) for role in ('leave_runtime','leave_migrator')}
+        with psycopg.connect(raw(urls['admin']),autocommit=True) as c:
+            for role in ('leave_owner','leave_migrator','leave_runtime'):
+                assert c.execute("SELECT shobj_description(oid,'pg_authid'),rolsuper,rolbypassrls,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=%s",(role,)).fetchone()==('e1-a1:'+RUN,False,False,False,False)
+            c.execute('CREATE SCHEMA leave AUTHORIZATION leave_owner');c.execute('GRANT USAGE,CREATE ON SCHEMA leave TO leave_migrator');c.execute('GRANT USAGE ON SCHEMA leave TO leave_runtime')
+            c.execute('CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA public');c.execute('GRANT USAGE ON SCHEMA public TO leave_owner,people_migrator')
+            c.execute('CREATE SCHEMA people AUTHORIZATION people_migrator')
+        # Ordinary controlled previous0002 → head and repeat; no custom ledger parser.
+        migration_env={'LEAVE_MIGRATION_DATABASE_URL':leave_urls['leave_migrator']}
+        command('previous0002',[sys.executable,previous/'api/migrate.py'],previous/'api',migration_env)
+        command('people-migrate',[sys.executable,ROOT/'services/people/migrate.py'],ROOT/'services/people',{'PEOPLE_MIGRATION_DATABASE_URL':urls['people_migrator']})
+        for index,target in enumerate(targets):command('context-migrate-'+str(index),[sys.executable,target/'api/migrate.py'],target/'api',migration_env)
+        command('restricted-migration-refused',[sys.executable,targets[0]/'api/migrate.py'],targets[0]/'api',{'LEAVE_MIGRATION_DATABASE_URL':leave_urls['leave_runtime']},1)
+        with psycopg.connect(raw(urls['admin'])) as c:assert c.execute('SELECT version_num FROM leave.alembic_version').fetchone()==('0003_draft_context',)
+        fixture.checks.append('controlled-previous0002-upgrade-repeat-and-runtime-migration-refusal')
+        sys.path.insert(0,str(ROOT/'platform/deployment'));from release import coordinate
+        activated=[]
+        def rejected(owner):raise RuntimeError('qualified_restricted_migration_failure')
+        blocked=coordinate(['leave'],rejected,lambda:activated.append(True),lambda value:None);assert not blocked['activated'] and not activated
+        private(out/'failed-activation.json',blocked)
+
+        access_key,session_key,pref_key,people_key,people_access_key,setup_key,directory_key=[secrets.token_urlsafe(40) for _ in range(7)]
+        origins=['http://127.0.0.1:'+str(port()) for _ in targets]
+        # Transparent /auth/v1 proxy supplies SDK CORS only; all Auth replies are real.
+        proxy=out/'proxy';proxy.mkdir();(proxy/'main.py').write_text('''from fastapi import FastAPI,Request
+from fastapi.responses import Response
+from fastapi.middleware.cors import CORSMiddleware
+import httpx
+app=FastAPI(docs_url=None,openapi_url=None)
+app.add_middleware(CORSMiddleware,allow_origins='''+repr(origins)+''',allow_methods=['GET','POST','PUT','OPTIONS'],allow_headers=['authorization','apikey','content-type','x-client-info','x-supabase-api-version'])
+@app.get('/health')
+async def health():return {'status':'ok'}
+@app.api_route('/auth/v1/{path:path}',methods=['GET','POST','PUT','OPTIONS'])
+async def proxy(path:str,request:Request):
+ async with httpx.AsyncClient(timeout=5,trust_env=False) as client:
+  response=await client.request(request.method,'''+repr(frame['origin'])+'''+ '/'+path,params=request.query_params,content=await request.body(),headers={k:v for k,v in request.headers.items() if k.lower() in ('authorization','apikey','content-type')})
+ return Response(response.content,status_code=response.status_code,headers={k:v for k,v in response.headers.items() if k.lower() in ('content-type','cache-control')})
+''');auth=start(proxy,{},'auth-proxy')
+        session_url=admin.set(drivername='postgresql+psycopg',username=fixture.session_owner.RUNTIME,password=fixture.session_roles[fixture.session_owner.RUNTIME]).render_as_string(hide_password=False)
+        preferences=make_url(read_private_json(ROOT/'.local/leave-id-b-20261026/review-language-native-private.json')['runtime_url']).set(database=frame['database']).render_as_string(hide_password=False)
+        access_env=dict(ACCESS_DATABASE_URL=urls['runtime'],CAPABILITY_ACCESS_DATABASE_URL=urls['runtime'],LEAVE_SERVICE_KEY=access_key,LEAVE_CURRENT_SESSION_SERVICE_KEY=session_key,IDENTITY_PREFERENCES_SERVICE_KEY=pref_key,IDENTITY_PREFERENCES_DATABASE_URL=preferences,PEOPLE_SERVICE_KEY=people_access_key,PEOPLE_SETUP_SERVICE_KEY=setup_key,PEOPLE_SETUP_ORG_IDS=','.join(orgs),PEOPLE_SETUP_DATABASE_URL=urls['setup'],DIRECTORY_SERVICE_KEY=directory_key,SUPABASE_URL=auth,SUPABASE_ANON_KEY=infra.mint(frame['secret'],frame['issuer'],aud='authenticated',role='anon'),IDENTITY_CURRENT_SESSION_DATABASE_URL=raw(session_url),IDENTITY_CURRENT_SESSION_AUTH_URL=frame['origin'],IDENTITY_CURRENT_SESSION_ISSUER=frame['issuer'],IDENTITY_CURRENT_SESSION_AUDIENCE='authenticated',IDENTITY_CURRENT_SESSION_POLICY='supabase-auth-2.197.0-default')
+        access=start(ROOT/'services/access',access_env,'access')
+        people=start(ROOT/'services/people',dict(PEOPLE_DATABASE_URL=urls['people_runtime'],PEOPLE_ACCESS_ORIGIN=access,PEOPLE_ACCESS_SERVICE_KEY=people_access_key,PEOPLE_LEAVE_SERVICE_KEY=people_key,PEOPLE_LEAVE_ORG_IDS=','.join(orgs)),'people')
+        # Provision employment through its existing protected owner command and
+        # actual Access reference HTTP before any People write transaction.
+        # Owner command imports remain isolated in the subprocess below.
+        # Import by subprocess to keep owner module names isolated from Access.
+        provisioning=out/'provision.py';provisioning.write_text('''import asyncio,json,sys,psycopg
+from pathlib import Path
+sys.path.insert(0,'''+repr(str(ROOT/'services/people'))+''')
+from people_operator import execute
+from access_client import AccessClient
+f=json.loads(Path(sys.argv[1]).read_text())
+async def run():
+ for body in f['commands']:
+  async with await psycopg.AsyncConnection.connect(f['url']) as c:await execute(c,json.dumps(body).encode(),AccessClient(f['access'],f['key']))
+asyncio.run(run())
+''')
+        employment_commands=[]
+        for org in orgs:
+            for index,subject in enumerate(subjects[:2]):
+                employment=str(uuid.uuid4());subject.setdefault('employments',{})[org]=employment
+                with psycopg.connect(raw(urls['admin'])) as c:
+                    c.execute('INSERT INTO people.operator_principal(login_name,executor_actor_id) VALUES(%s,%s) ON CONFLICT DO NOTHING',('people_operator',executor))
+                    for kind in ('employment.create','employment.period_add'):c.execute('INSERT INTO people.operator_authority(id,login_name,command,org_id,person_id) VALUES(%s,%s,%s,%s,%s)',(uuid.uuid4(),'people_operator',kind,org,subject['person_id']))
+                for kind,payload in [('employment.create',dict(employment_id=employment,person_id=subject['person_id'],expected_absent=True)),('employment.period_add',dict(employment_id=employment,period_id=str(uuid.uuid4()),start_date='2020-01-01',end_date=None if index==0 else '2020-01-02',expected_revision='1'))]:employment_commands.append(dict(schema_version=1,operation_id=str(uuid.uuid4()),command=kind,scope={'kind':'organization','org_id':org},payload=payload,reason_code='synthetic_fixture',evidence_ref='fixture:context'))
+        private(out/'people-commands-private.json',dict(commands=employment_commands,url=raw(urls['people_operator']),access=access,key=setup_key));command('people-provision',[sys.executable,provisioning,out/'people-commands-private.json'])
+        profiles={}
+        with psycopg.connect(raw(urls['admin'])) as c:
+            c.execute("SELECT set_config('app.actor_id',%s,true)",(executor,))
+            for org in orgs:
+                profile=str(uuid.uuid4());profiles[org]=profile
+                c.execute('INSERT INTO leave.work_profile(id,org_id,display_name) VALUES(%s,%s,%s)',(profile,org,'Synthetic work profile'))
+                c.execute('INSERT INTO leave.work_profile_version(id,org_id,profile_id,effective_from,work_timezone) VALUES(%s,%s,%s,%s,%s)',(uuid.uuid4(),org,profile,'2020-01-01T00:00:00Z','Africa/Johannesburg'))
+                c.execute('INSERT INTO leave.organization_settings(org_id,default_profile_id) VALUES(%s,%s)',(org,profile))
+        api_env=dict(LEAVE_DATABASE_URL=leave_urls['leave_runtime'],LEAVE_ACCESS_ORIGIN=access,LEAVE_SERVICE_KEY=access_key,LEAVE_CURRENT_SESSION_SERVICE_KEY=session_key,LEAVE_PREFERENCES_SERVICE_KEY=pref_key,LEAVE_PEOPLE_ORIGIN=people,LEAVE_PEOPLE_SERVICE_KEY=people_key)
+        apis=[start(t/'api',api_env,'leave-'+str(i)) for i,t in enumerate(targets)]
+        # Actual previous0002 source continues entry reads after context migration.
+        old=start(previous/'api',{k:v for k,v in api_env.items() if not k.startswith('LEAVE_PEOPLE')},'previous0002-service')
+        observations=[]
+        for index,origin in enumerate(apis):
+            for employee,state in zip(subjects[:2],('editable','read_only')):
+                response=httpx.get(origin+f'/v1/organizations/{orgs[0]}/me/draft-context',headers={'Authorization':'Bearer '+employee['access_token']},timeout=12,trust_env=False);assert response.status_code==200,response.text
+                value=response.json();assert value['employment_id']==employee['employments'][orgs[0]] and value['editability']['status']==state and response.headers['cache-control']=='private, no-store';observations.append(dict(target=index,value=value))
+            response=httpx.get(origin+f'/v1/organizations/{uuid.uuid4()}/me/draft-context',headers={'Authorization':'Bearer '+subjects[0]['access_token']},timeout=12,trust_env=False);assert response.status_code==403 and 'employment_id' not in response.text
+        response=httpx.get(old+'/v1/me/organizations',headers={'Authorization':'Bearer '+subjects[0]['access_token']},timeout=12,trust_env=False);assert response.status_code==200
+        private(out/'http-observations.json',observations);fixture.checks.append('real-provider-Access-People-Leave-current-ended-cross-org-previous0002')
+        def context_read(subject=subjects[0]):
+            r=httpx.get(apis[0]+f'/v1/organizations/{orgs[0]}/me/draft-context',headers={'Authorization':'Bearer '+subject['access_token']},timeout=12,trust_env=False);assert r.status_code==200;return r.json()
+        configuration_checks=[]
+        with psycopg.connect(raw(urls['admin'])) as c:
+            c.execute("SELECT set_config('app.actor_id',%s,true)",(executor,));c.execute('UPDATE leave.organization_settings SET default_profile_id=NULL WHERE org_id=%s',(orgs[0],))
+        for subject in subjects[:2]:
+            value=context_read(subject);assert value['editability']=={'status':'editable'} and value['setup_notices']==[{'code':'work_timezone_missing'}];configuration_checks.append(value)
+        explicit=str(uuid.uuid4());assignment=str(uuid.uuid4())
+        with psycopg.connect(raw(urls['admin'])) as c:
+            c.execute("SELECT set_config('app.actor_id',%s,true)",(executor,));c.execute('UPDATE leave.organization_settings SET default_profile_id=%s WHERE org_id=%s',(profiles[orgs[0]],orgs[0]))
+            c.execute('INSERT INTO leave.work_profile(id,org_id,display_name,archived_at) VALUES(%s,%s,%s,statement_timestamp())',(explicit,orgs[0],'Explicit synthetic profile'))
+            c.execute('INSERT INTO leave.work_profile_version(id,org_id,profile_id,effective_from,work_timezone) VALUES(%s,%s,%s,%s,%s)',(uuid.uuid4(),orgs[0],explicit,'2020-01-01T00:00:00Z','Africa/Johannesburg'))
+            c.execute('INSERT INTO leave.employment_settings(id,org_id,employment_id,profile_id,timezone_override,effective_from) VALUES(%s,%s,%s,%s,%s,%s)',(assignment,orgs[0],subjects[0]['employments'][orgs[0]],explicit,'Pacific/Honolulu','2020-01-01T00:00:00Z'))
+        value=context_read();assert value['setup_notices']==[{'code':'work_timezone_invalid'}];configuration_checks.append(value)
+        with psycopg.connect(raw(urls['admin'])) as c:
+            c.execute("SELECT set_config('app.actor_id',%s,true)",(executor,));c.execute('UPDATE leave.work_profile SET archived_at=NULL WHERE id=%s',(explicit,))
+        value=context_read();assert value['editability']=={'status':'editable'} and value['setup_notices']==[];configuration_checks.append(value)
+        with psycopg.connect(raw(urls['admin'])) as c:
+            c.execute("SELECT set_config('app.actor_id',%s,true)",(executor,));c.execute('UPDATE leave.employment_settings SET timezone_override=%s WHERE id=%s',('Invalid/Synthetic',assignment))
+        value=context_read();assert value['setup_notices']==[{'code':'work_timezone_invalid'}];configuration_checks.append(value)
+        with psycopg.connect(raw(urls['admin'])) as c:
+            attribution=c.execute('SELECT revision,created_by,updated_by FROM leave.employment_settings WHERE id=%s',(assignment,)).fetchone();assert attribution==(2,uuid.UUID(executor),uuid.UUID(executor));c.execute('DELETE FROM leave.employment_settings WHERE id=%s',(assignment,))
+            grant=c.execute("SELECT id,revision FROM access.grants WHERE org_id=%s AND user_id=%s AND permission='leave.request.own.manage'",(orgs[0],subjects[0]['account'])).fetchone()
+        payload=dict(grant_id=str(grant[0]),account_id=subjects[0]['account'],membership_id=subjects[0]['memberships'][orgs[0]],permission='leave.request.own.manage',expected_revision=str(grant[1]));operate('access','grant.revoke',payload,orgs[0])
+        value=context_read();assert value['editability']=={'status':'read_only','reason':'permission_missing'};configuration_checks.append(value)
+        operate('access','grant.assign',dict(account_id=subjects[0]['account'],membership_id=subjects[0]['memberships'][orgs[0]],permission='leave.request.own.manage',expected_revision=str(grant[1]+1)),orgs[0])
+        private(out/'configuration-http-observations.json',configuration_checks);fixture.checks.append('real-HTTP-missing-default-nonblocking-ended-undated-archived-explicit-valid-invalid-override-current-manage-revocation-attribution')
+
+        for name,url in [('leave_runtime',leave_urls['leave_runtime']),('people_runtime',urls['people_runtime'])]:
+            with psycopg.connect(raw(url)) as c:
+                actual=c.execute('SELECT session_user,current_user').fetchone();assert actual==(name,name);result['restricted_logins'][name]=dict(session_user=actual[0],current_user=actual[1])
+        with psycopg.connect(raw(leave_urls['leave_runtime'])) as c:
+            for scope in ('',str(uuid.uuid4()),'malformed'):
+                c.execute("SELECT set_config('app.org_id',%s,true),set_config('app.mode','own_read',true)",(scope,));assert c.execute('SELECT count(*) FROM leave.work_profile').fetchone()[0]==0
+            c.execute("SELECT set_config('app.org_id',%s,true)",(orgs[0],));assert c.execute('SELECT count(*) FROM leave.work_profile').fetchone()[0]==2
+        for query in ['SELECT * FROM identity.users','SELECT * FROM people.employment','CREATE TABLE leave.context_unauthorized(id int)','UPDATE leave.organization_settings SET revision=revision+1']:
+            try:
+                with psycopg.connect(raw(leave_urls['leave_runtime'])) as c:c.execute(query)
+            except psycopg.Error:pass
+            else:raise AssertionError('restricted_query_not_denied')
+        fixture.checks.append('original-restricted-logins-RLS-missing-malformed-cross-org-no-cross-owner-or-DDL-write')
+        verify_employment_settings_scope(urls['admin'],leave_urls['leave_runtime'],orgs[0],profiles[orgs[0]],[subject['employments'][orgs[0]] for subject in subjects[:2]],executor,out)
+        verify_configuration_boundaries(urls['admin'],leave_urls['leave_runtime'],orgs[1],subjects[0]['employments'][orgs[1]],executor,out)
+        fixture.checks.extend(['populated-original-runtime-employment-settings-RLS-scope-matrix','actual-configuration-repository-adjacent-UTC-versions-and-assignments'])
+        # Real structural constraints, not mock permissions or internal shape probes.
+        failures=[('cross-org-default','UPDATE leave.organization_settings SET default_profile_id=%s WHERE org_id=%s',(profiles[orgs[1]],orgs[0])),('overlap','INSERT INTO leave.work_profile_version(id,org_id,profile_id,effective_from,work_timezone) VALUES(%s,%s,%s,%s,%s)',(uuid.uuid4(),orgs[0],profiles[orgs[0]],'2021-01-01T00:00:00Z','UTC')),('immutable-version','UPDATE leave.work_profile_version SET work_timezone=%s WHERE org_id=%s',('UTC',orgs[0]))]
+        for label,query,values in failures:
+            try:
+                with psycopg.connect(raw(urls['admin'])) as c:c.execute("SELECT set_config('app.actor_id',%s,true)",(executor,));c.execute(query,values)
+            except psycopg.Error:fixture.checks.append(label+'-rejected')
+            else:raise AssertionError(label+'_not_rejected')
+        directory=start(ROOT/'services/app-directory',dict(ACCESS_URL=access,DIRECTORY_SERVICE_KEY=directory_key,APP_PUBLISH_LEAVE='true',APP_URL_LEAVE=origins[0]+'/',CORS_ORIGINS=json.dumps(origins),SUPABASE_URL=auth,SUPABASE_ANON_KEY=access_env['SUPABASE_ANON_KEY']),'directory')
+        for index,target in enumerate(targets):
+            config=out/('vite-'+str(index)+'.mjs');config.write_text('import base from '+json.dumps(str(target/'web/vite.config.ts'))+';import {mergeConfig} from '+json.dumps(str(target/'web/node_modules/vite/dist/node/index.js'))+';export default mergeConfig(await base({command:"serve",mode:"development"}),{root:'+json.dumps(str(target/'web'))+',server:{port:'+origins[index].rsplit(':',1)[1]+',proxy:{"/api":{target:'+json.dumps(apis[index])+',rewrite:path=>path.slice(4)}}}});')
+            log=open(out/('vite-'+str(index)+'.log'),'xb');p=subprocess.Popen([args.node,target/'web/node_modules/vite/bin/vite.js','--config',config],cwd=target/'web',env={'PATH':str(Path(args.node).parent)+':/usr/bin:/bin','VITE_LEAVE_AUTH_URL':auth,'VITE_LEAVE_AUTH_ANON_KEY':access_env['SUPABASE_ANON_KEY'],'VITE_LEAVE_DIRECTORY_ORIGIN':directory},stdout=log,stderr=log);fixture.processes.append((p,log));fixture.wait(origins[index],'/')
+        private(out/'browser-private.json',dict(origins=origins,subjects=subjects[:2],orgs=orgs,auth_url=auth,anon_key=access_env['SUPABASE_ANON_KEY'],result=str(out/'browser-result.json')))
+        command('browser',[args.node,ROOT/'platform/builder-cli/scripts/leave-context-browser.mjs',out/'browser-private.json'])
+        fixture.checks.append('maintained-and-fresh-real-rendered-browser-context')
+        # Package isolated copies of both final owners; verify clean imports,
+        # source provenance and nonroot Docker health with no runtime credentials.
+        for index,target in enumerate(targets):
+            package=out/('package-'+str(index));owner=package/'apps/leave';shutil.copytree(target/'api',owner/'api',ignore=shutil.ignore_patterns('.venv','__pycache__','.pytest_cache','runtime-bundle'));shutil.copytree(target/'deployment',owner/'deployment');api=owner/'api'
+            command('package-'+str(index),[sys.executable,api/'package_production.py','--python',sys.executable,'--uv',args.uv,'--cache',args.cache],api,umask=0o022)
+            production=api/'runtime-bundle/python/bin/python3.15'
+            command('package-verify-'+str(index),[production,api/'verify_bundle.py','--root',api,'--bundle',api/'runtime-bundle'],api)
+            command('package-import-'+str(index),[production,'-c',"import main,draft_context,people_client,work_timezone; assert '/v1/organizations/{org_id}/me/draft-context' in main.app.openapi()['paths']"],api,{'PYTHONPATH':str(api/'runtime-bundle/site-packages')})
+            tag='e1-context-runtime:'+fixture.nonce+'-'+str(index);command('image-build-'+str(index),['docker','build','-f','apps/leave/deployment/Dockerfile','-t',tag,'.'],package)
+            migration_tag='e1-context-migrations:'+fixture.nonce+'-'+str(index)
+            command('migration-image-build-'+str(index),['docker','build','-f','apps/leave/deployment/Migrations.Dockerfile','-t',migration_tag,'.'],package)
+            command('migration-image-head-'+str(index),['docker','run','--rm','--network','none','--read-only','--entrypoint','/opt/python/bin/python3.15',migration_tag,'-c',"from alembic.script import ScriptDirectory;from alembic.config import Config;assert ScriptDirectory.from_config(Config('/srv/alembic.ini')).get_current_head()=='0003_draft_context'"])
+            command('migration-image-no-credential-'+str(index),['docker','run','--rm','--network','none','--read-only',migration_tag],expected=1)
+            container=command('image-start-'+str(index),['docker','run','-d','--network','none','--read-only','--tmpfs','/tmp:rw,noexec,nosuid,size=16m','--cap-drop','ALL','--security-opt','no-new-privileges',tag]).stdout.decode().strip();fixture.containers.append(container)
+            command('image-verify-'+str(index),['docker','exec',container,'/opt/python/bin/python3.15','-c',"import os,main,draft_context,time,urllib.request;assert os.getuid()==65532;time.sleep(1);assert urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5).status==200"])
+        fixture.checks.append('maintained-fresh-offline-package-provenance-production-context-import-nonroot-health')
+        private(out/'provisioning-private.json',dict(receipts=receipts,subjects=subjects,profiles=profiles,database=frame['database'],urls=urls,leave_urls=leave_urls));private(out/'targets-after.json',target_sources());assert target_sources()==source_before,'target_sources_changed';result['status']='passed'
+    except BaseException as error:
+        result['status']='failed';result['failure_type']=type(error).__name__;raise
+    finally:
+        result['shutdown']=fixture.finish();save()
+    assert result['status']=='passed' and all(not s.get('forced',False) for s in result['shutdown'])
+    print(json.dumps({'status':'passed','checks':len(fixture.checks),'evidence':str(out/'result.json')}))
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    for name in ('output','first','second','previous','node','uv','cache'):p.add_argument('--'+name,required=True)
+    main(p.parse_args())

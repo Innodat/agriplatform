@@ -20,6 +20,7 @@ import {
   installScaffold,
   checkScaffold,
   recoverScaffold,
+  preflightScaffold,
 } from "../src/scaffold-install.ts";
 const identity = {
   generator: "builder-v1",
@@ -39,6 +40,23 @@ function fixture(t) {
   return root;
 }
 const read = (root, path) => readFileSync(join(root, path), "utf8");
+test('comma-colliding filename inventories refuse without changing existing bytes',t=>{
+ const root=fixture(t),before={'a,b':{classification:'generated',content:'original'}};
+ installScaffold(root,before,identity);
+ const snapshot=()=>Object.fromEntries(readdirSync(root).map(p=>[p,readFileSync(join(root,p),'base64')]));
+ const original=snapshot(),replacement={a:{classification:'generated',content:'new a'},b:{classification:'generated',content:'new b'}};
+ assert.throws(()=>preflightScaffold(root,replacement,identity),/scaffold_ownership_invalid/);assert.deepEqual(snapshot(),original);
+ assert.throws(()=>installScaffold(root,replacement,identity),/scaffold_ownership_invalid/);assert.deepEqual(snapshot(),original);
+});
+test('comma-colliding recovery inventories refuse before changing any existing bytes',t=>{
+ const root=fixture(t);installScaffold(root,{'a,b':{classification:'generated',content:'original'}},identity);
+ const old=read(root,'.generated-files.json'),next=JSON.parse(old),entry=next.files['a,b'];next.files={a:entry,b:entry};
+ mkdirSync(join(root,'.scaffold-install-lock'));writeFileSync(join(root,'.scaffold-install-lock/owner.json'),JSON.stringify({pid:2147483647}));
+ mkdirSync(join(root,'.scaffold-install-state'));
+ const bytes=Buffer.from('original').toString('base64');
+ writeFileSync(join(root,'.scaffold-install-state/journal.json'),JSON.stringify({schema_version:1,changes:[{path:'a',old:null,next:bytes},{path:'b',old:null,next:bytes},{path:'.generated-files.json',old:Buffer.from(old).toString('base64'),next:Buffer.from(JSON.stringify(next)).toString('base64')}]}));
+ const before=snapshot(root);assert.throws(()=>recoverScaffold(root,identity),/scaffold_recovery_uncertain/);assert.deepEqual(snapshot(root),before);
+});
 test("initial install, stable rerun, seed/custom/docs preservation and generated update", (t) => {
   const root = fixture(t);
   installScaffold(root, files, identity);

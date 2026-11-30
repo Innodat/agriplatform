@@ -1,0 +1,108 @@
+"""Leave entry only: current session and authority on each protected request."""
+import asyncio,os,re
+from typing import Literal
+from fastapi import FastAPI,Request,Security
+from fastapi.security import HTTPBearer
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+from contracts import Selection,Receipt,Unresolved,Language,SetLanguage,identifier,json_object
+from leave_entry import Organizations,discover,cursor
+from access_client import AccessClient,Failure
+from repository import Repository
+from transaction_context import Budget,WriteError
+from safe_errors import install_safe_errors,ErrorEnvelope
+
+class HealthResponse(BaseModel):
+    status: Literal["ok"]
+class Private:
+    def __init__(self,app):self.app=app
+    async def __call__(self,scope,receive,send):
+        async def private_send(message):
+            if message['type']=='http.response.start' and scope.get('path','').startswith('/v1/'):
+                message={**message,'headers':[(k,v) for k,v in message.get('headers',[]) if k.lower()!=b'cache-control']+[(b'cache-control',b'private, no-store')]}
+            await send(message)
+        await self.app(scope,receive,private_send)
+
+def create_app(repository=None,access=None,environment=None,*,people=None,configuration=None,clock=None):
+    env=dict(os.environ if environment is None else environment)
+    app=FastAPI(title='Leave authorized entry',version='1.0.0',docs_url=None,redoc_url=None,openapi_url=None,servers=[{'url':'/api'}])
+    app.add_middleware(Private);install_safe_errors(app)
+    from datetime import datetime,timezone
+    from draft_context import Context,prepare
+    from people_client import PeopleClient
+    from work_timezone import ConfigurationRepository
+    clock=clock or (lambda:datetime.now(timezone.utc))
+    try:
+        if access is None and any(env.get(k) for k in ('LEAVE_ACCESS_ORIGIN','LEAVE_SERVICE_KEY','LEAVE_CURRENT_SESSION_SERVICE_KEY','LEAVE_PREFERENCES_SERVICE_KEY')):
+            access=AccessClient(*(env[k] for k in ('LEAVE_ACCESS_ORIGIN','LEAVE_SERVICE_KEY','LEAVE_CURRENT_SESSION_SERVICE_KEY','LEAVE_PREFERENCES_SERVICE_KEY')))
+        if repository is None and env.get('LEAVE_DATABASE_URL'):repository=Repository(env['LEAVE_DATABASE_URL'])
+        if configuration is None and env.get('LEAVE_DATABASE_URL'):configuration=ConfigurationRepository(env['LEAVE_DATABASE_URL'])
+        if people is None and any(env.get(k) for k in ('LEAVE_PEOPLE_ORIGIN','LEAVE_PEOPLE_SERVICE_KEY')):people=PeopleClient(env['LEAVE_PEOPLE_ORIGIN'],env['LEAVE_PEOPLE_SERVICE_KEY'])
+    except Exception:raise RuntimeError('leave_configuration_invalid') from None
+    def error(status,name):return JSONResponse({'error_id':name,'error':'Request could not be completed','details':{}},status_code=status)
+    async def perform(request,kind,org_id=None,operation_id=None):
+        budget=Budget()
+        try:
+            authorization=request.headers.get('authorization','')
+            if len(request.headers.getlist('authorization'))!=1 or not re.fullmatch(r'Bearer [^\s\x00-\x1f\x7f]+',authorization):raise Failure(401,'authentication_required')
+            if access is None:raise Failure(503,'authorization_unavailable')
+            org=identifier(org_id) if org_id else None
+            operation=identifier(operation_id) if operation_id else None
+            if kind=='organizations':
+                fields={}
+                for key,value in request.query_params.multi_items():
+                    if key!='cursor' or key in fields:raise ValueError()
+                    fields[key]=cursor(value)
+                await access.session(authorization,budget)
+                return await discover(access,authorization,fields.get('cursor'))
+            if request.query_params:raise ValueError()
+            command=None
+            if kind in ('select','language-write'):
+                raw=bytearray()
+                async with asyncio.timeout(min(3,budget.remaining())):
+                    async for chunk in request.stream():
+                        raw.extend(chunk)
+                        if len(raw)>4096:raise ValueError()
+                command=(Selection if kind=='select' else SetLanguage).model_validate(json_object(raw))
+            if kind.startswith('language'):return await access.language(authorization,budget,command.model_dump() if command else None)
+            context=await access.authorize(authorization,org,budget)
+            if repository is None:raise WriteError('operation_verification_unavailable')
+            result=await repository.run(kind,context,budget,operation or command.operation_id)
+            if result is None:return JSONResponse(Unresolved(operation_id=operation).model_dump(),status_code=202)
+            return Receipt.model_validate(result)
+        except Failure as failure:return error(failure.status,failure.error_id)
+        except (ValueError,TypeError,UnicodeError,RecursionError):return error(422,'validation_failed')
+        except (WriteError,TimeoutError):return error(503,'outcome_unresolved' if kind=='select' else 'operation_verification_unavailable')
+        except Exception:return error(503,'authorization_unavailable')
+    errors={s:{'model':ErrorEnvelope} for s in (401,403,409,422,503)}
+    bearer=[Security(HTTPBearer(scheme_name='LeaveBearer',auto_error=False))]
+    @app.get('/v1/organizations/{org_id}/me/draft-context',response_model=Context,dependencies=bearer,responses=errors)
+    async def draft_context(org_id:str,request:Request):
+        budget=Budget()
+        try:
+            async with asyncio.timeout_at(budget.deadline):
+                authorization=request.headers.get('authorization','')
+                if len(request.headers.getlist('authorization'))!=1 or not re.fullmatch(r'Bearer [^\s\x00-\x1f\x7f]+',authorization):raise Failure(401,'authentication_required')
+                org=identifier(org_id)
+                if request.query_params:raise ValueError()
+                if access is None:raise Failure(503,'authorization_unavailable')
+                result=await prepare(access,people,configuration,authorization,org,budget,clock)
+                response=JSONResponse(result.model_dump(mode='json'));budget.remaining()
+                return response
+        except Failure as failure:return error(503 if failure.error_id=='service_access_denied' else failure.status,'dependency_unavailable' if failure.error_id=='service_access_denied' else failure.error_id)
+        except (ValueError,TypeError,UnicodeError,RecursionError):return error(422,'validation_failed')
+        except Exception:return error(503,'dependency_unavailable')
+    @app.get('/health',operation_id='health',response_model=HealthResponse,responses={s:{'model':ErrorEnvelope} for s in (422,500,503)})
+    async def health():return HealthResponse(status='ok')
+    @app.get('/v1/me/organizations',response_model=Organizations,dependencies=bearer,responses=errors)
+    async def organizations(request:Request):return await perform(request,'organizations')
+    @app.post('/v1/organizations/{org_id}/context/selection',response_model=Receipt,dependencies=bearer,responses=errors,openapi_extra={'requestBody':{'required':True,'content':{'application/json':{'schema':Selection.model_json_schema()}}}})
+    async def select(org_id:str,request:Request):return await perform(request,'select',org_id)
+    @app.get('/v1/organizations/{org_id}/context/operations/{operation_id}',response_model=Receipt,dependencies=bearer,responses={202:{'model':Unresolved},**errors})
+    async def lookup(org_id:str,operation_id:str,request:Request):return await perform(request,'lookup',org_id,operation_id)
+    @app.get('/v1/me/preferences/language',response_model=Language,dependencies=bearer,responses=errors)
+    async def language(request:Request):return await perform(request,'language-read')
+    @app.put('/v1/me/preferences/language',response_model=Language,dependencies=bearer,responses=errors,openapi_extra={'requestBody':{'required':True,'content':{'application/json':{'schema':SetLanguage.model_json_schema()}}}})
+    async def set_language(request:Request):return await perform(request,'language-write')
+    return app
+app=create_app()

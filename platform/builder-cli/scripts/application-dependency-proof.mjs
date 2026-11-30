@@ -18,7 +18,9 @@ export function qualifyWebDependencies(web, installationRoot) {
   for(const [name,pin] of Object.entries({...manifest.dependencies,...manifest.devDependencies})) {
    if(!/^\d+\.\d+\.\d+$/.test(pin)) fail();
    // The selected plugin-react package exposes its dist entry, but not package.json.
-   const metadata=artifact(name==='@vitejs/plugin-react'
+   const metadata=artifact(name==='@platform/ui-business'||name==='@platform/app-directory-client'
+    ? join(dirname(require.resolve(name)),'../package.json')
+    : name==='@vitejs/plugin-react'
     ? join(dirname(require.resolve(name)),'../package.json')
     : require.resolve(`${name}/package.json`));
    const pkg=JSON.parse(readFileSync(metadata.path));

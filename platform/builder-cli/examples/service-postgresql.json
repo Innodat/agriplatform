@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "owner_id": "example_service",
+  "owner_kind": "service",
+  "service": {"database": "postgresql17", "api_origin": "http://127.0.0.1:58382"},
+  "sources": ["platform/docs/architecture/decisions/0059-schema-validated-scaffold-configuration.md"],
+  "contracts": ["platform/docs/architecture/contracts/scaffold-environment-and-generation.md"],
+  "patterns": ["api.owner-http.v1", "auth.service-owner.v1", "errors.safe-envelope.v1", "saving.none.v1", "db.owner-migrations.v1"],
+  "extensions": [],
+  "deployment_manifest": "services/example_service/deployment/manifest.json"
+}

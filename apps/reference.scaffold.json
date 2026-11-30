@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "owner_id": "reference",
+  "owner_kind": "application",
+  "sources": [
+    "_bmad-output/planning-artifacts/epics.md"
+  ],
+  "contracts": [
+    "platform/docs/architecture/contracts/generated-owned-write-reference.md",
+    "platform/docs/architecture/contracts/platform-verification-app.md"
+  ],
+  "patterns": [
+    "api.owner-http.v1",
+    "web.react-shell.v1",
+    "errors.safe-envelope.v1",
+    "saving.none.v1",
+    "api.owned-create-read.v1",
+    "db.owner-migrations.v1",
+    "auth.organization-account.fixed.v1",
+    "web.reference-records.v1",
+    "web.app-launcher.v1"
+  ],
+  "extensions": [],
+  "deployment_manifest": "apps/reference/deployment/manifest.json",
+  "backend": {
+    "database": "postgresql17"
+  },
+  "display_name": "Reference",
+  "local": {
+    "api_origin": "http://127.0.0.1:8198",
+    "web_port": 5198
+  },
+  "launcher": {
+    "directory_origin": "http://127.0.0.1:8199"
+  }
+}

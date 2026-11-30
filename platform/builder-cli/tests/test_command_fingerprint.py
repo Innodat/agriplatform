@@ -29,9 +29,9 @@ def load(path, name='fingerprint_candidate'):
     return module
 
 
-@pytest.fixture
-def helper():
-    return load(SOURCE)
+@pytest.fixture(params=[SOURCE,BUILDER/'templates/application/write-tools/command_fingerprint.py'])
+def helper(request):
+    return load(request.param)
 
 
 @pytest.fixture
@@ -304,3 +304,14 @@ installer.checkScaffold(output);
                                                key_id=stored.key_id, digest=stored.digest)
     assert edited.OWNER_EXTENSION
     assert edited.verify_fingerprint({'payload': [False, 'é']}, reconstructed, keys={'old': KEY})
+
+
+def test_plain_sha_first_consumer_keeps_JCS_text_and_bounded_envelope():
+    helper=load(BUILDER/'templates/application/write-tools/command_fingerprint.py','plain_fingerprint_consumer')
+    a={'purpose':'leave.draft.command','input':None,'expected_scope_generation':'0'}
+    b={'expected_scope_generation':'0','input':None,'purpose':'leave.draft.command'}
+    expected=hashlib.sha256(b'{"expected_scope_generation":"0","input":null,"purpose":"leave.draft.command"}').digest()
+    assert helper.create_plain_fingerprint(a)==helper.create_plain_fingerprint(b)==expected
+    assert helper.create_plain_fingerprint({'text':'é'})!=helper.create_plain_fingerprint({'text':'e\u0301'})
+    with pytest.raises(helper.FingerprintError):helper.create_plain_fingerprint({'text':'x'*32769})
+    with pytest.raises(helper.FingerprintError):helper.create_plain_fingerprint({'text':'\ud800'})

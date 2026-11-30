@@ -1,0 +1,135 @@
+{
+  "strategies": {
+    "blind-hunter": {
+      "name": "Blind Hunter",
+      "stage": "Independent review",
+      "purpose": "Trace the changed behavior independently. Look for reachable defects and missing behavior the implementer may have overlooked."
+    },
+    "edge-case": {
+      "name": "Edge Case Hunter",
+      "stage": "Independent review",
+      "purpose": "Follow boundary and failure paths such as an interrupted action or a cleared field. Identify what a user could actually experience."
+    },
+    "verification-gap": {
+      "name": "Verification Gap Reviewer",
+      "stage": "Independent review",
+      "purpose": "Ask which claimed behavior could break while the existing checks still pass."
+    },
+    "mutation": {
+      "name": "Targeted mutation testing",
+      "stage": "Test adequacy",
+      "purpose": "Introduce a specific fault in an isolated copy and check whether the intended test detects it. Each result covers the fault that was tried."
+    },
+    "browser": {
+      "name": "Browser integration testing",
+      "stage": "Behavior verification",
+      "purpose": "Exercise user journeys in a real browser across the editor, API and persistence boundaries."
+    },
+    "short-performance": {
+      "name": "Short performance regression",
+      "stage": "Development feedback",
+      "purpose": "Exercise the same short workload after a change to catch timing regressions quickly. Inspect each attempt against its own thresholds."
+    },
+    "workload": {
+      "name": "Workload qualification",
+      "stage": "Performance verification",
+      "purpose": "Exercise the agreed workload and compare timing and completed actions with the acceptance criteria."
+    }
+  },
+  "work": {
+    "editor": {
+      "name": "Leave draft editor",
+      "scope": "Story E1-D2-B · November 8 review and browser run",
+      "uses": {
+        "blind-hunter": {
+          "source": "editor-spec",
+          "witnesses": ["Blind hunter reports no supported findings"],
+          "result": "No supported findings reported",
+          "evidence": {"Disposition": "This review round completed. The other reviewers’ findings are recorded under their own strategies."}
+        },
+        "edge-case": {
+          "source": "editor-spec",
+          "witnesses": ["E1 Review remains busy after invalidation", "E2 native calendar clear discarded", "E3 context cleanup bypasses required source witness", "V1/E1/E2/E3 each fixed and verified"],
+          "result": "Three findings fixed and verified",
+          "evidence": {
+            "Findings": "Review could stay disabled after authentication failed. Clearing a native date could restore the old date. A browser check could accept a context read without evidence that the editor had accepted the result.",
+            "Changes": "The editor clears its busy state, the date control propagates an empty value, and the browser check requires a matching observation for the context read.",
+            "Recheck": "Targeted regression cases and the maintained and freshly generated editors were exercised after the fixes."
+          },
+          "support": "editor-evidence"
+        },
+        "verification-gap": {
+          "source": "editor-spec",
+          "witnesses": ["V1 forward Tab regression gap", "V1/E1/E2/E3 each fixed and verified"],
+          "result": "Keyboard coverage gap closed",
+          "evidence": {
+            "Finding": "The browser checks exercised reverse Tab and pointer actions. A regression at the forward Tab boundary could go undetected.",
+            "Change": "Added forward Tab assertions at the editor and confirmation boundaries.",
+            "Recheck": "The post-fix browser matrix passed on both the maintained and freshly generated editors."
+          },
+          "support": "editor-evidence"
+        },
+        "browser": {
+          "observation": "editor-browser",
+          "source": "editor-evidence",
+          "destination": "browser-tests"
+        },
+        "short-performance": {
+          "observation": "editor-performance",
+          "source": "editor-evidence",
+          "destination": "journey"
+        }
+      }
+    },
+    "resolver": {
+      "name": "Access resolver controls",
+      "scope": "R43 · Portable proof with a synthetic clock and transport · November 18",
+      "usage_report": ".local/e1-access-resolver-controls/20261118T161044Z/completion-usage.json",
+      "usage_spec": "resolver-spec",
+      "uses": {
+        "blind-hunter": {
+          "source": "resolver-spec",
+          "witnesses": ["Blind Hunter found the resolver could restart the acquisition clock", "Blind Hunter independently confirmed all three closures"],
+          "result": "Two implementation defects corrected",
+          "evidence": {
+            "Findings": "Admission could restart the 250 ms acquisition clock. A helper that had already exited could remain eligible for work.",
+            "Changes": "Both deadlines now use the original start time. Observing a helper exit immediately prevents assigning more work to it.",
+            "Recheck": "The final 13 tests passed on both Python interpreters. The reviewer confirmed closure. Triage also resolved a separate documentation link issue."
+          },
+          "support": "resolver-verification"
+        },
+        "mutation": {
+          "source": "resolver-spec",
+          "witnesses": ["stale sequence, late reply, or incomplete cleanup each reached their expected behavioral failure"],
+          "result": "Three deliberate faults detected",
+          "evidence": {
+            "Observation": "The pre-review suite detected stale replies, late replies and incomplete cleanup when each fault was introduced.",
+            "Impact": "The checks demonstrated sensitivity to these three faults in the portable controls."
+          },
+          "support": "resolver-verification"
+        }
+      }
+    },
+    "org-guard": {
+      "name": "Organization isolation",
+      "scope": "D03 · Factory mutation experiment · November 17",
+      "uses": {
+        "mutation": {
+          "observation": "org-mutation",
+          "source": "mutation"
+        }
+      }
+    },
+    "opening": {
+      "name": "Leave draft opening under load",
+      "scope": "E1 qualification · Run proof-Vqo8Vp · November 22",
+      "uses": {
+        "workload": {
+          "observation": "opening-run",
+          "source": "outcome",
+          "destination": "investigation"
+        }
+      }
+    }
+  }
+}

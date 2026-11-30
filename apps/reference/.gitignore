@@ -1,0 +1,6 @@
+# Local owner environments and proof dependency links are never source artifacts.
+/api/.venv
+/web/node_modules
+/web/dist
+**/__pycache__/
+**/.pytest_cache/

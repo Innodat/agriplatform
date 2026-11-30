@@ -46,10 +46,24 @@
         "enum": [
           "api.owner-http.v1",
           "web.react-shell.v1",
+          "web.app-launcher.v1",
+          "web.reference-records.v1",
+          "web.leave-entry.v1",
+          "api.leave-context.v1",
+          "api.leave-choices.v1",
+          "api.leave-drafts.v1",
+          "api.leave-draft-input.v1",
+          "web.leave-draft-editor.v1",
+          "web.leave-editor-opening.v1",
+          "web.leave-organization-switch.v1",
+          "web.leave-draft-discard.v1",
+          "web.leave-draft-return.v1",
           "auth.organization-account.fixed.v1",
           "auth.service-owner.v1",
           "errors.safe-envelope.v1",
-          "saving.none.v1"
+          "saving.none.v1",
+          "db.owner-migrations.v1",
+          "api.owned-create-read.v1"
         ]
       }
     },
@@ -81,6 +95,75 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 512
+    },
+    "service": {
+      "type": "object",
+      "properties": {
+        "database": {
+          "type": "string",
+          "const": "postgresql17"
+        },
+        "api_origin": {
+          "type": "string",
+          "pattern": "^http:\\/\\/(?:127\\.0\\.0\\.1|localhost):[0-9]{1,5}$"
+        }
+      },
+      "required": [
+        "database",
+        "api_origin"
+      ],
+      "additionalProperties": false
+    },
+    "launcher": {
+      "type": "object",
+      "properties": {
+        "directory_origin": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "directory_origin"
+      ],
+      "additionalProperties": false
+    },
+    "backend": {
+      "type": "object",
+      "properties": {
+        "database": {
+          "type": "string",
+          "const": "postgresql17"
+        }
+      },
+      "required": [
+        "database"
+      ],
+      "additionalProperties": false
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} ._()-]*$"
+    },
+    "local": {
+      "type": "object",
+      "properties": {
+        "api_origin": {
+          "type": "string",
+          "pattern": "^http:\\/\\/(?:127\\.0\\.0\\.1|localhost):[0-9]{1,5}$"
+        },
+        "web_port": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 65535
+        }
+      },
+      "required": [
+        "api_origin",
+        "web_port"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

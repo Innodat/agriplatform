@@ -5,7 +5,11 @@
   "workspaces": [
     "platform/*",
     "apps/scribeswell/web",
-    "tools"
+    "apps/pts/web",
+    "tools",
+    "apps/reference/web",
+    "apps/leave/web",
+    "apps/kdg-capture/web"
   ],
   "scripts": {
     "tools": "python tools/tools.py",

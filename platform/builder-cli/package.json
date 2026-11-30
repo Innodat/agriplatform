@@ -14,7 +14,20 @@
     "schema:export": "node src/export-schema.ts",
     "schema:check": "node src/export-schema.ts --check",
     "test:generation": "node scripts/test-generation.mjs",
-    "test:generation:application": "node scripts/test-generation-application.mjs"
+    "test:generation:application": "node scripts/test-generation-application.mjs",
+    "test:generation:owned-write": "node --test tests/owned-write-generation.test.mjs",
+    "prove:owned-write": "node scripts/prove-owned-write.mjs",
+    "generate": "node src/generate.ts",
+    "test:generation:reference": "node --test tests/reference-generation.test.mjs",
+    "prove:reference": "node scripts/prove-reference.mjs",
+    "test:generation:leave": "node --test tests/leave-generation.test.mjs",
+    "prove:leave": "node scripts/prove-leave-entry.mjs",
+    "prove:leave:drafts": "node scripts/prove-leave-drafts.mjs",
+    "test:generation:leave:drafts": "node --test tests/leave-drafts-generation.test.mjs",
+    "prove:leave:draft-input": "node scripts/prove-leave-draft-input.mjs",
+    "test:generation:leave:draft-input": "node --test tests/leave-draft-input-generation.test.mjs",
+    "prove:leave:draft-editor": "node scripts/prove-leave-draft-editor.mjs",
+    "test:generation:leave:draft-editor": "node --test tests/leave-draft-editor-generation.test.mjs"
   },
   "dependencies": {
     "zod": "4.6.7"

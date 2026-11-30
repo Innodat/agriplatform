@@ -171,11 +171,26 @@ def test_completed_and_incomplete_response_failures(server):
         assert client.get("/health").status_code == 200
 
 
+def copy_owner_python(destination):
+    # Preserve owner imports without copying environments, bundles, caches or private non-Python data.
+    import os
+    import shutil
+    for directory,names,files in os.walk(ROOT,followlinks=False):
+        parent=Path(directory)
+        names[:]=[name for name in names if not name.startswith('.')
+                  and name not in ('tests','venv','__pycache__','node_modules')
+                  and not name.startswith('runtime-bundle') and not (parent/name).is_symlink()]
+        for name in files:
+            source=parent/name
+            if source.suffix=='.py' and not source.is_symlink():
+                target=destination/source.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(source,target)
+
+
 def test_owner_openapi_export(tmp_path):
     # Export is offline and deterministic; the public schema endpoint stays disabled.
     import shutil
-    for name in ("main.py", "safe_errors.py", "export_openapi.py"):
-        shutil.copyfile(ROOT / name, tmp_path / name)
+    copy_owner_python(tmp_path)
     command = [sys.executable, "-B", str(tmp_path / "export_openapi.py")]
     environment = {"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"}
     stale = subprocess.run(command + ["--check"], capture_output=True, text=True, env=environment)
@@ -231,8 +246,7 @@ def test_owner_openapi_import_failure_is_safe(tmp_path):
 
 def test_owner_openapi_symlink_refused_in_both_modes(tmp_path):
     import shutil
-    for name in ("main.py", "safe_errors.py", "export_openapi.py"):
-        shutil.copyfile(ROOT / name, tmp_path / name)
+    copy_owner_python(tmp_path)
     linked = tmp_path / "linked.json"
     linked.write_bytes(b"linked export sentinel")
     destination = tmp_path / "openapi.json"
@@ -246,3 +260,12 @@ def test_owner_openapi_symlink_refused_in_both_modes(tmp_path):
         assert result.stderr.strip() == "openapi_output_invalid"
         assert destination.is_symlink()
         assert linked.read_bytes() == b"linked export sentinel"
+
+
+def test_isolated_owner_python_copy_preserves_imports_and_excludes_private_files(tmp_path,monkeypatch):
+    source=tmp_path/'owner';source.mkdir()
+    for relative in ['main.py','custom/behavior.py','custom/__init__.py','.venv/lib/foreign.py','runtime-bundle/python/foreign.py','runtime-bundle.archive-old/foreign.py','__pycache__/foreign.py','custom/private.env','custom/private.json']:
+        path=source/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('# fixture')
+    monkeypatch.setitem(copy_owner_python.__globals__,'ROOT',source)
+    target=tmp_path/'isolated';target.mkdir();copy_owner_python(target)
+    assert {p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_file()} == {'main.py','custom/behavior.py','custom/__init__.py'}

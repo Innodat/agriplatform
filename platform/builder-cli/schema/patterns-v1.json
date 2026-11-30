@@ -1,50 +1,381 @@
 {
   "schema_version": 1,
-  "status": "candidate",
+  "status": "partially-qualified",
   "generation_ready": false,
-  "description": "Engineering candidates only. References establish requirements and preflight tests; they do not prove templates or runtime capabilities. Existing templates are unproven and unchanged.",
+  "description": "Qualified bounded application health shell, PostgreSQL service foundation, Reference owned backend and authenticated Reference create/read composition. Other authenticated application compositions remain candidates.",
   "patterns": [
     {
       "id": "api.owner-http.v1",
-      "template_version": "1-candidate",
-      "status": "candidate",
-      "contracts": ["platform/docs/architecture/contracts/scaffold-environment-and-generation.md"],
-      "tests": ["platform/builder-cli/tests/recipe.test.mjs"]
+      "template_version": "1-shell",
+      "status": "qualified",
+      "contracts": [
+        "platform/docs/architecture/contracts/scaffold-environment-and-generation.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/recipe.test.mjs",
+        "platform/builder-cli/tests/application-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-application.mjs",
+        "platform/builder-cli/tests/service-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-service.mjs"
+      ],
+      "qualification_scope": "application-health-shell-only",
+      "service_qualification_scope": "service-health-postgresql-hooks-only"
     },
     {
       "id": "web.react-shell.v1",
-      "template_version": "1-candidate",
+      "template_version": "1-shell",
+      "status": "qualified",
+      "contracts": [
+        "platform/docs/architecture/contracts/scaffold-environment-and-generation.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/recipe.test.mjs",
+        "platform/builder-cli/tests/application-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-application.mjs"
+      ],
+      "qualification_scope": "application-health-shell-only"
+    },
+    {
+      "id": "web.app-launcher.v1",
+      "template_version": "1-launcher",
+      "status": "qualified",
+      "qualification_scope": "application-health-shell-only",
+      "contracts": [
+        "platform/docs/architecture/contracts/application-admission-and-discovery.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/launcher-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-launcher.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-launcher-evidence.md"
+    },
+    {
+      "id": "web.reference-records.v1",
+      "template_version": "1-reference",
+      "status": "qualified",
+      "contracts": [
+        "platform/docs/architecture/contracts/generated-owned-write-reference.md",
+        "platform/docs/architecture/contracts/platform-verification-app.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/reference-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-reference.mjs"
+      ],
+      "qualification_scope": "reference-authenticated-create-read-only",
+      "evidence": "apps/leave/docs/testing/e1-ref-evidence.md"
+    },
+    {
+      "id": "web.leave-entry.v1",
+      "status": "qualified",
+      "qualification_scope": "leave-authorized-entry-only",
+      "description": "Fixed Leave Auth, current entry, immutable selection and Identity preference composition. Native qualification remains delivery evidence.",
+      "template_version": "1-leave-entry",
+      "contracts": [
+        "platform/docs/architecture/contracts/e1-security-audit-ownership.md",
+        "platform/docs/architecture/contracts/application-admission-and-discovery.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-leave-entry.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-a1-evidence.md"
+    },
+    {
+      "id": "api.leave-context.v1",
+      "status": "qualified",
+      "qualification_scope": "leave-draft-preparation-read-only",
+      "template_version": "1-leave-context",
+      "description": "Optional Leave-only current own authorization, People HTTP ownership and local timezone preparation; requires web.leave-entry.v1. Native qualification remains explicit evidence.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-work-timezone-configuration.md",
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md",
+        "platform/docs/architecture/contracts/identity-access-employment-e1.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-context-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-leave-context.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-context-evidence.md"
+    },
+    {
+      "id": "api.leave-choices.v1",
+      "status": "qualified",
+      "qualification_scope": "leave-draft-choices-only",
+      "template_version": "1-leave-choices",
+      "description": "Optional Leave-only offered metadata, current own-read HTTP, restricted create/archive commands and controlled input-v1 choice controls; requires api.leave-context.v1. Draft persistence is D1/D2.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-draft-choice-resolution.md",
+        "platform/docs/architecture/contracts/e1-controlled-provisioning-and-evidence.md",
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-choices-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-leave-choices.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-choices-evidence.md",
+      "proof": "platform/builder-cli/scripts/prove-leave-choices.mjs"
+    },
+    {
+      "id": "api.leave-drafts.v1",
+      "status": "qualified",
+      "qualification_scope": "leave-draft-start-and-current-read-only",
+      "template_version": "1-leave-drafts",
+      "description": "Optional Leave-only atomic explicit draft start/resume, current reads and compact outcome recovery; requires Choices. D2 supplies editing.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md",
+        "apps/leave/docs/architecture/contracts/e1-work-timezone-configuration.md",
+        "platform/docs/architecture/contracts/identity-access-employment-e1.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-drafts-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-leave-drafts.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-d1-evidence.md",
+      "proof": "platform/builder-cli/scripts/prove-leave-drafts.mjs"
+    },
+    {
+      "id": "api.leave-draft-input.v1",
+      "status": "qualified",
+      "qualification_scope": "leave-guarded-draft-input-save-and-current-read-only",
+      "template_version": "1-leave-draft-input",
+      "description": "Optional Leave-only complete input-v1 preservation, revision/lifecycle guarded atomic save and compact outcomes; requires api.leave-drafts.v1. No editor or discard/submission API.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md",
+        "platform/docs/architecture/contracts/identity-access-employment-e1.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-draft-input-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-leave-draft-input.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-d2-a-evidence.md",
+      "proof": "platform/builder-cli/scripts/prove-leave-draft-input.mjs"
+    },
+    {
+      "id": "web.leave-draft-editor.v1",
+      "status": "qualified",
+      "qualification_scope": "leave-local-draft-browser-editor-only",
+      "template_version": "1-leave-draft-editor",
+      "description": "Optional Leave editor using input-v1 autosave and shared task/date/status/exit UI; requires api.leave-draft-input.v1. No discard, submission or calculation.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-draft-editor-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-leave-draft-editor.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-d2-b-evidence.md",
+      "proof": "platform/builder-cli/scripts/prove-leave-draft-editor.mjs"
+    },
+    {
+      "id": "web.leave-editor-opening.v1",
       "status": "candidate",
-      "contracts": ["platform/docs/architecture/contracts/scaffold-environment-and-generation.md"],
-      "tests": ["platform/builder-cli/tests/recipe.test.mjs"]
+      "qualification_scope": "leave-composed-editor-opening-only",
+      "template_version": "1-leave-editor-opening",
+      "description": "Optional Leave editor using input-v1 autosave and shared task/date/status/exit UI; requires api.leave-draft-input.v1. No discard, submission or calculation.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-editor-opening.md",
+        "platform/docs/architecture/decisions/0066-composed-form-opening-data.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-editor-opening-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-leave-draft-editor.mjs"
+      ],
+      "evidence": "apps/leave/docs/testing/e1-editor-opening-evidence.md",
+      "proof": "platform/builder-cli/scripts/prove-leave-draft-editor.mjs"
+    },
+    {
+      "id": "web.leave-organization-switch.v1",
+      "status": "candidate",
+      "qualification_scope": "leave-editor-organization-switch-only",
+      "template_version": "1-leave-organization-switch",
+      "description": "Optional Leave-only editor organization switching after source preservation; requires web.leave-editor-opening.v1.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md",
+        "platform/docs/architecture/contracts/e1-security-audit-ownership.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-organization-switch-generation.test.mjs",
+        "platform/builder-cli/tests/leave-organization-switch-browser.test.mjs"
+      ]
+    },
+    {
+      "id": "web.leave-draft-discard.v1",
+      "status": "candidate",
+      "qualification_scope": "leave-editor-draft-discard-only",
+      "template_version": "1-leave-draft-discard",
+      "description": "Optional Leave-only whole-draft discard and bounded command recovery. Requires web.leave-organization-switch.v1.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md",
+        "platform/docs/architecture/contracts/e1-security-audit-ownership.md"
+      ],
+      "tests": [
+        "apps/leave/api/tests/test_draft_discard.py",
+        "platform/builder-cli/tests/leave-draft-discard-generation.test.mjs",
+        "platform/builder-cli/tests/leave-draft-discard-browser.test.mjs"
+      ]
+    },
+    {
+      "id": "web.leave-draft-return.v1",
+      "status": "candidate",
+      "qualification_scope": "leave-editor-draft-sign-in-return-only",
+      "template_version": "1-leave-draft-return",
+      "description": "Optional Leave-only SDK renewal and authorized saved-draft return through existing OAuth. Requires web.leave-draft-discard.v1.",
+      "contracts": [
+        "apps/leave/docs/architecture/contracts/e1-draft-persistence-and-recovery.md",
+        "platform/docs/architecture/decisions/0032-session-recovery-and-return-navigation.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/leave-session-browser.test.mjs",
+        "platform/builder-cli/tests/leave-draft-return-generation.test.mjs"
+      ]
     },
     {
       "id": "auth.organization-account.fixed.v1",
       "template_version": "1-candidate",
       "status": "candidate",
-      "contracts": ["platform/docs/architecture/contracts/scaffold-environment-and-generation.md", "platform/docs/architecture/decisions/0053-capability-scoped-access-in-mixed-scope-applications.md"],
-      "tests": ["platform/builder-cli/tests/recipe.test.mjs"]
+      "contracts": [
+        "platform/docs/architecture/contracts/scaffold-environment-and-generation.md",
+        "platform/docs/architecture/decisions/0053-capability-scoped-access-in-mixed-scope-applications.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/recipe.test.mjs"
+      ],
+      "reference_qualification_scope": "reference-authenticated-create-read-only",
+      "reference_evidence": "apps/leave/docs/testing/e1-ref-evidence.md"
     },
     {
       "id": "auth.service-owner.v1",
-      "template_version": "1-candidate",
-      "status": "candidate",
-      "contracts": ["platform/docs/architecture/contracts/scaffold-environment-and-generation.md"],
-      "tests": ["platform/builder-cli/tests/recipe.test.mjs"]
+      "template_version": "1-service",
+      "status": "qualified",
+      "contracts": [
+        "platform/docs/architecture/contracts/scaffold-environment-and-generation.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/recipe.test.mjs",
+        "platform/builder-cli/tests/service-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-service.mjs"
+      ],
+      "service_qualification_scope": "service-health-postgresql-hooks-only",
+      "qualification_scope": "service-health-postgresql-hooks-only"
     },
     {
       "id": "errors.safe-envelope.v1",
-      "template_version": "1-candidate",
-      "status": "candidate",
-      "contracts": ["platform/docs/architecture/decisions/0031-machine-readable-api-errors-and-localized-presentation.md"],
-      "tests": ["platform/builder-cli/tests/recipe.test.mjs"]
+      "template_version": "1-shell",
+      "status": "qualified",
+      "contracts": [
+        "platform/docs/architecture/decisions/0031-machine-readable-api-errors-and-localized-presentation.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/recipe.test.mjs",
+        "platform/builder-cli/tests/application-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-application.mjs",
+        "platform/builder-cli/tests/service-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-service.mjs"
+      ],
+      "qualification_scope": "application-health-shell-only",
+      "service_qualification_scope": "service-health-postgresql-hooks-only"
     },
     {
       "id": "saving.none.v1",
-      "template_version": "1-candidate",
-      "status": "candidate",
-      "contracts": ["platform/docs/architecture/contracts/scaffold-environment-and-generation.md", "platform/docs/architecture/decisions/0051-saving-conventions-by-workflow.md"],
-      "tests": ["platform/builder-cli/tests/recipe.test.mjs"]
+      "template_version": "1-shell",
+      "status": "qualified",
+      "contracts": [
+        "platform/docs/architecture/contracts/scaffold-environment-and-generation.md",
+        "platform/docs/architecture/decisions/0051-saving-conventions-by-workflow.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/recipe.test.mjs",
+        "platform/builder-cli/tests/application-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-application.mjs",
+        "platform/builder-cli/tests/service-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-service.mjs"
+      ],
+      "qualification_scope": "application-health-shell-only",
+      "service_qualification_scope": "service-health-postgresql-hooks-only"
+    },
+    {
+      "id": "db.owner-migrations.v1",
+      "template_version": "1-service",
+      "status": "qualified",
+      "qualification_scope": "service-health-postgresql-hooks-only",
+      "service_qualification_scope": "service-health-postgresql-hooks-only",
+      "contracts": [
+        "platform/docs/development/migration-verification.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/service-public-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-public-service.mjs"
+      ]
+    },
+    {
+      "id": "api.owned-create-read.v1",
+      "template_version": "1-reference",
+      "status": "qualified",
+      "contracts": [
+        "platform/docs/architecture/contracts/generated-owned-write-reference.md"
+      ],
+      "tests": [
+        "platform/builder-cli/tests/owned-write-generation.test.mjs",
+        "platform/builder-cli/scripts/prove-owned-write.mjs"
+      ],
+      "qualification_scope": "reference-owned-create-read-only",
+      "evidence": "apps/leave/docs/testing/e1-write-evidence.md"
     }
-  ]
+  ],
+  "public_composition": {
+    "owner_kind": "application",
+    "patterns": [
+      "api.owner-http.v1",
+      "web.react-shell.v1",
+      "errors.safe-envelope.v1",
+      "saving.none.v1"
+    ],
+    "qualification_scope": "application-health-shell-only",
+    "proof": "platform/builder-cli/scripts/prove-public-application.mjs"
+  },
+  "public_service_composition": {
+    "owner_kind": "service",
+    "patterns": [
+      "api.owner-http.v1",
+      "auth.service-owner.v1",
+      "errors.safe-envelope.v1",
+      "saving.none.v1",
+      "db.owner-migrations.v1"
+    ],
+    "qualification_scope": "service-health-postgresql-hooks-only",
+    "proof": "platform/builder-cli/scripts/prove-public-service.mjs"
+  },
+  "public_launcher_composition": {
+    "owner_kind": "application",
+    "patterns": [
+      "api.owner-http.v1",
+      "web.react-shell.v1",
+      "errors.safe-envelope.v1",
+      "saving.none.v1",
+      "web.app-launcher.v1"
+    ],
+    "qualification_scope": "application-health-shell-only",
+    "authentication": "host-adapter-required",
+    "proof": "platform/builder-cli/scripts/prove-launcher.mjs"
+  },
+  "public_reference_composition": {
+    "owner_kind": "application",
+    "owner_id": "reference",
+    "patterns": [
+      "api.owner-http.v1",
+      "web.react-shell.v1",
+      "errors.safe-envelope.v1",
+      "saving.none.v1",
+      "api.owned-create-read.v1",
+      "db.owner-migrations.v1",
+      "auth.organization-account.fixed.v1",
+      "web.reference-records.v1"
+    ],
+    "optional_patterns": [
+      "web.app-launcher.v1"
+    ],
+    "qualification_scope": "reference-authenticated-create-read-only",
+    "proof": "platform/builder-cli/scripts/prove-reference.mjs",
+    "evidence": "apps/leave/docs/testing/e1-ref-evidence.md"
+  }
 }

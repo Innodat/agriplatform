@@ -1,0 +1,20 @@
+{
+  "id": "reference-owned",
+  "dockerfile": "apps/reference/deployment/Migrations.Dockerfile",
+  "env_file": "reference-migrations.env",
+  "owners": [
+    "reference"
+  ],
+  "compatibility_inputs": [
+    "apps/reference/api/migrate.py",
+    "apps/reference/api/owned_migration.py",
+    "apps/reference/api/alembic.ini",
+    "apps/reference/api/migrations/env.py",
+    "apps/reference/api/migrations/script.py.mako",
+    "apps/reference/api/migrations/versions/0001_baseline.py",
+    "apps/reference/api/pyproject.toml",
+    "apps/reference/api/uv.lock",
+    "apps/reference/api/runtime-bundle/provenance.json",
+    "apps/reference/api/migrations/versions/0002_owned_record.py"
+  ]
+}

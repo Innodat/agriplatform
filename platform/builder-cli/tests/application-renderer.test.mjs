@@ -41,3 +41,9 @@ test('acceptance: deterministic application file map, literal identity and expli
 test('acceptance: invalid, service, extension and token injection recipes refuse output',()=>{
  for(const input of [null,{},service,{...application(),owner_id:'{{OWNER}}'}, {...application(),extra:'SECRET'}, {...application(),extensions:[{source:'platform/builder-cli/src',destination:'web'}]}]) assert.throws(()=>renderApplication(input,root),{message:'application_bootstrap_unsupported'});
 });
+
+test('public shell composition cannot enter the internal Auth candidate renderer',()=>{
+ const input={...application(),display_name:'React Shell',local:{api_origin:'http://localhost:8188',web_port:5188}};
+ input.patterns=input.patterns.filter(p=>!p.startsWith('auth.'));
+ assert.throws(()=>renderApplication(input,root),{message:'application_bootstrap_unsupported'});
+});
