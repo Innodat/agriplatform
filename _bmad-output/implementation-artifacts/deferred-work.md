@@ -242,3 +242,22 @@
 - source_spec: `spec-kdg-current-shared-gateway-rebinding.md`
   summary: Verify shared certificate adoption for a current Compose directory with separate APISIX mounts.
   evidence: The installed coordinator reads APISIX files beside Compose. The November 29 production pointer has neither sibling file. Its gateway has both files mounted read-only from the previous directory. Recovering KDG must restore this exact pointer and a shared TLS successor needs to verify and use its actual mounts.
+
+## Production email delivery
+
+**Open, independent of KDG pilot entry.** The shared Supabase project uses
+the built-in sender. It permits project-team recipients and two emails per
+hour across the project. The KDG pilot encountered the provider rate limit.
+The KDG resend timer can obscure a rejected request before a code is issued.
+
+Configure a verified Machon sending domain and branded sender for shared
+Auth. Mailgun SMTP is the proposed provider. Verify an existing account
+outside the Supabase project team can receive and use its KDG code, and
+that an existing shared Auth flow still delivers its expected message.
+Verify that KDG explains a failed send without exposing account existence.
+Keep credentials in deployment custody.
+
+Use the [shared notification design](../../platform/docs/architecture/contracts/notification-delivery-and-account-inbox.md)
+when the first application workflow needs notification delivery. Evaluate
+a separate sending subdomain for future bulk CRM campaigns when that work
+begins. [KDG pilot acceptance](../../apps/kdg-capture/docs/implementation-readiness.md#public-khula-pilot-acceptance--2026-11-30)
