@@ -64,15 +64,22 @@ class Connection:
         if sql==provision.VERSION:
             return Rows(None if mode=='no_published' else dict(id=VERSION,org_id=ORG,questionnaire_id=QUESTIONNAIRE,display_version=2,definition=initial_definition([QUESTION,ACTOR,CHILD,VERSION]).model_dump()))
         if sql in (provision.CHILDREN,provision.ASSIGNED_CHILDREN):return Rows([] if mode in ('empty','inactive') else [child])
-        if sql==provision.CHILD:return Rows(child)
-        if sql==provision.ASSIGNMENT:return Rows(dict(id=ASSIGNMENT,org_id=ORG,child_id=CHILD,account_id=ACCOUNT,membership_id=7,active=mode!='assignment_changed',revision=4))
-        if sql==provision.ISSUE:
-            now=datetime.now(timezone.utc);self.refs[p['ref']]={**p,'issued_at':now.isoformat().replace('+00:00','Z')}
-            return Rows(dict(issued_at=now))
+        if sql==provision.LOCK_CHILDREN:return Rows([dict(child_id=value) for value in p['children']])
+        if sql==provision.CHILDREN_AFTER_LOCK:return Rows([child])
+        if sql==provision.ASSIGNED_AFTER_LOCK:
+            return Rows([{**child,'assignment_id':ASSIGNMENT,'assignment_org_id':ORG,
+                'assignment_child_id':CHILD,'assignment_account_id':ACCOUNT,'assignment_membership_id':7,
+                'assignment_active':mode!='assignment_changed','assignment_revision':4}])
+        if sql==provision.ISSUE_BATCH:
+            now=datetime.now(timezone.utc);rows=[]
+            for item in json.loads(p['issues']):
+                self.refs[item['ref']]={**p,**item,'issued_at':now.isoformat().replace('+00:00','Z')}
+                rows.append(dict(ref=item['ref'],child_id=item['child'],issued_at=now))
+            return Rows(rows)
         if sql in (
             "SELECT set_config('statement_timeout', :statement, true), set_config('lock_timeout', :lock, true)",
             "SELECT set_config('transaction_timeout', :total, true), set_config('app.org_id', :org, true), set_config('app.account_id', :account, true), set_config('app.actor_id', :actor, true), set_config('app.mode', :mode, true)",
-            provision.create.CHILD_LOCK):return Rows()
+            provision.BIND_ISSUANCE):return Rows()
         raise AssertionError('unmodeled_synthetic_sql')
 
 async def serve(directory):

@@ -39,8 +39,8 @@ export function AdminPortal({portal,from_date,to_date,onSignIn}:{portal:AdminPor
    {['history','detail','denied','unavailable'].includes(state.kind)&&<nav aria-label="Review actions">{['history','detail'].includes(state.kind)&&<button onClick={()=>void portal.refresh()}>Verify access and refresh history</button>}<button onClick={()=>void portal.signOut()}>Sign out</button></nav>}
    {state.kind==='history'&&<>
     <form aria-label="Observation dates" onSubmit={event=>{event.preventDefault();void portal.dates(from,to);}}>
-     <label htmlFor="history-from">From observation date</label><input id="history-from" type="date" required value={from} onChange={event=>setFrom(event.target.value)}/>
-     <label htmlFor="history-to">To observation date</label><input id="history-to" type="date" required value={to} min={from} onChange={event=>setTo(event.target.value)}/>
+     <div className="kdg-admin-date"><label htmlFor="history-from">From observation date</label><input id="history-from" type="date" required value={from} onChange={event=>setFrom(event.target.value)}/></div>
+     <div className="kdg-admin-date"><label htmlFor="history-to">To observation date</label><input id="history-to" type="date" required value={to} min={from} onChange={event=>setTo(event.target.value)}/></div>
      <button type="submit">Apply dates</button>
     </form>
     {historyOutage&&<p role="status">Names temporarily unavailable. <button onClick={()=>void portal.retry()}>Retry</button></p>}
@@ -67,7 +67,7 @@ export function AdminPortal({portal,from_date,to_date,onSignIn}:{portal:AdminPor
    </>}
    {state.kind==='unavailable'&&<div role="alert"><p>Could not load a complete current review. Please try again.</p><button onClick={()=>void portal.retry()}>Retry</button><button onClick={()=>void portal.firstHistory()}>Return to history</button></div>}
    {state.kind==='denied'&&<div role="alert"><p>Administrator review is not available for your current access.</p><button onClick={()=>void portal.refresh()}>Retry access check</button></div>}
-   {state.kind==='signed_out'&&<button onClick={()=>void (onSignIn??portal.signIn)()}>Sign in</button>}
+   {state.kind==='signed_out'&&<button className="kdg-primary" onClick={()=>void (onSignIn??portal.signIn)()}>Sign in</button>}
    {state.kind==='offline'&&<p>Reconnect to verify administrator access and load fresh records.</p>}
   </main>
  </div>;

@@ -36,7 +36,7 @@ export function EntryScreen({state,online,onSignIn,onRetry}: EntryScreenProps) {
           <h2>{view.title}</h2>
           <p>{view.message}</p>
         </div>
-        <button type="button" aria-busy={online&&state.kind==='checking'} aria-disabled={blocked||undefined} onClick={()=>{
+        <button type="button" className="kdg-primary" aria-busy={online&&state.kind==='checking'} aria-disabled={blocked||undefined} onClick={()=>{
           if(!blocked)(view.action==='signIn'?onSignIn:onRetry)();
         }}>{view.label}</button>
       </section>

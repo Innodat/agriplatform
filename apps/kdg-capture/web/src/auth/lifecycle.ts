@@ -21,6 +21,7 @@ export function createSessionLifecycle<T>(options: LifecycleOptions<T>) {
   const {auth}=options, online=options.online??true, duration=options.timeoutMs??10000;
   let state: EntryState<T>=Object.freeze({kind:'checking'}), epoch=0, disposed=false, started=false;
   let locked=false, seenLive=false, session: Session | null=null, recovery: string | null=null;
+  let renewal: {account:string;signedOut:boolean;token?:string}|null=null;
   let subscription: {unsubscribe:()=>void} | undefined, timer: ReturnType<typeof setTimeout> | undefined;
   let finish: (()=>void) | undefined, pending: Promise<void>=Promise.resolve();
   let admissionEpoch=-1;
@@ -31,6 +32,7 @@ export function createSessionLifecycle<T>(options: LifecycleOptions<T>) {
   const valid=(execution: number)=>!disposed&&epoch===execution;
   function reset(): number {
     const execution=++epoch;admissionEpoch=-1;
+    renewal=null;
     const previousExecutions=[...executions];executions.clear();
     if(timer!==undefined)clearTimeout(timer);timer=undefined;
     const previous=finish;finish=undefined;
@@ -71,10 +73,17 @@ export function createSessionLifecycle<T>(options: LifecycleOptions<T>) {
     if(disposed||locked)return;
     if(eventName==='INITIAL_SESSION'&&seenLive)return;
     if(eventName!=='INITIAL_SESSION')seenLive=true;
-    if(eventName==='SIGNED_OUT'){
+    // The SDK emits these from inside refreshSession before its promise settles.
+    // A separate sign-in or mismatched token still supersedes the execution.
+    if(renewal&&eventName==='RENEWAL_SESSION_REMOVED'){renewal.signedOut=true;return;}
+    if(renewal&&eventName==='TOKEN_REFRESHED'){
+      if(value?.user.id===renewal.account){renewal.token=value.access_token;return;}
+      locked=true;session=null;reset();set({kind:'signed_out'});return;
+    }
+    if(eventName==='SIGNED_OUT'||eventName==='RENEWAL_SESSION_REMOVED'){
       locked=true;session=null;recovery=null;const execution=reset();if(valid(execution))set({kind:'signed_out'});return;
     }
-    if(eventName==='PASSWORD_RECOVERY'){
+    if(eventName==='PASSWORD_RECOVERY'||eventName==='SESSION_EXPIRED'){
       locked=true;session=null;recovery=null;const execution=reset();if(valid(execution))set({kind:'authentication_required'});return;
     }
     try {
@@ -116,6 +125,33 @@ export function createSessionLifecycle<T>(options: LifecycleOptions<T>) {
       });
     },
     start,
+    renew(account:string,credentialRejected:(error:unknown)=>boolean):Promise<void>{
+      if(disposed||!online)return Promise.resolve();
+      if(state.kind==='checking')return pending;
+      locked=false;seenLive=true;recovery=null;
+      return run(async execution=>{
+        const attempt:NonNullable<typeof renewal>={account,signedOut:false};
+        renewal=attempt;
+        try{
+          const result=await auth.refreshSession();if(!valid(execution))return;
+          const current=pin(result.data.session);
+          if(result.error){
+            session=null;
+            set({kind:credentialRejected(result.error)?'authentication_required':attempt.signedOut?'signed_out':'authorization_unavailable'});
+          }else if(!current||attempt.signedOut||current.account_id!==account){
+            session=null;set({kind:'signed_out'});
+          }else if(attempt.token&&attempt.token!==current.access_token){
+            session=null;set({kind:'authorization_unavailable'});
+          }else{
+            const authority=await gate.check(current);
+            if(!valid(execution))return;
+            if(attempt.signedOut){session=null;set({kind:'signed_out'});}
+            else if(attempt.token&&attempt.token!==current.access_token){session=null;set({kind:'authorization_unavailable'});}
+            else{session=current;set(authority);}
+          }
+        }finally{if(renewal===attempt)renewal=null;}
+      });
+    },
     retry(): Promise<void> {
       if(disposed)return Promise.resolve();
       if(state.kind==='checking')return pending;
@@ -209,7 +245,7 @@ export type OAuthFlow = Readonly<{version:1;flow_id:string;created_at:number;bin
 export type OAuthStore = {read():unknown;write(flow:OAuthFlow):void;take():unknown};
 export type OAuthResult<T> = EntryState<T>|Readonly<{kind:'launched'|'invalid_callback'}>;
 export type OAuthOptions<T> = Readonly<{
- authorizeUrl:string;callbackUrl:string;provider:string;scopes:string;store:OAuthStore;
+ authorizeUrl:string;callbackUrl:string;provider:string;scopes:string;prompt?:'select_account';store:OAuthStore;
  begin():Promise<{url:string|null;flowId:string|null;error:unknown}>;
  exchange(code:string,flowId:string):Promise<{session:ProviderSession|null;error:unknown}>;
  pause():void;navigate(url:string):void;scrub(url:string):void;
@@ -217,7 +253,7 @@ export type OAuthOptions<T> = Readonly<{
 }>;
 /** Explicit PKCE ports and owner-isolated synchronous transaction storage are required. */
 export function createOAuthController<T>(options:OAuthOptions<T>) {
- const {authorizeUrl,callbackUrl,provider,scopes,store,begin,exchange,pause,navigate,scrub,admit}=options;
+ const {authorizeUrl,callbackUrl,provider,scopes,prompt,store,begin,exchange,pause,navigate,scrub,admit}=options;
  const duration=options.timeoutMs??10000,now=options.now??Date.now;
  function endpoint(raw:string):URL {
   const url=new URL(raw);
@@ -228,8 +264,8 @@ export function createOAuthController<T>(options:OAuthOptions<T>) {
  let authorization:URL,callback:URL;
  try{authorization=endpoint(authorizeUrl);callback=endpoint(callbackUrl);}
  catch{throw new Error('oauth_configuration_invalid');}
- if(!provider||!scopes||!Number.isFinite(duration)||duration<=0||duration>10000)throw new Error('oauth_configuration_invalid');
- const binding=JSON.stringify([authorizeUrl,callbackUrl,provider,scopes]);
+ if(!provider||!scopes||(prompt!==undefined&&prompt!=='select_account')||!Number.isFinite(duration)||duration<=0||duration>10000)throw new Error('oauth_configuration_invalid');
+ const binding=JSON.stringify([authorizeUrl,callbackUrl,provider,scopes,...(prompt?[prompt]:[])]);
  const flowId=(value:unknown):value is string=>typeof value==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(value)&&value.trim()===value;
  const validFlow=(raw:unknown):raw is OAuthFlow=>{
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return false;
@@ -240,10 +276,10 @@ export function createOAuthController<T>(options:OAuthOptions<T>) {
  function launchUrl(raw:unknown):string|null {
   if(typeof raw!=='string'||raw.length>8192)return null;
   const url=new URL(raw),params=url.searchParams;
-  const fields=['provider','redirect_to','scopes','code_challenge','code_challenge_method'];
+  const fields=['provider','redirect_to','scopes','code_challenge','code_challenge_method',...(prompt?['prompt']:[])];
   if(url.origin!==authorization.origin||url.pathname!==authorization.pathname||url.username||url.password||url.hash||
    [...params.keys()].sort().join(',')!==fields.sort().join(',')||params.get('provider')!==provider||params.get('redirect_to')!==callbackUrl||params.get('scopes')!==scopes||
-   params.get('code_challenge_method')!=='s256'||(params.get('code_challenge')??'').length!==43||!/^[A-Za-z0-9_-]{43}$/.test(params.get('code_challenge')??''))return null;
+   (prompt!==undefined&&params.get('prompt')!==prompt)||params.get('code_challenge_method')!=='s256'||(params.get('code_challenge')??'').length!==43||!/^[A-Za-z0-9_-]{43}$/.test(params.get('code_challenge')??''))return null;
   return url.href;
  }
  function callbackCode(raw:unknown):string|null {

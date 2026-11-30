@@ -29,6 +29,37 @@ test('a newer live event wins over bootstrap and late INITIAL_SESSION',async()=>
 test('same-account token refresh clears authority and pins the new bearer',async()=>{
  const f=fixture();await f.bridge.start();f.emit('TOKEN_REFRESHED',session(A,'fresh'));assert.notEqual(f.bridge.state().kind,'authorized');await tick();assert.equal(f.verified.at(-1).access_token,'fresh');f.bridge.dispose();
 });
+test('scoped renewal invalidates the old lease and checks the matching refreshed bearer once',async()=>{
+ let f;const fresh=session(A,'fresh');
+ f=fixture({refreshSession:async()=>{f.emit('TOKEN_REFRESHED',fresh);return{data:{session:fresh},error:null};}});
+ await f.bridge.start();const old=f.bridge.acquireExecution(),work=f.bridge.renew(A,()=>false);
+ assert.equal(old.isCurrent(),false);assert.equal(f.bridge.acquireExecution(),null);
+ await work;
+ assert.deepEqual(f.verified.map(value=>value.access_token),['synthetic','fresh']);
+ assert.equal(f.bridge.acquireExecution()?.session.access_token,'fresh');assert.deepEqual(f.calls,[]);f.bridge.dispose();
+});
+test('scoped renewal distinguishes provider failure from rejected credentials and never launches',async()=>{
+ for(const [kind,signedOut,expected] of [['transient',false,'authorization_unavailable'],['rejected',true,'authentication_required']]){
+  let f;f=fixture({refreshSession:async()=>{if(signedOut)f.emit('RENEWAL_SESSION_REMOVED',null);return{data:{session:null},error:{kind}};}});
+  await f.bridge.start();await f.bridge.renew(A,error=>error.kind==='rejected');
+  assert.equal(f.bridge.state().kind,expected);assert.deepEqual(f.calls,[]);
+  assert.equal(f.bridge.acquireExecution(),null);f.bridge.dispose();
+ }
+});
+test('sign-out or account replacement prevents a held renewal observation from publishing',async()=>{
+ for(const event of ['SIGNED_OUT','SIGNED_IN']){
+  const checked=deferred(),entered=deferred();
+  const f=fixture({refreshSession:async()=>({data:{session:session(A,'fresh')},error:null})},
+    {verify:async input=>{if(input.access_token==='fresh'){entered.resolve();return checked.promise;}return{kind:'authorized',context:{account:input.account_id}};}});
+  await f.bridge.start();const work=f.bridge.renew(A,()=>false);await entered.promise;
+  const states=f.states.length;
+  f.emit(event,event==='SIGNED_IN'?session(B):null);
+  if(event==='SIGNED_OUT')assert.equal(f.bridge.state().kind,'signed_out');
+  checked.resolve({kind:'authorized',context:{account:A}});await work;await tick();
+  assert.ok(!f.states.slice(states).some(state=>state.context?.account===A));
+  assert.equal(f.bridge.state().kind,event==='SIGNED_IN'?'authorized':'signed_out');f.bridge.dispose();
+ }
+});
 test('old owner-boundary completion cannot overwrite a replacement observation',async()=>{
  const pending=deferred();let calls=0;const f=fixture({}, {verify:async input=>++calls===1?pending.promise:{kind:'authorized',context:{account:input.account_id}}});
  const old=f.bridge.start();await tick();f.emit('SIGNED_IN',session(B));await old;await tick();pending.resolve({kind:'authorized',context:{account:A}});await tick();assert.equal(f.bridge.state().context.account,B);f.bridge.dispose();
@@ -78,6 +109,13 @@ test('synchronous subscription events win and disposal detaches returned subscri
 test('password recovery is not ordinary admission and offline never verifies',async()=>{
  const f=fixture();await f.bridge.start();f.emit('PASSWORD_RECOVERY',session(A));await tick();assert.equal(f.bridge.state().kind,'authentication_required');f.bridge.dispose();
  const g=fixture({}, {online:false});await g.bridge.start();g.emit('SIGNED_IN',session(A));await tick();await g.bridge.retry();await g.bridge.signIn();assert.equal(g.verified.length,0);g.bridge.dispose();
+});
+test('owner-confirmed session expiry invalidates leases and waits for interactive sign-in',async()=>{
+ const f=fixture();await f.bridge.start();const old=f.bridge.acquireExecution();
+ f.emit('SESSION_EXPIRED',null);assert.equal(old.isCurrent(),false);
+ f.emit('TOKEN_REFRESHED',session(A,'late'));await tick();
+ assert.equal(f.bridge.state().kind,'authentication_required');
+ assert.equal(f.bridge.acquireExecution(),null);assert.deepEqual(f.calls,[]);f.bridge.dispose();
 });
 for(const failure of ['lookup','subscription','logout'])test('safe '+failure+' failure closes without payloads',async()=>{
  const overrides=failure==='lookup'?{getSession:async()=>({data:{session:null},error:{message:'SENSITIVE'}})}:failure==='subscription'?{onAuthStateChange:()=>{throw new Error('SENSITIVE');}}:{signOut:async()=>({error:{message:'SENSITIVE'}})};
@@ -160,7 +198,7 @@ for(const action of ['clear','dispose'])test(`return cleanup abort listener ${ac
 
 function oauthFixture(extra={}){
  let stored=null;const calls=[],flowId='syntheticFlow123',authorizeUrl='https://auth.invalid/auth/v1/authorize',callbackUrl='https://app.invalid/auth/callback';
- const url=authorizeUrl+'?'+new URLSearchParams({provider:'azure',redirect_to:callbackUrl,scopes:'email',code_challenge:'a'.repeat(43),code_challenge_method:'s256'});
+ const url=authorizeUrl+'?'+new URLSearchParams({provider:'azure',redirect_to:callbackUrl,scopes:'email',code_challenge:'a'.repeat(43),code_challenge_method:'s256',...(extra.prompt==='select_account'?{prompt:extra.prompt}:{})});
  const store={read:()=>stored,write:value=>{stored=value;calls.push('write');},take:()=>{const prior=stored;stored=null;calls.push('take');return prior;}};
  const options={authorizeUrl,callbackUrl,provider:'azure',scopes:'email',store,begin:async()=>{calls.push('begin');return{url,flowId,error:null};},exchange:async(code,id)=>{calls.push(['exchange',code,id]);return{session:session(),error:null};},pause:()=>calls.push('pause'),navigate:value=>calls.push(['navigate',value]),scrub:value=>calls.push(['scrub',value]),admit:async value=>{calls.push(['admit',value.account_id]);return{kind:'authorized',context:{account:value.account_id}};},timeoutMs:50,...extra};
  return{controller:createOAuthController(options),options,calls,url,stored:()=>stored};
@@ -170,6 +208,31 @@ test('OAuth launches once and consumes a scrubbed callback through explicit flow
  assert.deepEqual(await f.controller.callback(f.options.callbackUrl+'?code=synthetic-code'),{kind:'authorized',context:{account:A}});
  assert.equal(f.stored(),null);assert.ok(f.calls.findIndex(v=>Array.isArray(v)&&v[0]==='scrub')<f.calls.findIndex(v=>Array.isArray(v)&&v[0]==='exchange'));
  assert.deepEqual(f.calls.find(v=>Array.isArray(v)&&v[0]==='exchange'),['exchange','synthetic-code','syntheticFlow123']);f.controller.dispose();
+});
+test('OAuth explicitly declared account selection launches and binds its one-use callback',async()=>{
+ const f=oauthFixture({prompt:'select_account'});
+ assert.equal((await f.controller.launch()).kind,'launched');
+ assert.equal(new URL(f.calls.find(v=>Array.isArray(v)&&v[0]==='navigate')[1]).searchParams.get('prompt'),'select_account');
+ assert.equal((await f.controller.callback(f.options.callbackUrl+'?code=selected')).kind,'authorized');f.controller.dispose();
+});
+test('OAuth selector policy rejects missing, changed, duplicate and undeclared prompt parameters',async()=>{
+ for(const prompt of ['select_account',undefined]){
+  const f=oauthFixture({prompt});
+  const variants=prompt?[u=>u.replace('&prompt=select_account',''),u=>u.replace('prompt=select_account','prompt=login'),u=>u+'&prompt=select_account',u=>u+'&login_hint=PRIVATE']:[u=>u+'&prompt=select_account'];
+  for(const change of variants){
+   const guard=createOAuthController({...f.options,begin:async()=>({url:change(f.url),flowId:'syntheticFlow123',error:null})});
+   assert.equal((await guard.launch()).kind,'invalid_response');assert.equal(f.stored(),null);assert.equal(f.calls.filter(v=>Array.isArray(v)&&v[0]==='navigate').length,0);guard.dispose();
+  }f.controller.dispose();
+ }
+});
+test('OAuth selector policy changes refuse pending callbacks before exchange; default binding stays compatible',async()=>{
+ for(const prompt of ['select_account',undefined]){
+  const f=oauthFixture({prompt});assert.equal((await f.controller.launch()).kind,'launched');
+  if(!prompt)assert.equal(f.stored().binding,JSON.stringify([f.options.authorizeUrl,f.options.callbackUrl,'azure','email']));
+  f.controller.dispose();const guard=createOAuthController({...f.options,prompt:prompt?undefined:'select_account'});
+  assert.equal((await guard.callback(f.options.callbackUrl+'?code=changed-policy')).kind,'invalid_callback');
+  assert.equal(f.stored(),null);assert.equal(f.calls.filter(v=>Array.isArray(v)&&v[0]==='exchange').length,0);guard.dispose();
+ }
 });
 
 test('OAuth overlaps share launch/callback work and persisted attempt survives controller disposal',async()=>{
@@ -224,7 +287,7 @@ test('OAuth storage, pause, scrub and navigation errors fail safely with no repe
  }
 });
 test('OAuth rejects unsafe configuration and unbounded deadlines',()=>{
- const f=oauthFixture();for(const extra of [{callbackUrl:'https://app.invalid/auth/callback?token=PRIVATE'},{authorizeUrl:'http://auth.invalid/auth/v1/authorize'},{callbackUrl:'javascript:alert(1)'},{timeoutMs:0},{timeoutMs:10001},{timeoutMs:NaN}])assert.throws(()=>createOAuthController({...f.options,...extra}),{message:'oauth_configuration_invalid'});f.controller.dispose();
+ const f=oauthFixture();for(const extra of [{callbackUrl:'https://app.invalid/auth/callback?token=PRIVATE'},{authorizeUrl:'http://auth.invalid/auth/v1/authorize'},{callbackUrl:'javascript:alert(1)'},{prompt:'login'},{prompt:''},{prompt:null},{timeoutMs:0},{timeoutMs:10001},{timeoutMs:NaN}])assert.throws(()=>createOAuthController({...f.options,...extra}),{message:'oauth_configuration_invalid'});f.controller.dispose();
 });
 
 test('OAuth explicit invalidation permits an immediate new launch without waiting for ignored SDK work',async()=>{

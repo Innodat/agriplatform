@@ -1,3 +1,672 @@
+## Launch held after replay safeguard readback — 2026-11-30
+
+The live host still uses the legacy bootstrap field and has no
+`kdg-gateway-v1` protocol, bound versioned compatibility evidence or
+canonical KDG TLS binding. The CI SSH key has no enforced command
+restriction, and the CI WireGuard peer is still registered. The archived
+release code accepts a configuration path, so requiring the versioned
+canonical file is a separate safeguard that still needs verification.
+
+The host had no active release coordinator or pending operation. GitHub's
+repository-wide run inventory was empty for queued, requested, active,
+pending, waiting and action-required states. The production workflow's
+disabled state could not be read. Manual and saved-artifact release holds
+are also unverified. Keep KDG private until both safeguards and the exact
+compatibility record are verified. The shared gateway and private KDG
+services kept their previous identities and are healthy.
+[Canonical host readback](../../../.local/kdg-replay-hold-20261130/host-safeguard.json) ·
+[GitHub queue readback](../../../.local/kdg-replay-hold-20261130/github-queue-readback.json) ·
+[Private service and CI peer readback](../../../.local/kdg-replay-hold-20261130/route-hold-readback.json).
+
+## Integrated gateway rehearsal and shared release gap — 2026-11-30
+
+The isolated version 3 runner completed activation and withdrawal, recovery
+after a failed candidate probe, and recovery after a graceful stop followed
+by an interrupted replacement. All three restorations recovered the exact
+prior pointer and removed the firewall fence. The disposable fixture was
+reconciled and removed.
+
+Platform Deployment owns the shared release fix. Both the archived ordinary
+`leave-pilot` runner and the workspace profile omit People from the current
+eight-service production inventory. Ordinary deployment uses Compose orphan
+removal.
+
+For an earlier gateway-only KDG launch, bind the exact current predecessor
+and gateway compatibility approval. Verify the `kdg-gateway-v1` host guard,
+pause and drain shared CI and manual releases, and prove archived callers
+cannot bypass the canonical host configuration with a saved config. The
+November 30 production readback still showed the legacy bootstrap field.
+Keep shared releases paused until Platform Deployment qualifies the full
+retaining path.
+[Integrated rehearsal](implementation-readiness.md#integrated-gateway-rehearsal-and-shared-release-gap--2026-11-30) ·
+[Shared release follow-up](../../../platform/deployment/LEAVE_PILOT.md#shared-production-inventory-follow-up--2026-11-30).
+
+## Guarded gateway drain runner qualified in isolation — 2026-11-30
+
+The version 3 KDG runner records the exact ingress fence in the release
+journal, checks for accepted traffic, and uses signal-only graceful
+shutdown for gateway replacement and rollback. The isolated APISIX proof
+preserved a 37-second response, refused fresh IPv4 and IPv6 connections,
+and removed its own fence after a clean exit. Production's IPv4 and IPv6
+bindings passed the read-only check. No production fence was installed.
+
+DNS, TLS material and the split-aware shared renewal coordinator are ready.
+Use the new verified runner archive and the current host preflight. Bind
+the exact shared retaining release and compatibility evidence, then verify
+the complete guarded activation and restoration sequence before hosted
+cutover. Physical-device testing follows launch.
+[Drain evidence and current release boundary](implementation-readiness.md#guarded-gateway-drain-runner-qualified-in-isolation--2026-11-30).
+
+## Split-layout shared TLS coordinator installed — 2026-11-30
+
+The production API and PtS renewal coordinator now reads the two protected
+APISIX mounts from Compose. The source-bound update passed the split-layout
+projection and recovery checks. Installation preserved the live gateway,
+canonical config, release pointer and all private KDG containers. The
+original executable is retained as a protected backup.
+
+Use the refreshed KDG projection, which binds the new installed verifier.
+DNS, the KDG lineage and protected certificate copies are ready. Before
+public activation, bind compatibility evidence for the exact current
+shared predecessor and qualify gateway drain and restoration against the
+shared serving paths. Physical-device testing follows launch.
+[Installed TLS evidence and remaining work](implementation-readiness.md#split-layout-shared-tls-coordinator-installed--2026-11-30).
+
+## Public DNS and TLS material verified — 2026-11-30
+
+The factory release command published the DNS-only KDG A record at
+`138.199.217.158`. Both Cloudflare authorities and two public resolvers
+agreed. A repeat apply verified the record with zero writes.
+
+The production host obtained and verified the named Let's Encrypt lineage.
+Its root-only managed copies are in `/etc/agriplatform/kdg-tls`. The shared
+gateway, release pointer, private KDG API and web services, and installed
+private HTTPS carrier kept their verified identities. KDG still awaits
+public gateway activation.
+
+Bind the exact KDG-retaining runner and versioned compatibility evidence
+to the current production predecessor. Verify gateway drain, restoration
+and certificate adoption on the split Compose and APISIX layout. Then run
+the guarded activation, renewal and hosted acceptance sequence.
+Physical-device testing follows launch.
+[Readback and release boundary](implementation-readiness.md#public-dns-and-tls-material-verified--2026-11-30).
+
+## Public gateway rebound to the current production layout — 2026-11-29
+
+KDG is still staged privately. The API, web service and installed HTTPS
+carrier are healthy with their original identities. Production advanced to
+`bd4387ea1c0a8a7f6bb7108f530942a7304fca93` and now includes People and Leave.
+The read-only KDG projection bound the current Compose file and the separate
+APISIX mount directory. It retained seven shared services and seven routes.
+Use this checkpoint in place of the November 27 public cutover request.
+
+Production deployment is authorized. The November 30 capability check
+verified DNS Read and Write on the existing Machon DNS credential and
+found no exact KDG record. Use the shared factory deployment command
+`python3 platform/deployment/release.py app-domain kdg-capture inspect`
+and its `apply` mode for the authorized DNS-only record before issuance.
+[Application subdomain workflow](../../../platform/deployment/README.md#application-subdomains).
+Bind the retaining runner and compatibility evidence to the current shared
+release, and qualify the gateway drain and restoration against the current
+shared serving paths. Complete the versioned host config, named Certbot
+lineage and public gateway verification before enabling KDG admission.
+Physical-device testing follows launch.
+[Current evidence and prerequisites](implementation-readiness.md#public-gateway-rebound-to-the-current-production-layout--2026-11-29).
+
+## Guarded first KDG gateway operation qualified locally — 2026-11-27
+
+The exact request, complete frontend manifest and runner archive passed an
+offline check. The disposable Docker rehearsal ran the exact KDG and
+APISIX images. It proved recovery after an injected post-start probe failure
+and withdrawal after a verified activation. Both cycles kept the shared
+services, private upstreams and HTTPS carrier running with their original
+identities.
+
+Production still has the original shared gateway and healthy private stage.
+The live operation needs matching compatibility approval and the versioned
+host config, Cloudflare DNS edit access, and the named Certbot lineage with
+protected managed copies. Keep admission disabled during gateway checks.
+Physical-device testing follows launch.
+[Qualification and invocation](implementation-readiness.md#guarded-first-kdg-gateway-operation-qualified-locally--2026-11-27).
+
+## First public KDG cutover packet prepared — 2026-11-27
+
+The packet binds the exact protected gateway configuration, staged KDG
+containers and frontend, and the DNS-only A record for `kdg.machon.io`.
+A read-only production projection retained the five shared services and
+six existing routes. It records digests for the projected Compose and
+APISIX route structure. Both shared HTTPS routes passed on the target IPv4.
+
+The isolated retaining overlay starts from `7d3781317d6bd18b4ff476cb5671c5b6333db343`.
+The installed bootstrap approval differs from the exact archived gateway
+source and from the overlay. Bind a new approval to the selected source
+and actual shared predecessor. Qualify the guarded first gateway activation
+and withdrawal before exposing KDG. The named Cloudflare profile verified
+the empty DNS name and the preview. DNS edit access, live ACME and public
+cutover remain pending. Physical-device testing follows launch.
+[Cutover packet and evidence](implementation-readiness.md#first-public-kdg-cutover-packet-prepared--2026-11-27).
+
+## KDG gateway renewal and replay protection qualified locally — 2026-11-27
+
+The KDG adoption unit, timer and Certbot hook are ready for the coordinated
+gateway rollout. They keep the installed shared TLS job in place and use the
+same lock and journal. A replay of the historical shared runner against the
+versioned host config stopped before Compose or deployment effects.
+
+Production still has healthy private KDG upstreams and the original shared
+gateway. The next live increment is to bind and authorize the cutover
+including the canonical host config, exact gateway release, DNS and ACME.
+Bind the retaining runner's approved migration compatibility evidence.
+KDG admission stays disabled through gateway and certificate verification.
+Physical-device testing follows launch.
+[Qualification and live boundary](implementation-readiness.md#kdg-gateway-renewal-and-replay-protection-qualified-locally--2026-11-27).
+
+## KDG upstreams staged privately in production — 2026-11-27
+
+The reviewed KDG web and API images are healthy on the production host's
+private ingress bridge. A fresh session verified the exact frontend, anonymous
+API denial, and TLS from the API to both the owner endpoint and PostgreSQL.
+The installed private HTTPS carrier kept its identity and start time. The
+shared release pointer also matched the original.
+
+KDG remains private. Next, qualify renewal scheduling and prevent older
+shared release runners from dropping the KDG gateway binding before public
+activation. Public DNS, hosted email-code acceptance and KDG admission remain
+open. Physical-device testing follows launch.
+[Production staging evidence](implementation-readiness.md#kdg-upstreams-staged-privately-in-production--2026-11-27).
+
+## Guarded KDG private staging qualified locally — 2026-11-27
+
+The private staging runner now journals its work under the existing host
+release lock. A disposable Docker rehearsal ran the exact archived images
+and verified the private routes. Recovery after an injected failure removed
+the new upstreams and ingress bridge and preserved the carrier.
+
+Production readback found the installed private HTTPS carrier healthy and
+both candidate images absent. The next host operation is to verify and load
+the two archives, then run the checksum-bound private stage and its hosted
+TLS checks. KDG remains disabled. Public DNS, gateway activation and renewal
+are separate operations. Physical-device testing follows launch.
+[Staging evidence and next operation](implementation-readiness.md#guarded-kdg-private-staging-qualified-locally--2026-11-27).
+
+## First KDG upstream Compose deployment prepared — 2026-11-27
+
+The prepared `kdg-production` Compose file binds the archived web and API
+images and Khula's published questionnaire. It references the existing
+host-side API files. The isolated test qualified the two-network topology,
+raw credential handling, restricted startup and protected API response.
+
+A fresh read-only host check matched the installed private carrier and found
+no KDG ingress bridge or upstream containers. First private staging still
+needs the guarded host operation. Public gateway activation also needs
+renewal scheduling and protection against older shared releases. KDG remains
+disabled, and physical-device testing follows launch.
+[Compose evidence and host sequence](implementation-readiness.md#first-kdg-upstream-compose-deployment-prepared--2026-11-27).
+
+## Immutable KDG web and API packages verified locally — 2026-11-27
+
+The web image contains the exact staged production frontend. It passed
+restricted startup, direct static routing checks, and the APISIX attachment,
+retention and withdrawal rehearsal alongside the previously archived API
+image. Both local image archives are bound in the upstream package receipt.
+
+Next, prepare the first KDG-owned host operation for the upstreams, gateway
+and renewal schedule, including protection against older shared release
+replays. DNS and the installed private HTTPS endpoint were preserved. KDG
+remains disabled, and physical-device testing follows launch.
+[Verification and image custody](implementation-readiness.md#immutable-kdg-web-and-api-packages-verified-locally--2026-11-27).
+
+## KDG gateway retention qualified locally — 2026-11-26
+
+The shared release runner now carries a complete active KDG routing and TLS
+binding into later gateway replacements. The disposable APISIX rehearsal
+exercised first attachment, retention and withdrawal on separate internal
+bridges. The staged frontend and protected KDG API still passed after
+replacement, and the upstream containers kept their identities.
+
+The next increment is packaging the KDG-owned web and API upstreams and
+preparing first activation. That rollout must include renewal scheduling and
+a way to prevent replay of shared release runners predating KDG retention.
+Production DNS and the private HTTPS endpoint were preserved. KDG remains
+disabled, and physical-device testing follows launch.
+[Verification and remaining rollout work](implementation-readiness.md#kdg-gateway-retention-qualified-locally--2026-11-26).
+
+## KDG certificate adoption qualified locally — 2026-11-26
+
+The existing TLS coordinator now supports the explicit KDG certificate once
+the public gateway contains its SNI entry. It checks the anonymous KDG
+context response and shared Directory over trusted TLS. Interrupted adoption
+is recovered using the initiating certificate owner, including when the
+shared API invocation sees the KDG journal.
+
+The next local increment is to qualify gateway activation and retention
+across later shared releases, including KDG renewal scheduling. The installed
+private HTTPS endpoint and DNS were preserved. KDG remains disabled, and
+physical-device testing follows launch.
+[Verification and operational scope](implementation-readiness.md#kdg-certificate-adoption-qualified-locally--2026-11-26).
+
+## Public gateway and DNS target verified — 2026-11-26
+
+Read-only production checks matched the live shared gateway, release pointer
+and healthy private KDG carrier. The gateway has no KDG route or certificate.
+The proposed Cloudflare change is a DNS-only A record for `kdg.machon.io`
+pointing at `138.199.217.158`, the verified gateway IPv4. The cf dry run passed.
+
+The active certificate renewal hook adopts only the shared API certificate.
+The next local increment is to qualify the KDG gateway release and certificate
+adoption so later shared releases retain them. DNS publication also requires
+Cloudflare DNS edit access. KDG remains disabled and physical-device testing
+follows launch.
+[Target, sequence and recovery](implementation-readiness.md#public-gateway-and-dns-target-verified--2026-11-26).
+
+## Cloudflare read access verified — 2026-11-26
+
+The dedicated `kdg-machon` Cloudflare CLI profile authenticated and verified the
+active `machon.io` zone. The exact `kdg.machon.io` DNS lookup returned zero
+records. The profile was created with zone and DNS read access.
+
+Public DNS and TLS still need to be coordinated with production gateway and
+application activation. KDG remains disabled, the installed private HTTPS
+endpoint was preserved, and physical-device testing follows launch.
+[Cloudflare verification](implementation-readiness.md#cloudflare-read-access-verified--2026-11-26).
+
+## Updated KDG launch candidate verified locally — 2026-11-26
+
+The candidate pairs the existing frontend with a rebuilt restricted API image
+that includes the exact questionnaire-version route. Its production-profile
+smoke and the isolated TLS gateway routing and withdrawal rehearsal passed.
+The candidate binds those results to Khula's published version 1.
+
+Both authoritative nameservers returned NXDOMAIN for `kdg.machon.io`. Cloudflare
+zone access is required for DNS and public TLS. The hosted Auth settings accept
+the staged frontend key and report email enabled and signup disabled. A live
+email-code round trip and coordinated production activation are still pending.
+The shared release tool has no KDG profile. KDG remains disabled, the installed
+private HTTPS endpoint was preserved, and physical-device testing follows launch.
+[Candidate and verification](implementation-readiness.md#updated-kdg-launch-candidate-verified-locally--2026-11-26).
+
+## First Khula questionnaire published in production — 2026-11-26
+
+Production is at `0004_kdg_questionnaire_setup`. The protected KDG operator
+published version 1 of the staged four-question Afrikaans questionnaire to
+Khula. A fresh read-only production connection verified the exact definition,
+publication receipt, executing Identity actor and retired credentials. The
+questionnaire setup binding is disabled.
+
+KDG remains disabled at admission revision 1. The existing private HTTPS
+endpoint and shared release matched their original identities. Public DNS and TLS,
+hosted email-code sign-in and coordinated activation remain open. Physical-device
+testing follows launch.
+[Production verification](implementation-readiness.md#first-khula-questionnaire-published-in-production--2026-11-26).
+
+## Production questionnaire rollout prepared — 2026-11-26
+
+Identity registered the dedicated KDG questionnaire setup service actor. A
+separate production read verified the registration event and the retirement of
+the temporary Identity command authority. The final isolated rollout and
+interruption recovery tests passed against the exact KDG worker.
+
+Initial automated approval review rejected the combined hosted `0004` migration
+and publication command before dispatch. At that checkpoint KDG was still at
+`0003` with admission disabled. The user subsequently confirmed the exact
+production scope and the prepared operation completed.
+[Prepared operation and evidence](implementation-readiness.md#production-questionnaire-rollout-prepared--2026-11-26).
+
+## Protected questionnaire setup qualified locally — 2026-11-26
+
+Story 1.2 now has a restricted owner command for publishing the staged initial
+questionnaire and a configured API route for reading the exact published version.
+Isolated PostgreSQL qualification covered rollback, replay, role denials and current
+Access checks. The updated frozen API package passed its local startup check.
+
+The production migration remains at `0003_kdg_provision_eligibility`. The successor
+revision, verified Identity executor binding and first publication need coordinated
+production authorization. KDG remains disabled, and physical-device testing follows launch.
+[Setup evidence and release boundary](implementation-readiness.md#protected-questionnaire-setup-qualified-locally--2026-11-26).
+
+## Protected questionnaire readiness checked — 2026-11-26
+
+The staged four-question definition matches the approved content. Production
+readback confirmed that no KDG setup command is installed and the operator
+has no questionnaire write path. Story 1.2 needs the protected owner command,
+an operator-bound receipt, and an authorized version read before publication.
+KDG remains disabled and physical-device testing follows launch.
+[Setup and launch evidence](implementation-readiness.md#protected-questionnaire-readiness--2026-11-26).
+
+## First production tables verified — 2026-11-26
+
+The authorized KDG-only migration created the eight business tables and the
+private Alembic ledger at `0003_kdg_provision_eligibility`. A fresh read-only
+production connection verified the schema, forced row-level security on all eight
+business tables, and retirement of the temporary migrator login.
+
+KDG remains disabled at revision 1. The private HTTPS carrier, owner network,
+shared release and shared migration heads matched the pre-migration state.
+Protected questionnaire setup, public DNS and TLS, hosted email-code verification
+and activation remain open. Physical-device testing follows launch.
+[Migration evidence](implementation-readiness.md#first-production-tables-verified--2026-11-26).
+
+## First-table worker verified offline — 2026-11-26
+
+The separate KDG worker verifies the exact migration packet and Alembic
+environment. Its CLI checks inputs offline and exposes no apply command. Fake
+connection tests cover TLS, nonempty-schema refusal, ledger and table checks,
+and rollback through the existing owner transaction. No migration ran.
+
+The worker still needs the authorized host coordinator for the release lock,
+live shared-head checks and short-lived migrator credential. The integrated
+executor needs empty-to-head qualification. Creating production tables still
+requires explicit authorization. KDG remains disabled and physical-device
+testing follows launch.
+[Worker evidence](implementation-readiness.md#first-table-worker-offline-verification--2026-11-26).
+
+## First-table migration packet prepared — 2026-11-26
+
+The first-table packet binds the three exact KDG revisions, the previous native
+rehearsal and the staged release candidate. Fresh read-only PostgreSQL readback
+confirmed that KDG is disabled and its schema is empty. The production migrator
+login is disabled, and the current migration runner still refuses hosted targets.
+
+The packet is ready for review. The KDG-only production executor still needs
+qualification from an empty namespace to head. Creating the first eight tables
+and migration ledger requires explicit authorization. Questionnaire setup and
+public activation remain separate. Physical-device testing follows launch.
+[First-table plan and evidence](implementation-readiness.md#first-table-migration-packet--2026-11-26).
+
+## KDG release candidate staged locally — 2026-11-26
+
+The release candidate now binds the styled frontend, verified restricted API
+image archive, staged questionnaire, and the production private bindings. The
+read-only host preflight matched the current owner policies, PostgreSQL target
+and trust anchor, and the certificate bytes visible to the healthy private
+carrier. The API image passed a no-network smoke with synthetic inputs.
+
+KDG remains disabled. The controlled migration and first tables still require
+explicit authorization. The production release path, public DNS and TLS,
+protected setup, live email-code acceptance, and activation are pending.
+Physical-device testing follows launch.
+[Candidate and verification](implementation-readiness.md#staged-release-inputs-verified--2026-11-26).
+
+## Mounted visual candidate rebuilt — 2026-11-26
+
+The production-bound frontend candidate incorporates the neutral shadcn styling
+for entry, capture and administrator review. Chromium iPhone 13 and Galaxy S24
+checks passed for affordance contrast, the five-choice rating grid, keyboard
+selection and 200% text reflow. The existing release and migration exclusions
+still apply. KDG is disabled and physical-device testing follows launch.
+[Current frontend and evidence](implementation-readiness.md#mounted-visual-release-candidate--2026-11-26).
+
+## First-release checks advanced — 2026-11-26
+
+The exact frontend and frozen API candidates passed the isolated APISIX route
+and withdrawal rehearsal. The withdrawal recreated only the gateway, restored
+its baseline configuration and left the shared test upstreams running. Chromium
+iPhone 13 and Galaxy S24 emulation passed synthetic sign-in, the Afrikaans capture
+form and administrator history. The four-question definition is staged locally.
+
+A fresh read-only host check matched the installed private carrier and bridge
+to their original IDs. The carrier was healthy with no published ports. Public
+DNS for `kdg.machon.io` returned NXDOMAIN and the cf CLI has no auth profile.
+KDG remains disabled. The first app tables still require explicit user authority.
+Once authorized, complete the controlled migration, publish the initial setup
+through the KDG owner and verify the public DNS, TLS and Auth bindings before
+activation. Physical-device testing follows launch.
+[Release checks and evidence](implementation-readiness.md#isolated-gateway-and-mobile-release-checks--2026-11-26).
+
+## Private HTTPS owner endpoint installed — 2026-11-26
+
+The production host serves both KDG owner routes at
+`https://kdg-owner.internal:8443` on the `kdg-production-owners` bridge.
+The KDG client settings and private CA are staged on that host. A separate
+container verified DNS, TLS and the owner responses before and after restart.
+The carrier has no published host ports. The shared production release pointer
+and running inventory matched their pre-installation values.
+
+The private leaf certificate expires on 2027-02-24. The remaining KDG release
+work includes the initial app tables, questionnaire, and activation. The app
+is disabled. Physical-device testing follows launch.
+[Production evidence and recovery](implementation-readiness.md#permanent-private-owner-https--2026-11-26).
+
+## Private Access and Identity bindings staged — 2026-11-26
+
+This checkpoint predates installation of the permanent private endpoint.
+
+The production host holds distinct KDG Access and Identity service keys fixed to
+the verified Khula organization. The existing restricted Identity display role
+received its first credential. A temporary HTTPS instance of the pinned
+production Access image verified both routes and stopped. The checks exercised
+the live restricted database connections and used an unknown synthetic actor ID.
+
+Permanent private HTTPS routing and installation of the staged owner inputs
+remain open. The app is disabled and the KDG schema has no tables. Physical-device
+testing follows launch. [Readiness and evidence](implementation-readiness.md#private-access-and-identity-binding-qualification--2026-11-26).
+
+## Production database connection staged — 2026-11-26
+
+This checkpoint predates private owner binding qualification.
+
+The empty `kdg_capture` namespace is present in production. Its schema owner
+and operator roles have login disabled. The restricted runtime role connected
+over verified TLS 1.3 using the staged host credential and CA mount. It has
+schema usage and cannot create objects or read the checked shared-owner tables.
+
+The namespace has zero tables and no migration ledger. Installing the initial
+KDG tables requires the controlled KDG-only schema initialization, which the
+user has excluded from the current work. Production private Access/Identity
+bindings and application activation remain open. Physical-device testing
+follows launch. [Readiness and evidence](implementation-readiness.md#production-database-namespace-and-runtime-connection--2026-11-26).
+
+## Production Access registration verified — 2026-11-25
+
+Production Access now has the disabled `kdg_capture` application, nine
+organization capability definitions, and `kdg_capture.capture.read.own` as
+its entry permission. All three temporary registration authorities were retired.
+Fresh readback confirmed zero organization admissions, grants, and Khula
+memberships. At that checkpoint KDG still needed its production database
+namespace and private API bindings. Physical-device testing follows launch.
+[Verification and receipts](implementation-readiness.md#production-access-registration--2026-11-25).
+
+## Khula organization created in production — 2026-11-25
+
+This checkpoint predates the Access registration above.
+
+The Identity owner created and independently read back the active Khula
+Development Group organization, slug `khula-development-group`. The KDG
+frontend candidate now embeds its verified production UUID and the existing
+Supabase publishable key. The local artifact passed source and asset checks.
+
+The protected Access registration request is prepared. Production currently
+has no enabled operator authority that covers KDG registration. The KDG runtime
+database and private Access/Identity bindings remain pending. Physical-device
+testing follows launch. [Current binding evidence](implementation-readiness.md#khula-production-organization-and-frontend-binding--2026-11-25).
+
+## Production binding and KDG-only rehearsal — 2026-11-25
+
+The production host and Supabase project were verified read-only. The existing
+public Auth key was accepted and email Auth is enabled. The running Access
+container has no KDG caller binding. PostgreSQL is at the expected hosted
+Identity/Access revisions and has no KDG schema, KDG database roles, or KDG app
+registration. The active organization lookup found zero exact Khula Development
+Group name matches.
+
+The isolated KDG migration rehearsal passed from foundation to
+`0003_kdg_provision_eligibility`. A native DDL failure blocked activation and
+rolled back. An explicit forward retry and a repeat succeeded. Modeled route
+withdrawal preserved the shared routes and the independently verified database
+state. The production gateway withdrawal still needs a hosted-profile rehearsal.
+
+Next establish the verified Khula organization binding, prepare the separate KDG
+schema and roles through the controlled owner path, and bind the two private
+HTTPS caller policies. The production KDG migration executor and real gateway
+withdrawal are release prerequisites. Physical-device testing remains after launch.
+[Readiness and private evidence](implementation-readiness.md#production-binding-and-migration-rehearsal--2026-11-25).
+
+## First-production direction — 2026-11-25
+
+The owner selected `https://kdg.machon.io` for Khula Development Group and
+accepted Chrome DevTools device emulation as the pre-release mobile review. The
+installed Android and iPhone sessions move to after production. Public DNS checks
+returned NXDOMAIN for A and AAAA at the selected name. The cf CLI lacked an active
+authentication token for private inventory.
+
+The pinned KDG workspace now produces the frontend artifact for the exact selected
+app and Supabase Auth origins. The local synthetic build passed Chromium origin,
+Auth and API-routing checks and a byte-for-byte asset inventory. The browser proof
+used intercepted HTTP. The restricted API's frozen bundle and non-root container
+have passed isolated launch and bearer checks using synthetic configuration. The
+production release entry now requires verified TLS for PostgreSQL, Access and
+Identity. Local proofs covered trusted certificates and rejected wrong CAs and
+hostnames. The actual production endpoint and secret binding, controlled KDG
+migration, first-time setup, public DNS and coordinated activation remain open. The
+planned shadcn alignment remains a visual pass on the mounted app. [Production readiness](implementation-readiness.md#first-production-release--2026-11-25) ·
+[Production package](../../../_bmad-output/implementation-artifacts/spec-kdg-first-production-package.md) ·
+[Restricted API package](../../../_bmad-output/implementation-artifacts/spec-kdg-restricted-api-package.md) ·
+[Verified API transport](../../../_bmad-output/implementation-artifacts/spec-kdg-release-verified-tls.md) ·
+[Visual contract](DESIGN.md#story-31-visual-implementation-status).
+
+In the updated source, the own capture actions, status and observation date read in
+Afrikaans. The editable date and stored ISO value follow the existing save flow.
+The prior device window used its original build. [Afrikaans delivery](../../../_bmad-output/implementation-artifacts/spec-kdg-own-capture-afrikaans.md).
+
+## Story 3.1 private device window closed — 2026-11-25
+
+The synthetic device window served `https://192.168.12.82:8443` through
+2026-11-25 18:08:56 UTC (20:08:56 SAST). The exact artifact, service worker,
+manifest, own and administrator routes, and email-code authentication passed
+through the private HTTPS app origin. Windows fetched the built manifest through
+its Wi-Fi address and the scoped relay with a verified TLS chain. The shell and
+Windows relay closed normally. Independent custody verified and removed the five
+stopped synthetic containers and the empty dedicated network. Installed-mode
+checks are scheduled after production.
+[Ready receipt](../../../.local/kdg-hosted-story31/kdg-hosted-516d3a053b3c46cea88f31b66980571f/device-ready.json) ·
+[HTTPS checks](../../../.local/kdg-hosted-story31/kdg-hosted-516d3a053b3c46cea88f31b66980571f/device-https-checks.json) ·
+[Terminal and cleanup evidence](../../../.local/kdg-hosted-story31/kdg-hosted-516d3a053b3c46cea88f31b66980571f/cleanup.json).
+
+The [operator checklist](story31-device-operator.md) records the original temporary
+trust workflow. A private successor window uses a fresh certificate and fixture identity.
+
+## Story 3.1 hosted-owner proof passed — 2026-11-25
+
+The fresh isolated run passed ten groups against the published Access image and
+observed `identity_0031_e1_hosted` / `access_0020_hosted`. The KDG-controlled
+database reached `0003_kdg_provision_eligibility`. The building and serving proof
+bound 99 web source files and nine served assets to the run. Real synthetic GoTrue
+and SMTP supplied fresh email codes for the ordinary KDG API and the mounted own
+and administrator browser journeys.
+
+The consuming checks covered fixed-organization admission, restricted setup and
+capture, one original receipt on retry, own readback, administrator history and
+audit, denial for an own-only or foreign-organization account, and the dedicated
+actor-display key and organization. The capturer's existing session lost access
+after protected membership retirement while the administrator could still see the
+retained capturer label. Removing the exact administrator grant denied history and
+audit on that administrator's existing session. [Proof receipt](../../../.local/kdg-hosted-story31/kdg-hosted-0a872afffc4d4141a4282e16b153f8f8/result.json) ·
+[Browser receipt](../../../.local/kdg-hosted-story31/kdg-hosted-0a872afffc4d4141a4282e16b153f8f8/browser-result.json) ·
+[Build and source custody](../../../.local/kdg-hosted-story31/kdg-hosted-0a872afffc4d4141a4282e16b153f8f8/web-custody.json).
+
+Independent inspection verified terminal state, image and source identity. The five
+stopped containers and the empty dedicated network for the passing run were removed.
+None of the five containers mounted Docker volumes. Evidence and failed attempts
+remain in custody. [Independent custody](../../../.local/kdg-hosted-story31/kdg-hosted-0a872afffc4d4141a4282e16b153f8f8/independent-custody.json) ·
+[Cleanup receipt](../../../.local/kdg-hosted-story31/kdg-hosted-0a872afffc4d4141a4282e16b153f8f8/cleanup.json).
+
+Next bind a separate reachable trusted-HTTPS synthetic target, including the exact
+KDG build and Auth URL, and run the installed Android and iPhone journeys, true
+browser zoom and assistive-technology checks in the existing device protocol. The
+qualified browser used the local loopback target. Story 3.1 and release remain open.
+[Device protocol](testing.md#physical-device-protocol--execute-only-after-planning-approval) ·
+[Delivery record](../../../_bmad-output/implementation-artifacts/spec-kdg-story31-hosted-owner-proof.md).
+
+## Story 3.1 resumed — 2026-11-25
+
+Resume KDG against the existing shared owners. Leave's integrated local Epic 1
+review was accepted. Its remaining hosted and device checks are tracked in the
+[Leave sprint status](../../../_bmad-output/implementation-artifacts/leave-sprint-status.yaml).
+KDG can proceed with its own email-code and fixed-organization acceptance now.
+
+The November 4 shared adoption completed. The recorded `hosted-e1-v1` heads are
+`identity_0031_e1_hosted` and `access_0020_hosted`. They carry selected canonical
+Identity0030/Access0019 contracts through their own hosted histories. The shared
+owner source is `59e2c8884cad24bb2f6e99fc519b2e6dc5bc9d84`. In that source the
+KDG organization reader and its `access_runtime` execution grant match the
+canonical reader, and the hosted Identity profile applies the unchanged 0028
+actor-display SQL. The KDG Access and actor-display adapter modules also match
+the corresponding current source files byte for byte. This source comparison
+supports preparing a consumer run. The prior native KDG 0028 proof belongs to
+its original fixture. [Shared adoption evidence](../../leave/docs/testing/e1-a1-evidence.md#shared-adoption-completed-leave-qualification--2026-11-05).
+
+Before scheduling the device run, qualify the current Story 3.1 consumer on a
+fresh isolated instance of the selected hosted owner profile. Start from operational
+reference SHA-256 `7420343a374758599dacf4b8d93dc690197bb8bc0bec2fbee4441b145b617b85`
+and the published Access image `ghcr.io/innodat/agriplatform/access@sha256:2969b1e16999cff6dbe1651cbd06be8e784965aa1ae87ab6696979b20c4ff44e`.
+Bind the current KDG frontend/API and owned schema,
+synthetic GoTrue and SMTP, fixed-organization membership/app admission, exact
+own-read and administrator-read grants, and distinct Access and actor-display
+caller keys. Use the restricted `access_runtime`, `identity_actor_display_runtime`
+and `kdg_capture_runtime` roles. Carry forward the existing Story 3.1 checks for
+allowed own/admin reads, wrong organization, membership or grant loss, retained
+actor labels and foreign-organization nondisclosure. Reuse the existing acceptance
+matrix and hosted owner fixture definitions. The existing KDG browser/API runners
+bind their historical local fixture, and the hosted Leave runner binds its Leave
+consumer. The new run needs an explicit KDG fixture binding.
+[Story 3.1 evidence](STORY31_OWN_WORKSPACE_EVIDENCE.md) ·
+[Hosted owner fixture](../../../platform/builder-cli/scripts/leave_hosted_profile_fixture.py).
+
+Bind a reachable trusted-HTTPS synthetic KDG target to the qualified builds before
+using the available Android/iPhone devices. The checked-in KDG target describes a
+disposable local environment. Record installed email-code entry, offline Save and
+cold reopen, reconnect/sync and admin refresh, pending-work and cache isolation,
+true browser zoom and assistive-technology results against the existing device
+protocol. Story 3.1 remains open for that evidence and release retains its own
+controlled migration and recovery gates. [Local target](../../../platform/deployment/environments/kdg-local.json) ·
+[Device protocol](testing.md#physical-device-protocol--execute-only-after-planning-approval).
+
+Current-tree preflight passed template parity, 582 Auth cases and 71 proof checks,
+232 shared Access tests, and 96 KDG API tests plus two subtests. The initial mixed
+API invocation gave KDG's OpenAPI exporter the Access `main` module. Separate
+owner processes passed. These checks used synthetic inputs and exercised the
+current source tree. Run the last two commands as separate processes from the
+repository root. [Auth proof receipt](../../../platform/deployment/.local/kdg-auth-entry-20261023/auth-c3665652-a7c3-4c5b-8a67-9651b12150aa/result.json).
+
+```sh
+KDG_NODE=platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node
+"$KDG_NODE" platform/builder-cli/scripts/sync-kdg-auth.mjs --check
+"$KDG_NODE" apps/kdg-capture/web/tests/auth-proof.mjs
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 timeout 60s services/access/.venv/bin/python -I -B -m pytest services/access/tests/test_organization_check.py services/access/tests/test_capability_check.py services/access/tests/test_actor_display_runtime.py services/access/tests/test_current_session.py -q -p no:cacheprovider
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 timeout 60s services/access/.venv/bin/python -I -B -m pytest apps/kdg-capture/tests/test_configured_context.py apps/kdg-capture/tests/test_configured_admin.py apps/kdg-capture/tests/test_configured_own.py apps/kdg-capture/write-tests/test_audit_display_http.py -q -p no:cacheprovider
+```
+
+## Leave / Scribeswell-PtS / KDG alignment — 2026-11-01
+
+The user prefers finishing Leave work before resuming KDG completion and directed a
+shared handoff check. Use [current ownership](shared-platform-handoff.md) and the
+[cross-release version handoff](../../scribeswell/docs/OWNER_READINESS_HANDOFF.md#leave-e1--scribeswell-pts-release-alignment--2026-11-01).
+Reuse shared Identity/Access/scaffold/WRITE work delivered through existing owners;
+do not create duplicate KDG or Leave foundation/adoption deliveries. Scribeswell/PtS
+owns the shared production transition, consuming completed E1-PTS-ADOPT code/evidence.
+
+KDG's retained-actor support was qualified at Identity0028; frozen Studies used0026,
+and current PtS/Leave requires0030. Preserve each source/image-bound proof. Qualify
+KDG's consumer against the selected shared version before its activation; neither a
+shared service's existence nor the old0026 candidate establishes that compatibility.
+No KDG deployment is added to the Scribeswell release by this clarification.
+
+Latest local Story3.1 workspace/sync/offline qualification remains complete as recorded
+below; Story3.1 itself remains incomplete for actual installed Android/iPhone, true
+browser zoom and assistive-technology evidence. The user now offers Samsung A16,
+iPhone, iPad and Mac, resolving hardware availability only. Still bind an authorized
+reachable trusted-HTTPS synthetic KDG target, exact builds/versions/operator and KDG's
+own install/offline Save/reopen/sync/cache/update/authority evidence. Leave Microsoft
+sign-in results do not close those checks; KDG uses emailed one-time codes.
+
+Keep the user's Leave-first work priority while tracking only the actual shared
+prerequisites: full Leave E1, People/drafts, launcher publication and hosted Reference
+are not technical gates for KDG. Preserve pending data, privacy/fixed-org access,
+controlled KDG migration/recovery and every earlier failed/positive fixture. No runtime,
+fixture, real-account, provider, production, deployment or cleanup action occurred.
+Documentation only; scaffold/shared UI/agent context/runtime/accepted ADRs unchanged.
+The complete prior handoff follows unchanged.
+
 ## Own workspace, synchronization and local Story3.1 boundaries delivered — 2026-10-29
 
 The delivery after ac5499b2bea045db59260150c554cb94ecceb0b0 is implemented, locally

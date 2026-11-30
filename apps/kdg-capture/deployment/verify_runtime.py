@@ -18,6 +18,7 @@ SOURCES = (
     'api/main.py',
     'api/own_runtime.py',
     'api/questionnaire.py',
+    'api/questionnaire_version.py',
     'api/release_entry.py',
     'api/release_transport.py',
     'api/runtime.py',

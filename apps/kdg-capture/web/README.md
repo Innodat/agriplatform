@@ -1,5 +1,65 @@
 # Browser current-entry boundary
 
+## Production frontend build
+
+Use the root workspace lock with Node 26.11.1 and npm 12.2.0. Prepare an explicit
+JSON file outside `apps/kdg-capture` containing `schema_version` set to `1`,
+`environment_kind` set to `production`, `app_origin` set to `https://kdg.machon.io`,
+`auth_url` set to `https://gjbsnxmbhxsvcblzgfts.supabase.co`, the verified Khula
+organization UUID in `org_id`, and the project's browser publishable or anon key
+in `auth_public_key`. The build embeds these public values in the served HTML.
+
+```sh
+npm ci --workspace apps/kdg-capture/web --include=dev
+KDG_PRODUCTION_WEB_CONFIG=/absolute/public-config.json \
+  npm run build:production --workspace apps/kdg-capture/web -- /absolute/new-output
+```
+
+The output directory is new for each build. `dist/` contains the public shell and
+`artifact.json` binds emitted paths, sizes and SHA-256 values to the public
+configuration. The browser requires the selected app origin and sends protected
+calls to the same origin under `/api/v1`. The coordinated release owns API routing,
+publication and activation. Use the existing disposable shell commands for local
+and device fixtures.
+
+Serve the built `index.html` for both `/` and exact `/admin` and give `/api/v1`
+routes precedence over HTML. Preserve API status and `private, no-store` caching.
+Serve HTML and `/sw.js` with `no-store`, the manifest and icon with `no-cache`,
+and content-hashed JS/CSS as immutable. This matches the existing shell host.
+
+### Production web image
+
+Use the approved digest of `artifact.json` recorded with the release candidate.
+Package the built files in an isolated Docker context.
+
+```sh
+context=$(mktemp -d)
+cp apps/kdg-capture/deployment/{Dockerfile.web,verify_frontend_artifact.py,web-nginx.conf} "$context/"
+cp -a /absolute/staged-package/{artifact.json,dist} "$context/"
+python3 -I -B "$context/verify_frontend_artifact.py" "$context" "$approved_manifest_sha256"
+docker build --pull=false --network=none --file "$context/Dockerfile.web" \
+  --build-arg "KDG_FRONTEND_MANIFEST_SHA256=$approved_manifest_sha256" \
+  --tag kdg-capture-web:staged "$context"
+```
+
+The build verifies the inventory again and copies the public files into the
+runtime image. OpenResty runs as UID/GID 65532 with a read-only filesystem,
+dropped capabilities and a bounded writable tmpfs at `/tmp`. The production web
+service listens on port 8000 on the KDG ingress network under the `kdg-web` alias.
+The shared gateway owns public TLS and API routing.
+
+```sh
+KDG_CHROMIUM_EXECUTABLE=/absolute/chromium \
+  npm run test:production --workspace apps/kdg-capture/web
+```
+
+The proof uses synthetic values and intercepted browser requests to check trusted
+HTTPS entry, same-origin API traffic, and refusal at a different origin. The
+existing `own-shell-proof.mjs` covers service worker installation and offline
+caching on a disposable loopback origin.
+
+## Story 1.1 entry boundary
+
 “Browser entry” is Story1.1's front door: sign in, check current Khula access and show
 the authorized setup-not-completed landing page or a safe denied/retry state. This
 module supplies only its typed access/session boundary. The visible React page,

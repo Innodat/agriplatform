@@ -37,16 +37,17 @@ is online in the responsive administration portal. No aggregate-results screen.
 ## Voice and Tone
 
 Question text/Ja/Nee/Besonderhede is Afrikaans from FR-5. Required literal brand names
-remain exact. Proposed action/status text uses the agreed English labels until Khula
-approves Afrikaans translations; do not invent approved translations. Use Afrikaans
-language metadata for questionnaire content and explicit English spans for untranslated
-status/action examples; final copy requires Khula review.
+remain exact. The own capture screen uses Afrikaans for actions, date labels and
+display, and status and recovery guidance. The editable date retains its ISO calendar
+value through save and history. The separate email sign-in form and administrator
+portal still have their own copy pass. Mark untranslated text with its language and
+submit the final Afrikaans wording for Khula content review.
 
 | State | Message/action |
 | --- | --- |
-| Confirmed local capture | Saved on this phone; waiting to sync |
-| Current local content server-acknowledged | Synced |
-| Action required | Needs attention with specific safe reason |
+| Confirmed local capture | Op hierdie foon gestoor. Wag om te sinkroniseer. |
+| Current local content server-acknowledged | Gesinkroniseer |
+| Action required | Verg aandag, with specific safe guidance |
 | Explicit Save not confirmed | Latest changes not saved; keep values visible, safe guidance and Retry after recovery |
 | No downloaded older results | This history is not available on this phone |
 | Authentication required | Sign in again to sync; preserve same-user work |

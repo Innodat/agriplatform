@@ -1,0 +1,21 @@
+FROM python:3.12-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e AS verified
+ARG KDG_FRONTEND_MANIFEST_SHA256
+COPY verify_frontend_artifact.py /verify_frontend_artifact.py
+COPY artifact.json /frontend/artifact.json
+COPY dist/ /frontend/dist/
+RUN ["/bin/sh", "-eu", "-c", "python3 -I -B /verify_frontend_artifact.py /frontend \"$KDG_FRONTEND_MANIFEST_SHA256\""]
+RUN find /frontend/dist -type d -exec chmod 0555 {} + \
+    && find /frontend/dist -type f -exec chmod 0444 {} +
+
+FROM apache/apisix:3.18.0-debian@sha256:84e6b5e787e9f889ebff88161cb9a16599bafcffa236c6b54c7f779a0655940d
+ARG KDG_FRONTEND_MANIFEST_SHA256
+LABEL agriplatform.kdg.frontend-sha256=$KDG_FRONTEND_MANIFEST_SHA256
+COPY --from=verified /frontend/dist/ /srv/kdg-web/
+COPY --chmod=0444 web-nginx.conf /etc/kdg-web.conf
+WORKDIR /srv/kdg-web
+USER 65532:65532
+EXPOSE 8000
+STOPSIGNAL SIGQUIT
+HEALTHCHECK --interval=5s --timeout=2s --start-period=5s --retries=4 CMD ["/bin/bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8000; printf '%s\\r\\n' 'GET / HTTP/1.1' 'Host: kdg.machon.io' 'Connection: close' '' >&3; read -r version status detail <&3; test \"$status\" = 200"]
+ENTRYPOINT ["/usr/local/openresty/nginx/sbin/nginx", "-e", "/dev/null"]
+CMD ["-c", "/etc/kdg-web.conf", "-g", "daemon off;"]

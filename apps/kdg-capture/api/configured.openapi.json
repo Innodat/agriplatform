@@ -5728,6 +5728,241 @@
         "title": "QuestionnaireDefinition",
         "type": "object"
       },
+      "OwnProvisionQuestionnaireVersionError401": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "authentication_required"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "QuestionnaireVersionError401",
+        "type": "object"
+      },
+      "OwnProvisionQuestionnaireVersionError403": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "access_denied"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "QuestionnaireVersionError403",
+        "type": "object"
+      },
+      "OwnProvisionQuestionnaireVersionError404": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "questionnaire_version_unavailable"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "QuestionnaireVersionError404",
+        "type": "object"
+      },
+      "OwnProvisionQuestionnaireVersionError409": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "identity.actor_setup_required"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "QuestionnaireVersionError409",
+        "type": "object"
+      },
+      "OwnProvisionQuestionnaireVersionError422": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "validation_failed"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "QuestionnaireVersionError422",
+        "type": "object"
+      },
+      "OwnProvisionQuestionnaireVersionError500": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "internal_error",
+              "invalid_write_context"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "QuestionnaireVersionError500",
+        "type": "object"
+      },
+      "OwnProvisionQuestionnaireVersionError503": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "authorization_observation_expired",
+              "authorization_unavailable",
+              "execution_timeout",
+              "questionnaire_read_unavailable"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "QuestionnaireVersionError503",
+        "type": "object"
+      },
       "OwnProvisionRatingQuestion": {
         "additionalProperties": false,
         "properties": {
@@ -9323,6 +9558,188 @@
           }
         ],
         "summary": "Provision Setup"
+      }
+    },
+    "/api/v1/questionnaire-versions/{version_id}": {
+      "get": {
+        "description": "Return the exact immutable published version for the configured organization after a current entry check.",
+        "operationId": "read_questionnaire_version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "maxLength": 36,
+              "minLength": 36,
+              "not": {
+                "const": "00000000-0000-0000-0000-000000000000"
+              },
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionPublishedQuestionnaire"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionQuestionnaireVersionError401"
+                }
+              }
+            },
+            "description": "Safe failure",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              },
+              "WWW-Authenticate": {
+                "schema": {
+                  "const": "Bearer",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionQuestionnaireVersionError403"
+                }
+              }
+            },
+            "description": "Safe failure",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionQuestionnaireVersionError404"
+                }
+              }
+            },
+            "description": "Safe failure",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionQuestionnaireVersionError409"
+                }
+              }
+            },
+            "description": "Safe failure",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionQuestionnaireVersionError422"
+                }
+              }
+            },
+            "description": "Safe failure",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionQuestionnaireVersionError500"
+                }
+              }
+            },
+            "description": "Safe failure",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnProvisionQuestionnaireVersionError503"
+                }
+              }
+            },
+            "description": "Safe failure",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "private, no-store",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read Questionnaire Version"
       }
     }
   }

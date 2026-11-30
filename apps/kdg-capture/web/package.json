@@ -1,7 +1,29 @@
 {
+  "name": "kdg-capture-web",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "26.11.1",
+    "npm": "12.2.0"
+  },
   "scripts": {
-    "test:auth": "node --test scripts/test-auth-lifecycle.mjs"
+    "build:production": "node scripts/build-production.mjs",
+    "test:auth": "node --test scripts/test-auth-lifecycle.mjs",
+    "test:production": "node tests/production-frontend-proof.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.117.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.4"
   }
 }

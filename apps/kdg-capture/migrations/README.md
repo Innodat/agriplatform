@@ -1,3 +1,57 @@
+## First production tables preflight — 2026-11-26
+
+The selected database is `postgres` in Supabase project `gjbsnxmbhxsvcblzgfts`.
+A hostname-verified TLS 1.3 read-only session observed an empty `kdg_capture`
+schema owned by `kdg_capture_migrator`, no routines, and KDG disabled at Access
+revision 1. Identity is at `identity_0031_e1_hosted` and Access is at
+`access_0020_hosted`. The migrator and operator have login disabled. Among the
+three KDG roles, only the migrator has `CREATE` on the schema. The existing managed-owner membership has
+the administrative option, with inheritance and `SET ROLE` both disabled.
+[Catalog receipt](../../../.local/kdg-first-tables-preflight-20261126/production-catalog-final.json).
+
+The reviewed migration scope is the Alembic ledger and eight KDG tables:
+`questionnaire`, `questionnaire_version`, `child`, `child_assignment`,
+`child_eligibility`, `capture`, `operation_outcome`, and `capture_revision`.
+The chain is `0001_kdg_foundation` → `0002_kdg_capture_storage` →
+`0003_kdg_provision_eligibility`. It includes the KDG-local constraints, indexes,
+triggers, forced RLS and restricted grants defined in those revisions. The
+active disposable discovery still ends at `0001`. The source packet binds the
+exact candidate revisions. The previous PostgreSQL 17.11 rehearsal applied the
+foundation before the storage and eligibility upgrade. The production 17.6
+target begins with an empty namespace and no ledger.
+
+### Before a production migration
+
+1. Obtain explicit authority to create the KDG-owned tables and ledger in the
+   selected database. Questionnaire publication, account grants, app admission,
+   public activation and other owners' migration histories are outside this scope.
+2. Qualify a KDG-only production executor against the exact source packet. Use
+   the controlled Alembic wrapper with verified direct PostgreSQL transport and
+   an explicit revision list. Exercise the empty namespace to head in a single
+   controlled upgrade, including authentication, failure, readback and retry.
+   The current disposable runner refuses the production target and the ordinary
+   platform profile includes other owners. The API image carries no migrator.
+3. Use the existing host release lock and KDG's migration transaction lock.
+   Recheck disabled admission, both shared heads and the expected KDG predecessor.
+   Reconcile any pending release recovery before opening migration authority.
+   The hosted worker must connect directly as `kdg_capture_migrator` because
+   the wrapper checks both the session and current roles. The existing managed
+   owner can supervise a short-lived credential in host custody. Plan expiry,
+   verified worker shutdown and restoration of `NOLOGIN` with the credential
+   cleared on success or failure. Keep the existing membership options and
+   runtime/operator logins and grants outside the credential operation.
+
+### Verify and recover
+
+Observe the committed head in a fresh PostgreSQL session, and confirm exactly
+the KDG objects and roles expected by the packet. Verify that the restricted
+runtime cannot alter the schema, inspect the ledger or read shared-owner tables.
+Keep KDG disabled and the shared heads, gateway and private carrier intact. If
+the result is uncertain, record the outcome, reconcile the ledger, objects and
+temporary login, and require a controlled forward retry. Preserve any committed
+KDG schema. The first-table package performs no publication or activation.
+[Platform release recovery](../../../platform/docs/architecture/decisions/0020-safe-schema-changes-and-release-recovery.md).
+
 ## Controlled own provisioning candidate — 2026-10-28
 
 `candidates/0003_provision_eligibility.py` links to0002 without changing either

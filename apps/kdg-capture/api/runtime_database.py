@@ -25,7 +25,7 @@ def _is_dns_hostname(hostname):
     return False
 
 
-def _verified_connection(value):
+def _verified_connection(value, expected_role):
     if '#' in value or re.search(r'[\x00-\x20\x7f]|%(?![0-9a-fA-F]{2})', value):
         raise ValueError('invalid_database_policy')
     parsed = urlsplit(value)
@@ -36,7 +36,7 @@ def _verified_connection(value):
     authority = parsed.netloc.rsplit('@', 1)[-1]
     if (parsed.scheme not in DRIVERS or not hostname or not _is_dns_hostname(hostname)
             or not port or authority.startswith('[') or parsed.netloc.count('@') != 1
-            or username != RUNTIME_ROLE
+            or username != expected_role
             or not password or not database or '\x00' in password or '\x00' in database):
         raise ValueError('invalid_database_policy')
 
@@ -57,11 +57,11 @@ def _verified_connection(value):
     return url, tls
 
 
-def database_connection(database_url):
+def database_connection(database_url, *, expected_role=RUNTIME_ROLE):
     """Return the SQLAlchemy URL and explicit psycopg arguments without connecting."""
     parsed = make_url(database_url)
     if parsed.query and isinstance(database_url, str):
-        url, options = _verified_connection(database_url)
+        url, options = _verified_connection(database_url, expected_role)
         options['gssencmode'] = 'disable'
     else:
         url = _legacy_url(parsed)

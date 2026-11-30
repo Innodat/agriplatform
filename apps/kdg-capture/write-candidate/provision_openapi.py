@@ -5,7 +5,21 @@ from read_openapi import schema_for as detail_schema
 from context import positive_bigint_pattern
 from own_observation_openapi import UTC_Z_PATTERN
 
-def schema_for(app,error_pairs):
+def _secure_operation(models, operation, prefix, error_pairs):
+    for status in sorted({status for status, _ in error_pairs}):
+        name = prefix + str(status)
+        model = deepcopy(models['ErrorEnvelope'])
+        model.update(title=name, additionalProperties=False)
+        model['properties']['error_id']['enum'] = sorted(code for candidate, code in error_pairs if candidate == status)
+        models[name] = model
+        operation['responses'][str(status)] = {'description': 'Safe failure', 'content': {
+            'application/json': {'schema': {'$ref': '#/components/schemas/' + name}}}}
+    for response in operation['responses'].values():
+        response.setdefault('headers', {})['Cache-Control'] = {'schema': {'type': 'string', 'const': 'private, no-store'}}
+    operation['responses']['401']['headers']['WWW-Authenticate'] = {'schema': {'type': 'string', 'const': 'Bearer'}}
+
+
+def schema_for(app, error_pairs, version_path, version_error_pairs):
     from read_http import _create_app
     detail=detail_schema(_create_app(None,None,None),error_pairs)
     schema=get_openapi(title=app.title,version=app.version,routes=app.routes)
@@ -26,14 +40,11 @@ def schema_for(app,error_pairs):
     operation.update(operationId='provision_setup',security=[{'HTTPBearer':[]}],description='Selector-free current setup. Four independent current Access checks precede checkout. Positive slots retain exact decisions and seven-day observations; no grant is inferred from another. One original ten-second budget includes checkout, worker drain, commit, release and final serialization. Complete response <=1MiB and <=1000 children, no truncation. Opaque newly committed eligibility references grant no authority. State precedence: not_permitted, no_published_questionnaire, no_eligible_children, ready. No capture/history, local persistence or activation.')
     schema['components']['securitySchemes']={'HTTPBearer':{'type':'http','scheme':'bearer'}}
     models.pop('HTTPValidationError',None);models.pop('ValidationError',None)
-    for status in sorted({status for status,_ in error_pairs}):
-        name='ProvisionError'+str(status)
-        model=deepcopy(models['ErrorEnvelope']);model.update(title=name,additionalProperties=False)
-        model['properties']['error_id']['enum']=sorted(code for candidate,code in error_pairs if candidate==status)
-        models[name]=model
-        operation['responses'][str(status)]={'description':'Safe failure','content':{'application/json':{'schema':{'$ref':'#/components/schemas/'+name}}}}
+    _secure_operation(models, operation, 'ProvisionError', error_pairs)
+    version = schema['paths'][version_path]['get']
+    version.update(operationId='read_questionnaire_version', security=[{'HTTPBearer': []}],
+                   description='Return the exact immutable published version for the configured organization after a current entry check.')
+    version['parameters'][0]['schema'].update(deepcopy(uuid))
+    _secure_operation(models, version, 'QuestionnaireVersionError', version_error_pairs)
     del models['ErrorEnvelope']
-    for response in operation['responses'].values():
-        response.setdefault('headers',{})['Cache-Control']={'schema':{'type':'string','const':'private, no-store'}}
-    operation['responses']['401']['headers']['WWW-Authenticate']={'schema':{'type':'string','const':'Bearer'}}
     return schema

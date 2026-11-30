@@ -1,5 +1,15 @@
 # Acceptance and device evidence plan
 
+## First production mobile verification — 2026-11-25
+
+The owner accepted Chrome DevTools with iPhone and Samsung profiles for mobile
+review before the first production release. The installed Android and iPhone
+journeys are scheduled after production. Record physical offline behavior,
+accessibility and browser zoom as observed results when those checks run. The
+protocol below remains the reference for that follow-up. Controlled migration,
+recovery, current authority and Khula child-data policies apply to their existing
+release boundaries. [Production readiness](implementation-readiness.md#first-production-release--2026-11-25).
+
 Current KDG contract, 2026-10-22: [ADR-0061](../../../platform/docs/architecture/decisions/0061-kdg-first-committed-operation-wins.md) supersedes fingerprint/HMAC/key-lifecycle prerequisites for capture.create/edit. The following first-commit-wins scenarios are planned consuming acceptance, not executed runtime proof. Historical candidate tests/evidence remain unchanged.
 
 Planning evidence only: scenarios below are not executable tests and have not run.

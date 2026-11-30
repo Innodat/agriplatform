@@ -18,9 +18,10 @@ CONFIG={**{key:value for key,value in existing.CONFIG.items() if key not in exis
  'KDG_OWN_DATABASE_URL':existing.CONFIG['KDG_ADMIN_READ_DATABASE_URL'],
  'KDG_QUESTIONNAIRE_ID':provision_fixture.support.QUESTIONNAIRE}
 CAPTURE='/api/v1/captures/'+provision_fixture.support.CHILD
+QUESTIONNAIRE_VERSION='/api/v1/questionnaire-versions/{version_id}'
 OWN_PATHS={'/api/v1/context','/api/v1/provision','/api/v1/captures',
  '/api/v1/captures/{capture_id}','/api/v1/captures/{capture_id}/edit-context',
- '/api/v1/operations/{operation_id}'}
+ '/api/v1/operations/{operation_id}',QUESTIONNAIRE_VERSION}
 
 def app_with(pool,access,configuration=None):
  # Each existing candidate has its own engine factory; ordinary SQLAlchemy remains
@@ -54,8 +55,74 @@ def test_configured_own_provision_uses_server_questionnaire_and_current_four_che
  assert (pool.borrows,pool.releases)==(1,1)
  assert reply.headers['cache-control']=='private, no-store'
 
+
+@pytest.mark.parametrize('case', ['published', 'foreign', 'invalid_definition', 'database_failure'])
+def test_version_route_uses_current_entry_and_exact_org_version_without_issuance(case):
+ import json
+ from provision import EXACT_VERSION
+ from sqlalchemy.exc import SQLAlchemyError
+
+ support = provision_fixture.support
+ pool = provision_fixture.Pool()
+ db = pool.connection
+ original = db.execute
+ checked = []
+
+ def sql(statement, parameters):
+    result = original(statement, parameters)
+    if str(statement) == EXACT_VERSION:
+        assert parameters == {'org': support.ORG, 'version': support.VERSION}
+        if case == 'database_failure':
+            raise SQLAlchemyError('private SQL diagnostic')
+        row = db.version
+        if case == 'foreign':
+            row = {**row, 'org_id': support.CHILD}
+        elif case == 'invalid_definition':
+            row = {**row, 'definition': {'untrusted': 'private corrupt definition'}}
+        return support.Rows(row)
+    return result
+
+ def access(incoming):
+    assert pool.borrows == 0
+    body = json.loads(incoming.content)
+    checked.append(body['permission'])
+    assert body['authorization_scope'] == {'kind': 'organization', 'org_id': support.ORG}
+    return httpx.Response(200, json=support.support.support.evidence(body['permission']))
+
+ db.execute = sql
+ reply = request(app_with(pool, access), 'GET', QUESTIONNAIRE_VERSION.format(version_id=support.VERSION))
+ assert reply.headers['cache-control'] == 'private, no-store'
+ assert checked == ['kdg_capture.capture.read.own'] and pool.borrows == pool.releases == 1
+ assert db.issued == []
+ if case in ('invalid_definition', 'database_failure'):
+    assert (reply.status_code, reply.json()['error_id']) == (503, 'questionnaire_read_unavailable')
+    assert 'private' not in reply.text
+    assert db.calls[-1][0] == 'EXIT_WITH_ERROR' and not db.in_transaction()
+ elif case == 'foreign':
+    assert (reply.status_code, reply.json()['error_id']) == (404, 'questionnaire_version_unavailable')
+    assert db.calls[-1][0] == 'COMMIT'
+ else:
+    assert reply.status_code == 200 and db.calls[-1][0] == 'COMMIT'
+    assert reply.json() == {
+        'questionnaire_id': support.QUESTIONNAIRE, 'questionnaire_version_id': support.VERSION,
+        'questionnaire_version': '2', 'definition': support.support.DEFINITION,
+    }
+
+
+@pytest.mark.parametrize(('upstream_status', 'expected_status', 'code'), (
+ (403, 403, 'access_denied'), (503, 503, 'authorization_unavailable')))
+def test_version_route_preserves_denial_and_outage_without_checkout(upstream_status, expected_status, code):
+ pool = provision_fixture.Pool()
+ app = app_with(pool, lambda _: httpx.Response(upstream_status, json={'detail': {'code': 'access_denied'}}))
+ reply = request(app, 'GET', QUESTIONNAIRE_VERSION.format(version_id=provision_fixture.support.VERSION))
+ assert (reply.status_code, reply.json()['error_id']) == (expected_status, code)
+ assert reply.headers['cache-control'] == 'private, no-store'
+ assert pool.borrows == 0
+
+
 @pytest.mark.parametrize('method,path',[
  ('GET','/api/v1/provision'),('POST','/api/v1/captures'),
+ ('GET',QUESTIONNAIRE_VERSION.replace('{version_id}',provision_fixture.support.CHILD)),
  ('PUT',CAPTURE),('GET',CAPTURE+'/edit-context'),('GET',CAPTURE),
  ('GET','/api/v1/captures?from_date=2026-10-01&to_date=2026-10-28'),
  ('GET','/api/v1/operations/'+provision_fixture.support.ASSIGNMENT+'?command_type=capture.create')])
@@ -74,7 +141,7 @@ def test_schema_keeps_legitimate_methods_and_every_owner_component_reference():
  assert set(schema['paths']['/api/v1/captures'])=={'get','post'}
  assert set(schema['paths']['/api/v1/captures/{capture_id}'])=={'get','put'}
  operations=[operation for path in schema['paths'].values() for operation in path.values()]
- assert len({operation['operationId'] for operation in operations})==8
+ assert len({operation['operationId'] for operation in operations})==9
  assert all(operation['security']==[{'HTTPBearer':[]}] for operation in operations)
  def references(value):
   if isinstance(value,dict):

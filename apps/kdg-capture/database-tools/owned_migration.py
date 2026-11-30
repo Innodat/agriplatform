@@ -20,11 +20,13 @@ class MigrationPolicy:
     migrator: str
     runtime: str
     operator: str
+    schema_owner: str | None = None
 
     def __post_init__(self):
-        names = (self.schema, self.migrator, self.runtime, self.operator)
+        names = (self.schema, self.migrator, self.runtime, self.operator, *((self.schema_owner,) if self.schema_owner is not None else ()))
         if (any(type(v) is not str or re.fullmatch(r'[a-z][a-z0-9_]{0,62}', v) is None for v in names)
-                or len(set(names[1:])) != 3):
+                or len({self.migrator,self.runtime,self.operator}) != 3
+                or self.schema_owner in (self.runtime,self.operator)):
             raise MigrationError('owned_migration_policy_invalid')
 
 
@@ -51,7 +53,7 @@ def _check_connection(connection, policy):
             or any(identity[key] for key in ('superuser', 'bypassrls', 'createdb', 'createrole', 'replication'))):
         raise MigrationError('owned_migration_authority_invalid')
     schemas = connection.execute(text(SCHEMA), {'schema': policy.schema}).mappings().all()
-    if schemas != [{'owner': policy.migrator}]:
+    if schemas != [{'owner': policy.schema_owner or policy.migrator}]:
         raise MigrationError('owned_migration_schema_invalid')
 
 

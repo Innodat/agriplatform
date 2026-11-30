@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 // Neutral shadcn primary/background from entry-screen.css; a document symbol, not a logo.
 const icon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><title>Observation document</title><rect width="192" height="192" rx="24" fill="#ffffff"/><g fill="none" stroke="#171717" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M64 36h48l24 24v96H56V36h8Z"/><path d="M112 36v24h24M76 88h40M76 112h40M76 136h24"/></g></svg>';
 const manifest=JSON.stringify({id:'/',name:'KDG Capture',short_name:'KDG Capture',start_url:'/',scope:'/',display:'standalone',background_color:'#ffffff',theme_color:'#171717',icons:[{src:'/icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]});
-export function ownShellBuild(){return {name:'kdg-public-built-shell',apply:'build',enforce:'post',generateBundle(_options,bundle){
+export function ownShellBuild(){return {name:'kdg-public-built-shell',apply:'build',enforce:'post',generateBundle:{order:'post',handler(_options,bundle){
  const files=Object.entries(bundle).filter(([name,item])=>name==='index.html'||(/^assets\/[A-Za-z0-9_./-]+\.(?:js|css)$/.test(name)&&(item.type==='chunk'||item.type==='asset'))).map(([name,item])=>[name==='index.html'?'/':'/'+name,item.type==='chunk'?item.code:item.source]);
  if(!files.some(([name])=>name==='/'))throw Error('kdg_shell_index_missing');
  files.push(['/manifest.webmanifest',manifest],['/icon.svg',icon]);files.sort(([a],[b])=>a.localeCompare(b));
@@ -35,4 +35,4 @@ self.addEventListener('fetch',event=>{
  })());
 });\n`;
  this.emitFile({type:'asset',fileName:'sw.js',source});this.emitFile({type:'asset',fileName:'manifest.webmanifest',source:manifest});this.emitFile({type:'asset',fileName:'icon.svg',source:icon});
- }};}
+ }}};}

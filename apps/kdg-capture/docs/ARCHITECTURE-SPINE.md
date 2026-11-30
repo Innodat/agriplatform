@@ -215,9 +215,10 @@ capture/capture_revision, operation_outcome. Same-org local references enforce s
 integrity; external Identity identifiers follow owner HTTP/verified actor policy.
 See contracts.md for bounded wire and sequencing proposal.
 
-Deployment seed: dedicated app origin with one API route family, nonproduction HTTPS
-for device proof; reuse existing hosting/release machinery. Final hostname, package pins,
-operator trust binding and compatible old/new deployment rehearsal precede activation.
+Deployment seed: the owner selected `https://kdg.machon.io` on 2026-11-25 as the
+dedicated first-production app origin for Khula Development Group. Use one API route
+family and the existing hosting and release machinery. Bind package pins, operator
+trust and the compatible deployment and recovery rehearsal before activation.
 
 ## Capability → Architecture Map
 

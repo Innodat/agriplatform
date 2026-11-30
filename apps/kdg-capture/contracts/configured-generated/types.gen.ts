@@ -2610,6 +2610,132 @@ export type OwnProvisionQuestionnaireDefinition = {
 };
 
 /**
+ * QuestionnaireVersionError401
+ */
+export type OwnProvisionQuestionnaireVersionError401 = {
+    /**
+     * Code
+     */
+    code?: number | null;
+    /**
+     * Error
+     */
+    error: string;
+    /**
+     * Error Id
+     */
+    error_id: 'authentication_required';
+};
+
+/**
+ * QuestionnaireVersionError403
+ */
+export type OwnProvisionQuestionnaireVersionError403 = {
+    /**
+     * Code
+     */
+    code?: number | null;
+    /**
+     * Error
+     */
+    error: string;
+    /**
+     * Error Id
+     */
+    error_id: 'access_denied';
+};
+
+/**
+ * QuestionnaireVersionError404
+ */
+export type OwnProvisionQuestionnaireVersionError404 = {
+    /**
+     * Code
+     */
+    code?: number | null;
+    /**
+     * Error
+     */
+    error: string;
+    /**
+     * Error Id
+     */
+    error_id: 'questionnaire_version_unavailable';
+};
+
+/**
+ * QuestionnaireVersionError409
+ */
+export type OwnProvisionQuestionnaireVersionError409 = {
+    /**
+     * Code
+     */
+    code?: number | null;
+    /**
+     * Error
+     */
+    error: string;
+    /**
+     * Error Id
+     */
+    error_id: 'identity.actor_setup_required';
+};
+
+/**
+ * QuestionnaireVersionError422
+ */
+export type OwnProvisionQuestionnaireVersionError422 = {
+    /**
+     * Code
+     */
+    code?: number | null;
+    /**
+     * Error
+     */
+    error: string;
+    /**
+     * Error Id
+     */
+    error_id: 'validation_failed';
+};
+
+/**
+ * QuestionnaireVersionError500
+ */
+export type OwnProvisionQuestionnaireVersionError500 = {
+    /**
+     * Code
+     */
+    code?: number | null;
+    /**
+     * Error
+     */
+    error: string;
+    /**
+     * Error Id
+     */
+    error_id: 'internal_error' | 'invalid_write_context';
+};
+
+/**
+ * QuestionnaireVersionError503
+ */
+export type OwnProvisionQuestionnaireVersionError503 = {
+    /**
+     * Code
+     */
+    code?: number | null;
+    /**
+     * Error
+     */
+    error: string;
+    /**
+     * Error Id
+     */
+    error_id: 'authorization_observation_expired' | 'authorization_unavailable' | 'execution_timeout' | 'questionnaire_read_unavailable';
+};
+
+/**
  * RatingQuestion
  */
 export type OwnProvisionRatingQuestion = {
@@ -4001,3 +4127,57 @@ export type ProvisionSetupResponses = {
 };
 
 export type ProvisionSetupResponse = ProvisionSetupResponses[keyof ProvisionSetupResponses];
+
+export type ReadQuestionnaireVersionData = {
+    body?: never;
+    path: {
+        /**
+         * Version Id
+         */
+        version_id: string;
+    };
+    query?: never;
+    url: '/api/v1/questionnaire-versions/{version_id}';
+};
+
+export type ReadQuestionnaireVersionErrors = {
+    /**
+     * Safe failure
+     */
+    401: OwnProvisionQuestionnaireVersionError401;
+    /**
+     * Safe failure
+     */
+    403: OwnProvisionQuestionnaireVersionError403;
+    /**
+     * Safe failure
+     */
+    404: OwnProvisionQuestionnaireVersionError404;
+    /**
+     * Safe failure
+     */
+    409: OwnProvisionQuestionnaireVersionError409;
+    /**
+     * Safe failure
+     */
+    422: OwnProvisionQuestionnaireVersionError422;
+    /**
+     * Safe failure
+     */
+    500: OwnProvisionQuestionnaireVersionError500;
+    /**
+     * Safe failure
+     */
+    503: OwnProvisionQuestionnaireVersionError503;
+};
+
+export type ReadQuestionnaireVersionError = ReadQuestionnaireVersionErrors[keyof ReadQuestionnaireVersionErrors];
+
+export type ReadQuestionnaireVersionResponses = {
+    /**
+     * Successful Response
+     */
+    200: OwnProvisionPublishedQuestionnaire;
+};
+
+export type ReadQuestionnaireVersionResponse = ReadQuestionnaireVersionResponses[keyof ReadQuestionnaireVersionResponses];

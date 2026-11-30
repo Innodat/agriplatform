@@ -25,6 +25,16 @@ components:
 
 # KDG Capture — visual contract
 
+## Story 3.1 visual implementation status
+
+The mounted entry, capture and administrator screens use one KDG-owned set of
+neutral semantic tokens, native controls, and distinct primary and secondary
+actions. The neutral control borders and focus outlines use darker values from
+the Expense shadcn palette for contrast. The capture form remains one column.
+At the verified mobile widths, all five rating choices fit in one row and wrap
+when text is enlarged. The administrator date fields wrap as labeled units.
+[Mounted visual evidence](implementation-readiness.md#mounted-visual-release-candidate--2026-11-26).
+
 ## Brand & Style
 
 Simple phone form with generous touch targets; inherited shadcn/ui visual conventions.
@@ -98,5 +108,6 @@ visible labels, visible focus and text feedback. Keep admin tools out of capture
 navigation. Do not imply a locally saved capture is backed up; do not show inaccessible
 child/author names or sensitive answers in install icons, notifications or support text.
 
-All screens currently have written specifications only. No mockups or implemented accessibility evidence
-exist. [EXPERIENCE.md](EXPERIENCE.md) owns behavior; these spines win over future mocks.
+The mounted screens have Chromium emulation evidence. Physical-device and
+assistive-technology checks remain in the device protocol. [EXPERIENCE.md](EXPERIENCE.md)
+owns behavior.

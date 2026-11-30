@@ -1,5 +1,17 @@
 # Minimum shared-owner prerequisite work for KDG
 
+Current cross-application checkpoint — 2026-11-01: follow the
+[shared ownership handoff](shared-platform-handoff.md) and
+[latest local Story3.1 evidence](STORY31_OWN_WORKSPACE_EVIDENCE.md). Local capture/
+sync/offline integration is delivered; actual installed-device/zoom/assistive and
+reachable trusted-HTTPS target evidence remain open. Hardware availability is now
+known. Reuse completed shared owner work; reconcile KDG's Identity0028 consumer with
+the Scribeswell/PtS release's exact selected version, which must also address current
+PtS/Leave0030 requirements. The existing release owns shared production adoption;
+KDG retains app deployment/privacy/recovery gates. The user's Leave-first priority
+adds no whole-E1/People/draft/Reference technical dependency. Historical checkpoint
+wording below retains its original scope; no fresh runtime/readiness pass is claimed.
+
 Current KDG retry prerequisite, 2026-10-22: [ADR-0061](../../../platform/docs/architecture/decisions/0061-kdg-first-committed-operation-wins.md) selects first committed request wins with no command fingerprint/HMAC, fingerprint secret files or associated key backup/restore. Earlier 2026-10-14 secret checkpoints below are historical. Existing runtime/candidates/tests/evidence/resources and other owners remain unchanged; ordinary business-data recovery and child privacy gates still apply.
 
 2026-10-14. Planning work packet, referencing existing owner delivery items rather

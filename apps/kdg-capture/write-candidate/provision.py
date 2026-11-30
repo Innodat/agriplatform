@@ -14,7 +14,7 @@ import capture_create_handler as protected
 from capture_edit_handler import EditEvidence
 from capture_history import OwnReadObservation
 import capture_read as read
-from questionnaire import parse_definition
+from questionnaire_version import PublishedQuestionnaire, published_questionnaire
 
 write=protected.write
 create=protected.create
@@ -23,6 +23,7 @@ MAX_RESPONSE_BYTES=1024*1024
 READ='kdg_capture.capture.read.own'
 EDIT='kdg_capture.capture.edit.own'
 STATUS={**protected.WRITE_STATUS,'provision_unavailable':503}
+VERSION_READ_UNAVAILABLE = 'questionnaire_read_unavailable'
 
 class OwnEditObservation(EditEvidence):
     expires_at: datetime
@@ -48,11 +49,6 @@ class Child(read.Closed):
     assignment: Assignment|None
     checked_at: read.DeviceTime
     expires_at: read.DeviceTime
-class PublishedQuestionnaire(read.Closed):
-    questionnaire_id: read.Identifier
-    questionnaire_version_id: read.Identifier
-    questionnaire_version: read.Revision
-    definition: read.QuestionnaireDefinition
 class Provision(read.Closed):
     schema_version: Literal[1]
     org_id: read.Identifier
@@ -91,6 +87,8 @@ WHERE ch.org_id=CAST(:org AS uuid) AND ch.id=ANY(CAST(:children AS uuid[])) ORDE
 VERSION='''SELECT id,org_id,questionnaire_id,display_version,definition FROM kdg_capture.questionnaire_version
 WHERE org_id=CAST(:org AS uuid) AND questionnaire_id=CAST(:questionnaire AS uuid)
 ORDER BY display_version DESC LIMIT 1'''
+EXACT_VERSION = '''SELECT id,org_id,questionnaire_id,display_version,definition FROM kdg_capture.questionnaire_version
+WHERE org_id=CAST(:org AS uuid) AND id=CAST(:version AS uuid)'''
 BIND_ISSUANCE="""SELECT set_config('app.provision_membership_id', :member, true),
 set_config('app.provision_create_permission', :permission, true)"""
 ISSUE_BATCH='''INSERT INTO kdg_capture.child_eligibility
@@ -113,6 +111,18 @@ def _timestamp(value):
     if not isinstance(value,datetime) or value.utcoffset() is None:raise ValueError('timestamp')
     return value.astimezone(timezone.utc).isoformat().replace('+00:00','Z')
 
+
+def read_exact_version(conn, budget, context, version_id, _evidence):
+    try:
+        with write.transaction(conn, budget, context):
+            row = create._one(conn, budget, EXACT_VERSION, {'org': context.org_id, 'version': version_id})
+            if row is None or (str(row['org_id']), str(row['id'])) != (context.org_id, version_id):
+                return None
+            return published_questionnaire(row)
+    except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+        raise write.WriteError(VERSION_READ_UNAVAILABLE) from None
+
+
 def _transaction(conn,budget,context,questionnaire_id,evidence):
     if type(context) is not write.VerifiedContext or context.mode!='own_write':raise write.WriteError('invalid_write_context')
     entry,edit,all_create,assigned=evidence
@@ -130,9 +140,7 @@ def _transaction(conn,budget,context,questionnaire_id,evidence):
             if version is not None:
                 version=_normalize(version)
                 if (version['org_id'],version['questionnaire_id'])!=(context.org_id,questionnaire_id):raise ValueError('foreign_version')
-                questionnaire=PublishedQuestionnaire(questionnaire_id=questionnaire_id,
-                    questionnaire_version_id=canonical_uuid(version['id']),questionnaire_version=_revision(version['display_version']),
-                    definition=parse_definition(json.dumps(version['definition'],allow_nan=False,ensure_ascii=False,separators=(',',':'))))
+                questionnaire=published_questionnaire(version)
             children=[]
             if permission:
                 rows=write.execute(conn,budget,CHILDREN if all_create else ASSIGNED_CHILDREN,parameters).mappings().all()
@@ -198,6 +206,11 @@ class ProvisionHandler(protected.CreateHandler):
         super().__init__(**kwargs)
         try:self.questionnaire_id=canonical_uuid(questionnaire_id)
         except (ValueError,TypeError):raise RuntimeError('kdg_provision_configuration_invalid') from None
+    async def authorize_entry(self, token, budget):
+        checker = _Checker(READ, Context, org_id=self.org_id, access_url=self.access_url,
+                           service_key=self._service_key, transport=self._transport)
+        return await checker._authorize(token, budget)
+
     async def authorize(self,token,budget):
         async def check(permission,model):
             checker=_Checker(permission,model,org_id=self.org_id,access_url=self.access_url,service_key=self._service_key,transport=self._transport)
@@ -212,7 +225,7 @@ class ProvisionHandler(protected.CreateHandler):
         try:
             async with asyncio.timeout(min(protected.ACCESS_SECONDS,budget.remaining())):
                 # Mandatory admission comes first: denial launches no optional work.
-                entry=await check(READ,Context)
+                entry=await self.authorize_entry(token,budget)
                 try:
                     # Independent capabilities share the original Access deadline.
                     # TaskGroup drains cancellation/failure before any DB admission.

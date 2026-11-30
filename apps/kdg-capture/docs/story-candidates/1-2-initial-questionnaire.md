@@ -1,12 +1,15 @@
 ---
 story: '1.2'
 epic: 1
-status: planning-approved-not-build-ready
+status: production-published-admission-disabled
 ---
 
 # Story 1.2 review completed
 
 The user approved this story with C. Its sole current authoritative text is in
 [the approved epic plan](../epics.md#story-12-provision-and-retrieve-the-initial-published-questionnaire).
-Shared prerequisites, final readiness and implementation approval remain binding.
-No setup command, implementation or acceptance test has been executed.
+The protected command and authenticated version read passed isolated synthetic
+qualification. The coordinated production rollout published the first Khula
+questionnaire using the verified Identity executor. Application admission remains
+disabled pending launch.
+[Production verification](../implementation-readiness.md#first-khula-questionnaire-published-in-production--2026-11-26).

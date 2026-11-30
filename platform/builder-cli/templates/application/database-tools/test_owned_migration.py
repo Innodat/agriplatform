@@ -53,6 +53,15 @@ class Engine:
 
 
 class MigrationTests(unittest.TestCase):
+    def test_explicit_nonlogin_schema_owner_preserves_migrator_identity(self):
+        policy=MigrationPolicy(P.schema,P.migrator,P.runtime,P.operator,schema_owner='sample_owner')
+        engine=Engine();engine.connection.schema=[{'owner':'sample_owner'}]
+        with migration_transaction(engine,policy):pass
+        self.assertTrue(engine.committed)
+        engine=Engine()
+        with self.assertRaisesRegex(MigrationError,'owned_migration_schema_invalid'):
+            with migration_transaction(engine,policy):self.fail('wrong schema owner')
+
     def test_existing_owner_tables_can_receive_the_next_migration(self):
         engine = Engine()
         # Existing application objects/history are intentionally not inventoried by

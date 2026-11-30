@@ -1,3 +1,40 @@
+# Current three-application alignment — 2026-11-01
+
+The user confirmed KDG's shared work should be handed through Leave's existing
+platform owners and prefers Leave work first, then KDG completion. Existing ownership
+is retained: Identity/Access and ENV/builder/WRITE deliver reusable contracts once;
+KDG owns its questionnaire/capture/offline/sync consumer and application evidence.
+The completed [E1 shared/PtS delivery](../../../_bmad-output/implementation-artifacts/spec-1-15-e1-pts-account-corpus-files.md)
+is input to the existing Scribeswell/PtS production adoption delivery. No second
+KDG/Leave production adoption or substitute service/generator is created.
+
+Use the [cross-release ownership/version handoff](../../scribeswell/docs/OWNER_READINESS_HANDOFF.md#leave-e1--scribeswell-pts-release-alignment--2026-11-01).
+Scribeswell's frozen Studies proof is Identity0026/Access0019; KDG retained-actor native
+support is Identity0028; current PtS/Leave requires Identity0030/Access0019. Each retains
+its qualified source/image/fixture scope. The release owner must reconcile the exact
+shared candidate, with KDG consumer/API/role requalification before KDG activation.
+This is contract handoff, not adding KDG deployment to the Scribeswell release.
+
+[Latest local Story3.1 evidence](STORY31_OWN_WORKSPACE_EVIDENCE.md) records completed
+mounted capture/My observations, native own APIs, foreground synchronization and
+public-only offline shell. KDG retains the first-consumer proof and existing scaffold
+promotions; do not rebuild these as Leave foundations. Story3.1 remains incomplete for
+installed Android/iPhone, true zoom and assistive technology on a separately bound
+reachable trusted-HTTPS synthetic KDG target. Samsung A16/iPhone/iPad/Mac availability
+is now known, but no KDG device result or target activation is established. KDG uses
+email codes; Leave's Microsoft/device proof cannot substitute for its installed-PWA,
+offline/pending/sync/cache/privacy checks.
+
+Leave-first is the user's sequencing preference. KDG technically consumes only its
+named shared contracts; full Leave E1/People/drafts and hosted Reference remain outside
+its prerequisites. Do not hold the unrelated Scribeswell/PtS shared cutover for those
+Leave/KDG acceptance results. Keep each app's later work, migration/recovery, real-data
+and pilot gates separately tracked. No story completion, runtime change, fixture
+operation or live release follows from this documentation alignment.
+
+The 2026-10-14 acknowledgement and later historical checkpoints follow unchanged;
+then-current planned/not-delivered wording is superseded only by later recorded proof.
+
 # KDG / Leave shared-platform handoff — ownership acknowledged
 
 2026-10-14. User approved the handoff and subsequently stated: “I am the owner of
