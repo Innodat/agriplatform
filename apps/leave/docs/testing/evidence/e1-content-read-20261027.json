@@ -1,0 +1,228 @@
+{
+  "adoption": {
+    "qualification": [
+      {
+        "byte_mismatch_denied": true,
+        "case": "previous",
+        "changed_manifest_denied": true,
+        "identity_preserved": true,
+        "original_event_scope_actor_retained": true,
+        "repeat_idempotent": true
+      },
+      {
+        "byte_mismatch_denied": true,
+        "case": "native",
+        "changed_manifest_denied": true,
+        "identity_preserved": true,
+        "original_event_scope_actor_retained": true,
+        "repeat_idempotent": true
+      }
+    ]
+  },
+  "baseline_commit": "02ffd98c7568158be50b8ed3c2f86d0488ef0c52",
+  "checkpoint": {
+    "commit_created": false,
+    "content_fixtures": "normally stopped; containers and provider volume retained",
+    "implementation_status": "paused_in_review",
+    "kdg": "untouched",
+    "leave_acceptance_stack": "normally stopped; volumes retained"
+  },
+  "container": {
+    "actual_private_mount_loaded": true,
+    "container": "content-read-api-88a737ddad7b",
+    "get_head_range": true,
+    "image_id": "sha256:5fe8539c04bc6f392356fd4999c165c39e5896359a027fac274b5499f90b6d80",
+    "migration_tools_absent": true,
+    "non_root_uid": 65532,
+    "read_only_root": true,
+    "typed_pending_conflict": true,
+    "unauthorized_denials": true
+  },
+  "container_smoke": "passed: no outbound network, non-root, private inputs absent",
+  "date": "2026-10-27",
+  "delivery": "E1-CONTENT-READ",
+  "http": {
+    "checks": {
+      "anonymous_denied": true,
+      "create_upload_finalize": true,
+      "cross_application_denied": true,
+      "cross_scope_hidden": true,
+      "fixed_bytes_after_staging_replay": true,
+      "head": true,
+      "legacy_read_disabled": true,
+      "single_range_cases": 7
+    },
+    "content_id": "3e195967-17da-4361-bc7a-c05b7f075d3f",
+    "provider": "Supabase Storage API v1.70.3 S3 protocol"
+  },
+  "initial_large_stream": {
+    "account_limit": 2,
+    "api_rss_before": 121393152,
+    "api_rss_peak": 130805760,
+    "bytes": 134217728,
+    "cancelled_streams": 18,
+    "capacity_recovered": true,
+    "content_id": "071949e8-391e-45d9-bc19-45fa1ee34210",
+    "global_limit": 16,
+    "rate_bytes_second": 1041033,
+    "rss_growth": 9412608,
+    "seconds": 128.927,
+    "sha256_verified": true
+  },
+  "large_stream": {
+    "account_limit": 2,
+    "api_rss_before": 122437632,
+    "api_rss_peak": 130994176,
+    "bytes": 134217728,
+    "cancelled_streams": 18,
+    "capacity_recovered": true,
+    "content_id": "071949e8-391e-45d9-bc19-45fa1ee34210",
+    "global_limit": 16,
+    "image_id": "sha256:5fe8539c04bc6f392356fd4999c165c39e5896359a027fac274b5499f90b6d80",
+    "rate_bytes_second": 1038156,
+    "rss_growth": 8556544,
+    "seconds": 129.285,
+    "sha256_verified": true
+  },
+  "legacy": {
+    "passed": 2,
+    "tests": [
+      "test_s3_sealed_identity_ignores_replayed_staging",
+      "test_finalized_audit_is_atomic_and_failed_identity_can_be_replaced"
+    ]
+  },
+  "limits": [
+    "Synthetic canonical UUID legacy inventory only; no production inventory or adoption",
+    "S3 provider qualified here; Azure and full 900-second expiry/late-upload cleanup gates remain E4",
+    "PtS browser/session/gateway adoption remains PTS-ADOPT",
+    "Initial directory build context copied corrupt binaries; verifier refused; complete verified gzip archive build passed"
+  ],
+  "native_sql": {
+    "qualification": [
+      {
+        "case": "clean",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": false,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      },
+      {
+        "case": "previous",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": true,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      },
+      {
+        "case": "native",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": true,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      },
+      {
+        "case": "failure",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": true,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      }
+    ]
+  },
+  "ports": {
+    "api": 55581,
+    "content_container": 55687,
+    "content_host": 55686,
+    "isolated_storage": 55685,
+    "postgres": 55582
+  },
+  "provider_image": "public.ecr.aws/supabase/storage-api@sha256:528ec49c3c32561908b07ee91bced7f8456f3b688164e341eaa422441767a0bd",
+  "recovery": {
+    "concurrent_finalizers": 8,
+    "failed_publication_atomic": true,
+    "missing_provider_safe_503": true,
+    "one_finalized_event": true,
+    "race_statuses": [
+      409,
+      409,
+      409,
+      409,
+      409,
+      200,
+      409,
+      409
+    ],
+    "same_candidate_recovery_without_copy": true
+  },
+  "review": {
+    "checkpoint": "_bmad-output/implementation-artifacts/e1-content-read-review-checkpoint.md",
+    "findings": 15,
+    "layers": 3,
+    "status": "paused_in_review",
+    "unresolved_findings": 13
+  },
+  "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+  "schema_version": 1,
+  "sources": {
+    "apps/pts/deployment/Migrations.Dockerfile": "37305f26da1a82a0cc9fabec8f9d76002ce6c4b4f2be93fddd27af386e158af6",
+    "platform/deployment/content_policy.py": "9c66806c304e4f098d1a6648d7bbf6b37456bc57c642bdde9d14e36e4788f26b",
+    "platform/deployment/host-release.py": "46afcea2d3abda295887e56c687bd887b1db78f9d1926966022e5ef63c9d8290",
+    "platform/deployment/registry.json": "cdf64659de9d2760f364a954f257adab6a81ba2fca4119c69c77af175d285391",
+    "platform/deployment/render_gateway.py": "77fc7b0626aa2b514752b85b67c9039fe9635404f81ee6f08d9ef1d73ff30001",
+    "services/content-service/.gitignore": "38595b9c8ebcf80958042fe9687b15a376b43479f02e892d7fbb7c42566fb267",
+    "services/content-service/CURRENT-CONTENT.md": "22019d8808ae76fdb060dc00b30c94ce78e3a2e511657ea833accd4b6c5f2785",
+    "services/content-service/adoption.py": "7602e88dc257477f6a70ddffa117ad42e3bc935ab56c100f10c8e29c9d75630c",
+    "services/content-service/alembic.ini": "d5bc114fe68813e83b863a6f45d816a6354fbfede50fb0597cdb41dfc2dedfd0",
+    "services/content-service/client.py": "f8fbc2db36ed1bfbb843f9b99255d14da6c2aa25d772c4bf8d0cdf5b9050ccb6",
+    "services/content-service/contracts.py": "5d1abf4d275131f89e0d9bf552014fe9b8b95f8ca89ca473a239afac51ee1355",
+    "services/content-service/database-tools/owned_migration.py": "19bb1c50e27e338edb3dd70beab46c88bc52522eab81b04626bbe6d73f046508",
+    "services/content-service/deployment/Dockerfile": "a543d9a29e6d6c9ef415c696d047f3d5df8d7babb14bc77959c4a555f92a9691",
+    "services/content-service/deployment/Dockerfile.dockerignore": "56d08d76c2c305e4959ee572752474b30a22df0a799ab4a7b8d7740afbaf9ee4",
+    "services/content-service/deployment/manifest.json": "bf4858e06c97515c8dd3a17b361d50473ca379fd5154c32f58e2181a2284f651",
+    "services/content-service/deployment/package_runtime.py": "2ef4459e3954b5f2b0b1fb508ae5790fa02c912e45829f168634105a6210ac4c",
+    "services/content-service/deployment/runtime.env.example": "548c932810a813f46cc9f4e036c7f905e72b47ebeac33a8c3fad27db5e0b61fd",
+    "services/content-service/deployment/verify_runtime.py": "b4b50b41c269b17c6328cff0cf0e7b4bfb5ec6a1eb6a6640c7638e5730937b17",
+    "services/content-service/export_openapi.py": "fbca8ef213716c93c5cf1242184c7e0d7cfd162fc365b4b59f00090c1c9158f6",
+    "services/content-service/main.py": "efec35b1ba12de55e40f3d9989ec362362b829cf1f0cd13994aab4d411e273f1",
+    "services/content-service/migrations/env.py": "a4b572d0fc4389d00bd0e975af4eb6a5cdead461819bfa4d40a5adde8cc4c3c3",
+    "services/content-service/migrations/versions/0001_initial.py": "cec746df5461d135c7418c7b33f7bf8cbb94ca5efe8996be8b4c04383c585d11",
+    "services/content-service/migrations/versions/0002_immutable.py": "a4af359c402af6d29b1f4a2921ca9bf7c2753abc120d94eb67a830ed2cab9065",
+    "services/content-service/migrations/versions/0003_audit.py": "f21b60d62356deb4266d911057af3c98f731ca50d56bb42ee89e1d749c808a47",
+    "services/content-service/migrations/versions/0004_failed_upload_recovery.py": "c0f70bfcaaa0957e1aaae4bdea697664f2f5c7cce85874d86ab421f0d3b8fc17",
+    "services/content-service/migrations/versions/0005_owned_content.py": "cc079ba09869f39541e9a240549f7b1ed61ec552cbcc540ae67ce6cb0f4b037d",
+    "services/content-service/openapi.json": "56cd3a56d93a11ab7740bacaef154a9678aa2ebddd3e542339eee0669985f27d",
+    "services/content-service/owned_api.py": "ef4944ed846d2c5b2fdf2a8cc03b17ae70e7c296c5eb3d3066790f1e7866bda7",
+    "services/content-service/provider.py": "00196f7b33e06e1f3e401e8c6d8e650feff69440f510a510dd083a2861c17be1",
+    "services/content-service/pyproject.toml": "730bca528c6989880e8dad8dc0d19ad150e525ac31d77eba10be721dca0fa50a",
+    "services/content-service/recover_failed.py": "e32ac7b5916af83b87833cffd45a4312104146653a0a2b02a8bada5d401dd2d2",
+    "services/content-service/repository.py": "0615fe4e0648fc3c87688212f968d173019f8df8ef0d97a70b8cb45abd229ded",
+    "services/content-service/service_policy.py": "ccdca48bc1bfa2c0186ec7d6ecfabe6223d862fd9a4d2e61bef37de3adbbcb0d",
+    "services/content-service/streaming.py": "48fab528e82d09a7710f920f2c2d13cf82a5d8712f744d9635611986458a124b",
+    "services/content-service/tests/conftest.py": "e29b855864f023bf1cf8bdfcebb79ef9b9e7c36f9dc6d9ce4f5e6058257ce6d2",
+    "services/content-service/tests/qualify_owned.py": "89e0f7a5ab567950ef83a2817b389a39cc87c0c82abb1918aaf81a287e358241",
+    "services/content-service/tests/test_adoption.py": "402438869e40e10198a1f190ab28b2ba969eeca159588d0655bb91eb07f76bfb",
+    "services/content-service/tests/test_client.py": "e39e0c5a662bed1a7a9dd349c2fb263dee3df3405fd4c2afeab2adb07f3d71d8",
+    "services/content-service/tests/test_deployment_package.py": "58969afcc00c3c8aae6cda9a7b2aba1393a34894b8ea108c329c48f56502330c",
+    "services/content-service/tests/test_native_guard.py": "6aa7b9955750d8081ebcfb343c829bcf1ca37ca1bbc0ba178b3644aa59d676ac",
+    "services/content-service/tests/test_owned_content.py": "527625cefbd9b8272225093df83a8d50517b5a963381a81eed3b6980d643dac3",
+    "services/content-service/tests/test_provider.py": "873e2e6e9bd8a1201d4e09ef5229d697fa6ea694166c2e6bc00fd1c2a622db78",
+    "services/content-service/tests/test_streaming.py": "ff7774e9994d8bd661baee04a01862dd5616b6e4428cf2e3fe3251ae6066324f",
+    "services/content-service/uv.lock": "6e76d22975495f984d5b4a393c8495c47be7cdfa3b3f66c439178205dfe44b81",
+    "services/content-service/verify_configuration.py": "c9e9a53d7803be951c1fd964be7528c32b86ea10ac33ee97f61143cfb2225290"
+  },
+  "target": "leave-local",
+  "verification": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .local/leave-content-read-20261027/owner-env/bin/python -I -B -m pytest -p no:cacheprovider services/content-service/tests platform/deployment/tests/test_content_policy.py platform/deployment/tests/test_gateway.py platform/deployment/tests/test_host.py platform/deployment/tests/test_release.py -q",
+    "passed": 88,
+    "seconds": 1.65,
+    "subtests_passed": 49
+  }
+}

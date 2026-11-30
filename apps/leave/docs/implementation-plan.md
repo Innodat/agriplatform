@@ -1,10 +1,301 @@
+> 2026-11-08: Context, Choices, D1 and D2-A local construction/review are complete.
+> D2-A final proof-1C1m0r passes20commands,82API/12client per target,22native groups
+> including populated0005 migration cases,14save-matrix and9race groups. All682source
+> hashes agree, both image compositions pass and10ordinary shutdowns are unforced.
+> Three review layers closed one finding, none deferred; successful run resources
+> were removed after independent verification. D2-B readiness is next, then D3/D4/D5.
+> Machon/Cloudflare replaces the unexecuted Netlify proposal. Hosted A1/VERIFY/provider/
+> device and full E1 remain open. No live/commit/push effects.
+> [Current continuation](activation-next-session.md).
+
+> 2026-11-07: Scoped Leave roles pass51native PG17/TLS checks across four fixtures;
+> actual0002_selection, restricted logins/RLS/denials and shared-state preservation proved.
+> All nonce resources removed after exit0/noOOM/noDead; three reviews closed all three findings, none deferred.
+> User confirmed SageLift2/Liseli1/personal0 and continuation through all remaining E1
+> draft stories. Hosted inputs and each next-story readiness remain open; no live effect.
+> [Current continuation](activation-next-session.md).
+
+> 2026-11-06 user-approved simplification: additive Leave-only roles/migration,
+> existing Supabase database backup/recovery, compatible code/config recovery.
+> Global SQL/Storage freeze and provider support are superseded release prerequisites.
+> Stopped at user request after native RED confirmed the shared bootstrap privilege issue.
+> Fixture cleaned normally; scoped SQL/GREEN/review are next. Existing backups observed.
+> Real publication/site/pilot/authority/window/device gates and A1/E1 remain open.
+> [Current continuation](activation-next-session.md).
+
+> 2026-11-06: Loopback provider adapter and read-only metadata tooling qualified locally;
+> three review layers closed eight findings/seven repairs, none deferred. Final metadata
+> 76focused/4native skips plus3fresh Docker cases pass. Authorized inventory retained; host01
+> Docker defect repaired, host-only02 SSH255/no remote observation retained. No private
+> bytes or production changes. Fence/current SQL-byte recovery/hosted handlers and
+> real A1 acceptance remain open; supported provider fence/drain procedure needed.
+> Existing full SQL comparison and predecessor preserved; all scalar states unchanged.
+> [Current continuation](activation-next-session.md).
+
+> 2026-11-06: Fresh-session handoff and source-bound storage/hosted implementation plan
+> prepared. Legacy issuer/managed-writer and full-schema snapshot boundaries remain
+> unresolved; no provider fence, runtime change, qualification or tests executed.
+> Reviewed prior tooling/evidence unchanged; no production/publication/commit/push.
+> A1/E1/Reference VERIFY states unchanged; Leave first; five impacts docs only.
+> [Resume here](activation-next-session.md).
+
+> 2026-11-06: Reviewed local activation tooling:240focused tests, owner9/recovery13native
+> checks, eight-stage executor pass and actual lost-start custody denial. Three BMAD
+> layers closed seven repair groups; none deferred. All attempts/source history retained.
+> Hosted handlers/storage fence/current production recovery remain incomplete; live
+> checker returns nine blockers/zero commands. Spec/A1/E1 open, Reference VERIFY
+> separate/backlog; Leave first. No production/publication/push/further commit.
+> Five impacts: scaffold/UI/context/ADRs unchanged; private tooling/evidence/docs only.
+> [Checkpoint](../../../platform/deployment/LEAVE_PILOT.md#local-activation-tooling-checkpoint--2026-11-06).
+
+> 2026-11-06: Approved isolated runtime source commit `c76b28e2c7cec71821c0d844fd2b15d939c61404`
+> created locally, exact parent b464084; 43 blobs/modes, 30 changes, 150 frontend inputs,
+> workflows and clean self-contained/no-remote checkout verified. Root HEAD/index/status
+> and 5,907 paths unchanged immediately after commit. No push/CI/publication/live effect.
+> Three tooling implementations and actual activation bindings remain; A1/E1/Reference
+> VERIFY scalar states unchanged, Leave first; no completed qualification replay.
+> [Checkpoint](../../../platform/deployment/LEAVE_PILOT.md#approved-isolated-runtime-source-commit--2026-11-06).
+
+> 2026-11-06: Next activation proposal prepared; full activation remains blocked.
+> Runtime review snapshot has 43 paths/30 changes against approved frontend b464084;
+> patch checked/applied only privately, 150 frontend/27 reviewed runtime inputs preserved.
+> Next proposed approval: one isolated local runtime source commit only; none executed.
+> Fresh read-only site/cf/Auth evidence and unsent callback proposal retained. Missing
+> organization owner transport, hosted executor and current backup/restore tooling are
+> implementation gaps, separate from unbound pilot/owner/source/site/window evidence.
+> A1/E1 and Reference VERIFY scalar states unchanged; Leave first; no proof replay.
+> [Checkpoint](../../../platform/deployment/LEAVE_PILOT.md#next-activation-proposal-after-frontend-ci--2026-11-06).
+
+> 2026-11-06: Approved workflow-only child `b464084` pushed to the exact review branch;
+> main unchanged. [Build-only CI run 42170624903](https://github.com/Innodat/agriplatform/actions/runs/42170624903)
+> passes; downloaded frontend artifact digest, real source/run and publisher identity
+> checks pass. Four served payloads match retained proof. No site/image publication or
+> production application mutation. A1/E1 and remaining activation/recovery gates open;
+> Reference VERIFY separate/backlog, Leave first. Earlier pending notes are historical.
+> [Checkpoint](../../../platform/deployment/LEAVE_PILOT.md#verified-frontend-ci-artifact--2026-11-06).
+
+> 2026-11-06: Fresh selected Leave install (102 packages, scripts disabled), independent
+> source-bound frontend build and type-check pass. Four payload files match retained bytes;
+> real source SHA recorded, CI run still null. One-file review-branch CI/GitHub artifact
+> proposal prepared but unapproved; no additional commit/push/CI/production effect.
+> A1/E1 and remaining gates open; [checkpoint](../../../platform/deployment/LEAVE_PILOT.md#fresh-frontend-install-and-build-qualification--2026-11-06).
+
+> 2026-11-06: Approved isolated local frontend source-review commit `11872a353a3483760d599ab36ae9627557b7f65a`
+> records exactly 150 inputs/115 changed paths atop remote main. Shared workspace/index
+> preservation and strict Git integrity verified. No push/CI/publication or new production
+> effect; full API source, clean-install/build-run and activation/recovery gates remain.
+> A1/E1 open; [checkpoint](../../../platform/deployment/LEAVE_PILOT.md#isolated-frontend-source-review-commit--2026-11-06).
+
+> 2026-11-06 browser/source continuation: exact retained artifact passes offline Microsoft
+> S256 launch checks; real provider/hosted admission remains unqualified. Exact150-file
+> source review snapshot/115changed paths and apply-checked patch prepared; no commit/push.
+> Next proposal: one local isolated review commit only. Source/run/site/callback/API/pilot/
+> recovery gates and A1/E1 stay open; approved SageLift provider remains unchanged.
+> [Checkpoint](../../../platform/deployment/LEAVE_PILOT.md#browser-path-and-source-review-preparation--2026-11-06).
+
+> 2026-11-06: Approved paired provider correction applied once (HTTP 200); selected GET
+> confirms SageLift Machon Production and preserved endpoint/redirect/session settings.
+> Window closed. Verified production browser entry (PtS markers absent), real Microsoft
+> sign-in and actual production identity/authority binding
+> remain pending; no onboarding, grant or Leave activation followed. Never restore Liseli
+> storage credentials to shared Auth. A1/E1 and other activation/recovery gates stay open.
+> [Checkpoint](../../../platform/deployment/LEAVE_PILOT.md#machon-production-and-liseli-storage-registration-separation--2026-11-06).
+> Earlier provider-pending notes are historical and superseded by this checkpoint.
+
+> Authentication ownership correction: client-specific settings must remain isolated.
+> The operator supplied the production portal audience/callback; actual shared-provider
+> registration home-directory/control/purpose remains an activation gate. Earlier Liseli
+> ownership wording was unsupported. SageLift-controlled platform production registration
+> is the recommended boundary; no creation/replacement or global provider change approved.
+> [Current checkpoint](../../../platform/deployment/LEAVE_PILOT.md#platform-authentication-ownership-and-client-isolation--2026-11-05).
+
+> Latest operator clarification: Liseli is the client/production Entra registration
+> organization; SageLift is the operator organization hosting machon.io. The production
+> Supabase Web callback is operator-confirmed; Supported account types remains pending.
+> No activation or grant authority follows. [Checkpoint](../../../platform/deployment/LEAVE_PILOT.md#production-registration-clarification--2026-11-05).
+
+> 2026-11-05 activation-readiness continuation: Cloudflare exact-zone authority verified;
+> fresh host hashes/pointer/readability unchanged. Private host staging/local invocation
+> passes14focused/7native checks, with production execution still blocked. Entra/current
+> pilot/authority/source/publication/site/window/backup gates remain; see the
+> [successor runbook](../../../platform/deployment/LEAVE_PILOT.md#activation-readiness-continuation--2026-11-05).
+> No production effects, shared qualification replay or commit/push. A1/E1 open, VERIFY
+> separate/backlog, Leave before KDG; original evidence and tracking states retained.
+
+## Shared adoption completed; Leave qualification — 2026-11-05
+
+> 2026-11-05 production-binding checkpoint: Leave-only source/local OCI images,
+> independent frontend, proposed restricted roles/keys and actual retained candidate/
+> recovery packet are prepared. [Runbook and pending gates](../../../platform/deployment/LEAVE_PILOT.md#production-binding-packet--2026-11-05-after-hosted-qualification).
+> Activation stays blocked on canonical source/publication, actual site/TLS/provider,
+> verified production pilot targets/scoped authority and qualified invocation/current
+> backup. No live effects or shared adoption repeat. A1/E1 open; VERIFY separate;
+> Leave ahead of KDG. All unrelated dirty work and fixtures retained.
+
+
+Local hosted qualification/preparation is complete and reviewed:55 focused tests,
+both release profiles, database composition dry run and the final native proof pass.
+All11 review findings repaired, none deferred. Production activation remains blocked.
+
+This dated checkpoint supersedes the pending-adoption/version reconciliation statements
+below. Scribeswell/PtS completed shared production adoption on November 4; Leave must
+consume it, without repeating shared migrations. The retained handoff is
+`apps/scribeswell/.local/shared-adoption-identity30/apps/scribeswell/docs/SHARED_PRODUCTION_ADOPTION_HANDOFF.md`
+and its linked `production-studies-completion-20261104.json`. Actual Identity
+`identity_0031_e1_hosted` / Access `access_0020_hosted` implement the selected
+Identity0030/Access0019 contracts through `hosted-e1-v1`. These are separate migration
+histories; never stamp, alias or run canonical ancestry against them.
+
+Read-only November 5 inspection confirms these ledgers, Content0005/PtS0003/Studies0009,
+PG17.6, six running services/five healthy APIs and public `/` and `/pts/` HTTP200.
+The newer backend pointer is `7d3781317d6bd18b4ff476cb5671c5b6333db343`;
+frontend source `7470628602584e3d912f624171c6889b3b79d91e`, attempt `2026110501-1`,
+Netlify deploy `6aec2d0ce1915d44f8a21907`. Preserve the newer PtS image and gateway CORS
+from `apps/pts/docs/evidence/reader-cache-publication-20261105.json`; the November 4
+owner source `59e2c8884cad24bb2f6e99fc519b2e6dc5bc9d84` remains the owner qualification,
+not the current complete deployment identity.
+
+The completed bounded [hosted qualification spec](../../../_bmad-output/implementation-artifacts/spec-e1-a1-hosted-profile-qualification.md) and
+[Leave activation runbook](../../../platform/deployment/LEAVE_PILOT.md) record the local result and remaining gates. Local hosted-owner/Leave consumer proof
+uses fresh isolated native fixtures; it does not activate production. The preparer
+extends retained inventory and emits a blocked, private candidate/recovery plan;
+ordinary registry deployment refuses a declared hosted profile before effects.
+Do not use the old all-group pilot invocation on this deployment.
+
+Production Leave schema/roles are absent. Dedicated Leave admission/current-session/
+preferences key pairs and Access preferences URL/key are absent; restricted Identity
+roles already exist. Leave DNS does not resolve. Exact site/TLS, Microsoft callback,
+supported return trigger, production organization admission/grants, immutable Leave
+images/source/artifact and current backup/recovery bindings remain required. Bind
+these before requesting concrete production activation approval. No production
+configuration, migration, grant, provider, site or publication mutation occurred.
+
+Prior Microsoft work→2, work→1 and personal→0 local passes retain their historical
+proof. Same-user reauthentication/return, explicit provider cancellation, physical
+device/assistive evidence and the original missing-session preservation nonpass remain
+open. Samsung A16, iPhone, iPad and Mac are available; no device result is invented.
+Full A1/E1 stay open; hosted Reference VERIFY stays separate/backlog. Leave remains
+first priority before KDG; no KDG implementation or activation is included.
+
+**Cross-release alignment — 2026-11-01:** the existing Scribeswell/PtS production
+adoption delivery consumes completed E1-PTS-ADOPT/shared work and owns target adoption,
+cutover and recovery. See the [ownership/version handoff](../../scribeswell/docs/OWNER_READINESS_HANDOFF.md#leave-e1--scribeswell-pts-release-alignment--2026-11-01).
+Reconcile frozen Identity0026 Studies qualification with PtS/Leave's0030 requirement
+in that release; do not duplicate shared delivery in Leave or gate it on full E1.
+Leave pilot/hosted VERIFY consume the qualified deployed result afterward. Existing
+local completions and open E1/A1/provider/device/draft states are unchanged.
+KDG's [current shared handoff](../../kdg-capture/docs/shared-platform-handoff.md) is also
+aligned: reuse its completed local capture/sync/offline work and promoted foundations,
+requalify its Identity0028 consumer against the selected shared version, and retain
+its separate installed-device/HTTPS/privacy/recovery gates. Leave-first remains the
+user's work priority, without a new whole-E1 dependency or KDG activation in this release.
+
+**Hosted Leave preparation — 2026-11-01:** the authorized increment implements a
+complete opt-in pilot inventory, separate root publication, isolated public-input build,
+native API mapping, frozen packaging, scoped TLS/key contracts and restricted migration
+reports. See [current evidence](testing/e1-a1-evidence.md#restricted-hosted-pilot-tooling--prepared-locally-2026-11-01)
+and [activation runbook](../../../platform/deployment/LEAVE_PILOT.md). Local verification and independent review are complete: five findings repaired, none
+deferred;92affected deployment/publication/coordinator tests pass after repair. Production remains blocked. The restored SSH route exposed legacy Identity without an
+owned ledger and Access0001/Content0004/PtS0001; the compatible-only pilot gate must
+refuse. Consume coordinated shared adoption/maintenance and verified recovery from the
+existing Scribeswell/PtS release before pilot activation. Callback/site/policy/protected pilot bindings remain unverified. No deployment/production mutation or commit. Device versions and
+actual touch/reflow/keyboard/VoiceOver results remain untested; A1/E1 open, Reference
+VERIFY backlog, same-user return and missing-session cause unresolved.
+
+**Earlier E1-A1 restricted hosted planning — 2026-11-01:** User accepts preparing the
+Leave entry/shell pilot and offers Samsung A16, iPhone, iPad and Mac checks. The
+[draft preparation spec](../../../_bmad-output/implementation-artifacts/spec-e1-a1-hosted-leave-pilot-preparation.md)
+and [owner evidence](testing/e1-a1-evidence.md#hosted-pilot-preparation-and-four-device-availability--2026-11-01)
+record release gaps and the approved leave.machon.io domain. Read-only public Auth
+confirms v2.197.0/Azure enabled; direct catalog inspection is unavailable, with no live
+revision/policy/callback/pilot readiness claim. Concrete local release integration/proof
+precedes an exact activation plan. No code/test replay or live mutation. A1/E1 remain
+open, local construction done and Reference VERIFY separate/backlog; no specific release
+activation, commit or downstream Leave workflow authorized. Earlier limits are historical
+where this accepted preparation and read-only inspection supersede them.
+
+**E1-A1 return-trigger preparation — 2026-11-01:** Read-only
+[local Auth policy inspection](testing/e1-a1-evidence.md#same-user-return-trigger-preflight--2026-11-01)
+confirms3600second access tokens with automatic refresh and no session lifetime/inactivity
+limit. Waiting an hour is not a bound same-user return trigger; changing the qualified
+default policy needs coordinated owner qualification. Return remains not ready.
+Device/browser/screen-reader availability requested; no operator result or device route
+is bound.20repair hashes match. A1 in progress, VERIFY backlog, E1 open and historical
+missing-session nonpass unchanged. Documentation/evidence only; no test replay,
+database/token/session or runtime/configuration/production change, or commit.
+
+**E1-A1 verification reconciliation — 2026-11-01:** The
+[current evidence matrix](testing/e1-a1-evidence.md#reconciled-verification-state--2026-11-01)
+retains passed local construction/repairs and the completed operator smoke batch.
+Remaining qualification is real-provider same-user return/cancellation, physical-device
+and assistive evidence; the original missing-session preservation nonpass remains
+unresolved. Hosted VERIFY has separate production readiness/fixture/cleanup/authority
+inputs. Original integrated proofs retain pre-repair source bindings; latest20repair
+paths match their passing evidence. No passed test was repeated. Full A1 stays in
+progress, VERIFY backlog and E1 open. Documentation/evidence only; no commit,
+production/runtime/fixture change or request/draft/submission implementation.
+Earlier checkpoints below retain their original historical scope and pending wording.
+
+**Earlier E1-A1 operator smoke checkpoint — 2026-11-01:** The approved real-Microsoft local
+organization matrix, Back/retry, work-to-personal switch, independent two-tab contexts
+and cross-tab sign-out are operator-confirmed. Local construction and bounded browser
+repairs are implemented/reviewed; [current handoff](implementation-handoff.md) and
+[evidence](testing/e1-a1-evidence.md) distinguish these passes from remaining provider
+return/cancellation, physical-device/assistive and hosted qualification. Full A1/E1
+remain open; no draft/submission readiness, production operation or commit follows.
+Earlier construction/readiness checkpoints below are historical.
+
+**E1-A1 local implementation checkpoint — 2026-11-01:** Approved generated Leave
+entry/shell is implemented; final coordinator integrated proof/audit and independent
+BMAD reviews remain pending. [Local evidence](testing/e1-a1-evidence.md) separates
+historical22-command/47-native integration, current13-check packaging,151Access/6release/
+32builder and workspace/parity/composition passes from actual Entra/device/hosted gates.
+A concrete synthetic private-file RED was repaired in the neutral Vite template and
+regenerated Leave/Reference; Reference's28 owner seeds remain unchanged. Root owns the
+final proof including six maintained/fresh private-file HTTP probes; final pointer is
+pending. Full A1/E1/VERIFY remain incomplete, no draft/submission readiness is inferred,
+and no live/provider activation, commit or retained reset was performed. Continue
+[the handoff](implementation-handoff.md) for audit/reviews; earlier notes are historical.
+
+**CONTENT-READ complete — 2026-10-27:** All review repairs and independent review
+are closed; no findings deferred. 159 tests/49 subtests, fresh HTTP/SQL attribution,
+hardened image and 128 MiB/full same-account capacity recovery pass.
+[Verification](testing/e1-content-read-evidence.md) and
+[checkpoint](../../../_bmad-output/implementation-artifacts/e1-content-read-review-checkpoint.md)
+retain results/custody. Spec done; tracker review for approved epic gate. Continue
+DISCOVERY in the approved sequence; its [draft implementation spec](../../../_bmad-output/implementation-artifacts/spec-1-9-e1-discovery-current-organizations-and-apps.md)
+was approved with continuation on 2026-10-27 and is now in progress. The owner routes,
+restricted discovery migrations and generated DTO/adapter tests are implemented;
+[Discovery evidence](testing/e1-discovery-evidence.md) records focused results and pending
+root-native/independent-review gates. Research complete; do not repeat it. Existing
+Content commit/production/live-adoption restrictions remain. Bound fixtures stopped
+normally; all state retained and KDG untouched.
+
 # Leave Tracker Implementation Plan
 
 **IMPLEMENTATION STARTED — 2026-10-26:** User authorized implementation from the
 handoff and requested review after an epic, with routine implementation decisions
-handled autonomously. E1-ENV is in progress: verify and extend the existing thin
-Supabase CLI foundation for Leave, then prove synthetic authentication and restricted
-owner/organization boundaries. Preserve unrelated working-tree changes. No Phase1
+handled autonomously. E1-ENV is implemented and internally reviewed: the existing thin
+Supabase CLI foundation now has a disposable Leave acceptance target with verified
+synthetic authentication and restricted owner/organization boundaries. Its tracking
+status is review. E1-P1 is also implemented, internally reviewed and source-bound
+qualified; its status is review. [P1 evidence](testing/e1-p1-scaffold-evidence.md) records
+actual generation, recovery, locked installs and API/dev/built-browser proof.
+E1-ID-A is accepted with tracker review: the user approved the existing hardened
+shared history as its foundation on 2026-10-26. The independent-history question is
+resolved; 300 focused checks, both composers and retained evidence custody pass.
+See [Identity evidence](testing/e1-identity-baseline-evidence.md). E1-ID-B is implemented,
+independently reviewed and verified: [ID-B evidence](testing/e1-identity-links-preferences-evidence.md).
+All17 supplied findings were corrected;1,996 source-bound owner/release tests, generated
+consumer types, composers and fresh native proofs pass. Its tracker is review. E1-ACCESS-A
+is implemented, independently reviewed and verified: all14 findings fixed,2,036 owner/
+release tests and fresh native/container proofs pass. See [Access evidence](testing/e1-access-configuration-evidence.md).
+Its tracker is review; ACCESS-B is next. No live migration/activation or effective runtime
+account-admission proof follows.
+E1-SERVICE is implemented, internally reviewed and verified with
+actual owner migrations, custom extension tests and hardened images; its status is review.
+[Service evidence](testing/e1-service-scaffold-evidence.md) records all results and deferred
+broad-suite limits. The rest of Epic1 remains incomplete. Preserve unrelated working-tree changes. No Phase1
 delivery checkbox is complete merely because shared substrate exists. Current execution:
 [E1-ENV record](../../../_bmad-output/implementation-artifacts/spec-1-1-e1-env-leave-foundation.md)
 and [Leave sprint status](../../../_bmad-output/implementation-artifacts/leave-sprint-status.yaml).
@@ -5284,3 +5575,286 @@ responses. Loading/empty/failure and context/revocation/focus/mobile checks rema
 optional notifications do not gate the first draft slice. Continue deferred assignment
 confirmation at Story 3.28 after calculation/notification foundations. Exact contracts/
 source tests/final sizing/readiness remain open, no code/tests/notifications performed.
+
+
+### E1-ACCESS-B implementation evidence — 2026-10-27
+
+Current account/organization capability checks and People organization identity context
+are implemented and independently reviewed; tracker state is review. All 13 findings
+were fixed, none deferred. The final owner/PtS suite passed 2,154 tests; shared release
+checks passed separately. Source-bound native qualification, deterministic revocation
+ordering, current organization admission, restricted roles, clean/previous upgrades,
+activation-blocking failure/retry and frozen image proofs passed. Historical owner
+migrations/references remain unchanged. See [current access evidence](testing/e1-current-access-evidence.md).
+No production activation or actual PtS consumer cutover is implied. Next delivery is
+CONTENT-READ; KDG remains development-only and may be adapted where needed for the platform.
+
+
+### E1-DISCOVERY implementation and review evidence — 2026-10-27
+
+Approved current organization/application discovery is implemented, independently
+reviewed and verified. All three review layers completed; one verification gap patched,
+none deferred. Exact Reference success now proves distinct application eligibility.
+2,223 Access/PtS tests, 76 native checks, generated/typed contracts, controlled migration/
+recovery, prior-client and hardened-image HTTP proofs passed. Historical sources,
+fixtures, KDG and unrelated changes preserved; owned qualification processes stopped
+normally. Spec done, tracker review for the existing epic gate; no commit, production
+activation or live adoption. Continue E1-PEOPLE's concrete specification checkpoint in
+the approved sequence. See [Discovery evidence](testing/e1-discovery-evidence.md).
+
+
+### E1-PEOPLE implementation and review evidence — 2026-10-27
+
+Shared own-employment discovery/effective reads and controlled relationship/period
+provisioning are implemented and verified through the generated People service and
+its narrow Access/Identity setup-reference contract. All three independent review layers
+completed; two findings fixed (bounded database cleanup and stored actor-attribution
+assertions), none deferred. Final People113tests, affected Access143tests, positive native
+41checks, real-provider HTTP/CLI16checks, typed/scaffold checks, previous-carrier recovery,
+frozen packaging and hardened runtime/migration images passed. The broad builder sandbox
+timeout and unrelated concurrent Studies release-fixture failure are recorded as limits.
+Spec done, tracker review under the existing epic gate. Fixtures stopped, volumes/history
+retained; no commits, production activation/live adoption or downstream story started.
+See [People evidence](testing/e1-people-evidence.md).
+
+
+### E1-WRITE implementation evidence — 2026-10-28
+
+Approved isolated generated Reference create/read/recovery backend is implemented,
+independently reviewed and verified. Final reviewed proof `proof-Kcbud1`:139 tests/
+50 subtests per regenerated target,50 native checks with actual provider/Access HTTP
+and restricted PostgreSQL,13 production-package/container checks including preserved
+custom extension. Full105-source and selected executable hashes stayed stable.
+All six findings/five repair groups closed; none deferred. Spec done; tracker review
+retains the existing epic acceptance gate. Leave run normally stopped with volumes/
+all failed attempts retained. No commits/pushes, production activation, fixture resets,
+Leave domain or E1-REF browser implementation by this workflow. Broad-builder timeout
+remains documented. See [E1-WRITE evidence](testing/e1-write-evidence.md).
+
+
+### E1-LAUNCHER concrete planning — 2026-10-28
+
+The [draft story spec](../../../_bmad-output/implementation-artifacts/spec-1-12-e1-launcher-current-app-navigation.md)
+and [readiness record](../../../_bmad-output/implementation-artifacts/e1-launcher-readiness.md)
+resolve Directory/current Access integration, typed shared states, consumer session
+races, current generated-shell proof and safe release-probe replacement. E1-WRITE
+is complete; E1-LAUNCHER remains backlog pending checkpoint1 approval, with no new
+runtime/browser/native acceptance claimed. Legacy Directory14tests/client type-check
+pass; existing ui-business type-check failures are explicitly scoped for repair.
+Preserve shared edits/fixtures and existing no-commit/live-operation boundaries.
+
+### E1-LAUNCHER implementation and scoped verification — 2026-10-28
+
+The continuation instruction approved checkpoint1 and supersedes the preceding backlog
+note. Directory/client/shared UI, PtS/Scribeswell hosts, optional public-shell generation
+and safe release probes are implemented. Current-source qualification:50Directory tests,
+6client cases,5shared browser cases,8PtS and14final Scribeswell launcher cases,12cross-app
+session cases,33native checks,8image checks and two offline-installed generated targets
+with six viewport journeys. Affected release tests67passed/96subtests; Access packaging11
+passed. Both consumer builds and package/generator type/schema checks pass.
+
+The broader Scribeswell run retains133passes/one initial reader comparison timeout; that
+unchanged case passed alone. No single134-pass result is claimed. Independent reviews
+remain with the coordinator; spec/tracker stay in progress until their required closure.
+See [launcher evidence](testing/e1-launcher-evidence.md) for exact commands, retained
+failures, source/tool reconciliation and all five impact decisions. The approved Leave
+topology remains running for continued E1 work, with all retained fixtures preserved.
+No commits, live access changes, deployment, resets, Leave domain or PtS API cutover.
+
+
+E1-LAUNCHER closure — 2026-10-28: spec done/tracker review. Three independent reviews closed with six repaired findings and nothing deferred. Final scoped tests, packaged native/image and two generated targets bind current files; exact evidence and limitations are in [launcher evidence](testing/e1-launcher-evidence.md). Continue E1-REF under the approved dependency map. E1 itself remains in progress; no live activation or commit.
+
+
+E1-REF implementation verification — 2026-10-29: maintained and fresh public-generated
+authenticated Reference journeys pass real local Auth/API/Access/restricted DB checks,
+including the repaired bounded provider sign-in. Current evidence is
+[the Reference record](testing/e1-ref-evidence.md). Independent reviews and closure are
+next; E1 remains in progress. Hosted Reference/actual Leave Entra qualification remain
+separate later acceptance gates. No live configuration/deployment or retained reset.
+
+
+E1-REF closure — 2026-10-29: maintained and fresh public-generated Reference pass real
+Auth/API/Access/restricted persistence and current protected browser journeys. Three
+reviews closed eight individual findings through seven repairs, none deferred. Final
+public/native28commands, each164API/50subtests +118Auth +14Reference, native21 and
+browser23each; frontend18/package13 and source reconciliation pass. See
+[exact evidence](testing/e1-ref-evidence.md). Spec done/tracker review; E1 remains in
+progress. Actual Leave Entra and hosted Reference target inputs remain required later.
+
+E1-ID-B current-session repair closure — 2026-10-29: spec done/tracker review; five independently reviewed findings repaired, none deferred. Final2495Access tests,116focused,14release/12subtests and16native packaged-image checks passed. Exact source/image bindings, primary final logs and limits are in [current-session evidence](testing/e1-current-session-evidence.md). Continue approved PTS-ADOPT; E1 remains in progress, real Entra/hosted qualification inputs unresolved, no live activation or commit.
+
+
+E1-PTS-ADOPT isolated closure — 2026-11-01: spec done/tracker review. Three independent
+reviews closed; final three filed findings were fixed through two bounded patches,
+with one low finding rejected and nothing deferred. Current46named,27copied-owner,
+162UI,16nativecorpus,21cleanupbrowser/eightowner/18umbrella and five session-browser/
+17umbrella checks passed with exact source bindings and clean owned shutdown. See
+[PtS adoption evidence](testing/e1-pts-adopt-evidence.md) for exact commands, historical
+failures and retained resource limits. E1 remains in progress: actual Leave Entra/A1
+and hosted Reference qualification inputs are still required. No Leave domain
+implementation, production activation, commit or retained fixture reset.
+
+E1-A1 continuation — 2026-11-01: prerequisite recheck found no approved actual
+Entra/test-identity or hosted Reference target manifest in the inspected local inputs.
+The [local A1 construction spec](../../../_bmad-output/implementation-artifacts/spec-1-14-e1-a1-authorized-leave-entry.md)
+is drafted at BMAD Checkpoint 1; [readiness](../../../_bmad-output/implementation-artifacts/e1-a1-readiness.md)
+records the generator/current-entry/session gaps and missing external inputs.
+A1 and VERIFY remain backlog, E1 in progress. No implementation, runtime qualification,
+commit, live operation or retained reset was performed. Continue from the current
+[handoff](implementation-handoff.md); local proof cannot close full A1/VERIFY acceptance.
+The user clarified production-only hosting and selected `sagelift.co.za` to own
+Entra registrations supporting both organizations' work accounts and their personal
+Microsoft account. Guided local setup precedes any separately authorized production
+provider change. The owning hosted verification contract records this current topology.
+
+
+### 2026-11-01 — local A1 construction complete after review
+
+The approved local increment is done with three independent reviews resolved (five
+root causes, none deferred). Final maintained/fresh proof09v1YW passes22 commands,
+58API/23entry/118Auth per target and49 native checks; all657 outer/573 native hashes
+match current source and owned shutdown is verified. Post-review focused browser,
+regression and packaging receipts are recorded in [A1 evidence](testing/e1-a1-evidence.md).
+Full A1/E1 remain in progress pending actual Entra/device qualification; hosted VERIFY
+still requires protected production runtime/admission/fixture/cleanup bindings.
+No staging, commit, live/provider activation or retained-fixture reset occurred.
+
+
+### E1-CONTEXT local construction — 2026-11-07
+
+The optional `api.leave-context.v1` composition adds protected
+`GET /api/v1/organizations/{org_id}/me/draft-context`. Leave checks current own-read
+and own-manage through Access and reads verified own employment through People HTTP.
+Its own scoped settings select an explicit work profile or the organization fallback,
+then an explicit timezone override or the retained UTC-applicable profile version.
+Missing/invalid timezone is a nonblocking typed notice; no timezone/date or ended/current
+employment is invented. Current permission restriction and confirmed ended employment
+remain read only. The response omits D1-owned `scope_generation` and `active_draft`.
+No draft table, start/save/submission or administration API is delivered here.
+
+Use the selected Node26.11.1/Python3.15.0/uv0.13.1 tools. Run the new
+`platform/builder-cli/scripts/prove-leave-context.mjs` for maintained/fresh local
+Auth/Access/People/PostgreSQL, rendered browser and isolated packaging evidence.
+See [context evidence](testing/e1-context-evidence.md) from this docs directory
+(or `apps/leave/docs/testing/e1-context-evidence.md` from the repository root).
+Context local construction/review is complete: all three layers finished, six findings repaired and none deferred. Final proof8cLqQD passed20commands,12native groups and12browser checks; see the evidence's final repaired boundary. The delivery tracker is review; hosted/full-E1 acceptance remains open.
+
+This source is separate from the retained c76b28e A1 activation packet, which adds
+Leave0002 while retaining six existing images. A future real Context rollout requires
+its own concrete source, People availability/service configuration and Leave0003
+migration/recovery plan. No hosted publication, provider/device acceptance or full E1
+completion is claimed. Existing controlled migrations and previous-version compatibility
+remain binding; nothing migrates on API startup.
+
+### E1 Choices local construction — 2026-11-08
+
+Story1.18 implements the approved minimum offered type/duration metadata, controlled
+Leave configuration and controlled canonical input-v1 selectors. Migration0004 follows
+Context0003; current own-read is separate from manage/People prerequisites. The explicit
+published pointer supplies names/modes without choosing a policy by today. Restricted
+operator commands retain atomic configuration/event/outcome evidence and current exact
+scope authority. No public editor, calculation, draft/save endpoint or Saved claim is
+introduced. The in-memory host is replaceable by D1/D2 without duplicating choice state.
+
+See [Choices evidence](testing/e1-choices-evidence.md) for exact commands, traceability,
+initial REDs and native repair findings. Focused API/web/generator checks pass; final
+source-bound maintained/fresh native/browser/package verification and reviews remain
+coordinator-owned gates. Full guarded save/reopen stays D2; hosted A1/VERIFY/device and
+full E1 remain open. Scaffold/shared-UI/agent/docs/ADR impact decisions are recorded there.
+
+### E1-D1 local construction — 2026-11-08
+
+Story1.19 adds atomic explicit Apply create/resume, current authorized draft reads and
+compact operation recovery under migration0005. Existing saved input and revision are
+preserved on resume; D1 opening is read only, with editing/autosave remaining D2. The
+extended context explicitly requests `draft_context_version=1`; previous strict clients
+retain the unversioned preparation schema. My Leave has an unfinished note and stable
+validated draft URL. No save/discard/submission API or reservations are added.
+
+See [D1 evidence](testing/e1-d1-evidence.md) for requirement mapping, exact focused
+commands, retained RED/nonpasses and impact decisions. Optional scaffold adoption requires
+Choices and preserves owner seeds; fresh generation supplies the same source. The new
+`prove-leave-drafts.mjs` runner supplies the coordinator's source-bound maintained/fresh
+Auth/HTTP/PG/browser/image qualification. That final proof and BMAD reviews remain
+pending at implementation handback. Hosted/provider/device/full-E1 gates remain separate.
+
+
+### Hosting direction correction — 2026-11-08
+
+The user selects Machon naming and Cloudflare in place of the unexecuted Leave
+Netlify proposal. Prepare independent `machon-leave` frontend deployment using Workers
+Static Assets at `leave.machon.io`, with the repository's `cf` CLI. The old Netlify site
+name/CNAME preparation is superseded; no provider write occurred. Shared identity
+remains Supabase/Microsoft with shared Identity/Access, while current browser sessions
+are per-app. Seamless cross-app sign-in requires explicit design and verification.
+Preserve ADR-0065, existing Scribeswell/PtS paths and all coordinated API/database
+release gates. This records hosting direction; Cloudflare configuration/publication
+readiness and D1's post-review repairs remain outstanding.
+
+
+### E1-D1 local review closure — 2026-11-08
+
+D1 source construction/review is complete; tracker1.19 is review. Final proof
+`proof-LtE4Y7` passes20commands,56API/7web per maintained/fresh target,20native groups
+and10genuine-session browser checks.667hashes/15template pairs agree. Both image
+compositions pass,13native shutdown observations unforced and3stopped retained
+containers0/noOOM/noDead; the additional bookmarked browser/Vite cleanup is confirmed
+and unforced. Three review layers plus coordinator verification repaired6findings
+in5groups, none deferred. Affected suites154API/172web/54builder pass. See D1 evidence
+for exact receipts and all retained nonpasses. Continue D2-A; no hosted/full-E1 or
+production/publication/commit effect is implied. Machon/Cloudflare hosting direction
+above supersedes the unexecuted Netlify proposal.
+
+D2-A implementation checkpoint — 2026-11-08: guarded complete input save/current read,
+compact typed save outcomes, strict safe fields and optional scaffold adoption are
+implemented. The new initial maintained/fresh backend proof `proof-ToYR9L` passed;
+its final source verification and independent review are pending after targeted
+boundary/isolation/client-recovery additions. See
+[D2-A evidence](testing/e1-d2-a-evidence.md) for exact results, actual restricted-role
+0005version coercion evidence and compatible0006. No editor/autosave/Close, discard,
+submission or hosted/provider/browser acceptance is claimed. Preserve current Machon/
+Cloudflare and seamless cross-app sign-in direction separately in the activation handoff.
+D2-B remains the next product slice after verified/reviewed D2-A closure; that boundary
+is a suitable fresh-session checkpoint under the user's request.
+
+D2-B implementation checkpoint — 2026-11-08: the approved local editor, immutable
+bounded autosave/recovery, safe Close/reopen, neutral shared controls and additive
+scaffold adoption are implemented. Maintained/fresh real synthetic browser correctness
+passed 14 groups, with source custody and unforced shutdown. See
+[D2-B evidence](testing/e1-d2-b-evidence.md) for exact focused/generation/type/build/API
+commands, nonpasses, corrections and consuming receipts. Full two-scale performance,
+independent review and successful disposable-resource cleanup remain pending; D2-B is
+not marked done. D3/D4/D5 and provider/device/human/hosted/full-E1 gates stay separate.
+
+
+D2-B qualification continuation —2026-11-08: final short feedback path is calibrated
+and ordinary full proof-sch8Fd independently passes500/1000with2400saves/120Open/
+120Close per scale. All6matrix rows, source/asset custody, raw witnesses and unforced
+exit/OOM pass. Full p95save/Open/Close1416/2554/1733ms and1550/2975/2066ms;1000Open
+has only25ms margin, no higher-load or long-stability claim. See current D2-B evidence.
+All implementation tasks complete; three required BMAD reviews and scoped successful
+cleanup still precede local closure. D3/D4/D5 and actual hosted acceptance stay separate.
+
+
+D2-B local closure — 2026-11-08: this supersedes the pending D2-B checkpoints above.
+The separate full TLS checkpoint passes both500/1000with2400saves/120Open/120Close
+each. Three BMAD reviews closed four patches, none deferred. Current maintained/fresh
+correctness passes44tests each and16browser groups; post-review short outcomes retain
+one Close3436ms NONPASS and one predeclared PASS(Open2993ms),240/12/12each. This is
+observed tail-sensitive short-screen variability, not grounds to change criteria.
+Historical full versus current bounded patches has exact preimage custody; no silent
+current-source full claim. Successful exclusive fixtures cleaned; source/images/failed
+evidence/index preserved. See [current evidence](testing/e1-d2-b-evidence.md) for exact
+commands, source/asset/exit audits, samples and limitations. D2-B spec done/tracker
+review; D3/D4/D5 and hosted/provider/device/human/full-E1 gates remain separate.
+
+
+Composed editor-opening follow-up —2026-11-08: user accepts the platform default of
+loading form values/editability/bounded choices together and simple initial failure/Retry.
+Concrete [delivery spec](../../../_bmad-output/implementation-artifacts/spec-leave-composed-editor-opening.md)
+and [owning contract](architecture/contracts/e1-editor-opening.md) are proposed at BMAD
+step02 checkpoint. First slice removes repeated preparation and the browser choices
+waterfall, adds trustworthy browser readiness observation and proves scaffold adoption.
+Access batching, People observation changes and pooling remain later measured candidates.
+No runtime, migration, workload, new qualification or D3 advancement is claimed. D2-B
+remains locally done/tracker review; preserve its evidence and all unrelated dirty work.

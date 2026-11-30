@@ -1,0 +1,503 @@
+{
+  "baseline_commit": "183b57d1789de9886f1c1e126d45fbc15b045fb4",
+  "commands": [
+    {
+      "command": "services/access/.venv/bin/python .local/e1-people-20261027/prepare_access_reference.py",
+      "exit": 0,
+      "safe_output": "people_setup_reference_published_after_exact_rollback"
+    },
+    {
+      "command": "services/access/.venv/bin/python .local/e1-people-20261027/prove_access_setup.py",
+      "exit": 0,
+      "safe_output": "people_setup_native_http_passed"
+    },
+    {
+      "command": "services/access/.venv/bin/python .local/e1-people-20261027/prepare_positive_people.py",
+      "exit": 0,
+      "safe_output": "positive_people_fixture_prepared"
+    },
+    {
+      "command": "services/people/.venv/bin/python services/people/tests/qualify_native.py --fixture .local/e1-people-20261027/positive-people-private/fixture.json --cohort .local/leave-discovery-20261027/qualified-v3/review-v1-positive/native-cohort-private.json --output .local/e1-people-20261027/maintained-native-final",
+      "exit": 0,
+      "safe_output": "people_native_checks_passed:39"
+    },
+    {
+      "command": "services/access/.venv/bin/python .local/e1-people-20261027/prove_people_http.py",
+      "exit": 0,
+      "safe_output": "people_real_http_cli_passed:16"
+    },
+    {
+      "command": "services/access/.venv/bin/python .local/e1-people-20261027/prove_people.py previous",
+      "exit": 0,
+      "safe_output": "people_previous_generated_carrier_passed"
+    },
+    {
+      "command": "services/people/.venv/bin/python services/people/package_production.py --python /home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/python/bin/python3.15 --uv /home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/uv/uv --cache /home/ck/.cache/uv --owner-import contracts.py --owner-import employment.py --owner-import access_client.py --owner-import repository.py",
+      "execution": "host offline retry",
+      "exit": 0,
+      "safe_output": "production_bundle_verified"
+    },
+    {
+      "command": "services/people/.venv/bin/python services/people/verify_bundle.py --root services/people --bundle services/people/runtime-bundle",
+      "exit": 0
+    },
+    {
+      "command": "docker build --network=none -f services/people/deployment/Dockerfile -t agri-people:e1-20261027-runtime-7fef5d0a .",
+      "exit": 0,
+      "image_id": "sha256:f991695aedcd713786aba7bceb976b586e0c11659d31712718b6ea3a5ef6b56c"
+    },
+    {
+      "command": "docker build --network=none -f services/people/deployment/Migrations.Dockerfile -t agri-people:e1-20261027-migrations-7fef5d0a .",
+      "exit": 0,
+      "image_id": "sha256:b001b4c5c80d500d55120c90b753b18586f024d54e0cc596acafb145c16d14ca"
+    },
+    {
+      "command": "docker run --detach --name e1-people-runtime-7fef5d0a --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,size=16777216 --network none --env-file .local/e1-people-20261027/image-private/runtime.env agri-people:e1-20261027-runtime-7fef5d0a",
+      "exit": 0,
+      "safe_output": "40331a69eb8cc8968472d714c039e1300a9a3d1ded8910add840069e6efaff48"
+    },
+    {
+      "assertions": [
+        "HTTP health status200 and JSON status:ok",
+        "uid65532",
+        "pytest module absent",
+        "operator_cli.py/people_operator.py/private fixture directory absent"
+      ],
+      "command": "docker exec e1-people-runtime-7fef5d0a /opt/python/bin/python3.15 -c <health/uid/production-content assertions>",
+      "exit": 0,
+      "safe_output": "hardened_health_nonroot_production_only_passed"
+    },
+    {
+      "command": "docker inspect --format '{{json .Config.User}} {{json .HostConfig.ReadonlyRootfs}} {{json .HostConfig.CapDrop}} {{json .HostConfig.SecurityOpt}} {{json .HostConfig.NetworkMode}}' e1-people-runtime-7fef5d0a",
+      "exit": 0,
+      "safe_output": "\"65532:65532\" true [\"ALL\"] [\"no-new-privileges\"] \"none\""
+    },
+    {
+      "command": "docker stop --time 10 e1-people-runtime-7fef5d0a",
+      "exit": 0
+    },
+    {
+      "command": "docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,size=16777216 --network host --env-file .local/e1-people-20261027/image-private/migration.env agri-people:e1-20261027-migrations-7fef5d0a",
+      "exit": 0,
+      "safe_output": ""
+    },
+    {
+      "command": "python3 platform/deployment/dev.py stop --target platform/deployment/environments/leave-local.json --run-id 88a737dd-ad7b-429a-a83c-5d103716d659 --supabase /home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase",
+      "exit": 0,
+      "safe_output": {
+        "code": "completed",
+        "ok": true,
+        "runtime_ready": false,
+        "stage": "stop"
+      }
+    },
+    {
+      "command": "docker volume inspect --format '{{.Name}}' supabase_db_agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+      "exit": 0,
+      "safe_output": "supabase_db_agri-leave-iKc33a17QpqoPF0QNxbWWQ"
+    },
+    {
+      "command": "docker ps --filter label=com.supabase.cli.project=agri-leave-iKc33a17QpqoPF0QNxbWWQ --format '{{.Names}}'",
+      "exit": 0,
+      "safe_output": ""
+    }
+  ],
+  "commits_by_delivery": false,
+  "custody": {
+    "database_volume_retained": true,
+    "failed_attempts_retained": true,
+    "guarded_stop_exit": 0,
+    "retained_source_fixtures_unchanged": true,
+    "running_project_containers": []
+  },
+  "delivery": "E1-PEOPLE",
+  "http": {
+    "apis_stopped": true,
+    "checks": [
+      "real-provider-access-people-http",
+      "discovery-effective-no-today",
+      "read-total-budget",
+      "real-http-bigint-boundary",
+      "user-only",
+      "unknown-service",
+      "bad-token",
+      "selector",
+      "changed-link-next-request",
+      "revoked-membership-next-request",
+      "real-cli-accountless-create",
+      "real-cli-exact-retry",
+      "real-cli-open-ended-period-and-exact-retry",
+      "real-cli-later-period-rejected-after-open-end",
+      "cli-revoked-operator",
+      "setup-http-outage-no-owner-effect"
+    ],
+    "evidence_ref": ".local/e1-people-20261027/positive-http-71c7e19e/people-http-proof.json",
+    "fixture_only_identity_mutations": true,
+    "source_sha256": {
+      ".local/e1-people-20261027/prove_people_http.py": "37e5fd94e87536a26f10f9889817b97398d82c5920921a280474dc126fe7a148",
+      "services/people/access_client.py": "f11978c5ebd81dd536b7f1497936c057ea89cc3222c5cebd100fd3bb97158db0",
+      "services/people/caller_context.py": "d7ef2c878f9a435ad49637db427cb61d458603acee2ae9f037388a243b76c692",
+      "services/people/contracts.py": "d8f71d7e331d9f6b7cc3e40f81702b822250dbd1e05e3b244afb371a4e0ec4ae",
+      "services/people/employment.py": "2aa0bae12745c43281449126399012f624ff0a5d021142469f949a3824d2f333",
+      "services/people/export_openapi.py": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69",
+      "services/people/main.py": "e1866ce4d6931486acdf8ab81f0a416a29ab59c654ef589d8face04d8fd5d680",
+      "services/people/migrate.py": "6f541e6389a6aa57637106f7a37667d874efe391799d1665e8f922b5dd8bfc99",
+      "services/people/native_migration_checks.py": "cbfbdacf7b54d1bcb13bd4a5644ca5a6fcb7c978514d1722514960540fc1bc21",
+      "services/people/operator_cli.py": "c2474ca3e5f430cd178ead4eb9caf4afa99f0fdd91a4b46670c77df6ec35e5f0",
+      "services/people/outbound_http.py": "718d3b3773b7baee48469ad3da30e6e72abd535f3a50f43165ed28328c8097c7",
+      "services/people/owned_migration.py": "6b8f96aea6fba39f21fc9134917be0776088f92f9cdc80b2d2224a50c3b12cf0",
+      "services/people/package_production.py": "67218fd0613466672a4e20a6e4eb0df58f3506e05dda918dcd2e3eff3cb18dbe",
+      "services/people/people_operator.py": "4f388d9f431e11605d8e29f53f37bee0206602fb5723bed5cf0bea9a99eba7c5",
+      "services/people/repository.py": "e7f7a8e6e600efbc4ef020625f77ff7f4ad303afcbf3e5c03e835cdfb86220c3",
+      "services/people/runtime_database.py": "aa47a63853d07bcc72d5f913d333355ecd773901ad9a50120c94d80f29bd2d6a",
+      "services/people/safe_errors.py": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df",
+      "services/people/start.py": "9d324b50fa139033b5b05a3f31dbe2aba39f077e0f3b0fa2c3ebd5f25170da8e",
+      "services/people/verify_bundle.py": "e6789a4af787cbed18b46672609c82f6214dc40c76e96c363788574229e403e5"
+    },
+    "status": "passed"
+  },
+  "images": {
+    "bundle_provenance_sha256": "ff2e8958579a26ca4283a3ad2d8b141720b1a4f8a105ce83ee6592ab58057792",
+    "migration": {
+      "after": [
+        "people_migrator",
+        "0002_employment",
+        1,
+        7,
+        8,
+        8
+      ],
+      "before": [
+        "people_migrator",
+        "0002_employment",
+        1,
+        7,
+        8,
+        8
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "controlled_repeat_exit": 0,
+      "network": "host_disposable_fixture_only",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges"
+      ]
+    },
+    "migration_id": "sha256:544ed2d94e85eeff58157ea41b0539c8bb1e2f6c4df278969c44d2f8ea198069",
+    "network": "none",
+    "release_ready": false,
+    "runtime": {
+      "business_http_scope": "separate_real_provider_access_people_proof",
+      "cap_drop": [
+        "ALL"
+      ],
+      "health": true,
+      "memory_bytes": 134217728,
+      "network": "none",
+      "operator_code_absent": true,
+      "private_fixtures_absent": true,
+      "pytest_absent": true,
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "stopped": true,
+      "uid": 65532
+    },
+    "runtime_id": "sha256:4df6e59a2ee374d1411930402c4b727b075d9dda5f64a8bab6c1d2e156755c55",
+    "status": "passed"
+  },
+  "model": {
+    "effort": "high",
+    "elapsed_observation_minutes_from_baseline_mtime": 163.2,
+    "observed_interrupted_approval_wait_seconds": [
+      449.3,
+      346.9
+    ],
+    "selected": "gpt-6.1-sol",
+    "usage": "unavailable"
+  },
+  "native": {
+    "checks": [
+      "missing-extension-rollback-and-same-target-retry",
+      "wrong-role-rollback-and-same-target-retry",
+      "controlled-clean-upgrade",
+      "repeat-upgrade",
+      "actual_separate_logins",
+      "upgrade_and_unchanged_repeat",
+      "runtime_operator_ledger_ddl_cross_owner_and_role_denials",
+      "migrator_cross_owner_denials",
+      "transactional_ddl_rollback_verified_and_forward_retry",
+      "unknown_history_refused_restored_and_retried",
+      "owner_lock_timeout_retains_history_and_retries",
+      "required-json-null-fields-rejected-without-effects",
+      "create",
+      "exact-create-retry",
+      "create-and-exact-retry-protected-history-actor",
+      "independent-sha256-jcs-fingerprint",
+      "direct-sql-version-and-actor-spoof-refusal",
+      "changed-operation-input",
+      "enduring-relationship-uniqueness",
+      "runtime-cannot-provision",
+      "wrong-org-authority",
+      "authority-before-absent-or-other-person-target",
+      "period-add-and-exact-retry-protected-history-actor",
+      "stable-period-retry",
+      "inclusive-overlap-rejected",
+      "adjacent-one-day-period",
+      "finite-database-one-day-minimum-maximum",
+      "employment_change-failure-rolls-back-all",
+      "operation_outcome-failure-rolls-back-all",
+      "concurrent-overlap-one-commit",
+      "concurrent-identical-one-effect",
+      "cross-org-parent-fk",
+      "alternate-inclusive-overlap",
+      "finite-database-dates",
+      "end-before-start-database-check",
+      "concurrent-exclusion-without-revision-guard",
+      "ordinary-owner-history-immutable",
+      "runtime-own-person-org-rls",
+      "connection-context-cleared",
+      "private-evidence-denied",
+      "revoked-executor-no-command-or-outcome"
+    ],
+    "evidence_ref": ".local/e1-people-20261027/maintained-native-review-verified/people-native-proof.json",
+    "final_state": [
+      8,
+      7,
+      8,
+      8
+    ],
+    "positive_source_ref": ".local/leave-discovery-20261027/qualified-v3/review-v1-positive",
+    "scaffold_migrations": {
+      "business_table_rls": false,
+      "head": "0002_employment",
+      "lock_refusal_seconds": 3.014,
+      "native_postgresql": true,
+      "release_ready": false,
+      "stages": [
+        "actual_separate_logins",
+        "upgrade_and_unchanged_repeat",
+        "runtime_operator_ledger_ddl_cross_owner_and_role_denials",
+        "migrator_cross_owner_denials",
+        "transactional_ddl_rollback_verified_and_forward_retry",
+        "unknown_history_refused_restored_and_retried",
+        "owner_lock_timeout_retains_history_and_retries"
+      ],
+      "upgrades": [
+        {
+          "ok": true,
+          "safe_failure": false
+        },
+        {
+          "ok": true,
+          "safe_failure": false
+        },
+        {
+          "ok": true,
+          "safe_failure": false
+        },
+        {
+          "ok": false,
+          "safe_failure": true
+        },
+        {
+          "ok": true,
+          "safe_failure": false
+        },
+        {
+          "ok": false,
+          "safe_failure": true
+        },
+        {
+          "ok": true,
+          "safe_failure": false
+        }
+      ]
+    },
+    "source_sha256": {
+      "platform/builder-cli/examples/owner-fixtures/private_json.py": "9dbf6c7ffb8c06caa5f19a8bb3d98d5e8930e7415450de59a9308f28f8600f84",
+      "services/people.scaffold.json": "01d9f847824bc86812c862b9f7e97a01f145c8ea5a2af47a17580bedb608d7f9",
+      "services/people/access_client.py": "f11978c5ebd81dd536b7f1497936c057ea89cc3222c5cebd100fd3bb97158db0",
+      "services/people/caller_context.py": "d7ef2c878f9a435ad49637db427cb61d458603acee2ae9f037388a243b76c692",
+      "services/people/contracts.py": "d8f71d7e331d9f6b7cc3e40f81702b822250dbd1e05e3b244afb371a4e0ec4ae",
+      "services/people/employment.py": "2aa0bae12745c43281449126399012f624ff0a5d021142469f949a3824d2f333",
+      "services/people/export_openapi.py": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69",
+      "services/people/main.py": "e1866ce4d6931486acdf8ab81f0a416a29ab59c654ef589d8face04d8fd5d680",
+      "services/people/migrate.py": "6f541e6389a6aa57637106f7a37667d874efe391799d1665e8f922b5dd8bfc99",
+      "services/people/migrations/env.py": "6dbae800a9c027b23ab9cf26f4da3f347791689f6692db56b919cd78d8cd8935",
+      "services/people/migrations/versions/0001_baseline.py": "d44c056d9d0cf2e8156c1b3c5e10f9499585c9339b29e0169ee814749bd81c3f",
+      "services/people/migrations/versions/0002_employment.py": "368abfeb5b30e6901df8f3c674e5dc0bbaa863b229206d750f818e8868f909f9",
+      "services/people/native_migration_checks.py": "cbfbdacf7b54d1bcb13bd4a5644ca5a6fcb7c978514d1722514960540fc1bc21",
+      "services/people/operator_cli.py": "c2474ca3e5f430cd178ead4eb9caf4afa99f0fdd91a4b46670c77df6ec35e5f0",
+      "services/people/outbound_http.py": "718d3b3773b7baee48469ad3da30e6e72abd535f3a50f43165ed28328c8097c7",
+      "services/people/owned_migration.py": "6b8f96aea6fba39f21fc9134917be0776088f92f9cdc80b2d2224a50c3b12cf0",
+      "services/people/package_production.py": "67218fd0613466672a4e20a6e4eb0df58f3506e05dda918dcd2e3eff3cb18dbe",
+      "services/people/people_operator.py": "4f388d9f431e11605d8e29f53f37bee0206602fb5723bed5cf0bea9a99eba7c5",
+      "services/people/repository.py": "e7f7a8e6e600efbc4ef020625f77ff7f4ad303afcbf3e5c03e835cdfb86220c3",
+      "services/people/runtime_database.py": "aa47a63853d07bcc72d5f913d333355ecd773901ad9a50120c94d80f29bd2d6a",
+      "services/people/safe_errors.py": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df",
+      "services/people/start.py": "9d324b50fa139033b5b05a3f31dbe2aba39f077e0f3b0fa2c3ebd5f25170da8e",
+      "services/people/tests/qualify_native.py": "8594c3561cebe47a79c322e5f598b8497086e2a3ec60a95a97a2d529649a797e",
+      "services/people/verify_bundle.py": "e6789a4af787cbed18b46672609c82f6214dc40c76e96c363788574229e403e5"
+    },
+    "status": "passed"
+  },
+  "observed_workspace_head": "f116f05a590d7500e3b61b4a6783d441a872e3d4",
+  "post_review_commands": [
+    {
+      "command": "services/people/.venv/bin/python -m pytest services/people/tests --junitxml=.local/e1-people-20261027/people-owner-review-fixed.xml -q",
+      "exit": 0
+    },
+    {
+      "command": "services/people/.venv/bin/python services/people/tests/qualify_native.py --fixture .local/e1-people-20261027/positive-people-private/fixture.json --cohort .local/leave-discovery-20261027/qualified-v3/review-v1-positive/native-cohort-private.json --output .local/e1-people-20261027/maintained-native-review-verified",
+      "exit": 0
+    },
+    {
+      "command": "services/access/.venv/bin/python .local/e1-people-20261027/prove_people_http.py .local/e1-people-20261027/maintained-native-review-verified",
+      "exit": 0
+    }
+  ],
+  "previous": {
+    "carrier_stopped": true,
+    "database": "peo_88a737ddad7b_91dcb6eb",
+    "next_head": "0002_employment",
+    "old_generated_health_carrier_continued": true,
+    "previous_head": "0001_baseline",
+    "previous_source_sha256": "7461a8c9358c601a5de3a376904db5b2125c081325a4678b5d5446512be2ca5c",
+    "status": "passed"
+  },
+  "process_deviations": [
+    "Access prerequisite written before first acceptance execution; retrospective predecessor failure is not failing-first chronology.",
+    "One synthetic retained credential diagnostic was incompletely redacted; private data not reproduced in public evidence and retained credentials were not rotated."
+  ],
+  "production_activation": false,
+  "release_adapter": {
+    "compatibility_inputs": {
+      "services/people/alembic.ini": "cc3adf4c2870b38afa204e0c54bc1edd5aaf137bcbc32a062a921948cd0e9319",
+      "services/people/migrate.py": "6f541e6389a6aa57637106f7a37667d874efe391799d1665e8f922b5dd8bfc99",
+      "services/people/migrations/env.py": "6dbae800a9c027b23ab9cf26f4da3f347791689f6692db56b919cd78d8cd8935",
+      "services/people/migrations/script.py.mako": "279902f4984e843cac28e91694c671bc8cb084f245d9a5b9ca940de9df2de063",
+      "services/people/migrations/versions/0001_baseline.py": "d44c056d9d0cf2e8156c1b3c5e10f9499585c9339b29e0169ee814749bd81c3f",
+      "services/people/migrations/versions/0002_employment.py": "368abfeb5b30e6901df8f3c674e5dc0bbaa863b229206d750f818e8868f909f9",
+      "services/people/owned_migration.py": "6b8f96aea6fba39f21fc9134917be0776088f92f9cdc80b2d2224a50c3b12cf0",
+      "services/people/pyproject.toml": "26d843d2497232388476b1cb131b4f2f7ae8132b256b2be99a29d6fb73ccbb6a",
+      "services/people/runtime-bundle/provenance.json": "ff2e8958579a26ca4283a3ad2d8b141720b1a4f8a105ce83ee6592ab58057792",
+      "services/people/uv.lock": "319714f2ee6046916fb8a006259b01bcd336daed47d99f3f33e4233305c7ae9c"
+    },
+    "manifest_valid": true,
+    "registered": false,
+    "status": "passed"
+  },
+  "reviews": {
+    "deferred": 0,
+    "findings": 2,
+    "fixed": 2,
+    "layers": {
+      "blind": "no_supported_findings",
+      "edge": "medium_deadline_cleanup_fixed_confirmed_resolved",
+      "verification": "medium_attribution_assertions_added_confirmed_closed"
+    },
+    "report": "_bmad-output/implementation-artifacts/e1-people-review-round-1.md"
+  },
+  "schema_version": 1,
+  "status": "implemented_verified_reviewed",
+  "verification": {
+    "access": {
+      "command": "services/access/.venv/bin/python -m pytest services/access/tests/test_people_setup_references.py services/access/tests/test_capability_check.py services/access/tests/test_deployment_package.py services/access/tests/test_identity_head_catalog.py services/access/tests/test_identity_baseline.py services/access/tests/test_identity_composition.py --junitxml=.local/e1-people-20261027/access-affected.xml -q",
+      "exit": 0,
+      "passed": 143,
+      "seconds": 1.85,
+      "warnings": 1
+    },
+    "broad_builder": "sandbox subprocess timeout180s; no passing claim",
+    "local_checks": [
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "platform/builder-cli/tests/schema.test.mjs",
+          "platform/builder-cli/tests/service-public-generation.test.mjs",
+          "platform/builder-cli/tests/service-renderer.test.mjs"
+        ],
+        "exit_code": 0,
+        "label": "builder-focused",
+        "seconds": 7.28
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/node_modules/typescript/bin/tsc",
+          "--noEmit"
+        ],
+        "exit_code": 0,
+        "label": "builder-types",
+        "seconds": 0.4
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node",
+          "platform/builder-cli/src/export-schema.ts",
+          "--check"
+        ],
+        "exit_code": 0,
+        "label": "builder-schema",
+        "seconds": 0.25
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/services/people/.venv/bin/python",
+          "services/people/export_openapi.py",
+          "--check"
+        ],
+        "exit_code": 0,
+        "label": "people-openapi",
+        "seconds": 1.11
+      },
+      {
+        "command": [
+          "python3",
+          "tools/py/run_compose_supabase.py",
+          "--check-only"
+        ],
+        "exit_code": 0,
+        "label": "composition",
+        "seconds": 0.08
+      }
+    ],
+    "neutral_fixture_tests": {
+      "exit": 0,
+      "passed": 7,
+      "seconds": 0.57
+    },
+    "people": {
+      "errors": 0,
+      "failures": 0,
+      "junit_ref": ".local/e1-people-20261027/people-owner-review-fixed.xml",
+      "seconds": 11.12,
+      "tests": 113,
+      "warnings": 1
+    },
+    "typescript_consumer_tests": 5,
+    "unrelated_release_suite": {
+      "command": "services/people/.venv/bin/python -m pytest platform/deployment/tests/test_release.py --junitxml=.local/e1-people-20261027/deployment-release-final.xml -q",
+      "failed": 1,
+      "failure": "StudiesReadiness::test_opt_in_requires_closed_current_owner_readiness",
+      "passed": 8,
+      "reason": "Test supplies artifact version1/Identity21/Access16; concurrent Studies readiness requires version2/Identity26/Access19. Unrelated files preserved.",
+      "recheck_2026_10_28": {
+        "changes": "Fixture consumes current owner artifact version and migration-head constants; explicit schema_version1 rejection retained. Runtime validation unchanged.",
+        "exit_code": 0,
+        "junit_ref": ".local/e1-people-20261027/deployment-release-studies-fixed.xml",
+        "result": "passed_after_test_fixture_alignment",
+        "seconds": 0.52,
+        "subtests": 12,
+        "tests": 9
+      },
+      "subtests_passed": 6
+    }
+  }
+}

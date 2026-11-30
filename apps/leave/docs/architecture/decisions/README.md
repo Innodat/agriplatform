@@ -204,3 +204,4 @@ and are linked rather than duplicated here.
 | [0167](./0167-approved-and-pending-team-availability.md) | Accepted | Request-review availability includes approved and distinctly pending requests, excludes drafts/negative closed outcomes/self, preserves colleague privacy and advisory behavior |
 
 | [0171](./0171-work-calendar-precision-and-retention.md) | Accepted | Nominal work-calendar/DST quotas, exact half-minute accounting, anchored timezone applicability and prospective medical-retention defaults; links platform0064 |
+| [0172](./0172-people-owned-working-arrangements.md) | Proposed | Adopt People-owned work configuration under platform0067 while preserving Leave rules, evidence and draft protections; choices/cutover pending |

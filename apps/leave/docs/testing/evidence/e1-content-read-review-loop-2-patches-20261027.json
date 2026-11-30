@@ -1,0 +1,235 @@
+{
+  "baseline_commit": "68f11236b543b599705052ca3b3c83f64859d203",
+  "build": {
+    "bundle_provenance_sha256": "882da5260d9fdac0b6cdc156898963c163ef664ad8351bb25052a1922a0578eb",
+    "image_id": "sha256:2d65363ab546534f9d4407ab7cb833fa826be1098830050c6306161611d60518",
+    "offline": true,
+    "python": "3.15.0",
+    "uv": "0.13.1",
+    "verified_archive_sha256": "059c604cfe97b32a900095ee87e8c9fc67d7954031f035b6d7c788ff9a6c08be"
+  },
+  "container": {
+    "complete": true,
+    "image_id": "sha256:2d65363ab546534f9d4407ab7cb833fa826be1098830050c6306161611d60518",
+    "proof": "container",
+    "results": {
+      "canonical_router_errors": true,
+      "content_id": "b3e630ac-0391-4832-aee8-f21054cc6e40",
+      "distinct_executor_initiator": true,
+      "head": true,
+      "http_ranges": 7,
+      "owner_denials": true,
+      "persisted_get_head_attribution": true,
+      "staging_replay_fixed": true,
+      "typed_bodyless_head_error": true
+    }
+  },
+  "date": "2026-10-27",
+  "delivery": "E1-CONTENT-READ",
+  "fixture_custody": {
+    "complete": true,
+    "fixtures_retained": true,
+    "kdg_touched": false,
+    "leave_run_stopped": true,
+    "leave_volumes_retained": true,
+    "normally_stopped": true
+  },
+  "http": {
+    "complete": true,
+    "image_id": null,
+    "proof": "http",
+    "results": {
+      "canonical_router_errors": true,
+      "content_id": "7b05b841-9272-4cc5-ab47-658f64952805",
+      "distinct_executor_initiator": true,
+      "head": true,
+      "http_ranges": 7,
+      "owner_denials": true,
+      "persisted_get_head_attribution": true,
+      "staging_replay_fixed": true,
+      "typed_bodyless_head_error": true
+    }
+  },
+  "large_stream": {
+    "complete": true,
+    "image_id": "sha256:2d65363ab546534f9d4407ab7cb833fa826be1098830050c6306161611d60518",
+    "proof": "large",
+    "results": {
+      "affected_accounts": 8,
+      "bytes": 134217728,
+      "cancelled_streams": 36,
+      "capacity_recovered": true,
+      "content_id": "47ad4a44-9b1b-40e2-a657-7253a7bbec58",
+      "initial_disconnected_streams": 18,
+      "reacquired_account_slots": 2,
+      "reacquired_global_slots": 16,
+      "rss_before": 128700416,
+      "rss_growth": 7528448,
+      "rss_peak": 136228864,
+      "seconds": 131.572,
+      "sha256_verified": true
+    }
+  },
+  "model_observation": {
+    "actual_model": "unknown",
+    "approval_wait": "one child tool approval waited360.8s; coordinator interrupted the wait and executed the focused red/green directly; no user cancellation inferred",
+    "elapsed_model_time": "unknown",
+    "implementation": "coordinator inline fallback; no available child slots",
+    "patch_implementation": "re-engaged original gpt-6.1-sol/high implementation agent; actual model/usage unknown",
+    "provider_build_time": "not fully measured",
+    "retries": 0,
+    "usage": "unknown"
+  },
+  "prior_loop2_evidence": "apps/leave/docs/testing/evidence/e1-content-read-review-loop-2-20261027.json",
+  "restrictions": {
+    "commits": false,
+    "discovery_started": false,
+    "kdg_touched": false,
+    "live_adoption": false,
+    "production_activation": false
+  },
+  "retained_unaffected_proofs": {
+    "path": "apps/leave/docs/testing/evidence/e1-content-read-review-loop-1-20261027.json",
+    "reason": "No SQL/provider/publication/adoption/recovery change; affected HTTP/client/streaming requalified on the new image.",
+    "sections": [
+      "native_sql",
+      "adoption",
+      "recovery",
+      "legacy"
+    ],
+    "unchanged_source_hashes": {
+      "services/content-service/adoption.py": "dedd29793f301ad21afd01da55cdcb2acf64074bf6494b5c50b1ac90275e017b",
+      "services/content-service/database-tools/owned_migration.py": "19bb1c50e27e338edb3dd70beab46c88bc52522eab81b04626bbe6d73f046508",
+      "services/content-service/migrations/versions/0005_owned_content.py": "cc079ba09869f39541e9a240549f7b1ed61ec552cbcc540ae67ce6cb0f4b037d",
+      "services/content-service/provider.py": "00196f7b33e06e1f3e401e8c6d8e650feff69440f510a510dd083a2861c17be1",
+      "services/content-service/repository.py": "0615fe4e0648fc3c87688212f968d173019f8df8ef0d97a70b8cb45abd229ded"
+    }
+  },
+  "review": {
+    "delivery_status": "done",
+    "loop1_findings": 6,
+    "loop1_findings_individually_triaged": true,
+    "loop1_layers_complete": true,
+    "loop2_blind_supported_findings": 0,
+    "loop2_deferred_findings": 0,
+    "loop2_findings": 3,
+    "loop2_findings_individually_triaged": true,
+    "loop2_findings_repaired": 3,
+    "loop2_layers_complete": true,
+    "loop2_routes": {
+      "L2-E1": "medium/patch",
+      "L2-E2": "medium/patch",
+      "L2-V1": "medium/patch"
+    },
+    "loop2_status": "patches_verified_review_complete",
+    "repairs_implemented": 6
+  },
+  "review_loop_iteration": 2,
+  "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+  "schema_version": 1,
+  "sources": {
+    "platform/deployment/content_policy.py": "995394fb0c96a3ded47c89d26afe5b509ee48e72dc5802bb068d42dd17787e3f",
+    "platform/deployment/host-release.py": "de9e49bd6bf1a9b6d06eaf42b16a9ef313dc94a54653a4db39056a523d322489",
+    "platform/deployment/tests/test_content_consumer_contract.py": "db511f945d6ddf1d1b4c40e8f5a0f5e79f7b413c1cf63fca506b20eeeb00a09b",
+    "services/content-service/.gitignore": "38595b9c8ebcf80958042fe9687b15a376b43479f02e892d7fbb7c42566fb267",
+    "services/content-service/CURRENT-CONTENT.md": "a8228cb56375c602c762038f52bb18820b97e2657f92a65d20a4be0bd0d29fb0",
+    "services/content-service/adoption.py": "dedd29793f301ad21afd01da55cdcb2acf64074bf6494b5c50b1ac90275e017b",
+    "services/content-service/alembic.ini": "d5bc114fe68813e83b863a6f45d816a6354fbfede50fb0597cdb41dfc2dedfd0",
+    "services/content-service/client.py": "b83ecca25a6d9528246bae78810f081c7a9ed38e5f36a5ab794dcc5d34678457",
+    "services/content-service/contracts.py": "d3a8f05661f96136f2e58e814b90244ae4f80f2d14a9d89c05bd36fc3789df51",
+    "services/content-service/database-tools/owned_migration.py": "19bb1c50e27e338edb3dd70beab46c88bc52522eab81b04626bbe6d73f046508",
+    "services/content-service/deployment/Dockerfile": "a543d9a29e6d6c9ef415c696d047f3d5df8d7babb14bc77959c4a555f92a9691",
+    "services/content-service/deployment/Dockerfile.dockerignore": "995cd82bc1d1c11e4e44f43b29a783f0e642cf74da94a574bc8b4a1d75e4a459",
+    "services/content-service/deployment/manifest.json": "bf4858e06c97515c8dd3a17b361d50473ca379fd5154c32f58e2181a2284f651",
+    "services/content-service/deployment/package_runtime.py": "2ef4459e3954b5f2b0b1fb508ae5790fa02c912e45829f168634105a6210ac4c",
+    "services/content-service/deployment/runtime.env.example": "548c932810a813f46cc9f4e036c7f905e72b47ebeac33a8c3fad27db5e0b61fd",
+    "services/content-service/deployment/verify_runtime.py": "30858597cfb919f0b147c94f7f1f48156a4644195a08aef6d12333c1f9613ce6",
+    "services/content-service/diagnostics.py": "288eabd92d5e2cb1bb3622d629cab06d1059538ebaa6f589454405256c2afa7a",
+    "services/content-service/export_openapi.py": "fbca8ef213716c93c5cf1242184c7e0d7cfd162fc365b4b59f00090c1c9158f6",
+    "services/content-service/main.py": "371fa5d93f58487493e5b426235faabe58efd1ffe2431f7d2753d2bd4506eb79",
+    "services/content-service/migrations/env.py": "a4b572d0fc4389d00bd0e975af4eb6a5cdead461819bfa4d40a5adde8cc4c3c3",
+    "services/content-service/migrations/versions/0001_initial.py": "cec746df5461d135c7418c7b33f7bf8cbb94ca5efe8996be8b4c04383c585d11",
+    "services/content-service/migrations/versions/0002_immutable.py": "a4af359c402af6d29b1f4a2921ca9bf7c2753abc120d94eb67a830ed2cab9065",
+    "services/content-service/migrations/versions/0003_audit.py": "f21b60d62356deb4266d911057af3c98f731ca50d56bb42ee89e1d749c808a47",
+    "services/content-service/migrations/versions/0004_failed_upload_recovery.py": "c0f70bfcaaa0957e1aaae4bdea697664f2f5c7cce85874d86ab421f0d3b8fc17",
+    "services/content-service/migrations/versions/0005_owned_content.py": "cc079ba09869f39541e9a240549f7b1ed61ec552cbcc540ae67ce6cb0f4b037d",
+    "services/content-service/openapi.json": "729d547e4394e2d0f23d7619fdd6f2828315e7902145b8aa9545f86c651813eb",
+    "services/content-service/owned_api.py": "5e80bc8125aeb678927d135b98c947135d9dc5f63d334e5f1ef5e34c5291290e",
+    "services/content-service/provider.py": "00196f7b33e06e1f3e401e8c6d8e650feff69440f510a510dd083a2861c17be1",
+    "services/content-service/pyproject.toml": "730bca528c6989880e8dad8dc0d19ad150e525ac31d77eba10be721dca0fa50a",
+    "services/content-service/recover_failed.py": "e32ac7b5916af83b87833cffd45a4312104146653a0a2b02a8bada5d401dd2d2",
+    "services/content-service/recovery_cli.py": "f6135e5b5db219445e39829f32782b3efa12cfa1c2c63219b59fe843d1e1937d",
+    "services/content-service/repository.py": "0615fe4e0648fc3c87688212f968d173019f8df8ef0d97a70b8cb45abd229ded",
+    "services/content-service/service_policy.py": "5223461246065957ac7dddb211cfff2779be7588883b4ebc326ae526b2d144c5",
+    "services/content-service/streaming.py": "1f65f285aaa5573cdb3f69950df3ac7494082c6aafcff85b3480079889378ddb",
+    "services/content-service/tests/NATIVE-PROOFS.md": "145755febbb5c60cdf1846ce394903b310a04d753dca849fc9bab61f8f0a8fa3",
+    "services/content-service/tests/conftest.py": "e29b855864f023bf1cf8bdfcebb79ef9b9e7c36f9dc6d9ce4f5e6058257ce6d2",
+    "services/content-service/tests/native_evidence.py": "c1e99933c913aa06c60c4b4fd7828847d786bdb90d8cf594de94b6fbc01dcdd2",
+    "services/content-service/tests/qualify_owned.py": "f4aa63f71dad5668b835e026168a23cc5cd124ec76e43297d462cf8e9b1a094d",
+    "services/content-service/tests/qualify_transport.py": "0cc0726bdf02031cee29884a4866075b2d8c8854d8a00fa20cfbcfa974da54b5",
+    "services/content-service/tests/test_adoption.py": "393772db5984d935ab17db9ed056c3cf63ab7c9483efb139628500bcd48c9f48",
+    "services/content-service/tests/test_client.py": "e39e0c5a662bed1a7a9dd349c2fb263dee3df3405fd4c2afeab2adb07f3d71d8",
+    "services/content-service/tests/test_deployment_package.py": "58969afcc00c3c8aae6cda9a7b2aba1393a34894b8ea108c329c48f56502330c",
+    "services/content-service/tests/test_diagnostics.py": "ce96c905fb71873dc3559ed1722ac1a5a1e4267fa4c63e9d3e4f3b66e7efc700",
+    "services/content-service/tests/test_head_errors.py": "d3130076b5c654cfbb23b8fef30c2c79432879ce5bbfa21ba3e10344025814d3",
+    "services/content-service/tests/test_native_guard.py": "35c54f9ba6ee45cc38ca456de1c3ac69997231d70aa131634d759de3ec0cb68c",
+    "services/content-service/tests/test_owned_content.py": "527625cefbd9b8272225093df83a8d50517b5a963381a81eed3b6980d643dac3",
+    "services/content-service/tests/test_provider.py": "873e2e6e9bd8a1201d4e09ef5229d697fa6ea694166c2e6bc00fd1c2a622db78",
+    "services/content-service/tests/test_review_repairs.py": "36710f99b867d9c8ae80210d62e440ed3106703c72f75f2116039bbaa0af6a18",
+    "services/content-service/tests/test_streaming.py": "ff7774e9994d8bd661baee04a01862dd5616b6e4428cf2e3fe3251ae6066324f",
+    "services/content-service/tests/test_transport_guard.py": "6262e9f4d56de4e4628e03bade27e63687fc49a6266917a15d71faa982d0296f",
+    "services/content-service/uv.lock": "6e76d22975495f984d5b4a393c8495c47be7cdfa3b3f66c439178205dfe44b81",
+    "services/content-service/verify_configuration.py": "c9e9a53d7803be951c1fd964be7528c32b86ea10ac33ee97f61143cfb2225290"
+  },
+  "target": "leave-local",
+  "verification": {
+    "both_composers": "passed",
+    "capacity_admission_timing_diagnostic": "prior10s total expired after three successful200 headers; per-request30s bounded serial admission passed unchanged full-capacity assertions",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 timeout 60 .local/leave-content-read-20261027/owner-env/bin/python -I -B -m pytest -p no:cacheprovider services/content-service/tests platform/deployment/tests/test_content_policy.py platform/deployment/tests/test_content_consumer_contract.py platform/deployment/tests/test_gateway.py platform/deployment/tests/test_host.py platform/deployment/tests/test_release.py -q",
+    "final_native_oracle_command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .local/leave-content-read-20261027/owner-env/bin/python -I -B -m pytest -p no:cacheprovider services/content-service/tests/test_transport_guard.py -q --tb=short",
+    "head_affected_green": 54,
+    "head_regression_red": {
+      "failed": 8,
+      "passed": 4
+    },
+    "loop2_patches": {
+      "both_composers": "passed",
+      "complete": true,
+      "focused_green": {
+        "passed": 7,
+        "seconds": 1.94
+      },
+      "focused_red": {
+        "failed": 3,
+        "passed": 4,
+        "seconds": 2.14
+      },
+      "full_affected": {
+        "passed": 159,
+        "seconds": 9.56,
+        "subtests_passed": 49
+      },
+      "manifest_check": "passed",
+      "mutation_rejections": {
+        "content_range": 1,
+        "etag": 1,
+        "version": 2
+      }
+    },
+    "manifest_check": "passed",
+    "native_oracle_green": 9,
+    "native_oracle_red": {
+      "failed": 3,
+      "passed": 5
+    },
+    "native_qualification_attempts_retained": 3,
+    "network_disabled_container_smoke": "passed",
+    "passed": 159,
+    "qualifier_handoff_red": {
+      "failed": 1,
+      "passed": 8
+    },
+    "seconds": 9.56,
+    "subtests_passed": 49
+  }
+}

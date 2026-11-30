@@ -960,3 +960,144 @@ not decide whether a workflow needs a draft or change accepted draft scope.
 
 
 Saving convention — 2026-10-05: Under platform ADR-0051/Leave ADR-0124, E1 retains the autosaved unfinished request. Draft saved denotes input preservation only; Submit request is an E5 consequential action. No redundant Save control or universal draft mechanism. Explicit business-form saving and immediate personal preferences are separate workflows.
+
+## D4 readiness reconciliation — 2026-11-25
+
+Use the existing owner-local draft tables and transaction. Recheck current own-read
+and employment ownership before resolving the scoped receipt. For a fresh discard,
+require current manage and editability and check the target's active lifecycle and
+expected revision in the existing lock order. An identical committed discard and an
+outcome lookup use the existing current authorized read and ownership checks.
+
+The append-only `discard` receipt records the consequential transition. Its scoped
+operation UUID is the evidence reference. The receipt identifies the actor, target,
+authority observation, resulting revision and scope generation. The retained terminal
+row supplies immutable closure actor/time and has SQL NULL input. Both records and
+the scope advance commit together. A failed required receipt insert rolls back all
+three writes. The existing schema supplies the storage and lifecycle protections.
+The supported discard writer is the guarded Leave API command. A fixture that seeds
+terminal state directly establishes a precondition only.
+
+Opening or cancelling the confirmation leaves normal autosave behavior in place.
+After confirmation, pause new autosaves while resolving any already dispatched Save
+under its existing operation identity. A same-tab acknowledgement supplies the
+next revision. An unresolved Save keeps discard blocked, and a revision conflict
+requires Review saved draft and a new confirmation. Unsent form edits need no Save
+before whole-draft deletion. Recover an uncertain discard using its original command
+and guard. A confirmed result returns to current My Leave. Apply is a separate
+action using fresh authorized context.
+
+## D2-A local save/read implementation — 2026-11-08
+
+The maintained owner and fresh opt-in scaffold implement the preceding complete
+input replacement, original compact save outcomes and current authorized read contract.
+Strict integer1 rejects boolean/float coercion, and field errors expose only declared
+paths and stable rules. Compatible migration0006 closes demonstrated JSONB numeric
+version equality on alternate writes; qualified0005 is preserved. The supported D1
+writer remains compatible. The new D2-A HTTP/PG/image proof and exact result limits are
+recorded in [delivery evidence](../../testing/e1-d2-a-evidence.md).
+This is backend preservation only; editing/autosave/Close and integrated browser
+acceptance remain D2-B. No submitted state, discard endpoint or calculation is added.
+
+## D2-B concrete browser contract — 2026-11-08
+
+This reconciles the historical readiness labels above with locally reviewed D1/D2-A
+and the approved D2-B acceptance. It authorizes local construction under the existing
+automatic-local-approval direction, not hosted/full-E1 acceptance. No wire, storage,
+retention, backend deadline or accepted ADR changes are needed.
+
+### State and command ownership
+
+Each mounted account/organization/draft editor owns its latest complete input-v1,
+acknowledged input and base revision, input generation, scheduling clocks and at most
+one immutable pending save command. Snapshot input by value before dispatch. Keep
+later typing separately. A matching save acknowledgement advances the base revision
+without replacing later input. Show **Draft saved** only when all current input equals
+acknowledged input and no unresolved operation exists; preservation is not validation.
+Neither an old acknowledgement nor a background read resets newer local input.
+
+The scheduler uses the existing one-second idle/five-second continuous-input limits;
+after an in-flight sequence finishes, dispatch the latest due input without another
+five-second delay. Invalid request dates/hours remain saveable; envelope/codepoint/body
+bounds prevent dispatch without truncating the local edit. Do not use HTML maxlength
+as a substitute for Unicode-codepoint validation. Formats remain explicit and fixed
+through language changes. Definitive choice repairs are normal input changes.
+
+Only a matching freshly created explicit start may establish first-type-choice
+eligibility. Direct reads, resumed starts and subsequent restoration never infer it
+from empty/null input. Propagate that transient created disposition from D1; do not
+persist a new browser recovery record or amend the server schema.
+
+### Uncertainty, protected responses and recovery
+
+Reuse the twelve-second mutation bound and fifteen additional seconds of recovery,
+at most three outcome lookups and one identical retry. Retry starts with lookup;
+all work is serialized and bounded by the remaining elapsed deadline. Retain original
+operation, expected revision and snapshot until resolved. Typing cannot bypass it.
+Bind committed lookups to save command, exact draft and operation before accepting
+the revision. A known validation/denial/conflict/lifecycle result stops recovery.
+Exhaustion produces inline **Changes not saved** / **Retry**, with no automatic loop.
+
+Revision conflicts stop writes and retain local edits. **Review saved draft** is an
+explicit authorized current read; until it succeeds, keep the local view, visibly
+paused. Successfully reviewing replaces the editor with that current saved state
+without automatically saving old edits. Closed state offers **Back to My Leave**;
+no new draft or guard-changing retry. Current read-only/setup responses pause writes
+with an explanation. Authentication required pauses writes through existing session
+primitives; denied access removes protected content. Execution leases plus editor
+generation prevent late responses from repopulating another account, organization
+or editor. Disposal cancels timers/observations, not an already committed mutation.
+
+### Close and task presentation
+
+Close, desktop Escape and in-app narrow-page Back share one coordinator. Saved input
+closes immediately. Otherwise flush immediately, wait for the one active sequence,
+then flush newer typing before closing. An exit attempt cannot silently cancel newer
+typing. Keep input editable while waiting and coalesce it normally; failures terminate
+the bounded attempt. An already exhausted operation does not acquire an endless
+automatic recovery cycle from repeated Close. Ask **Your latest changes may not be
+saved. Close anyway?** only when leaving cannot confirm saving, with **Stay** /
+**Close anyway**. Stay retains input and original operation. Close anyway abandons
+unsent local state and retains the server draft without promising rollback.
+
+Use a stable mounted shared task surface: desktop 560px modal right drawer, 32px
+horizontal padding, recognizable inert background and no backdrop dismissal; narrow
+page at a content-validated initial 48rem breakpoint, 20px padding and no modal focus
+trap. Keep header/footer outside the scroll body and use the visual viewport for
+software-keyboard space. Resizing must retain values/active field. Restore the actual
+opener or useful My Leave focus, with a heading fallback for direct entry. The active
+task owns the workspace surface; D3 supplies the separate guarded organization-switch
+journey, D4 discard and D5 full interactive sign-in recovery. No claim of surviving
+browser termination, unsent-input refresh or full-page sign-in is added.
+
+Leave type stays first. Shared neutral date controls combine typed text with calendar
+selection: a range for full days, one date for half-day/hours, equal endpoints for a
+one-day range. Keep incomplete/reversed input; explain errors after blur/explicit
+validation, with associated messages and linked summary for multiple errors. Saving
+incomplete domain input stays allowed. Do not show calculations, balances, submission
+or extra required-field errors belonging to later epics. Status feedback announces
+meaningful failure/recovery without per-keystroke announcements or focus theft.
+
+### Proof and impact boundary
+
+The new focused scheduling tests must first fail, then cover the complete controller
+matrix. New TypeScript Playwright evidence must consume real synthetic Auth,
+Access/People HTTP and restricted PostgreSQL in maintained/fresh owners. Controlled
+network faults delay/drop real responses; they are distinguished from normal paths.
+Include exact reopen, coalescing, lost acknowledgement, concurrency, lifecycle and
+access changes, scope disposal, choices, dates, responsive focus and safe exits.
+Reuse fixture custody/startup, not completed D1/D2-A qualification runs.
+
+The performance section of the environment contract remains binding: both 500/1,000
+employees, 100,000 retained outcomes, twenty editors/five-second cadence, shaped
+100ms RTT/10Mbps, two-minute warm-up/ten-minute measurement and at least 100 open
+and Close samples per scale. Record machine/source/browser, failures, throughput and
+percentiles; unexpected failures invalidate a clean result. Actual released-browser,
+device/software-keyboard and human assistive acceptance stay explicitly open when
+unavailable. Local engine emulation cannot close those gates.
+
+Scaffold: additive opt-in `web.leave-draft-editor.v1` requires D2-A, with exact explicit
+adoption and interrupted-install recovery; preserve predecessor templates. Promote
+proven neutral task/date/status/exit presentation into shared UI in this same item;
+Leave retains DTOs, scheduling, lifecycle and authority. Update generated guidance,
+owner/scaffold docs, requirement-to-test evidence and tracker. Existing ADRs suffice.

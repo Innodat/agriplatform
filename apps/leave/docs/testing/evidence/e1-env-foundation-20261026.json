@@ -1,0 +1,668 @@
+{
+  "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+  "images": {
+    "db": "public.ecr.aws/supabase/postgres:17.11.0.004",
+    "db_id": "sha256:c4be96218454e68421a29c712e1a83c7a9fe186208c725d8bb2ebb474e2042f2",
+    "auth": "public.ecr.aws/supabase/gotrue:v2.197.0",
+    "auth_id": "sha256:1181bff5ba4ce440013a63cef9f4cf13024c432d705c9b1fbc9e5b949e852f48",
+    "kong": "public.ecr.aws/supabase/kong:2.8.1",
+    "kong_id": "sha256:3cefb958bcd694597b65adc00053a762b1f9a6df3c6031af528d052d75a64e1a"
+  },
+  "postgres_selected_metadata": [
+    "PostgreSQL 17.11 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+    "pg_stat_statements|1.11",
+    "pgcrypto|1.3",
+    "plpgsql|1.0",
+    "supabase_vault|0.3.1",
+    "uuid-ossp|1.1",
+    "for_profit|1",
+    "nonprofit|1",
+    "leave_foundation_a|f|f|f|f",
+    "leave_foundation_b|f|f|f|f",
+    "leave_foundation_owner|f|f|f|f"
+  ],
+  "source_sha256": {
+    "platform/deployment/dev.py": "e946ed32b2363e02c684b884445a598172eb54f70e6ba5cb4edd542d14b1ec6e",
+    "platform/deployment/native_cli.py": "72bdfb122335fca12f198b2af6cc2c51bf57ee85014ef121aae0b3035c89fd44",
+    "platform/deployment/leave_foundation.py": "5c3beb3343bea54fc783cfaac227ff5af6ec13306da4fba31d14758fc35aff6b",
+    "platform/deployment/environments/leave-local.json": "4f5eadbd1f277c72eaa4b2976bfac96a976f15b9bd3bf668d5d71589226ba23c",
+    "platform/deployment/schema/leave-development-target-v1.json": "1f9ce27b1de4cdd280e10db272fe41749a487bd071176bcee8ab2bfe710eb955",
+    "platform/deployment/tests/test_native_cli.py": "2f0507c72e7e90f4e0d2028e7f9278abe2ead1a5ad1f2f58fe4b71e1f6034198",
+    "platform/deployment/tests/test_leave_foundation.py": "89b3c4a9cea5709ef1cd0e767c333095ab3560a8411cf222cb2a1398e5e59feb",
+    "platform/deployment/tests/test_dev.py": "b1664865761658e219b960be941f8d5872d15999e799eb9827d0513fb3a10cb8",
+    "platform/deployment/tests/test_docker_gate.py": "d9109806ea74ada121fcb80bea0eca8d80cb29de2c53a0a6058d0e94397b0681",
+    "package.json": "afbeadffb47b4638ce905a9db8ab16ff16d78ad248a79a2f9cbeab67ea8012aa",
+    "package-lock.json": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7"
+  },
+  "head_at_closeout": "1e66620be583356dbc20fcc94600de8667cc4fda",
+  "scope": "synthetic foundation only; shared KDG development unchanged; no Leave journey/provider/device qualification",
+  "runtime_commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/dev.py",
+        "prepare",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:05:17.438973+00:00",
+      "elapsed_seconds": 6.810828,
+      "stdout_file": "v5-prepare-120517438973.stdout",
+      "stderr_file": "v5-prepare-120517438973.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "prepare"
+      },
+      "stdout_sha256": "bd0c67e63adcf83374897a9f2824f8d4bbbaf224e7012cbe36fd0782e437e242",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/leave_foundation.py",
+        "setup",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:07:20.289707+00:00",
+      "elapsed_seconds": 11.970719,
+      "stdout_file": "v5-setup-120720289707.stdout",
+      "stderr_file": "v5-setup-120720289707.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "setup"
+      },
+      "stdout_sha256": "123054b225e5ae5536012dc93a64ef33d52c8b57c44fa90ddbab90bb9477aa9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/leave_foundation.py",
+        "smoke",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:08:01.661596+00:00",
+      "elapsed_seconds": 21.695147,
+      "stdout_file": "v5-smoke-120801661596.stdout",
+      "stderr_file": "v5-smoke-120801661596.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "smoke",
+        "synthetic_foundation_verified": true
+      },
+      "stdout_sha256": "cd3893ba1b3026196df6c8647f2d72b521cfc34e8b9c766ee6cbd1fce85d88f0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/leave_foundation.py",
+        "smoke",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:11:57.915109+00:00",
+      "elapsed_seconds": 31.825945,
+      "stdout_file": "v5-smoke-121157915109.stdout",
+      "stderr_file": "v5-smoke-121157915109.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "smoke",
+        "synthetic_foundation_verified": true
+      },
+      "stdout_sha256": "cd3893ba1b3026196df6c8647f2d72b521cfc34e8b9c766ee6cbd1fce85d88f0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/dev.py",
+        "stop",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:10:18.279996+00:00",
+      "elapsed_seconds": 11.800339,
+      "stdout_file": "v5-stop-121018279996.stdout",
+      "stderr_file": "v5-stop-121018279996.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "stop"
+      },
+      "stdout_sha256": "3ee958d772ddf9be63ed000d71fd9250f3356f7750dbf3a77f1cfc677a99baf8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/dev.py",
+        "stop",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:14:12.246684+00:00",
+      "elapsed_seconds": 19.109656,
+      "stdout_file": "v5-stop-121412246684.stdout",
+      "stderr_file": "v5-stop-121412246684.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "stop"
+      },
+      "stdout_sha256": "3ee958d772ddf9be63ed000d71fd9250f3356f7750dbf3a77f1cfc677a99baf8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/dev.py",
+        "up",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:05:27.234393+00:00",
+      "elapsed_seconds": 99.155816,
+      "stdout_file": "v5-up-120527234393.stdout",
+      "stderr_file": "v5-up-120527234393.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "up"
+      },
+      "stdout_sha256": "09ea1225c798ead92aaaaabdfd7bb25589f76400be27cf6e76c6ce0774f477a6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/dev.py",
+        "up",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:10:53.113952+00:00",
+      "elapsed_seconds": 48.905325,
+      "stdout_file": "v5-up-121053113952.stdout",
+      "stderr_file": "v5-up-121053113952.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "up"
+      },
+      "stdout_sha256": "09ea1225c798ead92aaaaabdfd7bb25589f76400be27cf6e76c6ce0774f477a6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "platform/deployment/dev.py",
+        "verify",
+        "--target",
+        "platform/deployment/environments/leave-local.json",
+        "--run-id",
+        "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--supabase",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+      ],
+      "exit_code": 0,
+      "start": "2026-10-26T12:09:44.919638+00:00",
+      "elapsed_seconds": 11.508313,
+      "stdout_file": "v5-verify-120944919638.stdout",
+      "stderr_file": "v5-verify-120944919638.stderr",
+      "sanitized_stdout": {
+        "code": "completed",
+        "ok": true,
+        "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+        "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+        "runtime_ready": false,
+        "stage": "verify",
+        "supabase_reachable": true
+      },
+      "stdout_sha256": "d480b1c9f44ecfb25c5da2e875e21622e65596b95fe5b931ee853aa71e76781a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_root": ".local/leave-env-20261026"
+    }
+  ],
+  "public_signup_denial": {
+    "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+    "http_status": 422,
+    "error_code": "signup_disabled",
+    "signup_disabled": true
+  },
+  "python_test_output": "----------------------------------------------------------------------\nRan 83 tests in 19.573s\n\nOK",
+  "workspace_lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+  "browser_scope": {
+    "pts": {
+      "passed": 54
+    },
+    "scribeswell_bounded": {
+      "passed": 30
+    },
+    "scribeswell_full": {
+      "qualified": false,
+      "reason": "1012-case frontend-only harness timed out; missing backend parity modules; full suite not claimed"
+    }
+  },
+  "review_followup": {
+    "source_sha256": {
+      ".github/workflows/production.yml": "6f7eaca1a686ad53b82b27ac7120cf0331ffe026cb235975b6ade654ffec659b",
+      "package.json": "afbeadffb47b4638ce905a9db8ab16ff16d78ad248a79a2f9cbeab67ea8012aa",
+      "package-lock.json": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+      "apps/pts/README.md": "b6deb174909fbb2c96f8f0ca26c5d719d6179bd91adf34bb73befe2b447eb6cf",
+      "apps/pts/deployment/manifest.json": "884673c72831865d542c31254a9be840ccadfae389e06eb0d14280463f7fe408",
+      "apps/pts/web/tests/login.spec.cjs": "a84d8ace267bfb8e1f2af4562b6483a070cb3223392446170a3dc43e3e36ab1d",
+      "platform/deployment/README.md": "c0c581e085b60e7ab8ffb995107d34b645e9c644233d13b2381da38318e1a60c",
+      "platform/deployment/dev.py": "e946ed32b2363e02c684b884445a598172eb54f70e6ba5cb4edd542d14b1ec6e",
+      "platform/deployment/native_cli.py": "72bdfb122335fca12f198b2af6cc2c51bf57ee85014ef121aae0b3035c89fd44",
+      "platform/deployment/install-frontends.py": "8aa25c097f5fc69c6da0145c0a0f1f4af340604109ba7e4ab01234f80d4ebc24",
+      "platform/deployment/tests/test_dev.py": "04f3b002b4c8c364bc2b99d11c9f01f73c81b0de256dad7320b389d27e36ec2c",
+      "platform/deployment/tests/test_docker_gate.py": "d9109806ea74ada121fcb80bea0eca8d80cb29de2c53a0a6058d0e94397b0681",
+      "platform/deployment/tests/test_install.py": "c7a27daa582478bef1b81c08d9bc867f0851309bc73bbc253e32206d572cd1ee",
+      "platform/deployment/tests/test_native_cli.py": "2f0507c72e7e90f4e0d2028e7f9278abe2ead1a5ad1f2f58fe4b71e1f6034198",
+      "platform/deployment/tests/test_production_workflow.py": "12dfbdc306e00849a76f9d566d537d1e245585b2df17b85ce7373cc1e422513c",
+      "apps/leave/docs/testing/e1-environment-and-dependencies.md": "e640d9c6a1037f45f37a4ecbce038aea545d861e259bf49226364adf3fb0c776",
+      "platform/deployment/environments/leave-local.json": "4f5eadbd1f277c72eaa4b2976bfac96a976f15b9bd3bf668d5d71589226ba23c",
+      "platform/deployment/schema/leave-development-target-v1.json": "1f9ce27b1de4cdd280e10db272fe41749a487bd071176bcee8ab2bfe710eb955",
+      "platform/deployment/leave_foundation.py": "1eada41b5551aa6bf27044016c0ddcb1eba5afda6d66bcbc1acdbc95868d87a1",
+      "platform/deployment/tests/test_leave_foundation.py": "e6a01fd9d63ee0fc33093d4a0ac8c1abe1f432aef018f95565d58e9ff51e6675",
+      "apps/leave/docs/testing/e1-environment-evidence.md": "1e7a4a232a4b2d63c503da4a068603e0d16f59eab3d94a1a07cc9bab27c4b251"
+    },
+    "python_test_output": "----------------------------------------------------------------------\nRan 91 tests in 11.287s\n\nOK",
+    "native_fault_probes": {
+      "deadlines": [
+        "3s",
+        "8s",
+        "20s",
+        "5s"
+      ],
+      "widened_insert_refused": "command_failed",
+      "long_transaction_refused": "command_failed",
+      "long_transaction_elapsed_seconds": 20.147,
+      "unchanged_organizations": [
+        "1|synthetic-a",
+        "2|synthetic-b"
+      ]
+    },
+    "commands": [
+      {
+        "command": [
+          "/usr/bin/python3",
+          "platform/deployment/leave_foundation.py",
+          "smoke",
+          "--target",
+          "platform/deployment/environments/leave-local.json",
+          "--run-id",
+          "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "--supabase",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+        ],
+        "exit_code": 0,
+        "start": "2026-10-26T12:42:42.100490+00:00",
+        "elapsed_seconds": 3.919731,
+        "stdout_file": "v5-smoke-124242100490.stdout",
+        "stderr_file": "v5-smoke-124242100490.stderr",
+        "sanitized_stdout": {
+          "code": "completed",
+          "ok": true,
+          "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+          "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "runtime_ready": false,
+          "stage": "smoke",
+          "synthetic_foundation_verified": true
+        },
+        "stdout_sha256": "cd3893ba1b3026196df6c8647f2d72b521cfc34e8b9c766ee6cbd1fce85d88f0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_root": ".local/leave-env-20261026"
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "platform/deployment/leave_foundation.py",
+          "smoke",
+          "--target",
+          "platform/deployment/environments/leave-local.json",
+          "--run-id",
+          "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "--supabase",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+        ],
+        "exit_code": 0,
+        "start": "2026-10-26T12:44:54.052243+00:00",
+        "elapsed_seconds": 43.526813,
+        "stdout_file": "v5-smoke-124454052243.stdout",
+        "stderr_file": "v5-smoke-124454052243.stderr",
+        "sanitized_stdout": {
+          "code": "completed",
+          "ok": true,
+          "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+          "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "runtime_ready": false,
+          "stage": "smoke",
+          "synthetic_foundation_verified": true
+        },
+        "stdout_sha256": "cd3893ba1b3026196df6c8647f2d72b521cfc34e8b9c766ee6cbd1fce85d88f0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_root": ".local/leave-env-20261026"
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "platform/deployment/dev.py",
+          "stop",
+          "--target",
+          "platform/deployment/environments/leave-local.json",
+          "--run-id",
+          "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "--supabase",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+        ],
+        "exit_code": 0,
+        "start": "2026-10-26T12:45:58.067270+00:00",
+        "elapsed_seconds": 8.615108,
+        "stdout_file": "v5-stop-124558067270.stdout",
+        "stderr_file": "v5-stop-124558067270.stderr",
+        "sanitized_stdout": {
+          "code": "completed",
+          "ok": true,
+          "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+          "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "runtime_ready": false,
+          "stage": "stop"
+        },
+        "stdout_sha256": "3ee958d772ddf9be63ed000d71fd9250f3356f7750dbf3a77f1cfc677a99baf8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_root": ".local/leave-env-20261026"
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "platform/deployment/dev.py",
+          "up",
+          "--target",
+          "platform/deployment/environments/leave-local.json",
+          "--run-id",
+          "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "--supabase",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/supabase/supabase"
+        ],
+        "exit_code": 0,
+        "start": "2026-10-26T12:39:30.129514+00:00",
+        "elapsed_seconds": 26.305874,
+        "stdout_file": "v5-up-123930129514.stdout",
+        "stderr_file": "v5-up-123930129514.stderr",
+        "sanitized_stdout": {
+          "code": "completed",
+          "ok": true,
+          "project": "agri-leave-iKc33a17QpqoPF0QNxbWWQ",
+          "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+          "runtime_ready": false,
+          "stage": "up"
+        },
+        "stdout_sha256": "09ea1225c798ead92aaaaabdfd7bb25589f76400be27cf6e76c6ce0774f477a6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_root": ".local/leave-env-20261026"
+      }
+    ],
+    "normal_install_receipts": [
+      {
+        "command": [
+          "/usr/bin/python3",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root/platform/deployment/install-frontends.py"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 0,
+        "start": "2026-10-26T12:34:55.158479+00:00",
+        "elapsed_seconds": 7.408453,
+        "log": "actual-installer-123455158479.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "52c95bec6ac5829721c8c4ba2b06a913c4c32d69d88c6577e63beb2f55b25002"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "test:browser",
+          "--workspace=apps/pts/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 1,
+        "start": "2026-10-26T12:44:03.234300+00:00",
+        "elapsed_seconds": 0.979391,
+        "log": "pts-browser-124403234300.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "d7419debdae5edb2ddb35c88149818f7146c0dc4ca88e52eeb5d3a8adaa11437"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "test:browser",
+          "--workspace=apps/pts/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 0,
+        "start": "2026-10-26T12:44:21.553718+00:00",
+        "elapsed_seconds": 104.159302,
+        "log": "pts-browser-124421553718.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "edab2f551e146d2714306e80d5f2b0e557c670b8d8804da8ad294a7f34660df9"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "build",
+          "--workspace=apps/pts/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 0,
+        "start": "2026-10-26T12:36:07.135675+00:00",
+        "elapsed_seconds": 4.723916,
+        "log": "pts-build-123607135675.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "a41b4277c53a3ab44e03de61583f56ae18fc99f9037e43e39642d904e0150fec"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "build",
+          "--workspace=apps/scribeswell/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 0,
+        "start": "2026-10-26T12:36:07.137935+00:00",
+        "elapsed_seconds": 3.88369,
+        "log": "scribeswell-build-123607137935.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "7faa2e801ac083b75b6e3fa4c13f530e2247f7c23845db7f9473fc6bc20206d5"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "exec",
+          "--workspace=apps/scribeswell/web",
+          "--",
+          "playwright",
+          "test",
+          "--config",
+          "playwright.config.cjs",
+          "workspace-tabs.spec.cjs",
+          "--grep",
+          "complete manual keyboard movement"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 0,
+        "start": "2026-10-26T12:46:58.486458+00:00",
+        "elapsed_seconds": 8.952648,
+        "log": "scribeswell-keyboard-124658486458.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "32a7a1e203cae138bfcd47863b29eb056700a266eb1ef2cb99dbd747b510c731"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "exec",
+          "--workspace=apps/scribeswell/web",
+          "--",
+          "playwright",
+          "test",
+          "--config",
+          "playwright.config.cjs",
+          "workspace-tabs.spec.cjs",
+          "reader.spec.cjs",
+          "--grep",
+          "tab|shared launcher|private workspace files|reader selector and morphology"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 1,
+        "start": "2026-10-26T12:44:04.299609+00:00",
+        "elapsed_seconds": 1.28867,
+        "log": "scribeswell-regression-124404299609.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "f870e0cece15376744802c3081cacf1e90cd42118334b92d4fa8dc30cd91ab08"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "exec",
+          "--workspace=apps/scribeswell/web",
+          "--",
+          "playwright",
+          "test",
+          "--config",
+          "playwright.config.cjs",
+          "workspace-tabs.spec.cjs",
+          "reader.spec.cjs",
+          "--grep",
+          "tab|shared launcher|private workspace files|reader selector and morphology"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 1,
+        "start": "2026-10-26T12:44:31.132890+00:00",
+        "elapsed_seconds": 126.710977,
+        "log": "scribeswell-regression-124431132890.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "1c2569aaf38790b4d32b90240c7bb9e6055b839f97787d6d4f5ca8acc893b2ed"
+      },
+      {
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "exec",
+          "--workspace=apps/scribeswell/web",
+          "--",
+          "playwright",
+          "test",
+          "--config",
+          "playwright.config.cjs",
+          "workspace-tabs.spec.cjs",
+          "reader.spec.cjs",
+          "--grep",
+          "tab|shared launcher|private workspace files|reader selector and morphology"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/leave-workspace-adoption-20261026/normal/root",
+        "exit_code": 0,
+        "start": "2026-10-26T12:47:19.307820+00:00",
+        "elapsed_seconds": 49.216853,
+        "log": "scribeswell-regression-124719307820.log",
+        "lock_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+        "log_sha256": "fea427dd5ffb795e5384399dbb420959d341161ec2bc14e0d4987ac7df3ff8cd"
+      }
+    ],
+    "scoped_browser_result": {
+      "pts": 54,
+      "scribeswell_final": 30,
+      "scribeswell_previous_timeout": 1,
+      "focused_keyboard_followup": 2,
+      "timeout_cause": "unverified; retained as deferred investigation"
+    },
+    "final_acceptance_state": "normally stopped; volumes retained"
+  }
+}

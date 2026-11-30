@@ -1,0 +1,152 @@
+{
+  "checked_at": "2026-10-28T20:04:32.618982+00:00",
+  "status": "verified-review-closed",
+  "proofs": {
+    "native": {
+      "record": "platform/deployment/.local/e1-launcher/native-review-2/result.json",
+      "record_sha256": "c639ccb0041f798baf32c961d81901de98c9086cf838ccec29f21e78fd4c0ead",
+      "files": 38,
+      "matches": true,
+      "mismatches": []
+    },
+    "image": {
+      "record": "platform/deployment/.local/e1-launcher-image/proof-musbolgu/result.json",
+      "record_sha256": "6e65de6ac6c365df0936ec29fe1fe932e6f8b74e7653f0d0bcfbeed767ecaae3",
+      "files": 15,
+      "matches": true,
+      "mismatches": []
+    },
+    "generated": {
+      "record": "platform/deployment/.local/e1-launcher-generated/proof-4y7toR/proof.json",
+      "record_sha256": "161ef05873ede42abb3d491882ee3590aa0a3526a8c8712a52a0b5e3852d4149",
+      "files": 146,
+      "matches": true,
+      "mismatches": []
+    },
+    "snapshot": {
+      "record": "platform/deployment/.local/e1-launcher-coordinator/review-final-source-snapshot.json",
+      "record_sha256": "92b2af248c4482cfa68196c7c269612fbb090ac3385e97244c01f4f62dd33e28",
+      "files": 95,
+      "matches": true,
+      "mismatches": []
+    }
+  },
+  "tools": {
+    "node": {
+      "path": "platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node",
+      "sha256": "5a7b8a3cf5ccb57d297519754fd73238f64cf560afd0ef19a2f9bf7384cbb657",
+      "matches": true
+    },
+    "directory_python": {
+      "path": "services/app-directory/.venv/bin/python",
+      "sha256": "610b28e9e2a4c0dc26e80c0f2b4f9601c379b955cce23755a75212fa984d36ce",
+      "matches": true
+    },
+    "fixture_python": {
+      "path": "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+      "sha256": "610b28e9e2a4c0dc26e80c0f2b4f9601c379b955cce23755a75212fa984d36ce",
+      "matches": true
+    }
+  },
+  "results": {
+    "directory_tests": 64,
+    "client_named_tests": 6,
+    "shared_browser_tests": 7,
+    "pts_browser_tests": 8,
+    "scribeswell_launcher_tests": 14,
+    "scribeswell_broader_run": {
+      "passed": 133,
+      "failed": 1,
+      "unchanged_failed_case_isolated_rerun_passed": 1
+    },
+    "cross_app_session_tests": 12,
+    "native_checks": 33,
+    "image_checks": 8,
+    "generated_targets": 2,
+    "generated_viewport_runs": 6,
+    "deployment_tests": 70,
+    "deployment_subtests": 108,
+    "access_packaging_tests": 11
+  },
+  "logs_sha256": {
+    "access-package-tests.log": "6a840c9afb8c0e0e613d2f47dddba1dbba0efc79f3d678114250febb27d74362",
+    "builder-types.log": "fc8d19820264b8fab08d40e61102b1ec816a264a8ac7cf81982cbb4c3ed9a096",
+    "client-named-tests.log": "68a917b02cf099ea99c53ac26a1389000eb8a97c7a149f4464a668b6899bf1c0",
+    "client-tests.log": "fb004880f273441f9150860a8aec6d1a616e31a5ee7e80f558dcaff317e24253",
+    "client-types.log": "8d8d8131f8d42308c8a606e5ee20d4130cd3cc4da0efb4cf1937d1c1ef88cfe7",
+    "deployment-units-after-key-gate.log": "864721ea072bd337b53b5585b8994cd886412269921c0578cbe7b7bd23b77330",
+    "deployment-units.log": "de7a878054d5b93e60148c41a72aa1aa995c242ffdc434a70df24fb9ec9f9439",
+    "directory-key-preflight-green.log": "6bc820ae5f6c2bc4088bfa689b1ac1cd6d5eb5092bceb113a23a37c158034d31",
+    "directory-key-preflight-red.log": "c4aeb0585964d8e4a58eb619acfd85835fc1618da26ecd1ae4f97931870f4632",
+    "directory-tests.log": "ac3434216ad590fc8c6e6a172029ddaefc944517a5649bcd332e2dcc9ba5a0b1",
+    "gateway-smoke.log": "9c9a954e9ff52f5d127b987afff9ce783ab6106564a0e333c1cbe72797325f5b",
+    "generated-proof-final.log": "0544ca7532a9d92ba2e620a0d58ed5145e78e7f5cf5fbacaacea00c0691fbd3a",
+    "generated-proof.log": "6719f5dee435081d08ca2d26f2dc9fc93c207ff8dfb9c1fc8c73c705c4140c5d",
+    "generator-tests.log": "93490ca9e6f1dbb53011d2b2787e28968603790141613946be21755031140b99",
+    "image-proof-final.log": "25301756311237ca1de7df97ec00c626c932e08714423a226a0b756490178fd1",
+    "image-proof.log": "f2c0d40a7fb9768c716e2e17a20e7137597e93694c0479a2c315008d2bae3d73",
+    "native-proof-final.log": "f812d04aae43a359155d3429deb9e5860b050c3679d1d024e6a2cdbecd5db888",
+    "native-proof-overlap.log": "9dd53e20deea937f9e14ce48b545f0da7f8b898e021cd3ff846a752ef8f7f7e7",
+    "native-proof.log": "ced2f021c7de9bf30833afb0bbd62d40a419b60f829bef61d4d2ce4c7bcd907c",
+    "pts-browser-final.log": "36664a9dbafd76acc5f090861ae05c7de783047031d276ee0fbc3f9d950240a2",
+    "pts-browser-tab-race.log": "fac940edfec98b618ee9d235f788ba6f7a4c7c6bd2166dec05b79688973734d6",
+    "pts-browser.log": "4474b41a0c2a30054adbb165cced293ff6bbc1a7d517527706e23115751e786c",
+    "pts-build-final.log": "f23b2926f4de974a7c27e7b1130a2ec07b9235cd1b1b02aa4fa9e49d9d8cbe37",
+    "pts-build.log": "a79625e1ed5e0a3190756df130dc0f31d978722226bd82781888e0fd11184859",
+    "rapid-tab-layout.log": "236c3546741516aed950a5d9f445398794c2e9cf0a8a84d55abec26bd63a2d12",
+    "rapid-tab-red.log": "4605946de5e5f81a15095a88875130570771cab345772290658672059eee1c05",
+    "schema-final.log": "a8569624782e71fd3f2dc2bbaa2571f12f2adc152b9b717fe10d277de20f6b82",
+    "scribeswell-browser-overlap.log": "8555e0e24ec2dad911ea05ba78c0d95f3020fdf3bd4f428871daef1756699b89",
+    "scribeswell-browser.log": "aa594445e5259befd4fe36f21d111c5811823b9f4f1142bec7ab4305a594f00e",
+    "scribeswell-build-final.log": "9ff49ea1ccbfa388c933915dd13e995d692d974d43a1f2a3762abec1b546e972",
+    "scribeswell-build.log": "22aca850b4281afa664c15777ea70d90b86d8a4a7fc881bc5efcb1c95d5f4eac",
+    "scribeswell-launcher-final.log": "510494885a7f553c1ab8cefd3ac4a4f170aa9c1055a9f620bbab8e1cc379e0ee",
+    "scribeswell-reader-focused.log": "e6df55600b4207f318c9c701705dface058b0439423958175f972671da241f94",
+    "session-browser-overlap.log": "96c8d06579f9ea8405237464b4f5640d89c08bdd61bbacd0dbc89c11d405f58f",
+    "session-browser.log": "a48a28e64dde755c5602d265dc9f18e206ceb0952a34ec71070627cc443d9a12",
+    "status-focus-red.log": "759415b98a7783cfcf52b445d8f482845b7bdc7c8572a515ff5c18885eb7f914",
+    "ui-tests-after-focus.log": "54e81d9709b227131f6bb1d8b5c108b190ae88ea3354cec2e28767db12c4c4a4",
+    "ui-tests-final.log": "f1b689c002378f44f99581213c5b9826d1665fe5f57fba4bb37acb218a920a0d",
+    "ui-tests.log": "14983f4c346d49f4dd6513879a0b367ae0255a910bbb898e9514b424869b14fd",
+    "ui-types-final.log": "13bc55b712ed506cbd0ae3ca46a0c54e78d61517dce69fff6975bb2649f1b67b",
+    "ui-types.log": "13bc55b712ed506cbd0ae3ca46a0c54e78d61517dce69fff6975bb2649f1b67b",
+    "review-access-origin-final.log": "3d7f9c2c24cb525f3b4a7bcb28861e350ee1541165d6af87746042ae446b0770",
+    "review-access-origin-green.log": "ce109da52f21c6aeb62add58ef719557a24379782983d07a3d038c538067fbd2",
+    "review-access-origin-red.log": "53385cd8e134886edbf6522d739cab6dc1353a990071a060641ff855705a2164",
+    "review-client-final.log": "a1924122478e4531c2208e49e60229035fb374d690adc5a4ae5422029ff6cd1b",
+    "review-deployment-full-local.log": "aa5b14c46ff8f4281a044d682efae079a57975a4551c72d7f9037d4fcb926c05",
+    "review-deployment-full.log": "1eac8b74490ec8e1d426a427b2f3dcbf322633301a40d599a7da39ded33c48f2",
+    "review-directory-final.log": "86abb0b0632984375f2a164d433f1ec9fe6b6fb7efef9f3f28b7ec8608a6bc0a",
+    "review-directory-full.log": "03a91a6537a84af2ef88d7749eb13a25f62e1f625daad9ef36534211b7dec81b",
+    "review-frozen-install.log": "ce00bf4aee202d07c016760ce82193928dfddb141026ddd7a765c16308ef9a36",
+    "review-generated-final.log": "928583fee634bba4fafb6b8ef42a5dae69c5aff42fec3cdfa053e58c6141c6c0",
+    "review-image-final.log": "0d0175c14f9be1b7408000a9dee10d6d9bef048dae0614c3eeaa2f5ff7315ec9",
+    "review-image.log": "f94bd69a202e9bf9d5128f8feaf73ad052a12ca4b0ed2912cc13c05011dc346c",
+    "review-native-final.log": "6fb1a18482ce5925498392bb1df381836c9530dd0eb394c16a9a1e78f8a603bb",
+    "review-native.log": "31dbf918c83a028e92dead4c74a8b974d26663b53c43fb5c73846daeafc3decb",
+    "review-nfkc-origin-green.log": "0b98b11c556275491ae5b5c8eb2b1bc81efb54628b3412ccfebae3fdc75dd781",
+    "review-nfkc-origin-red.log": "01ff648967ce28b620a9f8ca0b04f03cd8805233b9a64ff943fec1477dc47fc5",
+    "review-origin-credential-red.log": "d6466535e66535bb3cdbc9fb2a1e5372e23f21faf4aea39f8c62e3d42a497471",
+    "review-package-final.log": "fa5e78ed33941897e29e1dabd2cb254d18062f4e7807b9e615860985fb811d6d",
+    "review-package.log": "fa5e78ed33941897e29e1dabd2cb254d18062f4e7807b9e615860985fb811d6d",
+    "review-probe-bodies.log": "43ff38969f3eda76bba6af71578e6ecd30b0cf13f322e3ca003fa9344eb1fa24",
+    "review-pts-browser.log": "e3238f29b0f56be12fe20f32f971cbfc7f1d9e600ede9a205312ec242c210188",
+    "review-pts-web-build.log": "71721e5df073bd78268c0bcb12d4fcfd6c21984259b58916bb478e3c2fadd963",
+    "review-scribeswell-expired-port-conflict.log": "5cd1d41432d2c3d886a937985e4d3eced697d2fa514d3e4c5b7ab5179e2d77dd",
+    "review-scribeswell-expired.log": "46f6fa96136fe2e429ad5b3453aa0747bbdb4979699b03ffda72ada2466f2680",
+    "review-scribeswell-full.log": "e2347299aa0e900939a09e9006f19ab48535614874eefa37d3b9cb2cb8bc3f28",
+    "review-scribeswell-web-build.log": "65135cfb7370018637a7d8751f9de7f14bf3bfb2fd2f443c179a0e4457a00359",
+    "review-session-full.log": "018856afc518ba95bc096bdcdeafca15167d3d7767b9463c4067307edc968316",
+    "review-session-restoration-red.log": "f3ce3993efb928cfcc3d39dedc7e9e4b9967a43c767e85fd6d5e080d85ea3727",
+    "review-shared-green.log": "5742faa5f08a9095ceeea82134f896a4ddee5bc19321b913e5fdf2d5c4f0b330",
+    "review-ui-full.log": "a168dc4ec3d25b43220ab4f72d8d1a7418af3009c48737f922f11efa8596f1f5",
+    "review-ui-types.log": "7f123916370136f06f25e3184156bf75d3a0c3702677535c46b23b273b8b9cf8"
+  },
+  "review_status": "closed-six-findings-repaired-none-deferred",
+  "limitations": [
+    "The broader Scribeswell run had one initial reader comparison timeout; that unchanged case passed alone. No single134-pass run is claimed.",
+    "Loopback Chromium/synthetic fixtures do not establish real-device or Entra qualification.",
+    "No repository-wide command or live deployment is claimed.",
+    "Initial post-review deployment run had one sandbox-blocked TLS socket; permitted local rerun passed all70tests/108subtests. Revision6/native-review-1/image-sadrux0z precede the final parser-error repair and are superseded."
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "adoption": {
+    "complete": true,
+    "qualification": [
+      {
+        "byte_mismatch_denied": true,
+        "case": "previous",
+        "changed_manifest_denied": true,
+        "identity_preserved": true,
+        "original_event_scope_actor_retained": true,
+        "repeat_idempotent": true
+      },
+      {
+        "byte_mismatch_denied": true,
+        "case": "native",
+        "changed_manifest_denied": true,
+        "identity_preserved": true,
+        "original_event_scope_actor_retained": true,
+        "repeat_idempotent": true
+      }
+    ]
+  },
+  "baseline_commit": "b694db74a2f220cd623093297c735666cd009185",
+  "build": {
+    "bundle_provenance_sha256": "eca8d1659f1bc452b1e6b6a45dc04cf665f8dd72a21c8f691860a1b7ab6f8189",
+    "image_id": "sha256:961772a59cc28734b6774af10e8cfc5a80cbef6491c84952af54215a843b5d18",
+    "offline_build": true,
+    "previous_bundle_image_container_retained": true,
+    "python": "3.15.0",
+    "uv": "0.13.1",
+    "verified_archive_sha256": "80f147895f1ffe7dc842aa966d32c7137500433e3c510e93b932b39883395ba8"
+  },
+  "container": {
+    "complete": true,
+    "image_id": "sha256:961772a59cc28734b6774af10e8cfc5a80cbef6491c84952af54215a843b5d18",
+    "proof": "container",
+    "results": {
+      "content_id": "e70365bb-a572-4bac-9629-6339cc9e5da3",
+      "head": true,
+      "http_ranges": 7,
+      "owner_denials": true,
+      "staging_replay_fixed": true
+    }
+  },
+  "date": "2026-10-27",
+  "delivery": "E1-CONTENT-READ",
+  "fixture_custody": {
+    "content_fixtures": "normally stopped; exit0; containers/images/provider volume retained",
+    "kdg": "untouched",
+    "leave_acceptance": "normally stopped; volumes retained"
+  },
+  "http": {
+    "complete": true,
+    "image_id": null,
+    "proof": "http",
+    "results": {
+      "content_id": "8cec12fa-025a-4513-80a0-f82b2b867031",
+      "head": true,
+      "http_ranges": 7,
+      "owner_denials": true,
+      "staging_replay_fixed": true
+    }
+  },
+  "large_stream": {
+    "complete": true,
+    "image_id": "sha256:961772a59cc28734b6774af10e8cfc5a80cbef6491c84952af54215a843b5d18",
+    "proof": "large",
+    "results": {
+      "bytes": 134217728,
+      "cancelled_streams": 18,
+      "capacity_recovered": true,
+      "content_id": "3d8c2458-e3e7-4461-bf1c-299b6d3cf591",
+      "rss_before": 128790528,
+      "rss_growth": 7639040,
+      "rss_peak": 136429568,
+      "seconds": 129.358,
+      "sha256_verified": true
+    }
+  },
+  "legacy": {
+    "complete": true,
+    "image_id": null,
+    "proof": "legacy",
+    "results": {
+      "legacy_sealing_and_atomic_finalization": true,
+      "passed": 2
+    }
+  },
+  "model_observation": {
+    "capacity_interruptions": 1,
+    "coordinator_actual": "unknown",
+    "implementation_actual_exposed": false,
+    "implementation_selected": "gpt-6.1-sol",
+    "model_time": "unknown",
+    "provider_test_build_waits": "not fully measured",
+    "reasoning_effort": "high",
+    "retries": 1,
+    "usage": "unknown"
+  },
+  "native_sql": {
+    "complete": true,
+    "qualification": [
+      {
+        "case": "clean",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": false,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      },
+      {
+        "case": "previous",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": true,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      },
+      {
+        "case": "native",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": true,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      },
+      {
+        "case": "failure",
+        "foreign_digest_distinct": true,
+        "immutable_publication": true,
+        "legacy_preserved": true,
+        "owner_variants": 3,
+        "pool_reset": true,
+        "restricted_denials": true
+      }
+    ]
+  },
+  "recovery": {
+    "complete": true,
+    "image_id": null,
+    "proof": "recovery",
+    "results": {
+      "missing_provider_503": true,
+      "one_finalized_event": true,
+      "publication_rollback": true,
+      "race_statuses": [
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      "same_candidate_no_copy": true,
+      "terminal_recovery": {
+        "dedup_replacement": true,
+        "event_failure_rollback": true,
+        "evidence_conflict_denied": true,
+        "exact_retry_resolved": true,
+        "missing_candidate_not_published": true,
+        "old_identity_retained": true,
+        "runtime_denied": true
+      }
+    }
+  },
+  "restrictions": {
+    "ci_build_handoff": "Clean-checkout owner runtime packaging is not wired in shared CI; manual frozen image proof only. Coordinated PTS-ADOPT activation remains blocked until consumer and release prerequisites are proved.",
+    "commits": false,
+    "kdg_touched": false,
+    "live_adoption": false,
+    "production_activation": false
+  },
+  "review": {
+    "blind_findings": 2,
+    "blind_triaged": false,
+    "edge_findings": 2,
+    "edge_triaged": false,
+    "historical_findings": 15,
+    "historical_unresolved": 13,
+    "repairs_implemented": 13,
+    "status": "verification_layer_pending_agent_thread_limit"
+  },
+  "review_loop_iteration": 1,
+  "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+  "schema_version": 1,
+  "sources": {
+    "platform/deployment/content_policy.py": "995394fb0c96a3ded47c89d26afe5b509ee48e72dc5802bb068d42dd17787e3f",
+    "platform/deployment/host-release.py": "de9e49bd6bf1a9b6d06eaf42b16a9ef313dc94a54653a4db39056a523d322489",
+    "platform/deployment/tests/test_content_consumer_contract.py": "db511f945d6ddf1d1b4c40e8f5a0f5e79f7b413c1cf63fca506b20eeeb00a09b",
+    "platform/deployment/tests/test_content_policy.py": "fa3987210cc3d1182ff5f878b2bc86b146013a36f94532fdfbb519faeb2f9889",
+    "platform/deployment/tests/test_host.py": "ea58de794ff4d00895417fa1f31196e8c758930271734647343cbda9524d8629",
+    "services/content-service/.gitignore": "38595b9c8ebcf80958042fe9687b15a376b43479f02e892d7fbb7c42566fb267",
+    "services/content-service/CURRENT-CONTENT.md": "c311a76dc7993fbef67c6da24b7e9673f25939e2573b693aa011df7935cae6a2",
+    "services/content-service/adoption.py": "dedd29793f301ad21afd01da55cdcb2acf64074bf6494b5c50b1ac90275e017b",
+    "services/content-service/alembic.ini": "d5bc114fe68813e83b863a6f45d816a6354fbfede50fb0597cdb41dfc2dedfd0",
+    "services/content-service/client.py": "f8fbc2db36ed1bfbb843f9b99255d14da6c2aa25d772c4bf8d0cdf5b9050ccb6",
+    "services/content-service/contracts.py": "5d1abf4d275131f89e0d9bf552014fe9b8b95f8ca89ca473a239afac51ee1355",
+    "services/content-service/database-tools/owned_migration.py": "19bb1c50e27e338edb3dd70beab46c88bc52522eab81b04626bbe6d73f046508",
+    "services/content-service/deployment/Dockerfile": "a543d9a29e6d6c9ef415c696d047f3d5df8d7babb14bc77959c4a555f92a9691",
+    "services/content-service/deployment/Dockerfile.dockerignore": "995cd82bc1d1c11e4e44f43b29a783f0e642cf74da94a574bc8b4a1d75e4a459",
+    "services/content-service/deployment/manifest.json": "bf4858e06c97515c8dd3a17b361d50473ca379fd5154c32f58e2181a2284f651",
+    "services/content-service/deployment/package_runtime.py": "2ef4459e3954b5f2b0b1fb508ae5790fa02c912e45829f168634105a6210ac4c",
+    "services/content-service/deployment/runtime.env.example": "548c932810a813f46cc9f4e036c7f905e72b47ebeac33a8c3fad27db5e0b61fd",
+    "services/content-service/deployment/verify_runtime.py": "30858597cfb919f0b147c94f7f1f48156a4644195a08aef6d12333c1f9613ce6",
+    "services/content-service/diagnostics.py": "288eabd92d5e2cb1bb3622d629cab06d1059538ebaa6f589454405256c2afa7a",
+    "services/content-service/export_openapi.py": "fbca8ef213716c93c5cf1242184c7e0d7cfd162fc365b4b59f00090c1c9158f6",
+    "services/content-service/main.py": "efec35b1ba12de55e40f3d9989ec362362b829cf1f0cd13994aab4d411e273f1",
+    "services/content-service/migrations/env.py": "a4b572d0fc4389d00bd0e975af4eb6a5cdead461819bfa4d40a5adde8cc4c3c3",
+    "services/content-service/migrations/versions/0001_initial.py": "cec746df5461d135c7418c7b33f7bf8cbb94ca5efe8996be8b4c04383c585d11",
+    "services/content-service/migrations/versions/0002_immutable.py": "a4af359c402af6d29b1f4a2921ca9bf7c2753abc120d94eb67a830ed2cab9065",
+    "services/content-service/migrations/versions/0003_audit.py": "f21b60d62356deb4266d911057af3c98f731ca50d56bb42ee89e1d749c808a47",
+    "services/content-service/migrations/versions/0004_failed_upload_recovery.py": "c0f70bfcaaa0957e1aaae4bdea697664f2f5c7cce85874d86ab421f0d3b8fc17",
+    "services/content-service/migrations/versions/0005_owned_content.py": "cc079ba09869f39541e9a240549f7b1ed61ec552cbcc540ae67ce6cb0f4b037d",
+    "services/content-service/openapi.json": "ded48d01fca4adb9da3a4bc12c3ea601fca342c8a3bc127f9db4b952f1a84b4b",
+    "services/content-service/owned_api.py": "baeca83f366b8cf1dd3ef9045a01bde6da992bedfce88857e1470dcd2891136f",
+    "services/content-service/provider.py": "00196f7b33e06e1f3e401e8c6d8e650feff69440f510a510dd083a2861c17be1",
+    "services/content-service/pyproject.toml": "730bca528c6989880e8dad8dc0d19ad150e525ac31d77eba10be721dca0fa50a",
+    "services/content-service/recover_failed.py": "e32ac7b5916af83b87833cffd45a4312104146653a0a2b02a8bada5d401dd2d2",
+    "services/content-service/recovery_cli.py": "f6135e5b5db219445e39829f32782b3efa12cfa1c2c63219b59fe843d1e1937d",
+    "services/content-service/repository.py": "0615fe4e0648fc3c87688212f968d173019f8df8ef0d97a70b8cb45abd229ded",
+    "services/content-service/service_policy.py": "5223461246065957ac7dddb211cfff2779be7588883b4ebc326ae526b2d144c5",
+    "services/content-service/streaming.py": "fed171741d018e220741188d7a09e352461699a5aa831efcf39156a0427dca8f",
+    "services/content-service/tests/NATIVE-PROOFS.md": "478685f0ea33631eb348745c74805659ba9ff485e9a7237a735ff85da39770db",
+    "services/content-service/tests/conftest.py": "e29b855864f023bf1cf8bdfcebb79ef9b9e7c36f9dc6d9ce4f5e6058257ce6d2",
+    "services/content-service/tests/native_evidence.py": "c1e99933c913aa06c60c4b4fd7828847d786bdb90d8cf594de94b6fbc01dcdd2",
+    "services/content-service/tests/qualify_owned.py": "f4aa63f71dad5668b835e026168a23cc5cd124ec76e43297d462cf8e9b1a094d",
+    "services/content-service/tests/qualify_transport.py": "39be63a844ccff0dbb4d7d16352936b6fea8db023a1973d94b697902f6cbdf08",
+    "services/content-service/tests/test_adoption.py": "393772db5984d935ab17db9ed056c3cf63ab7c9483efb139628500bcd48c9f48",
+    "services/content-service/tests/test_client.py": "e39e0c5a662bed1a7a9dd349c2fb263dee3df3405fd4c2afeab2adb07f3d71d8",
+    "services/content-service/tests/test_deployment_package.py": "58969afcc00c3c8aae6cda9a7b2aba1393a34894b8ea108c329c48f56502330c",
+    "services/content-service/tests/test_diagnostics.py": "ce96c905fb71873dc3559ed1722ac1a5a1e4267fa4c63e9d3e4f3b66e7efc700",
+    "services/content-service/tests/test_native_guard.py": "35c54f9ba6ee45cc38ca456de1c3ac69997231d70aa131634d759de3ec0cb68c",
+    "services/content-service/tests/test_owned_content.py": "527625cefbd9b8272225093df83a8d50517b5a963381a81eed3b6980d643dac3",
+    "services/content-service/tests/test_provider.py": "873e2e6e9bd8a1201d4e09ef5229d697fa6ea694166c2e6bc00fd1c2a622db78",
+    "services/content-service/tests/test_review_repairs.py": "60dc888114b9cee56646fb9d17428c8ff01279a1da8fdb261d856d795f38654d",
+    "services/content-service/tests/test_streaming.py": "ff7774e9994d8bd661baee04a01862dd5616b6e4428cf2e3fe3251ae6066324f",
+    "services/content-service/tests/test_transport_guard.py": "4bc8e5a83c3d319f4a543ef1034ff05584f93f37daf9aaebdce0f6bbcc729864",
+    "services/content-service/uv.lock": "6e76d22975495f984d5b4a393c8495c47be7cdfa3b3f66c439178205dfe44b81",
+    "services/content-service/verify_configuration.py": "c9e9a53d7803be951c1fd964be7528c32b86ea10ac33ee97f61143cfb2225290"
+  },
+  "target": "leave-local",
+  "verification": {
+    "affected_suite": {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 timeout 60 .local/leave-content-read-20261027/owner-env/bin/python -I -B -m pytest -p no:cacheprovider services/content-service/tests platform/deployment/tests/test_content_policy.py platform/deployment/tests/test_content_consumer_contract.py platform/deployment/tests/test_gateway.py platform/deployment/tests/test_host.py platform/deployment/tests/test_release.py -q",
+      "passed": 135,
+      "seconds": 3.68,
+      "subtests_passed": 49
+    },
+    "composers": "default and owned-Identity/no-seeds passed",
+    "final_guard_suite": {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .local/leave-content-read-20261027/owner-env/bin/python -I -B -m pytest -p no:cacheprovider services/content-service/tests/test_native_guard.py services/content-service/tests/test_transport_guard.py -q",
+      "passed": 11
+    },
+    "offline_container_smoke": "content passed; no outbound network",
+    "release_manifest_check": "passed"
+  }
+}

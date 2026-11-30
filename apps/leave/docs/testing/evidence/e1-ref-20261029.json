@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "delivery": "E1-REF",
+  "date": "2026-10-29",
+  "status": "done",
+  "baseline_commit": "5f995f437dc4bcc3d5de66dc5bd0db8a9479ed02",
+  "scope": "bounded local maintained and fresh public-generated authenticated Reference; no hosted or Entra qualification",
+  "native": {
+    "proof": "platform/deployment/.local/e1-ref/proof-pgayVe/proof.json",
+    "commands": 28,
+    "targets": {
+      "maintained": {
+        "api": 164,
+        "subtests": 50,
+        "auth": 118,
+        "reference": 14
+      },
+      "fresh": {
+        "api": 164,
+        "subtests": 50,
+        "auth": 118,
+        "reference": 14
+      }
+    },
+    "checks": 21,
+    "browser_checks_per_target": [
+      23,
+      23
+    ],
+    "database": "ref_88a737ddad7b_6d578217",
+    "all_shutdowns": "confirmed, unforced; proxy closed"
+  },
+  "frontend_only": {
+    "proof": "platform/deployment/.local/e1-ref-ui/proof-mYjPuF/result.json",
+    "checks": 18,
+    "authority": "mocked presentation only"
+  },
+  "package": {
+    "proof": "platform/deployment/.local/e1-ref-packaging/proof-20261029-4/result.json",
+    "checks": 13,
+    "shutdown": {
+      "running": false,
+      "exit_code": 0,
+      "oom_killed": false,
+      "forced": false
+    }
+  },
+  "directory": {
+    "tests": 68,
+    "reference_subset": 4,
+    "image_checks": 8,
+    "image_proof": "platform/deployment/.local/e1-launcher-image/proof-f8xl3ad6/result.json"
+  },
+  "source_reconciliation": {
+    "wrapper": {
+      "sources": 212,
+      "mismatches": []
+    },
+    "native": {
+      "sources": 193,
+      "mismatches": []
+    },
+    "package": {
+      "sources": 49,
+      "mismatches": []
+    },
+    "directory_image": {
+      "sources": 15,
+      "mismatches": []
+    },
+    "frontend": {
+      "sources": 30,
+      "mismatches": []
+    }
+  },
+  "matrix_audit": "platform/deployment/.local/e1-ref-coordinator/matrix-audit-final.json",
+  "review": {
+    "status": "closed",
+    "independent_layers": 3,
+    "findings_individually_triaged": 8,
+    "root_causes": 7,
+    "repaired": 7,
+    "deferred": 0,
+    "record": "_bmad-output/implementation-artifacts/e1-ref-review-round-1.md",
+    "integration_followup": "optional launcher correction proved RED then3generation checks passed"
+  },
+  "focused_review_checks": {
+    "native_shutdown": 8,
+    "browser_publication": 1,
+    "reference_generation": 3,
+    "entry_tests_subset": 25,
+    "deadline_removal": "both intentional isolated mutants fail at their new assertions"
+  },
+  "five_impacts": {
+    "scaffold": "bounded Reference profile, managed Auth/browser checks and ignore seed",
+    "shared_ui": "reuse Auth/launcher; owner form/picker",
+    "agent_context": "generated owner guidance; no root rule change",
+    "documentation": "owner commands, custody and Leave evidence",
+    "adr": "existing accepted decisions; no amendment"
+  },
+  "limits": [
+    "E1 remains incomplete",
+    "Actual Leave Entra callback/device qualification belongs E1-A1",
+    "Hosted Reference configuration and activation belong E1-VERIFY",
+    "No external CI execution is claimed; fresh generated acceptance artifact ran on the approved local topology",
+    "No commit, live/provider/DNS/deployment action or retained-fixture reset performed"
+  ]
+}

@@ -171,6 +171,10 @@ cross-application runtime implementation is intended.
 | E1-D4 | E1-ENTRY-05, E1-ENTRY-06, E1-ENTRY-10, E1-ENTRY-11, E1-ENTRY-12 | E1-DRAFT-03, E1-DRAFT-14, E1-DRAFT-15, E1-DRAFT-17, E1-DRAFT-18, E1-DRAFT-19, E1-DRAFT-20 | E1-AC-02, E1-AC-06, E1-AC-10, E1-AC-11, E1-AC-13, E1-AC-15, E1-AC-16, E1-AC-17, E1-AC-18 | Compact closed row, payload removal and no resurrection |
 | E1-D5 | E1-ENTRY-01, E1-ENTRY-05, E1-ENTRY-06, E1-ENTRY-07, E1-ENTRY-09, E1-ENTRY-11, E1-ENTRY-12 | E1-DRAFT-10, E1-DRAFT-12, E1-DRAFT-16, E1-DRAFT-17, E1-DRAFT-18, E1-DRAFT-19, E1-DRAFT-20 | E1-AC-06, E1-AC-07, E1-AC-12, E1-AC-13, E1-AC-14, E1-AC-15, E1-AC-16, E1-AC-17, E1-AC-18 | Same-account validated return and safe saved-only recovery |
 
+[E1-D5 verification](e1-d5-evidence.md) connects these requirements to
+the maintained and generated browser cases, guarded native evidence and
+remaining real-provider and device checks.
+
 Additional evidence from the latest agreed refinements:
 
 - CHOICES/D2: new configuration initially permits all three supported modes; first type
@@ -487,3 +491,92 @@ PTS-ADOPT/deployment proves separate current-app artifacts/configuration and Scr
 public entry/deep links during transition. DISCOVERY/LAUNCHER tests link eligible PtS
 accounts to scribeswell.com while anonymous public reading remains independent. No
 Boabab alias is provisioned. These extend existing owner evidence, not runtime results.
+
+
+### E1-CONTEXT construction evidence — 2026-11-08
+
+[Context evidence](e1-context-evidence.md) maps the approved preparation matrix to
+focused API/wire/lease tests and actual local HTTP/PostgreSQL/browser observations.
+The read omits D1-owned active-draft/generation fields and grants no future write
+authority. Complete maintained/fresh proofS9vSlz passed20commands,10native groups and
+12browser checks at the pre-review boundary. Final repaired proof8cLqQD passed20commands,12native groups and12browser checks;599source hashes reconciled. All three reviews completed, six findings repaired and none deferred. These results are not full E1,
+hosted A1, Microsoft/provider, Reference VERIFY or physical-device acceptance.
+
+D1 local implementation, 2026-11-08: [D1 evidence](e1-d1-evidence.md) maps AC01–06 to
+atomic explicit start/resume, private versioned context/current reads, compact original
+outcomes and lease-bound My Leave/opened-draft presentation. Focused API/web/scaffold
+checks pass with retained initial failures; coordinator source-bound native/browser/image
+proof and reviews remain pending at handback. D2 editing/autosave, hosted/provider/device
+and full-E1 acceptance remain separate. No GET creates or changes a draft.
+
+D2-A implementation checkpoint — 2026-11-08: the approved backend contribution now
+has exact traceability in [D2-A evidence](e1-d2-a-evidence.md). New maintained/fresh
+proof `proof-ToYR9L` passed the initial20commands,18native groups and8source/date/
+deadline/interruption race groups, including both delayed-write orderings, actual
+committed-response loss, current grant changes and compact original outcome replay
+after closure. It establishes no integrated browser/editor/autosave/Close result.
+Final source adds explicit64/32codepoint native cases, nondefault-isolation save
+verification and start-recovery command discrimination; their final consuming run
+and independent delivery review remain pending at this checkpoint. D2-B retains its
+existing integrated AC mappings and the full E1 gate stays open.
+
+D2-A final local closure — 2026-11-08: post-review `proof-1C1m0r` and the independent
+consuming receipt pass20commands/682source hashes,82API/12client per maintained/fresh
+owner,22native groups/14save-matrix/9race groups and both image compositions. Actual
+populated0005 integer1 preservation and float1.0 refusal/blocked activation close the
+single review gap; all three layers completed, none deferred. Ordinary shutdowns were
+unforced; successful run resources were subsequently removed with retained receipts.
+See [D2-A evidence](e1-d2-a-evidence.md). D2-B browser/autosave/Close and hosted/full-E1
+acceptance remain separate; prior interrupted and failed attempts are unchanged.
+
+D2-B implementation checkpoint — 2026-11-08: the approved concrete browser contract
+now has an owner editor/controller, neutral shared task/date/status/exit controls and
+additive `web.leave-draft-editor.v1`. Focused immutable-command scheduling/recovery,
+Close/newer typing, terminal review/access and codepoint bounds are executable.
+See [D2-B evidence](e1-d2-b-evidence.md) for actual receipts and qualification limits.
+The TypeScript maintained/fresh consuming matrix is the integrated browser witness;
+full two-scale workload, independent review and actual provider/device/human/hosted
+checks stay open until their own evidence is recorded. No parent requirement is removed.
+
+
+D2-B denial refinement — 2026-11-08: the browser metadata-revocation witness captures
+actual draft-choices403/access_denied after initial metadata is ready and asserts both
+editor input and retained MyLeave draft references/actions disappear. A mounted
+parent/editor RED/GREEN also proves stale metadata/parent rerender cannot restore
+protected background, pending return reads keep it suppressed, and only fresh
+authorized context restores it. See D2-B evidence; full workload qualification stays
+open until its complete current receipt.
+
+
+D2-B tiered performance feedback — 2026-11-08: focused checks support each edit;
+relevant latency-sensitive changes also use a separately labelled short regression.
+Final calibration on one retained500employee fixture has two current240/12/12passes
+and one preserved-slow66/4/4partial nonpass;12Open/Close is a coarse screen with p95
+at the observed maximum. All short results leave performance_qualified=false.
+The first ordinary full checkpoint collects500scale2400/120/120but is NONPASS due
+one unconfirmed background-read cancellation;1000did not run. No full criterion is
+weakened and all3BMAD reviews remain pending. See [D2-B evidence](e1-d2-b-evidence.md)
+for raw receipts, source custody, limitations and the observer continuation.
+
+
+D2-B full checkpoint —2026-11-08: proof-sch8Fd independently passes all6frozen matrix
+rows,19commands/18browser groups,41focused cases per owner and both full500/1000
+workloads(2400saves/120Open/120Close each,120s warmup/atleast600s measurement). P95
+save/Open/Close1416/2554/1733ms and1550/2975/2066ms. Exact source/assets/membership/
+raw witnesses and unforced exit/OOM are checked;1000Open has25ms margin, no headroom/
+long-stability claim. Final observer-path short calibration remains separate240/12/12
+current passes and41/2/2partial slow NONPASS. Prior failures stay unchanged. Three BMAD
+reviews/cleanup remain; local proof does not close device/human/provider/hosted/fullE1.
+
+
+D2-B local closure — 2026-11-08: this supersedes the pending D2-B checkpoints above.
+The separate full TLS checkpoint passes both500/1000with2400saves/120Open/120Close
+each. Three BMAD reviews closed four patches, none deferred. Current maintained/fresh
+correctness passes44tests each and16browser groups; post-review short outcomes retain
+one Close3436ms NONPASS and one predeclared PASS(Open2993ms),240/12/12each. This is
+observed tail-sensitive short-screen variability, not grounds to change criteria.
+Historical full versus current bounded patches has exact preimage custody; no silent
+current-source full claim. Successful exclusive fixtures cleaned; source/images/failed
+evidence/index preserved. See [current evidence](e1-d2-b-evidence.md) for exact
+commands, source/asset/exit audits, samples and limitations. D2-B spec done/tracker
+review; D3/D4/D5 and hosted/provider/device/human/full-E1 gates remain separate.

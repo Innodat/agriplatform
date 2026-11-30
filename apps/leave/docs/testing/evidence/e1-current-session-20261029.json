@@ -1,0 +1,1110 @@
+{
+  "auto_review": {
+    "rejected": "proposed membership_only early return in baseline checks; shell did not execute",
+    "resolution": "retained full guards; initialize genuine provider/Auth preparation before exact rollback-only28/29 observation and controlled27-to29 upgrade"
+  },
+  "command_receipts": [
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "alembic",
+        "-c",
+        "/home/ck/repos/innodat/agriplatform/services/access/identity-alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/identity29-repeat.json",
+      "sha256": "2e4ad9f4d84274b25cba6017d77ed306203f278c7a6bd73dfed0aa8967fbe266"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "alembic",
+        "-c",
+        "/home/ck/repos/innodat/agriplatform/services/access/identity-alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/identity29-upgrade.json",
+      "sha256": "2e4ad9f4d84274b25cba6017d77ed306203f278c7a6bd73dfed0aa8967fbe266"
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "public.ecr.aws/supabase/gotrue@sha256:839f529492d116b4e8b7777c953a27c381d34c15a744b1bcefde5eefaa1f9f9f"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a85475ed94329a5ebe94ad27daadec7dfd95d2a5c432395af9bc9120f15e6de2",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/image-inspect.json",
+      "sha256": "78416e42b531a8fc24f0dd81ab3f6c1f978b7a5444d4fc57433e8434039652e1"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/injected-postcondition-failure.py",
+        "-c",
+        "/home/ck/repos/innodat/agriplatform/services/access/identity-alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 1,
+      "log_sha256": "2228f47bc2d3fbe6992948980e4f6de865a5736f0fe1eaa40428380d111e253c",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/injected-migration-failure.json",
+      "sha256": "8e3ffd7bb96fda88885c47929929142a3ab13821a8645d1be7dbd3d25c9c2e98"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-api-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged-custody.json",
+      "sha256": "68da30aa08b0b52d19e6a10ec06197e0cf5885f2b170366ed1cb795549d8fa1a"
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:2d9d59415810146dc38ba04f8451dec96212dbe8d60c136e04f246114b8e11c2"
+      ],
+      "exit_code": 0,
+      "log_sha256": "de6021ec92ed914704521c5574af922955530667d0f4adf00656eb13659d11db",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged-image-inspect.json",
+      "sha256": "bbe8d2008bc941fc58db94a20b0564555c66d160bed794abac4760fabd11040b"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-api-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged-pre-stop.json",
+      "sha256": "68da30aa08b0b52d19e6a10ec06197e0cf5885f2b170366ed1cb795549d8fa1a"
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "e1-current-session-api-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3bf909a24d75ddb149552138b726ae4e7162e01a74a7c645b39ea8135b193ff0",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged-remove.json",
+      "sha256": "fd07d7bcd19ee51f5be1803172a362d2eb89291382f8e68c329d960e26458774"
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "e1-current-session-api-7d065e7c063d4f84",
+        "--label",
+        "agriplatform.current-session-api=7d065e7c063d4f84bcc3245cd2fb7332",
+        "--label",
+        "agriplatform.run=88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--network",
+        "container:c1af88ae83bd9b8dc876aa247f87a91f7b5c92884b4767ac5972ec32383ba90d",
+        "--restart",
+        "no",
+        "--log-driver",
+        "none",
+        "--memory",
+        "256m",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "128",
+        "--security-opt",
+        "no-new-privileges",
+        "--env-file",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged.env",
+        "sha256:2d9d59415810146dc38ba04f8451dec96212dbe8d60c136e04f246114b8e11c2"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9e0e5064c6356f08c8bd02e6a5bf1b9a251ff04eadd3f535c3682632599f8435",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged-start.json",
+      "sha256": "f118529b504f78ef81e86d95daa878bca18f060d125073119db0c468a3f8b7f0"
+    },
+    {
+      "argv": [
+        "docker",
+        "stop",
+        "--time",
+        "10",
+        "e1-current-session-api-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3622d79b62e0f65213037e2444e362b161bb4cb6830573c96e44149b80fd1a47",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged-stop.json",
+      "sha256": "d79241af46db3cd054df372923dc6213355815d5f8f1914f4b1da37832aa341a"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-api-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/packaged-stopped.json",
+      "sha256": "68da30aa08b0b52d19e6a10ec06197e0cf5885f2b170366ed1cb795549d8fa1a"
+    },
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "e1-current-session-7d065e7c063d4f84",
+        "--label",
+        "agriplatform.current-session=7d065e7c063d4f84bcc3245cd2fb7332",
+        "--label",
+        "agriplatform.run=88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--network",
+        "agri-leave-iKc33a17QpqoPF0QNxbWWQ-network",
+        "--restart",
+        "no",
+        "--log-driver",
+        "none",
+        "--memory",
+        "256m",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "128",
+        "--security-opt",
+        "no-new-privileges",
+        "--env-file",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider.env",
+        "-p",
+        "127.0.0.1::9999",
+        "-p",
+        "127.0.0.1::8000",
+        "public.ecr.aws/supabase/gotrue@sha256:839f529492d116b4e8b7777c953a27c381d34c15a744b1bcefde5eefaa1f9f9f"
+      ],
+      "exit_code": 0,
+      "log_sha256": "fc322a562291ca0b52b5d654f5fdd270747b3598fed82e18842d94b920087ca2",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider-create.json",
+      "sha256": "946ffed690d4f8af9fde7cdb0bfcb49be6f8d4f32333c7cb0f7c64be3e30287e"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider-custody.json",
+      "sha256": "93994ea54c31ace8e8b246b2af331f855b105d3b1dae504f14701e5f1186c403"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider-initial-inspect.json",
+      "sha256": "93994ea54c31ace8e8b246b2af331f855b105d3b1dae504f14701e5f1186c403"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider-pre-stop-custody.json",
+      "sha256": "93994ea54c31ace8e8b246b2af331f855b105d3b1dae504f14701e5f1186c403"
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "e1-current-session-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2c180a0465884adce0fdc9bcf64f16375f27761e461f29cfc24f036349659b5c",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider-remove.json",
+      "sha256": "88d4283cdfe65ed48a3180f1bf0ab54e7b3c43ffb2158019969483684a3ac9d5"
+    },
+    {
+      "argv": [
+        "docker",
+        "stop",
+        "--time",
+        "10",
+        "e1-current-session-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "eac3cc702a47c024f403dab155c70c8c888aa9b0c6ee25c655032c098e3ab2e0",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider-stop.json",
+      "sha256": "ab716cb751c4758a4715a90454fc8154d858d1eee8dc7a1f70b28b35720b2177"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-7d065e7c063d4f84"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/provider-stopped-custody.json",
+      "sha256": "93994ea54c31ace8e8b246b2af331f855b105d3b1dae504f14701e5f1186c403"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "services/access/tests",
+        "-q"
+      ],
+      "elapsed_seconds": 138.256,
+      "exit_code": 0,
+      "log_sha256": "653f8227876a429ab7fc5a45da28e89bd4a57a0e38a50a7f1f6bdf827797c57a",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/broad.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/broad.json",
+      "receipt_sha256": "90932e829448e40f9463643ef7253dc172924b44f4fbb07f28d1e88b10c0cb49"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node",
+        "platform/deployment/.local/scaffold-application/proof-yc4xuk/root/platform/api-client/src/cli.mjs",
+        "--schema",
+        "/home/ck/repos/innodat/agriplatform/services/access/openapi.json",
+        "--output",
+        "/home/ck/repos/innodat/agriplatform/services/access/contracts/generated",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "424b5c23138700dd087af75e38510a873ce524d6be41d685b10d79cc06084457",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/client.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/client.json",
+      "receipt_sha256": "2fc928303b8303a1ff1c951ab0b2475c245557983476ebdc837362e560c80960"
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/py/run_compose_supabase.py",
+        "--check-only"
+      ],
+      "exit_code": 0,
+      "log_sha256": "717595e678ccf63899c5205c751ac89f675a1bb9c150c02c28dd7a693452dcf7",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/composition.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/composition.json",
+      "receipt_sha256": "8cf0db800323a315f96af97bc8514a2ee87be6a8e61f67c1dfb1d4911efa10cb"
+    },
+    {
+      "argv": [
+        "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "services/access/tests/test_current_session.py",
+        "services/access/tests/test_current_session_host_policy.py",
+        "services/access/tests/test_current_session_catalog.py",
+        "services/access/tests/test_current_session_cleanup.py",
+        "services/access/tests/test_actor_display_runtime.py",
+        "-q"
+      ],
+      "elapsed_seconds": 6.659,
+      "exit_code": 0,
+      "log_sha256": "8345eefebb3ddb2e0115c09628151f292252a6e14e83e9b83dbe66251b89989f",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/focused.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/focused.json",
+      "receipt_sha256": "189a76d5375b3bcdd5197a5e6c77b0af902a30fc3450e0853c86c45b99fea96b"
+    },
+    {
+      "argv": [
+        "docker",
+        "build",
+        "-f",
+        "services/access/deployment/Dockerfile",
+        "-t",
+        "agri-access-current-session:reviewed",
+        "."
+      ],
+      "elapsed_seconds": 26.997,
+      "exit_code": 0,
+      "log_sha256": "87965edd6a451de605ee80642cd9040d4bc98a44bf6552a1000fd8d3929b2bec",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/image.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/image.json",
+      "receipt_sha256": "fcd7bf6be60c45171950fe196d0861dc027bfc700ca0eca43928534dc34ca2d5"
+    },
+    {
+      "argv": [
+        "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "services/access/tests/qualify_current_session.py",
+        "--output",
+        "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image",
+        "--auth-baseline",
+        "platform/deployment/.local/e1-session-coordinator/00_init_auth_schema.up.sql",
+        "--image",
+        "sha256:2d9d59415810146dc38ba04f8451dec96212dbe8d60c136e04f246114b8e11c2"
+      ],
+      "elapsed_seconds": 45.915,
+      "exit_code": 0,
+      "log_sha256": "6bd6565d83fecd6bdf8e482da6858e954a9c342966d6ac0376392d8e3da36194",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/native.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/native.json",
+      "receipt_sha256": "3309a644bf49bb26b5d2add5a021ad3ee12d11abea57ca324488ed1eb4a46023"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-B",
+        "services/access/export_openapi.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "384af00257decfaeaf969ad2d6cb5ab64004834d84f2a00eb7eb251bbac9e8e7",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/openapi.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/openapi.json",
+      "receipt_sha256": "9916daea30e8c3b98a17ec358cb720ff0cc6d77019feb09b5de274e5e960110e"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "services/access/deployment/package_runtime.py",
+        "--python",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "--uv",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/uv/uv",
+        "--cache",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-ref-uv-cache",
+        "--output",
+        "/home/ck/repos/innodat/agriplatform/services/access/runtime-bundle"
+      ],
+      "elapsed_seconds": 1.86,
+      "exit_code": 0,
+      "log_sha256": "54acfc620ee121a040fe443717c178ed86dd97927e582101da2d3d2d3d1bd160",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/package.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/package.json",
+      "receipt_sha256": "c2b95270808ea98290f6104ff982bad5e5b13af87291cebd8e38d29e6d3fe913"
+    },
+    {
+      "argv": [
+        "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "services/access/tests/qualify_current_session.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log_sha256": "28f0e2bc05109e11355260a61aa9e4dfa45ad09787777e89357e3ba1019cb3f5",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/qualifier-help.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/qualifier-help.json",
+      "receipt_sha256": "fc96a1a9d5cfacb77958043ad4c4f7a7521f4cc98045953ecc835d456e786d2e"
+    },
+    {
+      "argv": [
+        "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "platform/deployment/tests/test_current_session_release.py",
+        "platform/deployment/tests/test_release.py",
+        "-q"
+      ],
+      "elapsed_seconds": 0.289,
+      "exit_code": 0,
+      "log_sha256": "2094de02c6994e0601ef3536e5ea261caced5b01afee93b647b618a72f5c7114",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/release.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/release.json",
+      "receipt_sha256": "8a552497175366793f9a71c0057b7b5d514ca9fac64b2dbff09ae3f7cd4c92d4"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--ignoreConfig",
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "--target",
+        "ES2022",
+        "--module",
+        "NodeNext",
+        "--moduleResolution",
+        "NodeNext",
+        "services/access/tests/current_session_types.test.ts"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/types.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/types.json",
+      "receipt_sha256": "483524877bde47c35a95114ff6ea07f058d4e6000c56a349ac78dd56daaa56d7"
+    },
+    {
+      "argv": [
+        "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "services/access/deployment/verify_runtime.py",
+        "--root",
+        "services/access",
+        "--bundle",
+        "services/access/runtime-bundle"
+      ],
+      "exit_code": 0,
+      "log_sha256": "60ea777a33fa66618af5c6f57e4b1de45da3b8ab4bdf626fa862a4358f466bb7",
+      "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/verify-runtime.log",
+      "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/verify-runtime.json",
+      "receipt_sha256": "59263f58e8b0ae5ce162f75f14df8f4753a4b12157c4b15762de6bdd8f8b43af"
+    }
+  ],
+  "coordinator_paths": [
+    "_bmad-output/implementation-artifacts/e1-current-session-review-round-1.md",
+    "_bmad-output/implementation-artifacts/leave-sprint-status.yaml",
+    "apps/leave/docs/implementation-plan.md"
+  ],
+  "date": "2026-10-29",
+  "environment_attempts": [
+    "Combined platform/PtS test_release basenames caused pytest import mismatch; ran suites separately.",
+    "Isolated PtS -I command lacked root tools import; same selected interpreter without-I passed5.",
+    "Root client tool refused unqualified hoisted compiler; documented isolated owner tool used.",
+    "Qualified generator child returned0 with spawnSyncEPERM inside sandbox; same generator passed outside sandbox.",
+    "Sandbox TestClient portal stalled; exact isolated case passed outside sandbox. Two owned stuck pytest processes requiredSIGTERM afterSIGINT did not unwind; no service/database process stopped."
+  ],
+  "final_verification_primary_logs_retained": true,
+  "fixture_custody": {
+    "diagnostic_sanitization": "early raw container inspections sanitized with prior/result SHA256 records in platform/deployment/.local/e1-current-session/diagnostic-sanitization.json; future inspection diagnostics omit environment",
+    "failed_providers_03_to_09": "verified stopped exit1; containers/evidence retained",
+    "failed_providers_10_and_12": "guarded stop exit0; containers/evidence retained",
+    "source_retained_read_only": true,
+    "successful_11_13_14": "provider stopped0 and removed;14 packaged service stopped0 and removed",
+    "unique_clones_retained": true
+  },
+  "full_regression": {
+    "argv": [
+      "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "services/access/tests",
+      "-q"
+    ],
+    "elapsed_seconds": 138.256,
+    "exit_code": 0,
+    "log_sha256": "653f8227876a429ab7fc5a45da28e89bd4a57a0e38a50a7f1f6bdf827797c57a",
+    "primary_log": "platform/deployment/.local/e1-session-coordinator/final-verification/broad.log",
+    "receipt": "platform/deployment/.local/e1-session-coordinator/final-verification/broad.json",
+    "result": "2495 passed,1 existing Starlette/httpx deprecation warning in136.64s",
+    "status": "passed"
+  },
+  "initial_command_receipts": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "e1-current-session-e8d21da63c3c49ce",
+        "--label",
+        "agriplatform.current-session=e8d21da63c3c49ce93c3c98f80b9752b",
+        "--label",
+        "agriplatform.run=88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--network",
+        "agri-leave-iKc33a17QpqoPF0QNxbWWQ-network",
+        "--restart",
+        "no",
+        "--log-driver",
+        "none",
+        "--memory",
+        "256m",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "128",
+        "--security-opt",
+        "no-new-privileges",
+        "--env-file",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-current-session/attempt-14-image/provider.env",
+        "-p",
+        "127.0.0.1::9999",
+        "-p",
+        "127.0.0.1::8000",
+        "public.ecr.aws/supabase/gotrue@sha256:839f529492d116b4e8b7777c953a27c381d34c15a744b1bcefde5eefaa1f9f9f"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5575cf2d904dea8653cd2fbfc32ade287181cb616dd74985df62a5ea4afbe376",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/provider-create.json",
+      "sha256": "86c03eacdd6726234e03fed3ee8e1968aa7e2d0e1e474ca6cfaf11cfc44b4ed6"
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "public.ecr.aws/supabase/gotrue@sha256:839f529492d116b4e8b7777c953a27c381d34c15a744b1bcefde5eefaa1f9f9f"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a85475ed94329a5ebe94ad27daadec7dfd95d2a5c432395af9bc9120f15e6de2",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/image-inspect.json",
+      "sha256": "78416e42b531a8fc24f0dd81ab3f6c1f978b7a5444d4fc57433e8434039652e1"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "alembic",
+        "-c",
+        "/home/ck/repos/innodat/agriplatform/services/access/identity-alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/identity29-upgrade.json",
+      "sha256": "2e4ad9f4d84274b25cba6017d77ed306203f278c7a6bd73dfed0aa8967fbe266"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "alembic",
+        "-c",
+        "/home/ck/repos/innodat/agriplatform/services/access/identity-alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/identity29-repeat.json",
+      "sha256": "2e4ad9f4d84274b25cba6017d77ed306203f278c7a6bd73dfed0aa8967fbe266"
+    },
+    {
+      "argv": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python",
+        "-I",
+        "-B",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-current-session/attempt-14-image/injected-postcondition-failure.py",
+        "-c",
+        "/home/ck/repos/innodat/agriplatform/services/access/identity-alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 1,
+      "log_sha256": "707741bd3be6fd9576f08e8197b9fc6733d18f4cd415e1b1ae3fb3e8881648fc",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/injected-migration-failure.json",
+      "sha256": "0108c00e70e1d7f075084de37a7262bfbc1c19ff678ab166aa9a7b47b4aa42a0"
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "e1-current-session-api-e8d21da63c3c49ce",
+        "--label",
+        "agriplatform.current-session-api=e8d21da63c3c49ce93c3c98f80b9752b",
+        "--label",
+        "agriplatform.run=88a737dd-ad7b-429a-a83c-5d103716d659",
+        "--network",
+        "container:7d30d7bea33bdf50c9f6fb13cf19830885ff03c138dcdab9c790e2e74e1cee65",
+        "--restart",
+        "no",
+        "--log-driver",
+        "none",
+        "--memory",
+        "256m",
+        "--cpus",
+        "1",
+        "--pids-limit",
+        "128",
+        "--security-opt",
+        "no-new-privileges",
+        "--env-file",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-current-session/attempt-14-image/packaged.env",
+        "sha256:ac39819cfc4aef0aee35be1424a2f6813014ec6f13352332d5272136925df8c3"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e76ed25af690d6065a5d066de7bc149ecff8f01a2dadde725bd105e2f3b84447",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/packaged-start.json",
+      "sha256": "269a8aa3e24b3375da57d0d31f4ccad73de67cf701d994736358d1ba2fa376cb"
+    },
+    {
+      "argv": [
+        "docker",
+        "stop",
+        "--time",
+        "10",
+        "e1-current-session-api-e8d21da63c3c49ce"
+      ],
+      "exit_code": 0,
+      "log_sha256": "15e15e4ad8eb57599d6c8b2a39a530dc6d9f068a662d149a4bc1012de99268c0",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/packaged-stop.json",
+      "sha256": "3a4d96e89364e6b4b92ac476f3f98280bf97248a351b13088ab974ab993abbd2"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-api-e8d21da63c3c49ce"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/packaged-stopped.json",
+      "sha256": "23cc0ad332a7c6e362ffc6b9c9a56cec76455d24df0190524c2b78b328129df1"
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "e1-current-session-api-e8d21da63c3c49ce"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b935f86b2d1a201a1a8677f1e28afc41ca8aec4ae185e107842a9bf286adcede",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/packaged-remove.json",
+      "sha256": "a01b7ff5e87200c716e6b53094b47c252d79cd2a7ea58b504473f3086c6ebc49"
+    },
+    {
+      "argv": [
+        "docker",
+        "stop",
+        "--time",
+        "10",
+        "e1-current-session-e8d21da63c3c49ce"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5899541b76f1c3b81d9822eed65ff4f168f609689a2e64a71c995e7a534a1081",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/provider-stop.json",
+      "sha256": "229b609e87dae0e2cb70f2f0ff2cb2750e5a53b0095a7ff1317695a24413e29f"
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e1-current-session-e8d21da63c3c49ce"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ea22b0f6e790a8498acb9595263476bd32f283d8ad6a5197fcb44ba64dd64771",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/provider-stopped-custody.json",
+      "sha256": "bd65c1f8d83a3e2dac6bdba663d4003441f58e6b5c48b6dc4e81ccaf31f380d4"
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "e1-current-session-e8d21da63c3c49ce"
+      ],
+      "exit_code": 0,
+      "log_sha256": "6479fabe4cba6ce31f692a9da02cdc9de1305880d4afbd9a27410390ca3563ff",
+      "path": "platform/deployment/.local/e1-current-session/attempt-14-image/provider-remove.json",
+      "sha256": "01b7ee01c49622e44e16d61fe0c0d90594f3ff0a8e71b9cfd57cd160efbe3098"
+    }
+  ],
+  "initial_commands": [
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -I -B -m pytest -p no:cacheprovider services/access/tests/test_current_session.py -q",
+      "result": "53 passed; original RED missing current_session_contract before implementation"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -I -B -m pytest -p no:cacheprovider platform/deployment/tests/test_current_session_release.py platform/deployment/tests/test_release.py -q",
+      "result": "14 passed, 12 subtests passed; initial feature RED4 failures/1 pass"
+    },
+    {
+      "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -B -m pytest -p no:cacheprovider apps/pts/tests/test_release.py -q",
+      "result": "5 passed"
+    },
+    {
+      "command": "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -I -B services/access/tests/qualify_current_session.py --help",
+      "result": "passed; final interface also includes --image and --cleanup-failed"
+    },
+    {
+      "command": "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -I -B services/access/tests/qualify_current_session.py --output platform/deployment/.local/e1-current-session/attempt-14-image --auth-baseline platform/deployment/.local/e1-session-coordinator/00_init_auth_schema.up.sql --image sha256:ac39819cfc4aef0aee35be1424a2f6813014ec6f13352332d5272136925df8c3",
+      "evidence": "platform/deployment/.local/e1-current-session/attempt-14-image/current-session-native-proof.json",
+      "result": "passed16 checks"
+    },
+    {
+      "command": "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -B services/access/export_openapi.py",
+      "result": "openapi_exported"
+    },
+    {
+      "command": "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -B services/access/export_openapi.py --check",
+      "result": "openapi_current"
+    },
+    {
+      "command": "platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node platform/deployment/.local/scaffold-application/proof-yc4xuk/root/platform/api-client/src/cli.mjs --schema /home/ck/repos/innodat/agriplatform/services/access/openapi.json --output /home/ck/repos/innodat/agriplatform/services/access/contracts/generated",
+      "result": "api_client_generated; approved subprocess escalation after sandbox EPERM"
+    },
+    {
+      "command": "platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node platform/deployment/.local/scaffold-application/proof-yc4xuk/root/platform/api-client/src/cli.mjs --schema /home/ck/repos/innodat/agriplatform/services/access/openapi.json --output /home/ck/repos/innodat/agriplatform/services/access/contracts/generated --check",
+      "result": "api_client_current"
+    },
+    {
+      "command": "platform/deployment/.local/kdg-toolchains/18d3de94-7ff0-4464-bc99-3e7b5a813395/payload/node/bin/node node_modules/typescript/bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext services/access/tests/current_session_types.test.ts",
+      "result": "exit0; positive/negative contract assertions"
+    },
+    {
+      "command": "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -I -B services/access/deployment/package_runtime.py --python /home/ck/repos/innodat/agriplatform/platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python --uv /home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/uv/uv --cache /home/ck/repos/innodat/agriplatform/platform/deployment/.local/e1-ref-uv-cache --output /home/ck/repos/innodat/agriplatform/services/access/runtime-bundle",
+      "result": "access_runtime_packaged; prior bundle preserved under ignored e1-current-session directory"
+    },
+    {
+      "command": "platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -I -B services/access/deployment/verify_runtime.py --root services/access --bundle services/access/runtime-bundle",
+      "result": "access_runtime_verified"
+    },
+    {
+      "command": "docker build -f services/access/deployment/Dockerfile -t agri-access-current-session:qualified .",
+      "result": "exit0; image sha256:ac39819cfc4aef0aee35be1424a2f6813014ec6f13352332d5272136925df8c3"
+    },
+    {
+      "command": "python3 tools/py/run_compose_supabase.py --check-only",
+      "result": "exit0; dry run only, no files changed"
+    }
+  ],
+  "initial_native": {
+    "checks": [
+      "fresh-image-bound-provider-ready-on-clone",
+      "real-postcondition-failure-rollback-and-activation-block-recovery",
+      "native-missing-routine-red",
+      "controlled-upgrade-and-repeat",
+      "rollback-only-native-excess-auth-column-owner-write-and-runtime-read-guards",
+      "actual-packaged-image-current-session-service",
+      "real-provider-tampered-expired-issuer-audience-missing-unknown-foreign-future-credentials",
+      "actual-native-lock-deadline-release-and-retry",
+      "independent-identity-profile-retirement-denied-and-fixture-restored",
+      "normal-password-signin-two-independent-sessions",
+      "normal-refresh-same-session",
+      "actual-local-logout-unexpired-A-denied-B-and-refreshed-B-live",
+      "exact-pair-unknown-foreign-session",
+      "actual-runtime-app-raw-auth-and-write-denials",
+      "native-not-after-expiration-denied",
+      "actual-packaged-image-unforced-shutdown"
+    ],
+    "database": "ids_88a737ddad7b_e8d21da6",
+    "image": "public.ecr.aws/supabase/gotrue@sha256:839f529492d116b4e8b7777c953a27c381d34c15a744b1bcefde5eefaa1f9f9f",
+    "image_id": "sha256:1181bff5ba4ce440013a63cef9f4cf13024c432d705c9b1fbc9e5b949e852f48",
+    "packaged_image_id": "sha256:ac39819cfc4aef0aee35be1424a2f6813014ec6f13352332d5272136925df8c3",
+    "policy": "supabase-auth-2.197.0-default",
+    "provider_shutdown": {
+      "exit_code": 0,
+      "forced": false
+    },
+    "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+    "scope": "fresh synthetic clone only; no hosted/browser qualification",
+    "source_sha256": {
+      "platform/deployment/release.py": "27079ce736230bdca35759b1886ec5d5508f8c9d5f35462dcfb7fe4e98851154",
+      "services/access/contracts/generated/types.gen.ts": "cbc778bcbd18fe60246e90026be960e70a51b888420ca7fd0446bbf215edbfa0",
+      "services/access/current_session_contract.py": "b3e8f899c41feae7e82e2cb28a4ca07cbd900f7d51c547d6185508680f7e3196",
+      "services/access/current_session_http.py": "c1d8444d821bb67a46b13200e832f1a98c14ffbe987b08b4a69e9f9b563b2952",
+      "services/access/current_session_native.py": "d435f375025d18584776f04d8d60ec61d8bb7edbe032453d5f08c80e5dc35ac0",
+      "services/access/current_session_runtime.py": "0eb58373717a53de8a09675afc33524146c0410afcd2bc7c8b7ab201ed761da3",
+      "services/access/deployment/Dockerfile": "81eefcd81e0ca85192d2480dca3be1167435d1950157c10c94f70df14e427474",
+      "services/access/deployment/Dockerfile.dockerignore": "8896827b3d906ada6683b80203b7f78b02cc1f04359e64e465f34ba1073b4373",
+      "services/access/deployment/manifest.json": "4085f6f3a6664e5aac8ed562de3ee026ec8c42cdfa9aa5eeebc3efc4b7d58092",
+      "services/access/deployment/package_runtime.py": "af16d61c6cac622391882f1655d3fc987ceb4fffc5577a7f58b776069a600ab9",
+      "services/access/deployment/verify_runtime.py": "de996af524ccf963189233b62b12cede9a2cf029c60e4d25d314fe0b23c1ef44",
+      "services/access/identity-migrations/env.py": "0ddde18b0594e24318afc857a52f6a503f84510c2556e8d0a10b5b70201198de",
+      "services/access/identity-migrations/identity_account_grant_catalog.py": "8413bcc8458b1daa6598379ee56ed71cb5ea59bf49b277fffbf560bf9aa59e8e",
+      "services/access/identity-migrations/identity_actor_display_catalog.py": "4686b23e0248dfb530b392a7cc44df496d9250a5bcbb23f3ec4fa2c73de3a948",
+      "services/access/identity-migrations/identity_baseline.py": "2dda746ea767921a37f771bee4d0383dc362f871cc1d4379e01358b1c5b64d28",
+      "services/access/identity-migrations/identity_capability_catalog.py": "0ac9f1077e7ab6fdd99a09edbb47aedd1408fc7fb83f355b3c45747df959c9a8",
+      "services/access/identity-migrations/identity_discovery_catalog.py": "e1fa999b3f8f3c82b39ec7843d46aaa2bc20c72d6482c8ec8182cf6459783262",
+      "services/access/identity-migrations/identity_people_setup_catalog.py": "b20957107ed965a9d997f4fc0a96b0f8c56e7e2ad722bc3e52dd1b232943c19f",
+      "services/access/identity-migrations/identity_person_catalog.py": "172f80f4be6966b3e63ca30dd52cbc5d96955bee3cfaecdbeafea78f038f46e5",
+      "services/access/identity-migrations/identity_preferences_catalog.py": "90364b5db9c4c1c695d50a343483a9f93bdd066bd45ebd78eb04a5fa809dee64",
+      "services/access/identity-migrations/identity_session_catalog.py": "f92d0a3265214f57ffac895d657c5fba6a4b49d1c2a4e9063c7e45752def91c7",
+      "services/access/identity-migrations/identity_studies_catalog.py": "1ae89cafe1aa9d4cd1556a4127c50c34588b2322a357d32e3bb8f0184587ff15",
+      "services/access/identity-migrations/studies_migration_support.py": "2d92f0ec27003fdbdbc1dd4d68888471aa645b895bb7f6d37945a95b6b88766a",
+      "services/access/identity-migrations/versions/0001_baseline.py": "4b33bc6021e217fd96e5ef786ac2481e614932ee1c15a249c24bbfb55a40ef9f",
+      "services/access/identity-migrations/versions/0002_actor_registry.py": "77c77c8f5db450c48b5a667368254ee8d521e453950e8b5dd5d27c0efbc7c4d5",
+      "services/access/identity-migrations/versions/0003_current_account_actor.py": "31925c2e52ed62d48a4b2bea1b034b8146ecbe41f4e4b93b58db26a5c708b780",
+      "services/access/identity-migrations/versions/0004_current_account_organization.py": "fd016959f0fe2cdb733b0024b866ceeb96c123a87df18090ca1e1195ce859abf",
+      "services/access/identity-migrations/versions/0005_operator_authority.py": "be31c3d4e83837faf4e6f05c5a599e1e50e795ed94149da5180aa070d5dcac9b",
+      "services/access/identity-migrations/versions/0006_actor_command.py": "7da9c22b372729985df6614c2d7dd01555c1c2c2ac7ddd808ab2fdc6c2e75273",
+      "services/access/identity-migrations/versions/0007_organization_targets.py": "4b33697b0dc527c50cfa2d8b91d8d69e6f54af102b955b7384afa09842771727",
+      "services/access/identity-migrations/versions/0008_profile_fields.py": "25b1c51480aef40fad8a415d7dfd02f84a390e349bb38f1014fd3662e195a7c7",
+      "services/access/identity-migrations/versions/0009_legacy_roles.py": "50407446f35645e2a239ef7aa0b41f1d2668c30c6396a1cfd4bb9d0d719cab63",
+      "services/access/identity-migrations/versions/0010_token_hook.py": "6f748bb499f53ed72e03eb18982e086ab7603a57b27c2539bb8659a01c544595",
+      "services/access/identity-migrations/versions/0011_membership_binding.py": "44072efb27ac625f2452ded35be12514ffdbe4de3192bb7e1e6c94a49cbb61e3",
+      "services/access/identity-migrations/versions/0012_membership_retention.py": "d150cec639791529494cbb7857093358bd2243ec43533561046a56c2344c4dab",
+      "services/access/identity-migrations/versions/0013_membership_retirement.py": "4dbefed1d54829eaefcbd6f1f9f6bb27d4a41cdbde23f3ad771d6dea166385e0",
+      "services/access/identity-migrations/versions/0014_active_membership_index.py": "1df16b4b819b2bcff0145d6f1bada7779336b56101a06bfc325c272622c8e637",
+      "services/access/identity-migrations/versions/0015_membership_actor_attribution.py": "70be70971e7f06475e2fe365dfaed9c8e8e5d96d11edc0375e4b114696126742",
+      "services/access/identity-migrations/versions/0016_membership_retire_command.py": "3962b69ff0136d7cbae40c265f633b172a831a8958712d4c939a8365b5437ded",
+      "services/access/identity-migrations/versions/0017_membership_join_command.py": "4b600f96f3cfe7327eea09d7635f1aa9ab0e1d099c535d36e96786f72fd9117c",
+      "services/access/identity-migrations/versions/0018_account_actor_ensure.py": "909751f004f90dcee50a1408123c629ad5262a52158c9989ac2e8e197834935f",
+      "services/access/identity-migrations/versions/0019_organization_target.py": "beca1f2caacdf420cfa8d0dee8af00173beab8cc50fab02dd5bcae217d05dc9c",
+      "services/access/identity-migrations/versions/0020_check_reader_bridge.py": "c9563431b70ffe73edd57deb264fefee4e64a063647c9a8583c09dd2e8b0f0e7",
+      "services/access/identity-migrations/versions/0021_studies_account_setup.py": "5f5aba7996c879775582ea2d08d625968366cb95629ed314ec340846840f014c",
+      "services/access/identity-migrations/versions/0022_person_links.py": "ac99048ae97a15755909c7aba21b7092fb16c6684345bf7f2002035bb0e4babf",
+      "services/access/identity-migrations/versions/0023_language_preferences.py": "c25183bffa68d6b7b6f2ca2f70540324b20721dd5576e3bd4218883754201a63",
+      "services/access/identity-migrations/versions/0024_account_grant_target.py": "5de73be1544b581719e743f9bd09ffb96c0f17e78d8e11a1fdd1ebaaa8d98243",
+      "services/access/identity-migrations/versions/0025_capability_reader.py": "3a6dc4c23ec478d48ac0fa5eab3f79f46d280bf72017cad8cac01d75698f2004",
+      "services/access/identity-migrations/versions/0026_discovery.py": "75829ddc74510a21b64f4ad1c7a87d2e4382eaaa7da4a9d298f4fb5563000e56",
+      "services/access/identity-migrations/versions/0027_people_setup_references.py": "bdf604cecaae1469f9084e8a3718f8aa61a021be497ce1629246d300e4c8778d",
+      "services/access/identity-migrations/versions/0028_actor_displays.py": "b96860e2fa1551211944c84c6034f2188bc66586eb8c92e1936681e3e525f57f",
+      "services/access/identity-migrations/versions/0029_current_session.py": "adbb1e21f6b1c2bd248062346b3f68ee111ef65cbb2044bb34c99773db2916fd",
+      "services/access/main.py": "9e1a1be40f0faa09583e62572c8a447644810295e365a9a1b8b3b4628d63813f",
+      "services/access/openapi.json": "6291a9eaf3c139df37c6eb042155d953df9782e2fe917dc90bf24e476b21aa31",
+      "services/access/tests/qualify_current_session.py": "c40d12a2806b89259cff57d52fb44d97602127a18385e4794b4fcab7dae12a45",
+      "services/access/tests/test_current_session.py": "eb1e2ccab4d7d40c6845c474e630e99efdc90f6a42baeed903a941935a5fd02d",
+      "services/access/tools/prepare_identity_session_auth.sql": "8e5bd716eada78145d34750b050f6642831a3d5f3100265b28bdc3bb2f5323c5",
+      "services/access/tools/prepare_identity_session_roles.sql": "c69e7a5f22b705789636e77b9497514878da6762f3e8bc82c960797aaf2730f0"
+    },
+    "status": "passed"
+  },
+  "item": "E1-ID-B current-session repair",
+  "limits": [
+    "Synthetic GoTrue2.197.0 default policy only; no hosted provider/Entra proof.",
+    "No live migrations/grants/deployments, retained reset or commits.",
+    "PtS cookies/context/browser race/ingress and application permission remain separate owner work.",
+    "Identity evidence is never an app grant.",
+    "No scaffold/runtime engine or shared UI promotion; existing ADRs unchanged."
+  ],
+  "manual_tool_output_custody": {
+    "raw_process_log_files_retained": false,
+    "recording": "Agent directly observed tool stdout/status; no reconstruction represented as primary logs. Native per-command logs/receipts are retained. Parent independently recorded focused53/release14+12subtests/type exit0 at platform/deployment/.local/e1-session-coordinator/root-focused-before-review.json.",
+    "scope": [
+      "focused Python",
+      "release tests",
+      "broad2460",
+      "manual OpenAPI/generator/type/package commands"
+    ],
+    "scope_note": "Initial handoff commands lack raw logs as recorded; final post-review commands all retain primary logs and receipts."
+  },
+  "native": {
+    "checks": [
+      "fresh-image-bound-provider-ready-on-clone",
+      "real-postcondition-failure-rollback-and-activation-block-recovery",
+      "native-missing-routine-red",
+      "controlled-upgrade-and-repeat",
+      "rollback-only-native-excess-auth-column-owner-write-and-runtime-read-guards",
+      "actual-packaged-image-current-session-service",
+      "real-provider-tampered-expired-issuer-audience-missing-unknown-foreign-future-credentials",
+      "actual-native-lock-deadline-release-and-retry",
+      "independent-identity-profile-retirement-denied-and-fixture-restored",
+      "normal-password-signin-two-independent-sessions",
+      "normal-refresh-same-session",
+      "actual-local-logout-unexpired-A-denied-B-and-refreshed-B-live",
+      "exact-pair-unknown-foreign-session",
+      "actual-runtime-app-raw-auth-and-write-denials",
+      "native-not-after-expiration-denied",
+      "actual-packaged-image-unforced-shutdown"
+    ],
+    "database": "ids_88a737ddad7b_7d065e7c",
+    "image": "public.ecr.aws/supabase/gotrue@sha256:839f529492d116b4e8b7777c953a27c381d34c15a744b1bcefde5eefaa1f9f9f",
+    "image_id": "sha256:1181bff5ba4ce440013a63cef9f4cf13024c432d705c9b1fbc9e5b949e852f48",
+    "packaged_image_id": "sha256:2d9d59415810146dc38ba04f8451dec96212dbe8d60c136e04f246114b8e11c2",
+    "policy": "supabase-auth-2.197.0-default",
+    "provider_shutdown": {
+      "exit_code": 0,
+      "forced": false
+    },
+    "run_id": "88a737dd-ad7b-429a-a83c-5d103716d659",
+    "scope": "fresh synthetic clone only; no hosted/browser qualification",
+    "source_sha256": {
+      "platform/deployment/release.py": "27079ce736230bdca35759b1886ec5d5508f8c9d5f35462dcfb7fe4e98851154",
+      "services/access/contracts/generated/types.gen.ts": "cbc778bcbd18fe60246e90026be960e70a51b888420ca7fd0446bbf215edbfa0",
+      "services/access/current_session_contract.py": "b3e8f899c41feae7e82e2cb28a4ca07cbd900f7d51c547d6185508680f7e3196",
+      "services/access/current_session_http.py": "c1d8444d821bb67a46b13200e832f1a98c14ffbe987b08b4a69e9f9b563b2952",
+      "services/access/current_session_native.py": "d435f375025d18584776f04d8d60ec61d8bb7edbe032453d5f08c80e5dc35ac0",
+      "services/access/current_session_runtime.py": "0eb58373717a53de8a09675afc33524146c0410afcd2bc7c8b7ab201ed761da3",
+      "services/access/deployment/Dockerfile": "81eefcd81e0ca85192d2480dca3be1167435d1950157c10c94f70df14e427474",
+      "services/access/deployment/Dockerfile.dockerignore": "8896827b3d906ada6683b80203b7f78b02cc1f04359e64e465f34ba1073b4373",
+      "services/access/deployment/manifest.json": "4085f6f3a6664e5aac8ed562de3ee026ec8c42cdfa9aa5eeebc3efc4b7d58092",
+      "services/access/deployment/package_runtime.py": "af16d61c6cac622391882f1655d3fc987ceb4fffc5577a7f58b776069a600ab9",
+      "services/access/deployment/verify_runtime.py": "de996af524ccf963189233b62b12cede9a2cf029c60e4d25d314fe0b23c1ef44",
+      "services/access/identity-migrations/env.py": "0ddde18b0594e24318afc857a52f6a503f84510c2556e8d0a10b5b70201198de",
+      "services/access/identity-migrations/identity_account_grant_catalog.py": "8413bcc8458b1daa6598379ee56ed71cb5ea59bf49b277fffbf560bf9aa59e8e",
+      "services/access/identity-migrations/identity_actor_display_catalog.py": "4686b23e0248dfb530b392a7cc44df496d9250a5bcbb23f3ec4fa2c73de3a948",
+      "services/access/identity-migrations/identity_baseline.py": "2dda746ea767921a37f771bee4d0383dc362f871cc1d4379e01358b1c5b64d28",
+      "services/access/identity-migrations/identity_capability_catalog.py": "0ac9f1077e7ab6fdd99a09edbb47aedd1408fc7fb83f355b3c45747df959c9a8",
+      "services/access/identity-migrations/identity_discovery_catalog.py": "e1fa999b3f8f3c82b39ec7843d46aaa2bc20c72d6482c8ec8182cf6459783262",
+      "services/access/identity-migrations/identity_people_setup_catalog.py": "b20957107ed965a9d997f4fc0a96b0f8c56e7e2ad722bc3e52dd1b232943c19f",
+      "services/access/identity-migrations/identity_person_catalog.py": "172f80f4be6966b3e63ca30dd52cbc5d96955bee3cfaecdbeafea78f038f46e5",
+      "services/access/identity-migrations/identity_preferences_catalog.py": "90364b5db9c4c1c695d50a343483a9f93bdd066bd45ebd78eb04a5fa809dee64",
+      "services/access/identity-migrations/identity_session_catalog.py": "bc704586430331cc5fdc5b88ebeb5b91575a89ed6fae7cacc73312ad755ea574",
+      "services/access/identity-migrations/identity_studies_catalog.py": "1ae89cafe1aa9d4cd1556a4127c50c34588b2322a357d32e3bb8f0184587ff15",
+      "services/access/identity-migrations/studies_migration_support.py": "2d92f0ec27003fdbdbc1dd4d68888471aa645b895bb7f6d37945a95b6b88766a",
+      "services/access/identity-migrations/versions/0001_baseline.py": "4b33bc6021e217fd96e5ef786ac2481e614932ee1c15a249c24bbfb55a40ef9f",
+      "services/access/identity-migrations/versions/0002_actor_registry.py": "77c77c8f5db450c48b5a667368254ee8d521e453950e8b5dd5d27c0efbc7c4d5",
+      "services/access/identity-migrations/versions/0003_current_account_actor.py": "31925c2e52ed62d48a4b2bea1b034b8146ecbe41f4e4b93b58db26a5c708b780",
+      "services/access/identity-migrations/versions/0004_current_account_organization.py": "fd016959f0fe2cdb733b0024b866ceeb96c123a87df18090ca1e1195ce859abf",
+      "services/access/identity-migrations/versions/0005_operator_authority.py": "be31c3d4e83837faf4e6f05c5a599e1e50e795ed94149da5180aa070d5dcac9b",
+      "services/access/identity-migrations/versions/0006_actor_command.py": "7da9c22b372729985df6614c2d7dd01555c1c2c2ac7ddd808ab2fdc6c2e75273",
+      "services/access/identity-migrations/versions/0007_organization_targets.py": "4b33697b0dc527c50cfa2d8b91d8d69e6f54af102b955b7384afa09842771727",
+      "services/access/identity-migrations/versions/0008_profile_fields.py": "25b1c51480aef40fad8a415d7dfd02f84a390e349bb38f1014fd3662e195a7c7",
+      "services/access/identity-migrations/versions/0009_legacy_roles.py": "50407446f35645e2a239ef7aa0b41f1d2668c30c6396a1cfd4bb9d0d719cab63",
+      "services/access/identity-migrations/versions/0010_token_hook.py": "6f748bb499f53ed72e03eb18982e086ab7603a57b27c2539bb8659a01c544595",
+      "services/access/identity-migrations/versions/0011_membership_binding.py": "44072efb27ac625f2452ded35be12514ffdbe4de3192bb7e1e6c94a49cbb61e3",
+      "services/access/identity-migrations/versions/0012_membership_retention.py": "d150cec639791529494cbb7857093358bd2243ec43533561046a56c2344c4dab",
+      "services/access/identity-migrations/versions/0013_membership_retirement.py": "4dbefed1d54829eaefcbd6f1f9f6bb27d4a41cdbde23f3ad771d6dea166385e0",
+      "services/access/identity-migrations/versions/0014_active_membership_index.py": "1df16b4b819b2bcff0145d6f1bada7779336b56101a06bfc325c272622c8e637",
+      "services/access/identity-migrations/versions/0015_membership_actor_attribution.py": "70be70971e7f06475e2fe365dfaed9c8e8e5d96d11edc0375e4b114696126742",
+      "services/access/identity-migrations/versions/0016_membership_retire_command.py": "3962b69ff0136d7cbae40c265f633b172a831a8958712d4c939a8365b5437ded",
+      "services/access/identity-migrations/versions/0017_membership_join_command.py": "4b600f96f3cfe7327eea09d7635f1aa9ab0e1d099c535d36e96786f72fd9117c",
+      "services/access/identity-migrations/versions/0018_account_actor_ensure.py": "909751f004f90dcee50a1408123c629ad5262a52158c9989ac2e8e197834935f",
+      "services/access/identity-migrations/versions/0019_organization_target.py": "beca1f2caacdf420cfa8d0dee8af00173beab8cc50fab02dd5bcae217d05dc9c",
+      "services/access/identity-migrations/versions/0020_check_reader_bridge.py": "c9563431b70ffe73edd57deb264fefee4e64a063647c9a8583c09dd2e8b0f0e7",
+      "services/access/identity-migrations/versions/0021_studies_account_setup.py": "5f5aba7996c879775582ea2d08d625968366cb95629ed314ec340846840f014c",
+      "services/access/identity-migrations/versions/0022_person_links.py": "ac99048ae97a15755909c7aba21b7092fb16c6684345bf7f2002035bb0e4babf",
+      "services/access/identity-migrations/versions/0023_language_preferences.py": "c25183bffa68d6b7b6f2ca2f70540324b20721dd5576e3bd4218883754201a63",
+      "services/access/identity-migrations/versions/0024_account_grant_target.py": "5de73be1544b581719e743f9bd09ffb96c0f17e78d8e11a1fdd1ebaaa8d98243",
+      "services/access/identity-migrations/versions/0025_capability_reader.py": "3a6dc4c23ec478d48ac0fa5eab3f79f46d280bf72017cad8cac01d75698f2004",
+      "services/access/identity-migrations/versions/0026_discovery.py": "75829ddc74510a21b64f4ad1c7a87d2e4382eaaa7da4a9d298f4fb5563000e56",
+      "services/access/identity-migrations/versions/0027_people_setup_references.py": "bdf604cecaae1469f9084e8a3718f8aa61a021be497ce1629246d300e4c8778d",
+      "services/access/identity-migrations/versions/0028_actor_displays.py": "b96860e2fa1551211944c84c6034f2188bc66586eb8c92e1936681e3e525f57f",
+      "services/access/identity-migrations/versions/0029_current_session.py": "adbb1e21f6b1c2bd248062346b3f68ee111ef65cbb2044bb34c99773db2916fd",
+      "services/access/main.py": "34b925f3a3dd7828277c58ad466da8a4c9bfc16f941c970282f09e33ebd58180",
+      "services/access/openapi.json": "6291a9eaf3c139df37c6eb042155d953df9782e2fe917dc90bf24e476b21aa31",
+      "services/access/tests/qualify_current_session.py": "70d4882671672ada1de4643d749c146bfe8fe678be69f49129e1c00ae295bf88",
+      "services/access/tests/test_current_session.py": "3edbee01fd07a66d564899a60c8a2f6713ad8f962e446745f804d81f41eafe74",
+      "services/access/tools/prepare_identity_session_auth.sql": "8e5bd716eada78145d34750b050f6642831a3d5f3100265b28bdc3bb2f5323c5",
+      "services/access/tools/prepare_identity_session_roles.sql": "c69e7a5f22b705789636e77b9497514878da6762f3e8bc82c960797aaf2730f0"
+    },
+    "status": "passed"
+  },
+  "native_proof_path": "platform/deployment/.local/e1-current-session/attempt-16-reviewed-image/current-session-native-proof.json",
+  "native_proof_sha256": "aa5f2b3ff1094ae96bb208ae2d7034b5b0753610ecd3a7228532558d9c16daa6",
+  "native_source_bindings_current": true,
+  "owned_paths": [
+    "services/access/current_session_contract.py",
+    "services/access/current_session_http.py",
+    "services/access/current_session_native.py",
+    "services/access/current_session_runtime.py",
+    "services/access/tests/test_current_session.py",
+    "services/access/tests/qualify_current_session.py",
+    "services/access/tests/current_session_types.test.ts",
+    "services/access/tests/test_check_reader_bridge.py",
+    "services/access/identity-migrations/versions/0029_current_session.py",
+    "services/access/identity-migrations/identity_session_catalog.py",
+    "services/access/identity-migrations/current-session-reference.json",
+    "services/access/identity-migrations/identity_baseline.py",
+    "services/access/tools/prepare_identity_session_roles.sql",
+    "services/access/tools/prepare_identity_session_auth.sql",
+    "services/access/main.py",
+    "services/access/deployment/verify_runtime.py",
+    "services/access/deployment/Dockerfile.dockerignore",
+    "services/access/deployment/manifest.json",
+    "services/access/deployment/runtime.env.example",
+    "services/access/openapi.json",
+    "services/access/contracts/generated/index.ts",
+    "services/access/contracts/generated/types.gen.ts",
+    "services/access/contracts/generated/.generated-files.json",
+    "services/access/IDENTITY-MIGRATIONS.md",
+    "platform/deployment/release.py",
+    "platform/deployment/tests/test_current_session_release.py",
+    "platform/docs/architecture/contracts/content-ownership-and-authenticated-read.md",
+    "_bmad-output/implementation-artifacts/e1-id-b-session-readiness.md",
+    "_bmad-output/implementation-artifacts/spec-e1-id-b-current-session.md",
+    "apps/leave/docs/implementation-handoff.md",
+    "apps/leave/docs/testing/e1-current-session-evidence.md",
+    "apps/leave/docs/testing/evidence/e1-current-session-20261029.json",
+    "services/access/tests/test_current_session_catalog.py",
+    "services/access/tests/test_current_session_cleanup.py",
+    "services/access/tests/test_current_session_host_policy.py"
+  ],
+  "owner_artifacts_sha256": {
+    "_bmad-output/implementation-artifacts/e1-current-session-review-round-1.md": "7d26c1dadb25c4cb4dd319c0f3d568b446f56c8618a0c92beec84383e15b2d1a",
+    "_bmad-output/implementation-artifacts/e1-id-b-session-readiness.md": "227af356a316e822d8aca23684cf827b131d999bd7e7c663693e812e62cfc49f",
+    "_bmad-output/implementation-artifacts/leave-sprint-status.yaml": "d7793d09e45de537cbc9269e86fa4dbac2f862c17578d05f3c153e69b54e7eb7",
+    "_bmad-output/implementation-artifacts/spec-e1-id-b-current-session.md": "a18c2e0734537ddf853dd5bf0024c2e0022703c4e00f3c80dc62d9824e266eb5",
+    "apps/leave/docs/implementation-handoff.md": "ffe5ed6db3143b06aed6207e220a70d636a1b5ded14490de7b1bd6b5bbc925fd",
+    "apps/leave/docs/implementation-plan.md": "b810867376a98676f0ce93020dcb0b47210f2b188c920bb823b891a262be15d4",
+    "apps/leave/docs/testing/e1-current-session-evidence.md": "a3e4eac249ec712d5acb647e467c5edc078453b694667d571af50e52531d4d4a",
+    "platform/deployment/release.py": "27079ce736230bdca35759b1886ec5d5508f8c9d5f35462dcfb7fe4e98851154",
+    "platform/deployment/tests/test_current_session_release.py": "95e81f61e0c68ad989827568bba712752af74426e50c354d7960a9dafd29877c",
+    "platform/docs/architecture/contracts/content-ownership-and-authenticated-read.md": "34c1d4cfb970ec93fe4bbcb0549182a64e0f934e9d071dda5f4259a983c63a6c",
+    "services/access/IDENTITY-MIGRATIONS.md": "6226cfaa976278b60954f25b72e372e08a6c631c9669edeb5ea9739a4c5d736e",
+    "services/access/contracts/generated/.generated-files.json": "6697491430ad742b6d89e6a0d3360b7a73ab19cb2eefaa1a8458ec2243b31f4e",
+    "services/access/contracts/generated/index.ts": "2863459b5f56d0674a0dfffb150d64f7d0078ca7f5cee8d077e363d95419c83a",
+    "services/access/contracts/generated/types.gen.ts": "cbc778bcbd18fe60246e90026be960e70a51b888420ca7fd0446bbf215edbfa0",
+    "services/access/current_session_contract.py": "b3e8f899c41feae7e82e2cb28a4ca07cbd900f7d51c547d6185508680f7e3196",
+    "services/access/current_session_http.py": "c1d8444d821bb67a46b13200e832f1a98c14ffbe987b08b4a69e9f9b563b2952",
+    "services/access/current_session_native.py": "d435f375025d18584776f04d8d60ec61d8bb7edbe032453d5f08c80e5dc35ac0",
+    "services/access/current_session_runtime.py": "0eb58373717a53de8a09675afc33524146c0410afcd2bc7c8b7ab201ed761da3",
+    "services/access/deployment/Dockerfile.dockerignore": "8896827b3d906ada6683b80203b7f78b02cc1f04359e64e465f34ba1073b4373",
+    "services/access/deployment/manifest.json": "4085f6f3a6664e5aac8ed562de3ee026ec8c42cdfa9aa5eeebc3efc4b7d58092",
+    "services/access/deployment/runtime.env.example": "05d9fed3186370d3c6acfeecb9ba63dac744161ce8bb17ae1cba647d58399de2",
+    "services/access/deployment/verify_runtime.py": "de996af524ccf963189233b62b12cede9a2cf029c60e4d25d314fe0b23c1ef44",
+    "services/access/identity-migrations/current-session-reference.json": "8ffd1d9d07cd0d0d85673853638c93b561e50a1f7c19eb5c54304c29f5cc89ee",
+    "services/access/identity-migrations/identity_baseline.py": "2dda746ea767921a37f771bee4d0383dc362f871cc1d4379e01358b1c5b64d28",
+    "services/access/identity-migrations/identity_session_catalog.py": "bc704586430331cc5fdc5b88ebeb5b91575a89ed6fae7cacc73312ad755ea574",
+    "services/access/identity-migrations/versions/0029_current_session.py": "adbb1e21f6b1c2bd248062346b3f68ee111ef65cbb2044bb34c99773db2916fd",
+    "services/access/main.py": "34b925f3a3dd7828277c58ad466da8a4c9bfc16f941c970282f09e33ebd58180",
+    "services/access/openapi.json": "6291a9eaf3c139df37c6eb042155d953df9782e2fe917dc90bf24e476b21aa31",
+    "services/access/tests/current_session_types.test.ts": "715913ff218b8a409318e65365fd6f506d53a2556907f3ec9dca0765297d4cb2",
+    "services/access/tests/qualify_current_session.py": "70d4882671672ada1de4643d749c146bfe8fe678be69f49129e1c00ae295bf88",
+    "services/access/tests/test_check_reader_bridge.py": "5e5fccbd742b58917da0a976a1f98bc07effbe3411d67a016ec98262887fa70b",
+    "services/access/tests/test_current_session.py": "3edbee01fd07a66d564899a60c8a2f6713ad8f962e446745f804d81f41eafe74",
+    "services/access/tests/test_current_session_catalog.py": "6c7704a51a25426ed4c0bbc16c11abc2f58ca8f39583d1dab41bc67d4a5f73f5",
+    "services/access/tests/test_current_session_cleanup.py": "297692f025c43602373ce63e75324953853538c83879fe9848e2c5a40661b16a",
+    "services/access/tests/test_current_session_host_policy.py": "79a2cf51b81c65196b6ee5e664f0e288b3c4bb1c9e2f8edd2b97213ec97cf4a5",
+    "services/access/tools/prepare_identity_session_auth.sql": "8e5bd716eada78145d34750b050f6642831a3d5f3100265b28bdc3bb2f5323c5",
+    "services/access/tools/prepare_identity_session_roles.sql": "c69e7a5f22b705789636e77b9497514878da6762f3e8bc82c960797aaf2730f0"
+  },
+  "prior_full_regression": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 platform/deployment/.local/access-organization-check-20261022/owner-env/bin/python -I -B -m pytest -p no:cacheprovider services/access/tests -q",
+    "execution": "approved escalation; existing TestClient portal stalls inside sandbox",
+    "exit_code": 0,
+    "result": "2460 passed,1 existing Starlette/httpx deprecation warning in92.45s",
+    "status": "passed"
+  },
+  "prior_regression": {
+    "failure": "test_check_reader_bridge::test_head20_dispatch_retains_exact19 expected26 as current; reproduced against unchanged preimplementation28; corrected26/27/28 historical rejection and29 current acceptance",
+    "focused_correction": "1 passed in0.14s",
+    "result": "2459 passed,1 failed,1 warning in91.44s"
+  },
+  "review": {
+    "actual_native_guard_and_cleanup": "platform/deployment/.local/e1-current-session/attempt-15-review/review-native-function-guards.json",
+    "cleanup_outcomes": "platform/deployment/.local/e1-current-session/attempt-15-review/failed-fixture-shutdown-39579667a39843faab429098ccac671e.json",
+    "deferred": 0,
+    "final_focused": "116 passed in5.64s",
+    "individual_findings": 5,
+    "layers": 3,
+    "patch_handoff": "platform/deployment/.local/e1-current-session/review-fixes/patch-handoff.json",
+    "patch_handoff_sha256": "137e4223174a39daeb35ec80ca73a98b4af1ba397736cab57860abcbdbb0fb94",
+    "patched_root_causes": 5,
+    "record": "_bmad-output/implementation-artifacts/e1-current-session-review-round-1.md",
+    "timestamp_mutations": "platform/deployment/.local/e1-current-session/review-fixes/timestamp-mutation-proof.json"
+  },
+  "schema_version": 1,
+  "status": "implemented, verified and reviewed; spec done / tracker review"
+}

@@ -1,0 +1,2037 @@
+{
+  "schema_version": 1,
+  "scope": "public-application-shell",
+  "status": "passed",
+  "qualification_host": {
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "tools": {
+    "node": {
+      "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+      "sha256": "5a7b8a3cf5ccb57d297519754fd73238f64cf560afd0ef19a2f9bf7384cbb657"
+    },
+    "npm": {
+      "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+      "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+    },
+    "uv": {
+      "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+      "sha256": "db919fb9428cc8ad04377ba3c898e0ec5fbee83700da5b982b1c9539f1e1b34f"
+    },
+    "python": {
+      "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+      "sha256": "610b28e9e2a4c0dc26e80c0f2b4f9601c379b955cce23755a75212fa984d36ce"
+    },
+    "chromium": {
+      "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/web-baseline-qualification/browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+      "sha256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6"
+    }
+  },
+  "commands": [
+    {
+      "label": "npm-version",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "--version"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "4211530c8fb0d148aab950b0005433a64dd6f19f26460831515c07d12fc826a9"
+    },
+    {
+      "label": "uv-version",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+        "--version"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "dfb5e56bb777424212da87c0c0e2c9ac427e87b57aefe0c69f8b037cda209410"
+    },
+    {
+      "label": "python-version",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+        "-I",
+        "-B",
+        "-c",
+        "import platform;print(platform.python_version())"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "8effb955f195345405c0cf4d0fb35f65165b59f444ad1a5fd9ff1ca9194fde29"
+    },
+    {
+      "label": "browser-version",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/web-baseline-qualification/browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+        "--version"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "dda01c13b4e730c9c5f5cb71be35ebec555c280068671c5f9211085502f4f02f"
+    },
+    {
+      "label": "generate-check",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+        "--config",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/recipe.json",
+        "--output",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof",
+        "--check"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "1117a722b90454c22bfca5073d2716824ffa20f80751b68e4a1cb17b93055d0e"
+    },
+    {
+      "label": "generate",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+        "--config",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/recipe.json",
+        "--output",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "cec9765ca41952e6e66aa249aabdb7c0576ef9a8df9d19e4d0c6326c15d5652e"
+    },
+    {
+      "label": "generate-second",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+        "--config",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/recipe.json",
+        "--output",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/second/apps/public-shell-proof"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "cec9765ca41952e6e66aa249aabdb7c0576ef9a8df9d19e4d0c6326c15d5652e"
+    },
+    {
+      "label": "regenerate-check",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+        "--config",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/recipe.json",
+        "--output",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof",
+        "--check"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "1117a722b90454c22bfca5073d2716824ffa20f80751b68e4a1cb17b93055d0e"
+    },
+    {
+      "label": "regenerate",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+        "--config",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/recipe.json",
+        "--output",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof",
+        "--regenerate"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "cec9765ca41952e6e66aa249aabdb7c0576ef9a8df9d19e4d0c6326c15d5652e"
+    },
+    {
+      "label": "npm-lock",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--allow-remote=all"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "8ed2a8821f3fe701d344a5d8a37ec6a88732e8e1744e0768241d7cd0bac9b9a3"
+    },
+    {
+      "label": "npm-ci",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "ci",
+        "--workspace",
+        "apps/public-shell-proof/web",
+        "--include-workspace-root=false",
+        "--offline",
+        "--allow-remote=all"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "4e93e26995ea54b6114edeac7f2c72519ff8a662fc6b578fa12b5fef86bb21a6"
+    },
+    {
+      "label": "api-lock",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+        "lock",
+        "--project",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+        "--python",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+        "--offline",
+        "--no-config",
+        "--no-python-downloads",
+        "--default-index",
+        "https://pypi.org/simple"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "d43bdf9d34a992c947fa871c3aeaf82bc0005922b71effeee06db38e743f11de"
+    },
+    {
+      "label": "api-lock-check",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+        "lock",
+        "--check",
+        "--project",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+        "--python",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+        "--offline",
+        "--no-config",
+        "--no-python-downloads",
+        "--default-index",
+        "https://pypi.org/simple"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "0ce27c906ba2d4c103e2c1a660fdfcb925e2811cd44ee1a66b49707b46ade9c5"
+    },
+    {
+      "label": "api-sync",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+        "sync",
+        "--frozen",
+        "--no-build",
+        "--no-install-project",
+        "--group",
+        "test",
+        "--link-mode",
+        "copy",
+        "--project",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+        "--python",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+        "--offline",
+        "--no-config",
+        "--no-python-downloads",
+        "--default-index",
+        "https://pypi.org/simple"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "62c8c41e0d73f7a0a0356893fcdf8584a0389c9a44ed6928f18fa0761933ea15"
+    },
+    {
+      "label": "api-tests",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/python/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "--tb=no",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api/pyproject.toml",
+        "--confcutdir",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+        "--basetemp",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/python/pytest-tmp",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api/tests"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "9fe67dcfdddbab2b9691caa8e35037ba1440c7404c8a7ab8c139f9b615ce9370"
+    },
+    {
+      "label": "api-invalid-start",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/python/venv/bin/python",
+        "-I",
+        "-B",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api/start.py"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 1,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "a790dfb891bf6812b0872360f2241df042edcba63f4ef797f3e026526a43dfca",
+      "expected_failure": "local_config_invalid"
+    },
+    {
+      "label": "api-invalid-start-optimized",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/python/venv/bin/python",
+        "-I",
+        "-O",
+        "-B",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api/start.py"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 1,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "a790dfb891bf6812b0872360f2241df042edcba63f4ef797f3e026526a43dfca",
+      "expected_failure": "local_config_invalid"
+    },
+    {
+      "label": "web-invalid-config",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "run",
+        "build",
+        "--workspace",
+        "apps/public-shell-proof/web"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 1,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "a224a809a6874c0e31a1b68d01becac0004ad0d1e5e93b5d5e31427bc45b82e4",
+      "expected_failure": "local_config_invalid"
+    },
+    {
+      "label": "api-documented-start",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/python/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import json,subprocess,sys,time,urllib.request\np=subprocess.Popen([sys.executable,'-I','-B',sys.argv[1]],cwd=sys.argv[2],env={'PATH':'/usr/bin:/bin','LC_ALL':'C.UTF-8'},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\ntry:\n deadline=time.monotonic()+15\n while True:\n  if p.poll() is not None: raise RuntimeError('documented_start_failed')\n  try:\n   with urllib.request.urlopen(sys.argv[3]+'/health',timeout=1) as r:\n    assert r.status==200 and json.load(r)=={'status':'ok'}\n   break\n  except OSError:\n   if time.monotonic()>deadline: raise RuntimeError('documented_start_timeout')\n   time.sleep(.05)\n print('documented_start_health_passed')\nfinally:\n p.terminate()\n try: p.wait(timeout=5)\n except subprocess.TimeoutExpired:\n  p.kill();p.wait(timeout=5);raise RuntimeError('documented_start_forced_termination')\n",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api/start.py",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+        "http://127.0.0.1:44357"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "ed963d96274332ec3a134bef04feeeab5f8e75c3754c4cb8a63367c28aff07bd"
+    },
+    {
+      "label": "api-export",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/python/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import sys;sys.path.insert(0,sys.argv.pop(1));import export_openapi;raise SystemExit(export_openapi.main())",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/api",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "34627ad02cc5e6abf217e70c85b92f0aaf4976028342585c586e915a2b5d9282"
+    },
+    {
+      "label": "web-api-generate",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "run",
+        "api:generate",
+        "--workspace",
+        "apps/public-shell-proof/web"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "ef5458b1308b47f43fdd0a1983f03d42467e557f3562db410c5a57b6292a6860"
+    },
+    {
+      "label": "web-api-check",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "run",
+        "api:check",
+        "--workspace",
+        "apps/public-shell-proof/web"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "f04473e71b05a0fc4a5bd718e0eafae02a668a0d41083eb5233d84988e4094e8"
+    },
+    {
+      "label": "web-test-client",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "run",
+        "test:client",
+        "--workspace",
+        "apps/public-shell-proof/web"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "ce038d16a896f07745beaa416cb4780e5a8c0c06d6bcfcb1a60026da7516e576"
+    },
+    {
+      "label": "web-type-check",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "run",
+        "type-check",
+        "--workspace",
+        "apps/public-shell-proof/web"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "18e3630985f971697c78d9d03f4120d918d2b4058611ebe2df49273be2511cef"
+    },
+    {
+      "label": "web-build",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "run",
+        "build",
+        "--workspace",
+        "apps/public-shell-proof/web"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "ef77bd8d12db9c4eafce03e818d2ba2aba96b32741942349716084999f560ea8"
+    },
+    {
+      "label": "web-browser",
+      "command": [
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "run",
+        "test:browser",
+        "--workspace",
+        "apps/public-shell-proof/web"
+      ],
+      "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root",
+      "exit_code": 0,
+      "signal": null,
+      "error_code": null,
+      "group_termination": "not_required",
+      "log_sha256": "cc4f5a492018efb48c3eac9158ebc8177e2199bf5b2e7a8c0d2733efc5f7f2ab"
+    }
+  ],
+  "sources": {
+    "platform/builder-cli/templates/tsconfig.json": "e5f0641dcf55f41665debb19876b09fd8bc78018d382cc92af3099179494f7e0",
+    "platform/builder-cli/templates/web/README.md": "d4616e732d1d34d5b1a4477cf91febf146a2b5e7ad5266a8a584fc0d67940691",
+    "platform/builder-cli/templates/web/package.json": "e57251702ca779fc69b9310fd8f1620d60efdf2032d59c1f1cb553ad5b84ba96",
+    "platform/builder-cli/templates/web/tsconfig.app.json": "ddc86170518d28760a71a8367835ab192fad9f7a62e1db6cf3c2dddf42dbb4e9",
+    "platform/builder-cli/templates/web/tsconfig.json": "f2f7d2ee2169b207e3c0acf2a33070d5c524f024c60d386f1838391aa5f64232",
+    "platform/builder-cli/templates/web/vite.config.ts.template": "b428f23100d4f4cd3edfe1907426283bd7413ef425a5042d0d5f14fd8c9095a4",
+    "platform/builder-cli/templates/web/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "platform/builder-cli/templates/web/src/lib/app-directory.ts": "b1f6f752962a12febbfa8ca5c7b1beea91d3e24baa8c4e76929097f4fa718cd8",
+    "platform/builder-cli/templates/web/src/lib/supabase.ts": "d1bf6a45f9f740aace07fc5fa184e63f52e8b7e1483c8be5e18aca31847e3b2d",
+    "platform/builder-cli/templates/web/src/hooks/useMyApps.ts": "df5b819674b6177111bae2919da0127ab646a9b0b3de22b97a559579300b87a1",
+    "platform/builder-cli/templates/web/src/context/AuthContext.tsx": "cad989fb5c2b1ded1f3429cd3a4fcda70da160e3d2c2d8e4cc5990f414159610",
+    "platform/builder-cli/templates/web/src/components/layout/AppShell.tsx": "eaadd0c8e45cd169cbb3f8bd03ffe07b4aa9771ceb65a890ab6ca820e24c2e59",
+    "platform/builder-cli/templates/web/src/components/layout/Topbar.tsx": "6d10a5190a559146a47c5949a444e76933df0d0ab2201a49b3088e36b6934a6e",
+    "platform/builder-cli/templates/shell/start.py": "95366bdbd5935edd2d80bdf700880ad3d2bd0e9f5cc9ee3b090a9d3a8e082e4c",
+    "platform/builder-cli/templates/shell/vite.config.ts": "2bed78620202c8c6e1ab3473b4a878b9af70092a77084d35e9eda63d043a567f",
+    "platform/builder-cli/templates/service/AGENTS.md": "d5f6bcd97b5099ffdcb376ea7e3e74bf0eb36a33bc0b82420d2fc47996cbe4cd",
+    "platform/builder-cli/templates/service/README.md": "9d47aa3f918333bfbaaeab7a12ce85567148b2c5becd2feabd99a7d2ce19b349",
+    "platform/builder-cli/templates/service/export_openapi.py": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69",
+    "platform/builder-cli/templates/service/main.py": "4580a96b7e5fd1311b876f98d8cdc35bed04d57438c39c35e5b476755c6cb4c3",
+    "platform/builder-cli/templates/service/pyproject.toml": "08116d57762e5e742862b047e9c4a4e2194530cbd2bec948a58e8e818a705b6c",
+    "platform/builder-cli/templates/service/safe_errors.py": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df",
+    "platform/builder-cli/templates/service/tests/test_runtime.py": "507a8fe535f6a4dbf8f1485a8327faf26c9039b38308255d7475b2ee480c862f",
+    "platform/builder-cli/templates/backend/config.py": "8a5240d2e9615dd2e615cb8d4a056462b5324b9b3c8d58c157b3ed253988d905",
+    "platform/builder-cli/templates/backend/errors.py": "bc9c17559733ba091eb169b35907b06365c1cf55a7edad13175ffc150590600f",
+    "platform/builder-cli/templates/backend/main.py": "644a1c9b7daf4e3737cbf1b46e74def58da3a0c80c2fa0fd2cb85cf1d94e0569",
+    "platform/builder-cli/templates/backend/requirements.txt": "f219655918683e2d62ec837dd2cfef7a8d9664df3a664c7631d1d6129065c196",
+    "platform/builder-cli/templates/backend/auth/jwt_optional.py": "4d92b2bfcfde177c13b3cb14de3d7264d3477fd48968247eedb70ed35ea0a305",
+    "platform/builder-cli/templates/backend/auth/__pycache__/jwt_optional.cpython-312.pyc": "1d3fb9c4a2b35ac9dac0c592a1d54fe610f96e564c4e78cee1b6b59630d0d743",
+    "platform/builder-cli/templates/application/AGENTS.md": "6c8d31e79d6034c30a199ddb606c48a0af0ed69d957193c26c61ba642d424160",
+    "platform/builder-cli/templates/application/README.md": "ea201ea3e6fddc3c96d9f1aa2ed640992b330f987b9b1035674e451abef79587",
+    "platform/builder-cli/templates/application/write-tools/test_transaction_context.py": "122acf521fa53b39b876d94c14588f19188074ef4176a24fb0b01ce514e25a47",
+    "platform/builder-cli/templates/application/write-tools/transaction_context.py": "e46244916563bb8111e65675cb1d992778a6c076dc247c4b1fa12b7d9cc47ce7",
+    "platform/builder-cli/templates/application/web/index.html": "e2b0482336f85b20675b44e95b8d72315cd4368f0272b8bbd480d0142bde1ec5",
+    "platform/builder-cli/templates/application/web/package.json": "b7bbf61a12790b19653e1cc38bccd60c2f7628181e9f8ef57f98e6dc38886087",
+    "platform/builder-cli/templates/application/web/tsconfig.json": "ac40b76883ef6fbaee966cb0de3cd4bb7f19d36ffe99ef1828e6e5aaa171825d",
+    "platform/builder-cli/templates/application/web/vite.config.ts": "38cca1ebff113019123428f81138489707d703b96193c0d5f158035e58ed6c7c",
+    "platform/builder-cli/templates/application/web/src/App.tsx": "a686e2562ed2dbb6c4f459145841dad4303d4766db4d819da7c3f8f9df0ae9d6",
+    "platform/builder-cli/templates/application/web/src/main.tsx": "ddbb92ad191bd554c28268220d9fdcbaa5906f30786530b55823f7049aa17e6a",
+    "platform/builder-cli/templates/application/web/src/styles.css": "642c7448e8b25660dfb4c9d3a1ff6c2c19ba0841e9e05b6b16c276f01c4bd411",
+    "platform/builder-cli/templates/application/web/src/auth/lifecycle.ts": "dc9a959b9de712eba2c80f26650eaa3439a85fbef93f8099eaf18366e95961a9",
+    "platform/builder-cli/templates/application/web/src/auth/use-lifecycle.ts": "702566828afec077516ab4f45209342e68f7028bdc31be77159875bc737374b1",
+    "platform/builder-cli/templates/application/web/src/api/health.ts": "0cb5fe9bd813b5cc8b1ac88ab040eba0c97bc59c43d323e10ebd19bf6b5e0ef9",
+    "platform/builder-cli/templates/application/web/scripts/browser-smoke.mjs": "8f9b019d7dbf46f0b535f75872fed73923755a924d1436256db1453692f47e35",
+    "platform/builder-cli/templates/application/web/scripts/proof-support.mjs": "a75bec24bdf2219822750c9b67e08265b9ced2126407e327ce4261398c2b6a21",
+    "platform/builder-cli/templates/application/web/scripts/test-auth-lifecycle.mjs": "59ae3bf904bbfee175bfce63e7371ae6db7661fb1f704db65c18b877d15ad3a0",
+    "platform/builder-cli/templates/application/web/scripts/test-health.mjs": "6377de6aa5ce4bfec63e722c56175902e6bad19139ff58673adda2caa56a54bd",
+    "platform/builder-cli/templates/application/web/offline-tools/idb.test.mjs": "26a40c1a4829cc307c64679dc1750337ab54d43aba8f7ac475270bc4194f09ee",
+    "platform/builder-cli/templates/application/web/offline-tools/idb.ts": "4b33bf4badac772b851e0310370c0fb597c45bdc9960f4dae27173431de68e2d",
+    "platform/builder-cli/templates/application/web/local-host-tools/local-entry-host.mjs": "042f8b1e8d853cf0bd12da3dc9f300e1312e35e053ae16c254d128c17c6db375",
+    "platform/builder-cli/templates/application/web/local-host-tools/test-local-entry-host.mjs": "b68656f2b01d5c54808d83f92d4d858d7568016b51b8395affc58b1b5d51b2ab",
+    "platform/builder-cli/templates/application/native-database-tools/native_migration_checks.py": "cbfbdacf7b54d1bcb13bd4a5644ca5a6fcb7c978514d1722514960540fc1bc21",
+    "platform/builder-cli/templates/application/native-database-tools/test_native_migration_checks.py": "a56d7fcdbcedebea491d3967ff927b36c37b47a45920f63e358367533a36c80b",
+    "platform/builder-cli/templates/application/database-tools/owned_migration.py": "6b8f96aea6fba39f21fc9134917be0776088f92f9cdc80b2d2224a50c3b12cf0",
+    "platform/builder-cli/templates/application/database-tools/test_owned_migration.py": "95f0be531a0370f64a2cbe98ee670092214772c9ed41678ca1e9d394bda801c2",
+    "platform/builder-cli/src/application-renderer.ts": "f7efa5760aad2a3660ecf71f7dc8d00fb3814665a5ab3c974abab6c722cdf4a9",
+    "platform/builder-cli/src/auth-pattern.ts": "f54e575aef7af9139bca6d07a1ee411e0883f8c80ab3de0a8610bd3dda01aae1",
+    "platform/builder-cli/src/cli.ts": "99eed2c93bfb67143a940795382b4bcb2309a479628c101a7ec6a27817195fc7",
+    "platform/builder-cli/src/export-schema.ts": "c1d74129dd6ab45e938ea6619b62404a2b54fa61fc6e805aea2a799b00939396",
+    "platform/builder-cli/src/generate.ts": "358aff3ce22f9764dfaee0b16350452550bdf0061631ef0a1a0221e90a5f9435",
+    "platform/builder-cli/src/kdg-auth-pattern.ts": "f8deecf2ce31281625cdc2f5a727af35a657441782d0c3857cd7ad6083028509",
+    "platform/builder-cli/src/kdg-database-pattern.ts": "7f2ab26d3bc78543687370bfc7370de660629beb54d1392b669264e76ae66000",
+    "platform/builder-cli/src/kdg-local-host-pattern.ts": "35860d399c28ea6d3c150d942e2dd02cd164ee53e0ee42b307e7f504b70fbf94",
+    "platform/builder-cli/src/kdg-offline-pattern.ts": "c82e7770b0172e6c8c992241f6f1d4c55b22958c3b6825a0a8b76f2ef496f01c",
+    "platform/builder-cli/src/kdg-write-pattern.ts": "09c70a2e1dec92dc7af1dd57ca034244d615010618368cd30eca5dab1260d67f",
+    "platform/builder-cli/src/recipe.ts": "cdce7c1883a129f4d9c4afcb73a0dbe91d9651e618a0fd0c932c8d030bc78da5",
+    "platform/builder-cli/src/scaffold-install.ts": "1c1e222c481e03a66d2068022945ced4ef5f64b92219e5370ad17bdd7aa29769",
+    "platform/builder-cli/src/service-renderer.ts": "a6aeea956d420c27e1335887468e103b35b88ed8929aca16c690272a039ce619",
+    "platform/builder-cli/src/shell-renderer.ts": "265334a63ca22d8fd7eb744ca8cad8fca4f47ee64e3bb7c012672fdf504311e1",
+    "platform/builder-cli/schema/patterns-v1.json": "36c801ad2c6248418de8de2ef649501ecb47378012a7bdd74acd3c286e5dd8b6",
+    "platform/builder-cli/schema/scaffold-v1.json": "3611b15c247e1748ed7a54679f4197a5b8e83df0e416d66b7d784c5fd39b97bf",
+    "platform/builder-cli/scripts/prove-public-application.mjs": "420331e182c47f59bcf4bb8d55bfc2dda70062af1a76ce67f1670dcba964bb17",
+    "package.json": "afbeadffb47b4638ce905a9db8ab16ff16d78ad248a79a2f9cbeab67ea8012aa",
+    "package-lock.json": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+    "apps/pts/web/package.json": "acf38e34bbfd551dfebff5848465ce76458ca3c1ee18009bbf7924ce27be15ff",
+    "apps/scribeswell/web/package.json": "d6259b9abf9b0f84c9d707a906163c0a3c238299c68530a938700c78c7f6b3aa",
+    "platform/api-client/package.json": "1dda2dbf5c959911e5c12968005f5e91278927ded1490ac76431653388624c3b",
+    "platform/app-directory-client/package.json": "9def51ac98248759780b4b2093e2a45c0d8acccf2f6b32ce42edd27fa3e2c11b",
+    "platform/builder-cli/package.json": "59ec4a908ba1feb4a6b9c055c5b5d2d45763ee2d3f23a023d6af972a289c1a91",
+    "platform/env-web-qualification/package.json": "3935dc154083d14bac5eeb11c22de352093cb665e2785ec0adefa2e4f4b5ffff",
+    "platform/shared/package.json": "c8013048649b02c92435966a8611b6dac0e23b1cc32634432fa7b1606694ee4c",
+    "platform/ui-business/package.json": "e74b7daaed6a0d5e721c60b7bfd79025ce752bd4b3f26c9edaf5d00d9839a53e",
+    "platform/api-client/src/cli.mjs": "f3a36934bfb3e9c264b8e2fe4ddf0cafbac88c7aba4ebda0a6ffb52003059377",
+    "platform/api-client/src/compat.mjs": "8a7029ab9293627153844755cace2700cecc73086840ea22103e248ad822601c",
+    "platform/api-client/src/generate.mjs": "623fc8e5b873535f702aae495056baefa107f1d637d608d8a87d73f7f8c6dd0a",
+    "platform/api-client/src/tooling.mjs": "f1e848685392d110d11409abde9e605a0b1e996385a379ff29135126ff1a6a7e"
+  },
+  "versions": {
+    "node": "v26.11.1",
+    "npm": "12.2.0",
+    "uv": "uv 0.13.1 (x86_64-unknown-linux-gnu)",
+    "python": "3.15.0",
+    "chromium": "Google Chrome for Testing 156.0.8078.4"
+  },
+  "generated": {
+    "identity": {
+      "generator": "builder-v1",
+      "template": "shell-v1",
+      "recipe": "84df4afa5beb972b2be31cda4ea6f22912a298bc79a9c9130560ae0f9c0a191e",
+      "source": "7967825a9e3ca7411cbcaf6d705b192136bb90fc6e8613984ee3421e73c45ef2"
+    },
+    "files": {
+      "api/main.py": {
+        "classification": "seed",
+        "sha256": "b07f88f4442fa046c6d2d995261b4a5aa40f8983d7c4a061d9bf3cf5b0409dda"
+      },
+      "api/export_openapi.py": {
+        "classification": "seed",
+        "sha256": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69"
+      },
+      "api/safe_errors.py": {
+        "classification": "generated",
+        "sha256": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df"
+      },
+      "api/pyproject.toml": {
+        "classification": "generated",
+        "sha256": "2db2c7f239a1f3353fbe2daf328dbe37aa35e0402825ede63ba7bdf096ef9d5d"
+      },
+      "api/tests/test_runtime.py": {
+        "classification": "generated",
+        "sha256": "507a8fe535f6a4dbf8f1485a8327faf26c9039b38308255d7475b2ee480c862f"
+      },
+      "api/README.md": {
+        "classification": "generated",
+        "sha256": "4e853ef459dab8ae9eada86d5a6f62187f26a6c5324cdb05eaea4149860e7de3"
+      },
+      "api/AGENTS.md": {
+        "classification": "generated",
+        "sha256": "7d196429332f1f918a5712cc932b69911d22bc285b01ee20684c3e176693fa47"
+      },
+      "web/index.html": {
+        "classification": "generated",
+        "sha256": "97d7851904a570a52356cdc865e1721105a33da1b1d86f3fc5a7385529bbc7a8"
+      },
+      "web/package.json": {
+        "classification": "generated",
+        "sha256": "3e963aa6aa25a3b343cd2e8ab01cc374836d7993e0d5e406b011dd3d5763bec6"
+      },
+      "web/tsconfig.json": {
+        "classification": "generated",
+        "sha256": "ac40b76883ef6fbaee966cb0de3cd4bb7f19d36ffe99ef1828e6e5aaa171825d"
+      },
+      "web/src/App.tsx": {
+        "classification": "seed",
+        "sha256": "f6a0c693375c6cc89c181c37354368ff223a13bfa787e46b2517b83b0dc06f63"
+      },
+      "web/src/api/health.ts": {
+        "classification": "seed",
+        "sha256": "0cb5fe9bd813b5cc8b1ac88ab040eba0c97bc59c43d323e10ebd19bf6b5e0ef9"
+      },
+      "web/src/main.tsx": {
+        "classification": "seed",
+        "sha256": "ddbb92ad191bd554c28268220d9fdcbaa5906f30786530b55823f7049aa17e6a"
+      },
+      "web/src/styles.css": {
+        "classification": "seed",
+        "sha256": "642c7448e8b25660dfb4c9d3a1ff6c2c19ba0841e9e05b6b16c276f01c4bd411"
+      },
+      "web/scripts/test-health.mjs": {
+        "classification": "generated",
+        "sha256": "6377de6aa5ce4bfec63e722c56175902e6bad19139ff58673adda2caa56a54bd"
+      },
+      "web/scripts/browser-smoke.mjs": {
+        "classification": "generated",
+        "sha256": "8f9b019d7dbf46f0b535f75872fed73923755a924d1436256db1453692f47e35"
+      },
+      "web/scripts/proof-support.mjs": {
+        "classification": "generated",
+        "sha256": "a75bec24bdf2219822750c9b67e08265b9ced2126407e327ce4261398c2b6a21"
+      },
+      "web/vite.config.ts": {
+        "classification": "generated",
+        "sha256": "2bed78620202c8c6e1ab3473b4a878b9af70092a77084d35e9eda63d043a567f"
+      },
+      "api/start.py": {
+        "classification": "generated",
+        "sha256": "95366bdbd5935edd2d80bdf700880ad3d2bd0e9f5cc9ee3b090a9d3a8e082e4c"
+      },
+      "local.json": {
+        "classification": "seed",
+        "sha256": "eb35470be16b8f8a5d133dbc4d4685cecbd71fb835e1abe243e29b3e5644c422"
+      },
+      "local.example.json": {
+        "classification": "generated",
+        "sha256": "eb35470be16b8f8a5d133dbc4d4685cecbd71fb835e1abe243e29b3e5644c422"
+      },
+      "api/migrations/versions/.gitkeep": {
+        "classification": "generated",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "api/migrations/README.md": {
+        "classification": "generated",
+        "sha256": "19059eaaeb7377649131ba7a2970896b966e6dc3f0c6305ec8b9086dfad368eb"
+      },
+      "SCAFFOLD.md": {
+        "classification": "generated",
+        "sha256": "a539ec2c7e53782928ab4b3414c50aa497d97d3a792d97ab7857e56fe0a1cc79"
+      },
+      "web/README.md": {
+        "classification": "generated",
+        "sha256": "f359e2ff911013179658006a623bf0886e3a7173faf25215253aaf5d9b17f8f4"
+      },
+      "AGENTS.md": {
+        "classification": "generated",
+        "sha256": "7457cfab294e420d9e776c8664df264bd7196b8b18782d6ca2501f7e92873013"
+      },
+      "generation-inputs.json": {
+        "classification": "generated",
+        "sha256": "265869b7a9b99c523e56716414531ef13749c12cf9c9ab5179ee876cf3ed9939"
+      }
+    },
+    "recipe": {
+      "schema_version": 1,
+      "owner_id": "public_shell_proof",
+      "owner_kind": "application",
+      "display_name": "Public Shell Proof",
+      "local": {
+        "api_origin": "http://127.0.0.1:44357",
+        "web_port": 43213
+      },
+      "sources": [
+        "platform/docs/architecture/decisions/0059-schema-validated-scaffold-configuration.md"
+      ],
+      "contracts": [
+        "platform/docs/architecture/contracts/scaffold-environment-and-generation.md"
+      ],
+      "patterns": [
+        "api.owner-http.v1",
+        "web.react-shell.v1",
+        "errors.safe-envelope.v1",
+        "saving.none.v1"
+      ],
+      "extensions": [],
+      "deployment_manifest": "apps/public-shell-proof/deployment/manifest.json"
+    }
+  },
+  "reproducibility": {
+    "files": 27,
+    "manifest_equal": true
+  },
+  "installation_manifests": {
+    "package.json": {
+      "sha256": "dfde370f90135b26270fac9e7daa5be40d3cb295fba428a45c203db3e8d05bea"
+    },
+    "apps/pts/web/package.json": {
+      "sha256": "acf38e34bbfd551dfebff5848465ce76458ca3c1ee18009bbf7924ce27be15ff"
+    },
+    "apps/scribeswell/web/package.json": {
+      "sha256": "d6259b9abf9b0f84c9d707a906163c0a3c238299c68530a938700c78c7f6b3aa"
+    },
+    "platform/api-client/package.json": {
+      "sha256": "1dda2dbf5c959911e5c12968005f5e91278927ded1490ac76431653388624c3b"
+    },
+    "platform/app-directory-client/package.json": {
+      "sha256": "9def51ac98248759780b4b2093e2a45c0d8acccf2f6b32ce42edd27fa3e2c11b"
+    },
+    "platform/builder-cli/package.json": {
+      "sha256": "59ec4a908ba1feb4a6b9c055c5b5d2d45763ee2d3f23a023d6af972a289c1a91"
+    },
+    "platform/env-web-qualification/package.json": {
+      "sha256": "3935dc154083d14bac5eeb11c22de352093cb665e2785ec0adefa2e4f4b5ffff"
+    },
+    "platform/shared/package.json": {
+      "sha256": "c8013048649b02c92435966a8611b6dac0e23b1cc32634432fa7b1606694ee4c"
+    },
+    "platform/ui-business/package.json": {
+      "sha256": "e74b7daaed6a0d5e721c60b7bfd79025ce752bd4b3f26c9edaf5d00d9839a53e"
+    },
+    "apps/public-shell-proof/web/package.json": {
+      "sha256": "3e963aa6aa25a3b343cd2e8ab01cc374836d7993e0d5e406b011dd3d5763bec6"
+    }
+  },
+  "root_lock": {
+    "base_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+    "extended_sha256": "7a3b5c7a3eb7d4ed7f088313a00a32847be743e49429a7906365a366ccaed3b0"
+  },
+  "dependencies": {
+    "packages": {
+      "react": {
+        "version": "19.3.0",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/react/package.json",
+          "sha256": "6e003e4e9ed25afa7fdd55613f8aa877cefa9b359d9c13f81ee704030248e24e"
+        }
+      },
+      "react-dom": {
+        "version": "19.3.0",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/react-dom/package.json",
+          "sha256": "136d4af63de473392ea79d6a21932b0ed9eb37fe518ce70f4621250f3d79e9bb"
+        }
+      },
+      "vite": {
+        "version": "8.3.4",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/web/node_modules/vite/package.json",
+          "sha256": "260a0a7a96a35e1b657480014c0f3b592b70061e42099edefc8fe97972f05fd4"
+        }
+      },
+      "@vitejs/plugin-react": {
+        "version": "6.1.2",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/web/node_modules/@vitejs/plugin-react/package.json",
+          "sha256": "b40248af3bd75adf396d903d042c09ca4f585dcdd9460d51eeeeb83c01a48643"
+        }
+      },
+      "typescript": {
+        "version": "7.0.2",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/typescript/package.json",
+          "sha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+        }
+      },
+      "@types/react": {
+        "version": "19.3.0",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/@types/react/package.json",
+          "sha256": "505c0df4cd73d6a02c946bd9b81451584bd9c83ea72d75cff9b826efceaa19c2"
+        }
+      },
+      "@types/react-dom": {
+        "version": "19.3.0",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/@types/react-dom/package.json",
+          "sha256": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180"
+        }
+      },
+      "@types/node": {
+        "version": "26.6.5",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/@types/node/package.json",
+          "sha256": "e9bf302124358d90ec233c509c4f9fb2223129b988da8147b5c1bf835f652e86"
+        }
+      },
+      "@playwright/test": {
+        "version": "1.64.0",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/@playwright/test/package.json",
+          "sha256": "fdf7f73664765c38b043241c72e3b0ce6db74fc80fe90f5b17c3768bc39fb1e3"
+        }
+      },
+      "@platform/api-client": {
+        "version": "0.1.0",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/platform/api-client/package.json",
+          "sha256": "1dda2dbf5c959911e5c12968005f5e91278927ded1490ac76431653388624c3b"
+        }
+      }
+    },
+    "commands": {
+      "tsc": {
+        "package": "typescript",
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/typescript/bin/tsc",
+        "sha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd"
+      },
+      "vite": {
+        "package": "vite",
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/apps/public-shell-proof/web/node_modules/vite/bin/vite.js",
+        "sha256": "de5833362e640673962f16e255bf8738d4380a68601b9af26217eee4e1bac36d"
+      },
+      "playwright": {
+        "package": "@playwright/test",
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/@playwright/test/cli.js",
+        "sha256": "79e23e6a249176295b8490567daa7717448a75866d6ea6f6b296ff3d23305c69"
+      },
+      "platform-api-client": {
+        "package": "@platform/api-client",
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/platform/api-client/src/cli.mjs",
+        "sha256": "f3a36934bfb3e9c264b8e2fe4ddf0cafbac88c7aba4ebda0a6ffb52003059377"
+      }
+    },
+    "codegen": {
+      "name": "@hey-api/openapi-ts",
+      "version": "0.99.0",
+      "metadata": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/@hey-api/openapi-ts/package.json",
+        "sha256": "1c3cb233d1513dbbe3ed40396acf64f659b5b2f1c5819ee1d5ed57e8c9e2a27c"
+      },
+      "payload": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/node_modules/@hey-api/openapi-ts/dist/run.mjs",
+        "sha256": "3edc500900c40e349d7dc2c7d4f1333e0a1410943c627ed6870345f563698223"
+      }
+    },
+    "compatibilityCompiler": {
+      "name": "typescript",
+      "version": "6.0.3",
+      "metadata": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/platform/api-client/node_modules/typescript/package.json",
+        "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9"
+      },
+      "payload": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-Y0fTkc/root/platform/api-client/node_modules/typescript/lib/typescript.js",
+        "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+      }
+    }
+  },
+  "python_lock": {
+    "independently_resolved": true,
+    "sha256": "869ab540e6ebda321fe03f936d7869c23d663b675e0001460af7998f16928349"
+  },
+  "browser": {
+    "status": "passed",
+    "health_responses": 4,
+    "outage_responses": 1,
+    "unavailability_verified": true,
+    "browser": {
+      "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/web-baseline-qualification/browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+      "sha256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6"
+    },
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "health": true,
+    "failures": [],
+    "expected_text_verified": false,
+    "cleanup": {
+      "api": {
+        "term_sent": true,
+        "forced": false,
+        "kill_sent": false,
+        "exit_confirmed": true,
+        "exit_code": null,
+        "signal": "SIGTERM"
+      },
+      "browser_closed": true,
+      "browser_server_closed": true,
+      "preview_closed": true
+    }
+  },
+  "output_files": {
+    "AGENTS.md": "7457cfab294e420d9e776c8664df264bd7196b8b18782d6ca2501f7e92873013",
+    "README.md": "d0281d2748645415d66ff1e11a5b25faa62dae503835400a0df80c57d896f1bf",
+    "SCAFFOLD.md": "a539ec2c7e53782928ab4b3414c50aa497d97d3a792d97ab7857e56fe0a1cc79",
+    "generation-inputs.json": "265869b7a9b99c523e56716414531ef13749c12cf9c9ab5179ee876cf3ed9939",
+    "local.example.json": "eb35470be16b8f8a5d133dbc4d4685cecbd71fb835e1abe243e29b3e5644c422",
+    "local.json": "eb35470be16b8f8a5d133dbc4d4685cecbd71fb835e1abe243e29b3e5644c422",
+    "web/README.md": "f359e2ff911013179658006a623bf0886e3a7173faf25215253aaf5d9b17f8f4",
+    "web/index.html": "97d7851904a570a52356cdc865e1721105a33da1b1d86f3fc5a7385529bbc7a8",
+    "web/package.json": "3e963aa6aa25a3b343cd2e8ab01cc374836d7993e0d5e406b011dd3d5763bec6",
+    "web/tsconfig.json": "ac40b76883ef6fbaee966cb0de3cd4bb7f19d36ffe99ef1828e6e5aaa171825d",
+    "web/vite.config.ts": "2bed78620202c8c6e1ab3473b4a878b9af70092a77084d35e9eda63d043a567f",
+    "web/src/App.tsx": "59892f453cede7f6f04714f4a01fc42305670f56a8879d05e66b73ed097f5828",
+    "web/src/main.tsx": "ddbb92ad191bd554c28268220d9fdcbaa5906f30786530b55823f7049aa17e6a",
+    "web/src/styles.css": "642c7448e8b25660dfb4c9d3a1ff6c2c19ba0841e9e05b6b16c276f01c4bd411",
+    "web/src/api/health.ts": "0cb5fe9bd813b5cc8b1ac88ab040eba0c97bc59c43d323e10ebd19bf6b5e0ef9",
+    "web/src/api/generated/index.ts": "623175a9170a0a22dc8802d502eafba0432ea72b4dac0c6ee8b5124bde718381",
+    "web/src/api/generated/types.gen.ts": "362956e778d7f4d9c5d9d0fc4bf65bfdda88f8acd0cc01fa2c6b80b769d6d320",
+    "web/scripts/browser-smoke.mjs": "8f9b019d7dbf46f0b535f75872fed73923755a924d1436256db1453692f47e35",
+    "web/scripts/proof-support.mjs": "a75bec24bdf2219822750c9b67e08265b9ced2126407e327ce4261398c2b6a21",
+    "web/scripts/test-health.mjs": "6377de6aa5ce4bfec63e722c56175902e6bad19139ff58673adda2caa56a54bd",
+    "docs/planning.md": "84f2e91f06826c2c05ce45362bd4edb96a4a98be0ca9fe8458fd7e3e0538c6f2",
+    "api/AGENTS.md": "7d196429332f1f918a5712cc932b69911d22bc285b01ee20684c3e176693fa47",
+    "api/README.md": "4e853ef459dab8ae9eada86d5a6f62187f26a6c5324cdb05eaea4149860e7de3",
+    "api/export_openapi.py": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69",
+    "api/main.py": "b07f88f4442fa046c6d2d995261b4a5aa40f8983d7c4a061d9bf3cf5b0409dda",
+    "api/openapi.json": "f767137b14256780d8e4042712fc2a61bc6ca7a32ef8b08f3e0e418c1e59043e",
+    "api/pyproject.toml": "2db2c7f239a1f3353fbe2daf328dbe37aa35e0402825ede63ba7bdf096ef9d5d",
+    "api/safe_errors.py": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df",
+    "api/start.py": "95366bdbd5935edd2d80bdf700880ad3d2bd0e9f5cc9ee3b090a9d3a8e082e4c",
+    "api/uv.lock": "869ab540e6ebda321fe03f936d7869c23d663b675e0001460af7998f16928349",
+    "api/tests/test_runtime.py": "507a8fe535f6a4dbf8f1485a8327faf26c9039b38308255d7475b2ee480c862f",
+    "api/migrations/README.md": "19059eaaeb7377649131ba7a2970896b966e6dc3f0c6305ec8b9086dfad368eb"
+  },
+  "current_phase": "review_followup",
+  "review_followup": {
+    "schema_version": 1,
+    "scope": "public-application-shell",
+    "status": "passed",
+    "qualification_host": {
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "tools": {
+      "node": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "sha256": "5a7b8a3cf5ccb57d297519754fd73238f64cf560afd0ef19a2f9bf7384cbb657"
+      },
+      "npm": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+        "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+      },
+      "uv": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+        "sha256": "db919fb9428cc8ad04377ba3c898e0ec5fbee83700da5b982b1c9539f1e1b34f"
+      },
+      "python": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+        "sha256": "610b28e9e2a4c0dc26e80c0f2b4f9601c379b955cce23755a75212fa984d36ce"
+      },
+      "chromium": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/web-baseline-qualification/browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+        "sha256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6"
+      }
+    },
+    "commands": [
+      {
+        "label": "npm-version",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "--version"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "4211530c8fb0d148aab950b0005433a64dd6f19f26460831515c07d12fc826a9"
+      },
+      {
+        "label": "uv-version",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+          "--version"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "dfb5e56bb777424212da87c0c0e2c9ac427e87b57aefe0c69f8b037cda209410"
+      },
+      {
+        "label": "python-version",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+          "-I",
+          "-B",
+          "-c",
+          "import platform;print(platform.python_version())"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "8effb955f195345405c0cf4d0fb35f65165b59f444ad1a5fd9ff1ca9194fde29"
+      },
+      {
+        "label": "browser-version",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/web-baseline-qualification/browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+          "--version"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "dda01c13b4e730c9c5f5cb71be35ebec555c280068671c5f9211085502f4f02f"
+      },
+      {
+        "label": "generate-check",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+          "--config",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/recipe.json",
+          "--output",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof",
+          "--check"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "1117a722b90454c22bfca5073d2716824ffa20f80751b68e4a1cb17b93055d0e"
+      },
+      {
+        "label": "generate",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+          "--config",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/recipe.json",
+          "--output",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "cec9765ca41952e6e66aa249aabdb7c0576ef9a8df9d19e4d0c6326c15d5652e"
+      },
+      {
+        "label": "generate-second",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+          "--config",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/recipe.json",
+          "--output",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/second/apps/public-shell-proof"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "cec9765ca41952e6e66aa249aabdb7c0576ef9a8df9d19e4d0c6326c15d5652e"
+      },
+      {
+        "label": "regenerate-check",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+          "--config",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/recipe.json",
+          "--output",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof",
+          "--check"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "1117a722b90454c22bfca5073d2716824ffa20f80751b68e4a1cb17b93055d0e"
+      },
+      {
+        "label": "regenerate",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/builder-cli/src/generate.ts",
+          "--config",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/recipe.json",
+          "--output",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof",
+          "--regenerate"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "cec9765ca41952e6e66aa249aabdb7c0576ef9a8df9d19e4d0c6326c15d5652e"
+      },
+      {
+        "label": "npm-lock",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "install",
+          "--package-lock-only",
+          "--ignore-scripts",
+          "--offline",
+          "--allow-remote=all"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "99ba92dc3484afc0677576e2eb780b75fff448062f5e48c145ae879e0be7e2a8"
+      },
+      {
+        "label": "npm-ci",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "ci",
+          "--workspace",
+          "apps/public-shell-proof/web",
+          "--include-workspace-root=false",
+          "--offline",
+          "--allow-remote=all"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "b3bbe478841fc2ab190562e82a232e447658d626c5d341de40cf8d4a160af95d"
+      },
+      {
+        "label": "api-lock",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+          "lock",
+          "--project",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+          "--python",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+          "--offline",
+          "--no-config",
+          "--no-python-downloads",
+          "--default-index",
+          "https://pypi.org/simple"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "61feb607788457dc0cb58610b15d1ce264db23c38c06bfaad3f6fe8f3d14066a"
+      },
+      {
+        "label": "api-lock-check",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+          "lock",
+          "--check",
+          "--project",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+          "--python",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+          "--offline",
+          "--no-config",
+          "--no-python-downloads",
+          "--default-index",
+          "https://pypi.org/simple"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "a7e5e6a27d0d0c32d4af56eaacf11a3a71be6a350eb4ba2ed5186b80c59a5869"
+      },
+      {
+        "label": "api-sync",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/uv/uv",
+          "sync",
+          "--frozen",
+          "--no-build",
+          "--no-install-project",
+          "--group",
+          "test",
+          "--link-mode",
+          "copy",
+          "--project",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+          "--python",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/0cc4bc48-505e-41c1-8876-25b2d49b5694/payload/python/bin/python3.15",
+          "--offline",
+          "--no-config",
+          "--no-python-downloads",
+          "--default-index",
+          "https://pypi.org/simple"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "c60109b7fe7a7de73fe411ff68afe16980c2a2fa2a2f493a38b3040dfd9dede3"
+      },
+      {
+        "label": "api-tests",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/venv/bin/python",
+          "-I",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "--tb=no",
+          "-p",
+          "no:cacheprovider",
+          "-c",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api/pyproject.toml",
+          "--confcutdir",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+          "--basetemp",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/pytest-tmp",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api/tests"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "e92b916b7542bd9341598aa8c5f36ef7a03b44312636230a7a4f3d7305a8aa14"
+      },
+      {
+        "label": "api-invalid-start",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/venv/bin/python",
+          "-I",
+          "-B",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api/start.py"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 1,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "a790dfb891bf6812b0872360f2241df042edcba63f4ef797f3e026526a43dfca",
+        "expected_failure": "local_config_invalid"
+      },
+      {
+        "label": "api-invalid-start-optimized",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/venv/bin/python",
+          "-I",
+          "-O",
+          "-B",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api/start.py"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 1,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "a790dfb891bf6812b0872360f2241df042edcba63f4ef797f3e026526a43dfca",
+        "expected_failure": "local_config_invalid"
+      },
+      {
+        "label": "web-invalid-config",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "build",
+          "--workspace",
+          "apps/public-shell-proof/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 1,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "262384605fbd4a484661ca3568c6ff6542c12947efef75ea70523e48beffbe5d",
+        "expected_failure": "local_config_invalid"
+      },
+      {
+        "label": "api-documented-start",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/venv/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import json,subprocess,sys,time,urllib.request\np=subprocess.Popen([sys.executable,'-I','-B',sys.argv[1]],cwd=sys.argv[2],env={'PATH':'/usr/bin:/bin','LC_ALL':'C.UTF-8'},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\ntry:\n deadline=time.monotonic()+15\n while True:\n  if p.poll() is not None: raise RuntimeError('documented_start_failed')\n  try:\n   with urllib.request.urlopen(sys.argv[3]+'/health',timeout=1) as r:\n    assert r.status==200 and json.load(r)=={'status':'ok'}\n   break\n  except OSError:\n   if time.monotonic()>deadline: raise RuntimeError('documented_start_timeout')\n   time.sleep(.05)\n print('documented_start_health_passed')\nfinally:\n p.terminate()\n try: p.wait(timeout=5)\n except subprocess.TimeoutExpired:\n  p.kill();p.wait(timeout=5);raise RuntimeError('documented_start_forced_termination')\n",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api/start.py",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+          "http://127.0.0.1:34763"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "ed963d96274332ec3a134bef04feeeab5f8e75c3754c4cb8a63367c28aff07bd"
+      },
+      {
+        "label": "configuration-boundaries",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/web/scripts/public-config-boundaries.mjs",
+          "/home/ck/repos/innodat/agriplatform/",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/venv/bin/python",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/recipe.json"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/web",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "6eec2bb632da643b5cc2fa790c478e08500a829463eebb2c81bffd3bcbd6ff9c"
+      },
+      {
+        "label": "web-development-journey",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/web/scripts/public-development-journey.mjs",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/venv/bin/python",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof",
+          "apps/public-shell-proof/web",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/web-baseline-qualification/browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc",
+          "Public Shell Proof"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/web",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "api-export",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/python/venv/bin/python",
+          "-I",
+          "-B",
+          "-c",
+          "import sys;sys.path.insert(0,sys.argv.pop(1));import export_openapi;raise SystemExit(export_openapi.main())",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/api",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "34627ad02cc5e6abf217e70c85b92f0aaf4976028342585c586e915a2b5d9282"
+      },
+      {
+        "label": "web-api-generate",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "api:generate",
+          "--workspace",
+          "apps/public-shell-proof/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "ef5458b1308b47f43fdd0a1983f03d42467e557f3562db410c5a57b6292a6860"
+      },
+      {
+        "label": "web-api-check",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "api:check",
+          "--workspace",
+          "apps/public-shell-proof/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "f04473e71b05a0fc4a5bd718e0eafae02a668a0d41083eb5233d84988e4094e8"
+      },
+      {
+        "label": "web-test-client",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "test:client",
+          "--workspace",
+          "apps/public-shell-proof/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "06402d275dadb04e2ee28729dbc9a54a426dfa0b67fae4dd1ad6a7f68a7e14c8"
+      },
+      {
+        "label": "web-type-check",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "type-check",
+          "--workspace",
+          "apps/public-shell-proof/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "18e3630985f971697c78d9d03f4120d918d2b4058611ebe2df49273be2511cef"
+      },
+      {
+        "label": "web-build",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "build",
+          "--workspace",
+          "apps/public-shell-proof/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "2401806c26ceaad29537a5715842e36064716a6cf508007e306c7433a89d4496"
+      },
+      {
+        "label": "web-browser",
+        "command": [
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+          "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/npm/bin/npm-cli.js",
+          "run",
+          "test:browser",
+          "--workspace",
+          "apps/public-shell-proof/web"
+        ],
+        "cwd": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root",
+        "exit_code": 0,
+        "signal": null,
+        "error_code": null,
+        "group_termination": "not_required",
+        "log_sha256": "f89a0e15f1ad9d708e736c0aaa294e36e9bf17554fa91481ebeac873d6ce6467"
+      }
+    ],
+    "sources": {
+      "platform/builder-cli/templates/tsconfig.json": "e5f0641dcf55f41665debb19876b09fd8bc78018d382cc92af3099179494f7e0",
+      "platform/builder-cli/templates/web/README.md": "d4616e732d1d34d5b1a4477cf91febf146a2b5e7ad5266a8a584fc0d67940691",
+      "platform/builder-cli/templates/web/package.json": "e57251702ca779fc69b9310fd8f1620d60efdf2032d59c1f1cb553ad5b84ba96",
+      "platform/builder-cli/templates/web/tsconfig.app.json": "ddc86170518d28760a71a8367835ab192fad9f7a62e1db6cf3c2dddf42dbb4e9",
+      "platform/builder-cli/templates/web/tsconfig.json": "f2f7d2ee2169b207e3c0acf2a33070d5c524f024c60d386f1838391aa5f64232",
+      "platform/builder-cli/templates/web/vite.config.ts.template": "b428f23100d4f4cd3edfe1907426283bd7413ef425a5042d0d5f14fd8c9095a4",
+      "platform/builder-cli/templates/web/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "platform/builder-cli/templates/web/src/lib/app-directory.ts": "b1f6f752962a12febbfa8ca5c7b1beea91d3e24baa8c4e76929097f4fa718cd8",
+      "platform/builder-cli/templates/web/src/lib/supabase.ts": "d1bf6a45f9f740aace07fc5fa184e63f52e8b7e1483c8be5e18aca31847e3b2d",
+      "platform/builder-cli/templates/web/src/hooks/useMyApps.ts": "df5b819674b6177111bae2919da0127ab646a9b0b3de22b97a559579300b87a1",
+      "platform/builder-cli/templates/web/src/context/AuthContext.tsx": "cad989fb5c2b1ded1f3429cd3a4fcda70da160e3d2c2d8e4cc5990f414159610",
+      "platform/builder-cli/templates/web/src/components/layout/AppShell.tsx": "eaadd0c8e45cd169cbb3f8bd03ffe07b4aa9771ceb65a890ab6ca820e24c2e59",
+      "platform/builder-cli/templates/web/src/components/layout/Topbar.tsx": "6d10a5190a559146a47c5949a444e76933df0d0ab2201a49b3088e36b6934a6e",
+      "platform/builder-cli/templates/shell/start.py": "95366bdbd5935edd2d80bdf700880ad3d2bd0e9f5cc9ee3b090a9d3a8e082e4c",
+      "platform/builder-cli/templates/shell/vite.config.ts": "2bed78620202c8c6e1ab3473b4a878b9af70092a77084d35e9eda63d043a567f",
+      "platform/builder-cli/templates/service/AGENTS.md": "d5f6bcd97b5099ffdcb376ea7e3e74bf0eb36a33bc0b82420d2fc47996cbe4cd",
+      "platform/builder-cli/templates/service/README.md": "9d47aa3f918333bfbaaeab7a12ce85567148b2c5becd2feabd99a7d2ce19b349",
+      "platform/builder-cli/templates/service/export_openapi.py": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69",
+      "platform/builder-cli/templates/service/main.py": "4580a96b7e5fd1311b876f98d8cdc35bed04d57438c39c35e5b476755c6cb4c3",
+      "platform/builder-cli/templates/service/pyproject.toml": "08116d57762e5e742862b047e9c4a4e2194530cbd2bec948a58e8e818a705b6c",
+      "platform/builder-cli/templates/service/safe_errors.py": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df",
+      "platform/builder-cli/templates/service/tests/test_runtime.py": "507a8fe535f6a4dbf8f1485a8327faf26c9039b38308255d7475b2ee480c862f",
+      "platform/builder-cli/templates/backend/config.py": "8a5240d2e9615dd2e615cb8d4a056462b5324b9b3c8d58c157b3ed253988d905",
+      "platform/builder-cli/templates/backend/errors.py": "bc9c17559733ba091eb169b35907b06365c1cf55a7edad13175ffc150590600f",
+      "platform/builder-cli/templates/backend/main.py": "644a1c9b7daf4e3737cbf1b46e74def58da3a0c80c2fa0fd2cb85cf1d94e0569",
+      "platform/builder-cli/templates/backend/requirements.txt": "f219655918683e2d62ec837dd2cfef7a8d9664df3a664c7631d1d6129065c196",
+      "platform/builder-cli/templates/backend/auth/jwt_optional.py": "4d92b2bfcfde177c13b3cb14de3d7264d3477fd48968247eedb70ed35ea0a305",
+      "platform/builder-cli/templates/backend/auth/__pycache__/jwt_optional.cpython-312.pyc": "1d3fb9c4a2b35ac9dac0c592a1d54fe610f96e564c4e78cee1b6b59630d0d743",
+      "platform/builder-cli/templates/application/AGENTS.md": "6c8d31e79d6034c30a199ddb606c48a0af0ed69d957193c26c61ba642d424160",
+      "platform/builder-cli/templates/application/README.md": "ea201ea3e6fddc3c96d9f1aa2ed640992b330f987b9b1035674e451abef79587",
+      "platform/builder-cli/templates/application/write-tools/test_transaction_context.py": "122acf521fa53b39b876d94c14588f19188074ef4176a24fb0b01ce514e25a47",
+      "platform/builder-cli/templates/application/write-tools/transaction_context.py": "e46244916563bb8111e65675cb1d992778a6c076dc247c4b1fa12b7d9cc47ce7",
+      "platform/builder-cli/templates/application/web/index.html": "e2b0482336f85b20675b44e95b8d72315cd4368f0272b8bbd480d0142bde1ec5",
+      "platform/builder-cli/templates/application/web/package.json": "b7bbf61a12790b19653e1cc38bccd60c2f7628181e9f8ef57f98e6dc38886087",
+      "platform/builder-cli/templates/application/web/tsconfig.json": "ac40b76883ef6fbaee966cb0de3cd4bb7f19d36ffe99ef1828e6e5aaa171825d",
+      "platform/builder-cli/templates/application/web/vite.config.ts": "38cca1ebff113019123428f81138489707d703b96193c0d5f158035e58ed6c7c",
+      "platform/builder-cli/templates/application/web/src/App.tsx": "a686e2562ed2dbb6c4f459145841dad4303d4766db4d819da7c3f8f9df0ae9d6",
+      "platform/builder-cli/templates/application/web/src/main.tsx": "ddbb92ad191bd554c28268220d9fdcbaa5906f30786530b55823f7049aa17e6a",
+      "platform/builder-cli/templates/application/web/src/styles.css": "642c7448e8b25660dfb4c9d3a1ff6c2c19ba0841e9e05b6b16c276f01c4bd411",
+      "platform/builder-cli/templates/application/web/src/auth/lifecycle.ts": "dc9a959b9de712eba2c80f26650eaa3439a85fbef93f8099eaf18366e95961a9",
+      "platform/builder-cli/templates/application/web/src/auth/use-lifecycle.ts": "702566828afec077516ab4f45209342e68f7028bdc31be77159875bc737374b1",
+      "platform/builder-cli/templates/application/web/src/api/health.ts": "0cb5fe9bd813b5cc8b1ac88ab040eba0c97bc59c43d323e10ebd19bf6b5e0ef9",
+      "platform/builder-cli/templates/application/web/scripts/browser-smoke.mjs": "8f9b019d7dbf46f0b535f75872fed73923755a924d1436256db1453692f47e35",
+      "platform/builder-cli/templates/application/web/scripts/proof-support.mjs": "a75bec24bdf2219822750c9b67e08265b9ced2126407e327ce4261398c2b6a21",
+      "platform/builder-cli/templates/application/web/scripts/test-auth-lifecycle.mjs": "59ae3bf904bbfee175bfce63e7371ae6db7661fb1f704db65c18b877d15ad3a0",
+      "platform/builder-cli/templates/application/web/scripts/test-health.mjs": "6377de6aa5ce4bfec63e722c56175902e6bad19139ff58673adda2caa56a54bd",
+      "platform/builder-cli/templates/application/web/offline-tools/idb.test.mjs": "26a40c1a4829cc307c64679dc1750337ab54d43aba8f7ac475270bc4194f09ee",
+      "platform/builder-cli/templates/application/web/offline-tools/idb.ts": "4b33bf4badac772b851e0310370c0fb597c45bdc9960f4dae27173431de68e2d",
+      "platform/builder-cli/templates/application/web/local-host-tools/local-entry-host.mjs": "042f8b1e8d853cf0bd12da3dc9f300e1312e35e053ae16c254d128c17c6db375",
+      "platform/builder-cli/templates/application/web/local-host-tools/test-local-entry-host.mjs": "b68656f2b01d5c54808d83f92d4d858d7568016b51b8395affc58b1b5d51b2ab",
+      "platform/builder-cli/templates/application/native-database-tools/native_migration_checks.py": "cbfbdacf7b54d1bcb13bd4a5644ca5a6fcb7c978514d1722514960540fc1bc21",
+      "platform/builder-cli/templates/application/native-database-tools/test_native_migration_checks.py": "a56d7fcdbcedebea491d3967ff927b36c37b47a45920f63e358367533a36c80b",
+      "platform/builder-cli/templates/application/database-tools/owned_migration.py": "6b8f96aea6fba39f21fc9134917be0776088f92f9cdc80b2d2224a50c3b12cf0",
+      "platform/builder-cli/templates/application/database-tools/test_owned_migration.py": "95f0be531a0370f64a2cbe98ee670092214772c9ed41678ca1e9d394bda801c2",
+      "platform/builder-cli/src/application-renderer.ts": "f7efa5760aad2a3660ecf71f7dc8d00fb3814665a5ab3c974abab6c722cdf4a9",
+      "platform/builder-cli/src/auth-pattern.ts": "f54e575aef7af9139bca6d07a1ee411e0883f8c80ab3de0a8610bd3dda01aae1",
+      "platform/builder-cli/src/cli.ts": "99eed2c93bfb67143a940795382b4bcb2309a479628c101a7ec6a27817195fc7",
+      "platform/builder-cli/src/export-schema.ts": "c1d74129dd6ab45e938ea6619b62404a2b54fa61fc6e805aea2a799b00939396",
+      "platform/builder-cli/src/generate.ts": "bd46989a55c276f10c918507bdcd248b521f3c9b1ef09bdf0f036698a53e7456",
+      "platform/builder-cli/src/kdg-auth-pattern.ts": "f8deecf2ce31281625cdc2f5a727af35a657441782d0c3857cd7ad6083028509",
+      "platform/builder-cli/src/kdg-database-pattern.ts": "7f2ab26d3bc78543687370bfc7370de660629beb54d1392b669264e76ae66000",
+      "platform/builder-cli/src/kdg-local-host-pattern.ts": "35860d399c28ea6d3c150d942e2dd02cd164ee53e0ee42b307e7f504b70fbf94",
+      "platform/builder-cli/src/kdg-offline-pattern.ts": "c82e7770b0172e6c8c992241f6f1d4c55b22958c3b6825a0a8b76f2ef496f01c",
+      "platform/builder-cli/src/kdg-write-pattern.ts": "09c70a2e1dec92dc7af1dd57ca034244d615010618368cd30eca5dab1260d67f",
+      "platform/builder-cli/src/recipe.ts": "cdce7c1883a129f4d9c4afcb73a0dbe91d9651e618a0fd0c932c8d030bc78da5",
+      "platform/builder-cli/src/scaffold-install.ts": "941dfacb1d565d962add18e0c8466f7c11d614ebd07a6db5aed64c663400da22",
+      "platform/builder-cli/src/service-renderer.ts": "a6aeea956d420c27e1335887468e103b35b88ed8929aca16c690272a039ce619",
+      "platform/builder-cli/src/shell-renderer.ts": "e536749745e6cbffcaed1272abf039900fe186335c0311c91f61df8b713d64dd",
+      "platform/builder-cli/schema/patterns-v1.json": "36c801ad2c6248418de8de2ef649501ecb47378012a7bdd74acd3c286e5dd8b6",
+      "platform/builder-cli/schema/scaffold-v1.json": "3611b15c247e1748ed7a54679f4197a5b8e83df0e416d66b7d784c5fd39b97bf",
+      "platform/builder-cli/scripts/prove-public-application.mjs": "1877ab21f22b567a88e73b507f755d76aa6bed2458db9f7acd0e0dc47b9469ac",
+      "platform/builder-cli/scripts/process-runner.mjs": "6b092ff333e1d27048b4a848ec624adddc32c6fdc6c5c10c8dcded72f33445a3",
+      "platform/builder-cli/scripts/application-dependency-proof.mjs": "22f1e95e9ca767ec7248dc95e2ef1b8821c9a661439b46587fd7cc112ca88c9b",
+      "package.json": "afbeadffb47b4638ce905a9db8ab16ff16d78ad248a79a2f9cbeab67ea8012aa",
+      "package-lock.json": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+      "apps/pts/web/package.json": "acf38e34bbfd551dfebff5848465ce76458ca3c1ee18009bbf7924ce27be15ff",
+      "apps/scribeswell/web/package.json": "d6259b9abf9b0f84c9d707a906163c0a3c238299c68530a938700c78c7f6b3aa",
+      "platform/api-client/package.json": "1dda2dbf5c959911e5c12968005f5e91278927ded1490ac76431653388624c3b",
+      "platform/app-directory-client/package.json": "9def51ac98248759780b4b2093e2a45c0d8acccf2f6b32ce42edd27fa3e2c11b",
+      "platform/builder-cli/package.json": "59ec4a908ba1feb4a6b9c055c5b5d2d45763ee2d3f23a023d6af972a289c1a91",
+      "platform/env-web-qualification/package.json": "3935dc154083d14bac5eeb11c22de352093cb665e2785ec0adefa2e4f4b5ffff",
+      "platform/shared/package.json": "c8013048649b02c92435966a8611b6dac0e23b1cc32634432fa7b1606694ee4c",
+      "platform/ui-business/package.json": "e74b7daaed6a0d5e721c60b7bfd79025ce752bd4b3f26c9edaf5d00d9839a53e",
+      "platform/api-client/src/cli.mjs": "f3a36934bfb3e9c264b8e2fe4ddf0cafbac88c7aba4ebda0a6ffb52003059377",
+      "platform/api-client/src/compat.mjs": "8a7029ab9293627153844755cace2700cecc73086840ea22103e248ad822601c",
+      "platform/api-client/src/generate.mjs": "623fc8e5b873535f702aae495056baefa107f1d637d608d8a87d73f7f8c6dd0a",
+      "platform/api-client/src/tooling.mjs": "f1e848685392d110d11409abde9e605a0b1e996385a379ff29135126ff1a6a7e"
+    },
+    "versions": {
+      "node": "v26.11.1",
+      "npm": "12.2.0",
+      "uv": "uv 0.13.1 (x86_64-unknown-linux-gnu)",
+      "python": "3.15.0",
+      "chromium": "Google Chrome for Testing 156.0.8078.4"
+    },
+    "generated": {
+      "identity": {
+        "generator": "builder-v1",
+        "template": "shell-v1",
+        "recipe": "393ea311737da21ab1302d0a5d97b705fc77cc857d754a562ab920adea8b1449",
+        "source": "43211ca7371909b79f19456ae9b354c65a016d6b5e24a62a19542865dcbd74b2"
+      },
+      "files": {
+        "api/main.py": {
+          "classification": "seed",
+          "sha256": "b07f88f4442fa046c6d2d995261b4a5aa40f8983d7c4a061d9bf3cf5b0409dda"
+        },
+        "api/export_openapi.py": {
+          "classification": "seed",
+          "sha256": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69"
+        },
+        "api/safe_errors.py": {
+          "classification": "generated",
+          "sha256": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df"
+        },
+        "api/pyproject.toml": {
+          "classification": "generated",
+          "sha256": "2db2c7f239a1f3353fbe2daf328dbe37aa35e0402825ede63ba7bdf096ef9d5d"
+        },
+        "api/tests/test_runtime.py": {
+          "classification": "generated",
+          "sha256": "507a8fe535f6a4dbf8f1485a8327faf26c9039b38308255d7475b2ee480c862f"
+        },
+        "api/README.md": {
+          "classification": "generated",
+          "sha256": "4e853ef459dab8ae9eada86d5a6f62187f26a6c5324cdb05eaea4149860e7de3"
+        },
+        "api/AGENTS.md": {
+          "classification": "generated",
+          "sha256": "7d196429332f1f918a5712cc932b69911d22bc285b01ee20684c3e176693fa47"
+        },
+        "web/index.html": {
+          "classification": "generated",
+          "sha256": "97d7851904a570a52356cdc865e1721105a33da1b1d86f3fc5a7385529bbc7a8"
+        },
+        "web/package.json": {
+          "classification": "generated",
+          "sha256": "3e963aa6aa25a3b343cd2e8ab01cc374836d7993e0d5e406b011dd3d5763bec6"
+        },
+        "web/tsconfig.json": {
+          "classification": "generated",
+          "sha256": "ac40b76883ef6fbaee966cb0de3cd4bb7f19d36ffe99ef1828e6e5aaa171825d"
+        },
+        "web/src/App.tsx": {
+          "classification": "seed",
+          "sha256": "f6a0c693375c6cc89c181c37354368ff223a13bfa787e46b2517b83b0dc06f63"
+        },
+        "web/src/api/health.ts": {
+          "classification": "seed",
+          "sha256": "0cb5fe9bd813b5cc8b1ac88ab040eba0c97bc59c43d323e10ebd19bf6b5e0ef9"
+        },
+        "web/src/main.tsx": {
+          "classification": "seed",
+          "sha256": "ddbb92ad191bd554c28268220d9fdcbaa5906f30786530b55823f7049aa17e6a"
+        },
+        "web/src/styles.css": {
+          "classification": "seed",
+          "sha256": "642c7448e8b25660dfb4c9d3a1ff6c2c19ba0841e9e05b6b16c276f01c4bd411"
+        },
+        "web/scripts/test-health.mjs": {
+          "classification": "generated",
+          "sha256": "6377de6aa5ce4bfec63e722c56175902e6bad19139ff58673adda2caa56a54bd"
+        },
+        "web/scripts/browser-smoke.mjs": {
+          "classification": "generated",
+          "sha256": "8f9b019d7dbf46f0b535f75872fed73923755a924d1436256db1453692f47e35"
+        },
+        "web/scripts/proof-support.mjs": {
+          "classification": "generated",
+          "sha256": "a75bec24bdf2219822750c9b67e08265b9ced2126407e327ce4261398c2b6a21"
+        },
+        "web/vite.config.ts": {
+          "classification": "generated",
+          "sha256": "2bed78620202c8c6e1ab3473b4a878b9af70092a77084d35e9eda63d043a567f"
+        },
+        "api/start.py": {
+          "classification": "generated",
+          "sha256": "95366bdbd5935edd2d80bdf700880ad3d2bd0e9f5cc9ee3b090a9d3a8e082e4c"
+        },
+        "local.json": {
+          "classification": "seed",
+          "sha256": "0538c1f08204bc201b604a29d9714252a93ec4cb0b225c9c3df95e8d2b0098b7"
+        },
+        "local.example.json": {
+          "classification": "generated",
+          "sha256": "0538c1f08204bc201b604a29d9714252a93ec4cb0b225c9c3df95e8d2b0098b7"
+        },
+        "api/migrations/versions/.gitkeep": {
+          "classification": "generated",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "api/migrations/README.md": {
+          "classification": "generated",
+          "sha256": "19059eaaeb7377649131ba7a2970896b966e6dc3f0c6305ec8b9086dfad368eb"
+        },
+        "SCAFFOLD.md": {
+          "classification": "generated",
+          "sha256": "a539ec2c7e53782928ab4b3414c50aa497d97d3a792d97ab7857e56fe0a1cc79"
+        },
+        "web/README.md": {
+          "classification": "generated",
+          "sha256": "4dac65215b5942259b285741f5ecdd873c043f166c4f8041aaeb7e9c71d43e12"
+        },
+        "AGENTS.md": {
+          "classification": "generated",
+          "sha256": "7457cfab294e420d9e776c8664df264bd7196b8b18782d6ca2501f7e92873013"
+        },
+        "generation-inputs.json": {
+          "classification": "generated",
+          "sha256": "c82fb0518be98500cf2c5b73bd5395eaf3c398e196e469cb28351289e8638d04"
+        }
+      },
+      "recipe": {
+        "schema_version": 1,
+        "owner_id": "public_shell_proof",
+        "owner_kind": "application",
+        "display_name": "Public Shell Proof",
+        "local": {
+          "api_origin": "http://127.0.0.1:34763",
+          "web_port": 36767
+        },
+        "sources": [
+          "platform/docs/architecture/decisions/0059-schema-validated-scaffold-configuration.md"
+        ],
+        "contracts": [
+          "platform/docs/architecture/contracts/scaffold-environment-and-generation.md"
+        ],
+        "patterns": [
+          "api.owner-http.v1",
+          "web.react-shell.v1",
+          "errors.safe-envelope.v1",
+          "saving.none.v1"
+        ],
+        "extensions": [],
+        "deployment_manifest": "apps/public-shell-proof/deployment/manifest.json"
+      }
+    },
+    "reproducibility": {
+      "files": 27,
+      "manifest_equal": true
+    },
+    "installation_manifests": {
+      "package.json": {
+        "sha256": "dfde370f90135b26270fac9e7daa5be40d3cb295fba428a45c203db3e8d05bea"
+      },
+      "apps/pts/web/package.json": {
+        "sha256": "acf38e34bbfd551dfebff5848465ce76458ca3c1ee18009bbf7924ce27be15ff"
+      },
+      "apps/scribeswell/web/package.json": {
+        "sha256": "d6259b9abf9b0f84c9d707a906163c0a3c238299c68530a938700c78c7f6b3aa"
+      },
+      "platform/api-client/package.json": {
+        "sha256": "1dda2dbf5c959911e5c12968005f5e91278927ded1490ac76431653388624c3b"
+      },
+      "platform/app-directory-client/package.json": {
+        "sha256": "9def51ac98248759780b4b2093e2a45c0d8acccf2f6b32ce42edd27fa3e2c11b"
+      },
+      "platform/builder-cli/package.json": {
+        "sha256": "59ec4a908ba1feb4a6b9c055c5b5d2d45763ee2d3f23a023d6af972a289c1a91"
+      },
+      "platform/env-web-qualification/package.json": {
+        "sha256": "3935dc154083d14bac5eeb11c22de352093cb665e2785ec0adefa2e4f4b5ffff"
+      },
+      "platform/shared/package.json": {
+        "sha256": "c8013048649b02c92435966a8611b6dac0e23b1cc32634432fa7b1606694ee4c"
+      },
+      "platform/ui-business/package.json": {
+        "sha256": "e74b7daaed6a0d5e721c60b7bfd79025ce752bd4b3f26c9edaf5d00d9839a53e"
+      },
+      "apps/public-shell-proof/web/package.json": {
+        "sha256": "3e963aa6aa25a3b343cd2e8ab01cc374836d7993e0d5e406b011dd3d5763bec6"
+      }
+    },
+    "root_lock": {
+      "base_sha256": "d582e3e82cab94dcee48c9237a2a8d9a156eb916f443a3e04b7412448e7eb9f7",
+      "extended_sha256": "7a3b5c7a3eb7d4ed7f088313a00a32847be743e49429a7906365a366ccaed3b0"
+    },
+    "dependencies": {
+      "packages": {
+        "react": {
+          "version": "19.3.0",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/react/package.json",
+            "sha256": "6e003e4e9ed25afa7fdd55613f8aa877cefa9b359d9c13f81ee704030248e24e"
+          }
+        },
+        "react-dom": {
+          "version": "19.3.0",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/react-dom/package.json",
+            "sha256": "136d4af63de473392ea79d6a21932b0ed9eb37fe518ce70f4621250f3d79e9bb"
+          }
+        },
+        "vite": {
+          "version": "8.3.4",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/web/node_modules/vite/package.json",
+            "sha256": "260a0a7a96a35e1b657480014c0f3b592b70061e42099edefc8fe97972f05fd4"
+          }
+        },
+        "@vitejs/plugin-react": {
+          "version": "6.1.2",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/web/node_modules/@vitejs/plugin-react/package.json",
+            "sha256": "b40248af3bd75adf396d903d042c09ca4f585dcdd9460d51eeeeb83c01a48643"
+          }
+        },
+        "typescript": {
+          "version": "7.0.2",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/typescript/package.json",
+            "sha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+          }
+        },
+        "@types/react": {
+          "version": "19.3.0",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/@types/react/package.json",
+            "sha256": "505c0df4cd73d6a02c946bd9b81451584bd9c83ea72d75cff9b826efceaa19c2"
+          }
+        },
+        "@types/react-dom": {
+          "version": "19.3.0",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/@types/react-dom/package.json",
+            "sha256": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180"
+          }
+        },
+        "@types/node": {
+          "version": "26.6.5",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/@types/node/package.json",
+            "sha256": "e9bf302124358d90ec233c509c4f9fb2223129b988da8147b5c1bf835f652e86"
+          }
+        },
+        "@playwright/test": {
+          "version": "1.64.0",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/@playwright/test/package.json",
+            "sha256": "fdf7f73664765c38b043241c72e3b0ce6db74fc80fe90f5b17c3768bc39fb1e3"
+          }
+        },
+        "@platform/api-client": {
+          "version": "0.1.0",
+          "metadata": {
+            "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/platform/api-client/package.json",
+            "sha256": "1dda2dbf5c959911e5c12968005f5e91278927ded1490ac76431653388624c3b"
+          }
+        }
+      },
+      "commands": {
+        "tsc": {
+          "package": "typescript",
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/typescript/bin/tsc",
+          "sha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd"
+        },
+        "vite": {
+          "package": "vite",
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/apps/public-shell-proof/web/node_modules/vite/bin/vite.js",
+          "sha256": "de5833362e640673962f16e255bf8738d4380a68601b9af26217eee4e1bac36d"
+        },
+        "playwright": {
+          "package": "@playwright/test",
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/@playwright/test/cli.js",
+          "sha256": "79e23e6a249176295b8490567daa7717448a75866d6ea6f6b296ff3d23305c69"
+        },
+        "platform-api-client": {
+          "package": "@platform/api-client",
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/platform/api-client/src/cli.mjs",
+          "sha256": "f3a36934bfb3e9c264b8e2fe4ddf0cafbac88c7aba4ebda0a6ffb52003059377"
+        }
+      },
+      "codegen": {
+        "name": "@hey-api/openapi-ts",
+        "version": "0.99.0",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/@hey-api/openapi-ts/package.json",
+          "sha256": "1c3cb233d1513dbbe3ed40396acf64f659b5b2f1c5819ee1d5ed57e8c9e2a27c"
+        },
+        "payload": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/node_modules/@hey-api/openapi-ts/dist/run.mjs",
+          "sha256": "3edc500900c40e349d7dc2c7d4f1333e0a1410943c627ed6870345f563698223"
+        }
+      },
+      "compatibilityCompiler": {
+        "name": "typescript",
+        "version": "6.0.3",
+        "metadata": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/platform/api-client/node_modules/typescript/package.json",
+          "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9"
+        },
+        "payload": {
+          "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/scaffold-public/proof-shAWpc/root/platform/api-client/node_modules/typescript/lib/typescript.js",
+          "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+        }
+      }
+    },
+    "python_lock": {
+      "independently_resolved": true,
+      "sha256": "869ab540e6ebda321fe03f936d7869c23d663b675e0001460af7998f16928349"
+    },
+    "development": {
+      "status": "passed",
+      "proxy_health": true,
+      "brand": "Public Shell Proof",
+      "title": "Public Shell Proof",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "cleanup": {
+        "browser_closed": true,
+        "dev": {
+          "exit_confirmed": true,
+          "forced": false
+        },
+        "api": {
+          "exit_confirmed": true,
+          "forced": false
+        }
+      }
+    },
+    "browser": {
+      "status": "passed",
+      "health_responses": 4,
+      "outage_responses": 1,
+      "unavailability_verified": true,
+      "browser": {
+        "path": "/home/ck/repos/innodat/agriplatform/platform/deployment/.local/web-baseline-qualification/browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+        "sha256": "4fa61f0ba0b4f89b7bec242c32ca16d3bccf69dbfef0651924a9ba8fede5f9d6"
+      },
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "health": true,
+      "failures": [],
+      "expected_text_verified": true,
+      "cleanup": {
+        "api": {
+          "term_sent": true,
+          "forced": false,
+          "kill_sent": false,
+          "exit_confirmed": true,
+          "exit_code": null,
+          "signal": "SIGTERM"
+        },
+        "browser_closed": true,
+        "browser_server_closed": true,
+        "preview_closed": true
+      }
+    },
+    "output_files": {
+      "AGENTS.md": "7457cfab294e420d9e776c8664df264bd7196b8b18782d6ca2501f7e92873013",
+      "README.md": "d0281d2748645415d66ff1e11a5b25faa62dae503835400a0df80c57d896f1bf",
+      "SCAFFOLD.md": "a539ec2c7e53782928ab4b3414c50aa497d97d3a792d97ab7857e56fe0a1cc79",
+      "generation-inputs.json": "c82fb0518be98500cf2c5b73bd5395eaf3c398e196e469cb28351289e8638d04",
+      "local.example.json": "0538c1f08204bc201b604a29d9714252a93ec4cb0b225c9c3df95e8d2b0098b7",
+      "local.json": "0538c1f08204bc201b604a29d9714252a93ec4cb0b225c9c3df95e8d2b0098b7",
+      "web/README.md": "4dac65215b5942259b285741f5ecdd873c043f166c4f8041aaeb7e9c71d43e12",
+      "web/index.html": "97d7851904a570a52356cdc865e1721105a33da1b1d86f3fc5a7385529bbc7a8",
+      "web/package.json": "3e963aa6aa25a3b343cd2e8ab01cc374836d7993e0d5e406b011dd3d5763bec6",
+      "web/tsconfig.json": "ac40b76883ef6fbaee966cb0de3cd4bb7f19d36ffe99ef1828e6e5aaa171825d",
+      "web/vite.config.ts": "2bed78620202c8c6e1ab3473b4a878b9af70092a77084d35e9eda63d043a567f",
+      "web/src/App.tsx": "59892f453cede7f6f04714f4a01fc42305670f56a8879d05e66b73ed097f5828",
+      "web/src/main.tsx": "ddbb92ad191bd554c28268220d9fdcbaa5906f30786530b55823f7049aa17e6a",
+      "web/src/styles.css": "642c7448e8b25660dfb4c9d3a1ff6c2c19ba0841e9e05b6b16c276f01c4bd411",
+      "web/src/api/health.ts": "0cb5fe9bd813b5cc8b1ac88ab040eba0c97bc59c43d323e10ebd19bf6b5e0ef9",
+      "web/src/api/generated/index.ts": "623175a9170a0a22dc8802d502eafba0432ea72b4dac0c6ee8b5124bde718381",
+      "web/src/api/generated/types.gen.ts": "362956e778d7f4d9c5d9d0fc4bf65bfdda88f8acd0cc01fa2c6b80b769d6d320",
+      "web/scripts/browser-smoke.mjs": "8f9b019d7dbf46f0b535f75872fed73923755a924d1436256db1453692f47e35",
+      "web/scripts/proof-support.mjs": "a75bec24bdf2219822750c9b67e08265b9ced2126407e327ce4261398c2b6a21",
+      "web/scripts/public-config-boundaries.mjs": "11d02ef337df36573567394bd6f2d0ad1739faaf9073934a6dde4aa9467b6bf9",
+      "web/scripts/public-development-journey.mjs": "5b767006338fe0185a8d0138533a751c53a7773930a70c44511a1951c64a5952",
+      "web/scripts/test-health.mjs": "6377de6aa5ce4bfec63e722c56175902e6bad19139ff58673adda2caa56a54bd",
+      "docs/planning.md": "84f2e91f06826c2c05ce45362bd4edb96a4a98be0ca9fe8458fd7e3e0538c6f2",
+      "api/AGENTS.md": "7d196429332f1f918a5712cc932b69911d22bc285b01ee20684c3e176693fa47",
+      "api/README.md": "4e853ef459dab8ae9eada86d5a6f62187f26a6c5324cdb05eaea4149860e7de3",
+      "api/export_openapi.py": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69",
+      "api/main.py": "b07f88f4442fa046c6d2d995261b4a5aa40f8983d7c4a061d9bf3cf5b0409dda",
+      "api/openapi.json": "f767137b14256780d8e4042712fc2a61bc6ca7a32ef8b08f3e0e418c1e59043e",
+      "api/pyproject.toml": "2db2c7f239a1f3353fbe2daf328dbe37aa35e0402825ede63ba7bdf096ef9d5d",
+      "api/safe_errors.py": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df",
+      "api/start.py": "95366bdbd5935edd2d80bdf700880ad3d2bd0e9f5cc9ee3b090a9d3a8e082e4c",
+      "api/uv.lock": "869ab540e6ebda321fe03f936d7869c23d663b675e0001460af7998f16928349",
+      "api/tests/test_runtime.py": "507a8fe535f6a4dbf8f1485a8327faf26c9039b38308255d7475b2ee480c862f",
+      "api/migrations/README.md": "19059eaaeb7377649131ba7a2970896b966e6dc3f0c6305ec8b9086dfad368eb"
+    },
+    "evidence_sha256": {
+      "browser-result.json": "7a91ff03b5766b4c646ee4d3712b514577b173cf63a21e8b0eb08b89344b083f",
+      "browser-cleanup.json": "003d4840881aed1e67a26e4ec2cdc34371aa779ba286e20772e3fa3f51362732",
+      "development-result.json": "b6a8cf69f1c336641b3d6c45911c0503fdc686d99145add04ca2d641742aca2a",
+      "development-cleanup.json": "b8fa5570e9ede6e7c9119051d193afde5d001b3b98bff079f6014dcde440e8b9",
+      "desktop.png": "8a1981cd3ddeceaa52cd7a99dfa66ed24a382dd2c1f36c160a346cb8ac664401",
+      "mobile.png": "15ed1678bed5baf8448333c464266e9ab8ed37573d4941184afbc43b5609e8b4",
+      "dev-desktop.png": "8a1981cd3ddeceaa52cd7a99dfa66ed24a382dd2c1f36c160a346cb8ac664401",
+      "dev-mobile.png": "15ed1678bed5baf8448333c464266e9ab8ed37573d4941184afbc43b5609e8b4"
+    },
+    "focused_verification": {
+      "command": [
+        "platform/deployment/.local/kdg-toolchains/ad277eef-a10e-4aac-bb82-5743653fb2e0/payload/node/bin/node",
+        "--test",
+        "platform/builder-cli/tests/recipe.test.mjs",
+        "platform/builder-cli/tests/schema.test.mjs",
+        "platform/builder-cli/tests/references.test.mjs",
+        "platform/builder-cli/tests/scaffold-preservation.test.mjs",
+        "platform/builder-cli/tests/scaffold-extensions.test.mjs",
+        "platform/builder-cli/tests/application-renderer.test.mjs",
+        "platform/builder-cli/tests/application-public-generation.test.mjs"
+      ],
+      "exit_code": 0,
+      "passed": 53,
+      "duration_ms": 45063.047729,
+      "log": ".local/leave-p1-20261026/reviewed-focused.tap",
+      "log_sha256": "61869cd31dabb652de43a1affdf83fcd1285900536208ec934f95772a8e8fbb8",
+      "type_check_exit_code": 0,
+      "schema_check": "schema_current",
+      "managed_parity": [
+        "KDG Auth",
+        "KDG write context",
+        "KDG database"
+      ]
+    }
+  }
+}
