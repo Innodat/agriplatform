@@ -254,7 +254,11 @@ has its own root-owned approval directory.
 
 The mode 0600 ledger credential file contains a single canonical Supabase
 PostgreSQL URL for `shared_release_ledger_reader` with `sslmode=verify-full`.
-Provision this credential through controlled owner administration. Give it only
+Provision this credential through controlled owner administration after the
+exact hosted migration profiles have qualified the reader access. The current
+Access and Identity profiles fingerprint ledger and schema ACLs, so an additional
+grant requires a compatible owner readback contract before production configuration.
+The reader should have only
 connection rights and `USAGE` on the seven managed schemas and column-level
 `SELECT (version_num)` on each schema's `alembic_version`. Set the login
 without owner, inherited, migration, DDL or business-data privileges. Verify the
