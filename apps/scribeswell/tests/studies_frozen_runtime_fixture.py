@@ -20,10 +20,7 @@ import studies_owner_fixture as owner
 import studies_readiness_integration_fixture as integration
 from studies_readiness_integration_fixture import ReadinessIntegrationQualification
 
-RUNTIME_MODULES=('main.py','organization_check.py','studies_access.py','studies_identity.py',
-    'studies_contract.py','studies_readiness.py','identity_preferences.py','caller_policy.py',
-    'capability_contract.py','capability_check.py','identity_context.py','discovery.py',
-    'discovery_contract.py','discovery_query.py')
+RUNTIME_MODULES=('main.py', 'organization_check.py', 'organization_entry.py', 'studies_access.py', 'studies_identity.py', 'access_errors.py', 'account_identity.py', 'database.py', 'studies_contract.py', 'studies_readiness.py', 'identity_preferences.py', 'caller_policy.py', 'capability_contract.py', 'capability_check.py', 'identity_context.py', 'discovery.py', 'discovery_contract.py', 'discovery_query.py', 'people_setup.py', 'actor_display_runtime.py', 'actor_display_http.py', 'actor_display_contract.py', 'actor_display_native.py', 'current_session_runtime.py', 'current_session_http.py', 'current_session_contract.py', 'current_session_native.py', 'file_cleanup_native.py', 'file_cleanup_preflight.py')
 INPUTS=('pyproject.toml','uv.lock',*RUNTIME_MODULES,'deployment/verify_runtime.py',
     'deployment/package_runtime.py','deployment/Dockerfile','deployment/Dockerfile.dockerignore')
 

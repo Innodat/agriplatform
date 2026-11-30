@@ -1,6 +1,18 @@
 # Acceptance and verification
 
-Derived companion to [SPEC.md](SPEC.md). These are required future acceptance cases, not tests claimed to pass in the application. Stable capability IDs map to the kernel. Readiness questions identify dependencies, not permission to omit the case.
+Derived companion to [SPEC.md](SPEC.md). These are required acceptance cases; a bounded implementation result never implies every capability is complete. Stable capability IDs map to the kernel. Readiness questions identify dependencies, not permission to omit the case.
+
+## Current qualification boundary (event453)
+
+Personal owner-independent paths have final1174browser passes/2expected native-only
+skips, actual native backend qualification and a separately corrected/passing real
+app API/database/browser bridge. SPEC and its linked final integration evidence retain
+exact commands, source scopes and all unsuccessful runs; this is not a single green
+full native claim. ST-14 physical devices, ST-36 live registration and shared-source
+parts of ST-03/ST-17–20/ST-29–30 remain unfulfilled/gated. ST-37–38 native mechanisms
+are qualified on disposable fixtures; production/owner release acceptance remains open.
+The following38observable cases and their IDs remain unchanged. Earlier prerequisite
+notes below describe historical stages and are superseded only by this scoped result.
 
 ## Requirement-to-test cases
 

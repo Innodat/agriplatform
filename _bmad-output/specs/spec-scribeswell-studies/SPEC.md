@@ -18,6 +18,7 @@ companions:
   - ../../../apps/scribeswell/docs/WORKSPACE_RESTORATION_V1.md
   - ../../../services/access/STUDIES-ENROLLMENT.md
   - corpus-publication.md
+  - ../../../apps/scribeswell/docs/HIGHLIGHT_EVIDENCE_CONTRACT.md
   - reader-interaction.md
   - ../../../apps/scribeswell/docs/CORPUS_CALLER_PREPARATION.md
   - ../../../apps/scribeswell/docs/CORPUS_PREPARATION_TOOL.md
@@ -33,6 +34,10 @@ companions:
   - ../../../platform/docs/architecture/decisions/0050-inline-draft-save-failure-and-exit-confirmation.md
   - ../../../platform/docs/architecture/decisions/0051-saving-conventions-by-workflow.md
   - ../../../platform/docs/architecture/decisions/0053-capability-scoped-access-in-mixed-scope-applications.md
+  - ../../../apps/scribeswell/docs/OWN_HIGHLIGHTS_V1.md
+  - ../../../apps/scribeswell/docs/OWN_COPIES_V1.md
+  - ../../../apps/scribeswell/docs/STUDY_DETAILS_DISCOVERY_V1.md
+  - ../../../apps/scribeswell/docs/PRIVATE_MIGRATION_REPORT.md
 sources: []
 ---
 
@@ -116,6 +121,129 @@ The [implementation contract map](brownfield.md#gates-before-implementation) ass
 
 
 ## Bounded runtime status
+
+
+### Truthful private migration evidence — event471, 2026-10-27
+
+The app worker now reports observed before and committed after0009 through one pure
+app-owned contract, consumed by its supervisor and platform host. Old four-field0001
+success is refused for this release. Package/history fingerprint coverage is updated;
+ordinary frozen-history migrations and previous public/private consumers remain usable.
+Six real PostgreSQL report/commit/rollback/retry cases and the historical compatibility
+case passed on separate fresh fixtures, with131checked sources unchanged. Parent
+focused regression passed92tests;77other opted-in native skips are separate from those
+seven executed native cases. All three reviews returned no findings or deferrals.
+Both owned PostgreSQL containers/volumes were removed after normal stop and released
+their dynamic ports. No KDG/Leave fixture, Access implementation or production activation
+changed. The [adopted private report contract](../../../apps/scribeswell/docs/PRIVATE_MIGRATION_REPORT.md)
+closes the false-report defect only. Default Access current-head readiness, actual
+production release/recovery, external mail, recipient/Notification and physical-device
+gates remain. This supersedes the report-mismatch portion of event467's handoff.
+
+
+### Next owner readiness handoff — event467, 2026-10-27
+
+Local real-owner/signup qualification remains passed. Default Access startup still
+needs its owner readiness contract updated: the current validator/preparer requires
+Identity0021/Access0016, while qualified current heads are0025/0018. The private
+Studies helper upgrades head0009 but reports0001, which both application and host
+release consumers require. The [operational owner handoff](../../../apps/scribeswell/docs/OWNER_READINESS_HANDOFF.md)
+records source evidence, exact requests and the next consuming ATDD/native sequence.
+Seven existing readiness/release tests pass; they exercise the older contract and
+are not current-head startup or activation proof. No replacement owner wire, runtime
+change or production activation is adopted here. Recipient/Notification, real-device
+and external mail gates remain separate.
+
+
+### Real standalone signup qualification — event463, 2026-10-27
+
+The closed Scribeswell local profile now supports actual UI signup, required email
+confirmation and captured local mail. Fresh native qualification passed in286.15s
+with289sources unchanged, including the original owner and disabled-access checks.
+Unconfirmed login, valid confirmation, explicit enrollment, separate study creation,
+consumed links and a genuinely elapsed122-second expiry all passed with independent
+SQL. Confirmation alone adds only the profile and its existing Identity INSERT audit;
+it creates no actor binding, grant or study. Enrollment remains explicit and personal.
+Parent final focused verification passed195tests with11sources unchanged.
+
+This supersedes the local signup gate in older dated checkpoints only. Production
+registration/SMTP delivery, default service startup, recipient/Notification runtime,
+physical-device checks and coordinated release activation remain open. All9fixture
+ports are free and its network removed; KDG/Leave are untouched. Shared mixed-owner
+deployment edits remain uncommitted with an exact additive patch. Historical runner,
+timeout and oracle failures remain disclosed; no production readiness is inferred.
+See [the native signup evidence](../../../apps/scribeswell/docs/STUDIES_OWNER_INTEGRATION_EVIDENCE.md#real-signup-native-proof--2026-10-27).
+
+### Isolated owner HTTP/domain qualification — event458, 2026-10-27
+
+The dedicated Scribeswell target uses Auth55491/database55492 and independent ports,
+namespace, project and subnet. Fresh real-provider/Access/Identity/app browser and
+independent SQL qualification passed (94.52s); both the workflow and disabled-access
+denial scenarios passed, with284source hashes unchanged. Parent focused regression
+passed113tests. All owned test processes stopped normally, all nine fixture ports
+were released and its exact empty network was removed. KDG55481/55482 stays outside
+this target; no request to stop KDG or Leave is needed for this check.
+
+This clears the fresh HTTP/domain integration gate and supersedes the occupied-port
+restriction in the older checkpoint below. It consumes current owner preparation;
+it does not qualify default Access deployment startup, standalone signup, shared
+recipients/Notification, physical devices or coordinated release activation. Existing
+lint and release-report gaps remain. Earlier failures and explicitly lost temporary
+proofs remain distinct from the final pass. See the app documentation's
+[owner integration evidence](../../../apps/scribeswell/docs/STUDIES_OWNER_INTEGRATION_EVIDENCE.md#dedicated-isolated-owner-fixture--2026-10-27)
+for commands, safe evidence and limits.
+
+
+### Current final integration qualification (events448–453)
+
+The development/test opt-in implements standalone account entry, explicit personal
+Access enrollment, own studies/notes/autosave, collected passages and rich links,
+own highlights, independent copies/conflict recovery, study details and contextual
+own-note discovery, four panes, tabs and same-device metadata restoration. Public
+reading stays independent. These are bounded personal features; shared-source
+capabilities and full release acceptance are not implied.
+
+Final desktop/mobile browser verification passed **1174cases/2expected native-only
+skips24.4minutes**,103selected source hashes unchanged. Final TypeScript/build
+passed; OpenAPI/catalogue/pinned DTO/database-helper/composition checks passed.
+The complete native run recorded **2383passes/1browser-bridge fixture failure**;
+that identity fixture was corrected and the actual app API/PostgreSQL/browser
+bridge independently passed on final runtime. Only four frontend/test files changed
+since the complete native run; backend/migrations/contracts remained unchanged.
+These are distinct runs, not a rewritten single green native result. Exact commands,
+source scopes, all failures and review outcomes remain in
+[final integration evidence](../../../apps/scribeswell/docs/FINAL_INTEGRATION_EVIDENCE.md).
+App lint could not execute: the available ESLint6.4.0 lacks project configuration.
+
+Fresh owned PostgreSQL17 qualifies actual private migrations/RLS/permissions,
+notes/copies/highlights/details/context, publication/rollback/concurrency and
+original-operation recovery. Actual checked-in-source import/publication and the
+supported50,000verse/1,000,000token capacity cases executed. Publication budgets
+remain58swork/60stotal/5sSQL; a focused56.748s observation is not an SLA.
+The private head is0009; explicit publication-capacity-v1 reaches public0006,
+preserving historical pinned profiles. No retained/production corpus was changed.
+
+Sole-conflict outline reentry now preserves Stay and fetches current content only
+after valid last-context Switch anyway. Shared/clean/unknown lanes retain their
+existing reuse/retry behavior. A faithful controlled regression protects newer
+manual reader position against pending initial restoration. Earlier invalid harness
+proof was withdrawn; historical scroll failure identity and startup transport causes
+remain unknown despite the final successful matrix. Original failures stay recorded.
+
+Required standalone account creation still needs its owner-supported live signup/
+confirmation profile; frontend tests/admin-created accounts do not establish it.
+Current fresh live-owner retesting was blocked by occupied approved55481/55482ports,
+left untouched. The independent DB/browser bridge uses a local Access HTTP stub.
+Recipient/invitation operations and Notification remain proposed/undelivered, gating
+sharing and shared private responses. Physical iOS/Android selection/keyboard checks
+and coordinated private-head release reporting also remain open. Production stays
+disabled; no competing Access, Leave/factory implementation or accepted ADR change.
+
+## Historical implementation checkpoints
+
+The following retain their original component-stage evidence and limits. Event453
+supersedes their pending-native/browser status only for the bounded qualification
+above; it does not erase failed runs or close owner/device/release gates.
 
 The development/test opt-in implements standalone account entry, explicit personal
 enrollment, ordinary own-study/note creation, autosave/reopen and saved-study rename.
@@ -227,3 +355,73 @@ mobile-scroll failure, not a clean suite. Its cause remains unverified despite
 Local checkpoint a5172ca1677f1638b837b6908c5b07a8c48a41a2 (event408), no push.
 The new Notes behavior is component-verified; the public-scroll investigation,
 broader suite and all final integration/release gates remain open.
+
+The pure [highlight evidence comparison](../../../apps/scribeswell/docs/HIGHLIGHT_EVIDENCE_CONTRACT.md) is implemented and focused-tested. It does not establish current publication, authorize anchor writes or activate highlight UI. Trusted publication/snapshot adapters and the remaining highlight aggregate/selection work remain open.
+
+Complete immutable manifest-candidate assembly is also implemented and pure-tested with the comparison/source qualifier (107 passing tests). Candidates explicitly remain unpublished; protected fenced auditing/activation, live snapshots and persisted highlight behavior are still pending.
+
+The importer now supports explicit existing-attempt transaction binding and full approved-source preflight, verified by250 application-side tests. No enforcement/grant or publication activation is included. An optional reader-integrity rerun stalled after dependency restoration and required termination; it has no passing result, alongside the retained earlier mobile-scroll investigation.
+
+The closed-attempt audit adapter now reconciles the original seal operation and compares the enforced current closed corpus in one read-only snapshot, returning only an unpublished immutable candidate. Final335pure/application-side tests pass; durable attestation/staging, activation and live proof remain pending. The adopted highlight evidence contract closes their concrete retry, revision identity and auditor-version design without claiming runtime availability.
+
+Event427 records durable publication code at localfaac78ee0da3009ac7b69ca6423a2b74a6139b27: controlled auditor-fed immutable manifest staging/completion and current activation, safe original-operation reconciliation, and explicit publication-v1 migration profile preserving historical targets. Parent post-review422application-side tests passed46.30s with18unchanged source/reference hashes. Twelve findings were individually triaged; structural storage corrections and native regression cases are authored. Native SQL/permissions/races, maximum-manifest performance, transport containment and release activation remain unexecuted final gates; the initial publisher behavioral ATDD chronology gap stays disclosed. Reader proof, richer aggregate/highlight selection and persistence remain the next unimplemented consumer. See the adopted app highlight evidence contract and retained publication evidence; no live source publication or feature completion follows.
+
+
+### Current own-highlight implementation (event431)
+
+The adopted [own-highlight contract](../../../apps/scribeswell/docs/OWN_HIGHLIGHTS_V1.md)
+is implemented in the opt-in: coherent public proof, sticky whole-note aggregates,
+current-note selection/colour/repair/removal and reference discovery. Parent final
+qualification passed276 application tests,54 affected desktop/mobile cases,2 hermetic
+reader cases, build and generated checks on41 unchanged selected hashes. Local
+checkpoints `bc821997` / `5c5d095f` retain exact evidence. Eleven distinct independent
+review corrections are addressed; native-now execution was rejected under the explicit
+final-phase boundary. Earlier mobile startup/return failures and characterization/red
+chronology gaps remain disclosed. Authored migrations/native cases do not establish
+actual SQL/owner/device/release qualification. Conflict recovery/copies, study details
+and relevant-own-note discovery continue next; recipient/Notification owners still gate
+sharing/private responses. Standalone account creation remains required.
+
+
+### Current own-copy implementation (event436)
+
+The adopted [own-copy contract](../../../apps/scribeswell/docs/OWN_COPIES_V1.md)
+implements separate Review latest/Use latest, independent conflict forks, note duplication
+and coherent bounded whole-study copies with immutable minimal private credit.
+Checkpoint47529be6acde6e0dd8373ee1bbf571e9d5e09e75 is local only. Parent290application
+tests passed; browser56/58 followed by both corrected E1 fixture cases passed with
+identical runtime/contracts, not a single58-green run. Build and generated checks
+passed. Exact chronology and review corrections are in OWN_COPIES_EVIDENCE.md.
+Native SQL/permissions/rollback tests are authored only. Final live owner, device,
+standalone-registration environment and controlled release qualification remain open;
+shared recipient/notification contracts remain undelivered. Study details and relevant
+own-note discovery are the next implementation slice, still design only here.
+
+
+### Current study details and contextual discovery (event439)
+
+The adopted [details/discovery contract](../../../apps/scribeswell/docs/STUDY_DETAILS_DISCOVERY_V1.md)
+implements optional introduction/source, explicit whole-form Save/Cancel and
+receipt-compatible create/rename/copy behavior. Passage-context own-note discovery
+has bounded server filtering/cursors, separate saved Preview and explicit guarded
+Open/reveal without implicit highlight retargeting. Local checkpoint
+55681ae99fa883a04dcda15dcbe9517a110e0356 retains exact implementation/review evidence.
+Parent310application tests and44affected plus18review browser cases passed on the
+same runtime; final2normal-UI guard cases append only characterization. Build and
+generated checks pass. Twelve native cases and0008 are authored/uncollected, not
+actual SQL qualification. Controlled publication containment and combined native/
+owner/device/release tests remain. Signup environment and recipient/Notification
+owner dependencies remain unresolved; no shared access or release readiness claim.
+
+
+### Current supervised publication and qualification transition (event441)
+
+Checkpoint7c0e9319c8dc05cd51a3814d7753db0d3048ff81 adds supervised publication and
+original-operation lookup to the existing adopted caller contract. It reuses bounded
+child containment, retains controller-v1 protocol, validates original publication
+receipts and preserves safe known audit failures. Parent144affected application
+tests passed5.32s on11unchanged source hashes; native recovery and real-source/
+capacity timing remain unqualified. All planned owner-independent implementation
+slices are checkpointed. Final combined isolated PostgreSQL qualification has begun;
+this is in progress, not a pass or activation claim. Standalone signup environment,
+recipient/Notification owners, physical devices and controlled release remain gates.

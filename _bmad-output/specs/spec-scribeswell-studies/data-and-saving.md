@@ -519,3 +519,62 @@ unchanged. The malformed-note correction is complete at local checkpoint
 a5172ca1677f1638b837b6908c5b07a8c48a41a2 (event408), no push; all wider gates remain.
 See NOTE_RESPONSE_BOUNDARY_EVIDENCE.md. No native,
 actual-owner/session, provider or release qualification follows.
+
+
+### Current own-highlight implementation (event431)
+
+The adopted [own-highlight contract](../../../apps/scribeswell/docs/OWN_HIGHLIGHTS_V1.md)
+is implemented in the opt-in: coherent public proof, sticky whole-note aggregates,
+current-note selection/colour/repair/removal and reference discovery. Parent final
+qualification passed276 application tests,54 affected desktop/mobile cases,2 hermetic
+reader cases, build and generated checks on41 unchanged selected hashes. Local
+checkpoints `bc821997` / `5c5d095f` retain exact evidence. Eleven distinct independent
+review corrections are addressed; native-now execution was rejected under the explicit
+final-phase boundary. Earlier mobile startup/return failures and characterization/red
+chronology gaps remain disclosed. Authored migrations/native cases do not establish
+actual SQL/owner/device/release qualification. Conflict recovery/copies, study details
+and relevant-own-note discovery continue next; recipient/Notification owners still gate
+sharing/private responses. Standalone account creation remains required.
+
+
+### Current own-copy implementation (event436)
+
+The adopted [own-copy contract](../../../apps/scribeswell/docs/OWN_COPIES_V1.md)
+implements separate Review latest/Use latest, independent conflict forks, note duplication
+and coherent bounded whole-study copies with immutable minimal private credit.
+Checkpoint47529be6acde6e0dd8373ee1bbf571e9d5e09e75 is local only. Parent290application
+tests passed; browser56/58 followed by both corrected E1 fixture cases passed with
+identical runtime/contracts, not a single58-green run. Build and generated checks
+passed. Exact chronology and review corrections are in OWN_COPIES_EVIDENCE.md.
+Native SQL/permissions/rollback tests are authored only. Final live owner, device,
+standalone-registration environment and controlled release qualification remain open;
+shared recipient/notification contracts remain undelivered. Study details and relevant
+own-note discovery are the next implementation slice, still design only here.
+
+
+### Current study details and contextual discovery (event439)
+
+The adopted [details/discovery contract](../../../apps/scribeswell/docs/STUDY_DETAILS_DISCOVERY_V1.md)
+implements optional introduction/source, explicit whole-form Save/Cancel and
+receipt-compatible create/rename/copy behavior. Passage-context own-note discovery
+has bounded server filtering/cursors, separate saved Preview and explicit guarded
+Open/reveal without implicit highlight retargeting. Local checkpoint
+55681ae99fa883a04dcda15dcbe9517a110e0356 retains exact implementation/review evidence.
+Parent310application tests and44affected plus18review browser cases passed on the
+same runtime; final2normal-UI guard cases append only characterization. Build and
+generated checks pass. Twelve native cases and0008 are authored/uncollected, not
+actual SQL qualification. Controlled publication containment and combined native/
+owner/device/release tests remain. Signup environment and recipient/Notification
+owner dependencies remain unresolved; no shared access or release readiness claim.
+
+## Current bounded native qualification (event453)
+
+The implemented personal paths now have actual PostgreSQL17 migration/RLS,
+permission, coherent copy/details/context, rollback and original-operation evidence;
+see final integration evidence linked from SPEC. Private0009 corrects the metadata
+predicate; the unreleased0004 literal-DDL driver correction is retained with its
+observed migration failure/retry proof. Immutable historical0006 remains unchanged.
+Impossible-to-store NUL/lone-surrogate input is rejected safely at the owning
+server/editor/wire boundary; existing content, revisions and receipts survive.
+This supersedes earlier authored-only native status, not the required live signup,
+shared recipient/Notification or controlled-release gates. No unsent-input promise.

@@ -1061,3 +1061,54 @@ lost original acknowledgement.152capture+legacy/830affected checks passed,11nati
 cases excluded; six review findings addressed. Real owner/current authority/image/
 server/atomic-audit/SQL and physical power-loss gates remain open. Delivery now
 returns to Studies business readiness rather than automatically extending tooling.
+
+## Pure highlight comparison — implemented boundary
+
+The adopted [highlight evidence contract](../../../apps/scribeswell/docs/HIGHLIGHT_EVIDENCE_CONTRACT.md) provides exact complete-verse observation checking and inclusive saved-segment classification. Its synthetic tests establish comparison behavior only. Publication authority, fenced sealed audits, coherent live reader snapshots and new/repaired private-anchor acceptance remain proposed. A matching candidate or closed controller attempt never becomes ready authority through this primitive.
+
+The same adopted contract now defines implemented immutable manifest-candidate assembly: exact source qualification, complete verse inventory, globally distinct observed IDs and exact expected attempt/generation binding. Final combined pure suite107pass62.64s; eight individual review findings across the two slices addressed. Candidates explicitly report publication:false. No durable manifest, current activation, actual fenced database audit or live proof is inferred.
+
+## Importer consumer of the dormant fence — implemented boundary
+
+The adopted [highlight evidence contract](../../../apps/scribeswell/docs/HIGHLIGHT_EVIDENCE_CONTRACT.md#importer-transaction-binding--implemented-activation-deferred) now closes importer binding: same-transaction seed/chapter calls, full source checksum and qualifier before partial repair, exact original-byte reporting, and no-write verification/dry-run. Final250application-side tests pass6.87s with11relevant source/test fingerprints unchanged. Four review corrections are verified; physical permissions, alternate writers/pool reuse, activation and final integration remain unqualified. The optional unchanged reader-integrity check stalled and required termination, cause unverified. This does not enable enforcement, create a published manifest or supply live ready proof.
+
+## Closed-attempt audit — implemented observation, proposed publication writes
+
+The adopted [contract](../../../apps/scribeswell/docs/HIGHLIGHT_EVIDENCE_CONTRACT.md#closed-attempt-audit-adapter--implemented-durable-publication-pending) now implements the caller-owned auditor: qualify exact source before SQL, reconcile original seal under current authority, check enforced closed epoch/attempt and compare complete actual corpus in one read-only repeatable snapshot, then assemble an unpublished immutable candidate after successful exit. Finite execution/statement bounds do not claim hard transport containment. No new grants, migrations, source writes, supervision framework or ready publication.
+
+Final335pure/application-side tests pass18.56s with21source/test/fixture before-after hashes equal; all6review findings addressed. Actual lookup decoder compatibility is covered alongside exact corpus errors, late receipt deadlines and caller row-factory restoration. The retained API reader stall and earlier anonymous mobile-scroll failure remain unresolved; no native/owner/device/release acceptance is inferred.
+
+Decision419 and the adopted contract define proposed protected staging/activation: controlled auditor trust, globally immutable revision identity, version-bound canonical digest, bounded immutable batches/completion, per-write semantic operation replay/lookup and short fresh current-authority/closed-attempt activation with durable outcome. These write routines/records/profile/grant changes remain unimplemented. A candidate or historical acknowledgement cannot activate or reactivate evidence.
+
+## Durable publication implementation — event427
+
+The adopted app highlight evidence contract now has controlled internal publisher code, forward0004 immutable staging/batches/completion/outcomes/current pointer, and explicit publication-v1 migration/profile support. Historical0002/0003 migrations and generated references remain unchanged. Header-row serialization protects append/completion races; completion validates exact batch correspondence, canonical version-bound digest/counts and attribution. Historical authorized receipts never reactivate retired proof. Local checkpointfaac78ee0da3009ac7b69ca6423a2b74a6139b27 retains422post-review application-side passes46.30s and earlier evidence. Native SQL, restricted grants/RLS, actual concurrency, maximum-manifest time budgets, caller operation retention/transport containment and coordinated activation are still final-phase gates. Added native cases are authored only; the publisher behavioral ATDD chronology gap is preserved. Reader/public proof and private highlights are not implemented by this checkpoint.
+
+
+### Current supervised publication and qualification transition (event441)
+
+Checkpoint7c0e9319c8dc05cd51a3814d7753db0d3048ff81 adds supervised publication and
+original-operation lookup to the existing adopted caller contract. It reuses bounded
+child containment, retains controller-v1 protocol, validates original publication
+receipts and preserves safe known audit failures. Parent144affected application
+tests passed5.32s on11unchanged source hashes; native recovery and real-source/
+capacity timing remain unqualified. All planned owner-independent implementation
+slices are checkpointed. Final combined isolated PostgreSQL qualification has begun;
+this is in progress, not a pass or activation claim. Standalone signup environment,
+recipient/Notification owners, physical devices and controlled release remain gates.
+
+## Current bounded native implementation (event453)
+
+The explicit app-owned `publication-capacity-v1` profile selects public0006 through
+`SCRIBESWELL_MIGRATION_PROFILE`. Historical publication-v1 stays0004,
+reader-evidence-v1 stays0005 and dormant/controller targets stay0003; no default
+profile is silently advanced. The forward revision retains append/actor/completion
+serialization and immutable receipts while using statement-level guarded appends,
+set-based inventory comparison and an exactly qualified normalized-row encoder.
+Actual supported-artifact importer/publication and maximum50,000verse/1,000,000token
+cases passed on fresh owned PostgreSQL17, alongside failure/rollback/concurrency and
+byte/digest oracles. Pure source reuse is execution-scoped/copy-safe, never a cache
+of current authority or database observations. The unchanged58swork/60stotal/5sSQL
+bounds permit only explicit same-original-operation recovery; no automatic retry or
+stronger throughput guarantee follows. Retained/production activation and coordinated
+owner release evidence remain outside this qualification.

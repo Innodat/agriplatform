@@ -1,0 +1,95 @@
+Continue Expense planning and development using the existing React Native mobile app.
+Expense has implementation priority and should be finished before Leave implementation.
+Retain React Native; the earlier PWA migration/shared web scanner direction was withdrawn.
+
+Read AGENTS.md and any applicable nested instructions first. Use current working-tree
+files, including uncommitted changes, and preserve unrelated work. Then read:
+- apps/leave/docs/planning-handoff-e3.md: latest production/ownership and priority notes.
+- apps/leave/docs/implementation-plan.md: BMAD operating model, continuous scaffold
+  evolution and the latest Content ownership checkpoint. This is a workflow reference,
+  not Expense's product specification or a requirement to reproduce Leave's scope.
+- platform/docs/architecture/decisions/README.md and the applicable accepted decisions.
+- platform/docs/architecture/contracts/content-ownership-and-authenticated-read.md.
+- Existing E1-CONTENT-READ/PTS-ADOPT scopes and E4 Content obligations in
+  _bmad-output/planning-artifacts/epics.md; use them to reconcile shared ownership,
+  dependencies and acceptance, not duplicate Leave specifications in Expense.
+- platform/DESIGN.md, platform/EXPERIENCE.md, platform/builder-cli/README.md,
+  apps/kdg-capture/docs/shared-platform-handoff.md and applicable owner contracts.
+- Actual apps/expense/mobile and apps/expense/web code/manifests, Content clients,
+  finance schema/functions, services/content-service and legacy cs implementation.
+
+Use the new development approach established for Leave:
+1. Use BMAD as the sole generic delivery workflow. Start with bmad-help to assess the
+   current artifacts and select a proportionate path. Reuse the developed Expense app;
+   inventory actual behavior, dependencies and gaps rather than start a replacement.
+2. Establish Expense-owned authoritative requirements and delivery tracking. For new
+   or high-risk scope, resolve the appropriate PRD/spec, material UX, architecture,
+   epics/stories and bmad-sprint-planning readiness before bmad-build. Bounded, understood
+   changes use bmad-build once their affected contracts/acceptance are ready. Avoid
+   mechanically recreating every Leave artifact or inventing a competing lifecycle.
+3. Confirm/refine a delivery sequence collaboratively, then detail stories one at a
+   time. Preserve approved decisions. Keep each implementation item small enough for
+   one agent; split for concrete size/dependency reasons rather than mechanically.
+4. Trace source requirements and examples to stories and actual planned tests. Resolve
+   exact owner/API/schema/authorization/coordination/provider/recovery inputs before
+   affected story readiness. Keep design agreement distinct from runtime proof produced
+   during authorized delivery. Do not equate approved story counts with readiness PASS.
+5. Use ATDD as the outer loop and focused TDD inside: observe relevant acceptance failure
+   before implementation. Characterize risky existing behavior before refactoring.
+   Run the smallest relevant tests, affected contracts/acceptance, then justified wider
+   checks; record exact commands/results and verification gaps. Root build/dev is not
+   repository-wide verification. Use BMAD build/review, with additional code review for
+   identity/isolation/sensitive content/destructive migrations as applicable.
+6. For each item, record scaffold, shared-UI, agent-context, documentation and ADR impacts;
+   update applicable reusable artifacts/tests/docs in the same delivery. Prove neutral
+   patterns with first consumers before promotion; keep Expense business rules local.
+   Builder CLI/generator claims are not working tooling. Follow ADR-0059's thin versioned,
+   schema-validated scaffold-input direction without inventing a runtime application
+   engine or duplicating authoritative schemas/specifications. Exact inputs remain gated.
+7. Preserve short transactions, structural integrity, current authorization, actor/audit
+   attribution, idempotent operation recovery, revision/lifecycle guards, safe errors/logs
+   and controlled migrations before activation with explicit recovery. No service-owned
+   table access or server implementation imports across applications/services.
+
+Production and shared Content ownership:
+- User-confirmed 2026-10-18: only PtS and Scribeswell are in production. PtS alone uses
+  Content in production. Expense is not in production; no production Expense legacy-API
+  parity or live-data migration is required. Preserve useful existing behavior deliberately.
+- User agreed that the Expense session coordinates needed shared Content delivery under
+  Content service ownership, rather than waiting for Leave to build it. Reconcile with
+  existing E1 owner work; do not create a second service or silently discard its criteria.
+- Protect PtS production behavior/data during shared changes. Coordinate PtS/Access/Content
+  adoption and release recovery; nonproduction Expense status does not waive PtS safety.
+- Content owns upload sessions, verified immutable bytes, adapters, ownership/service
+  enforcement, private streaming and recoverable cleanup/disposal. Expense owns receipt
+  associations, current domain authority, capture/offline UX and receipt extraction.
+  Leave later consumes proven shared mechanisms with its own permissions/lifecycle/tests.
+- Follow ADR-0030/0036/0038/0054/0055: direct signed uploads, fixed verified byte identity,
+  bounded reference protection/reconciliation, authenticated private reads (no browser
+  bearer read URL), and race-safe cleanup. Leave's file limits are not universal defaults;
+  deliberate PtS limit changes need its own consumer contract and safe transition.
+- Before retiring a legacy path, inventory real callers and references; validate provider
+  parity and required consumer adoption. No blanket receipt-data migration is assumed.
+- Malware scanning is a future hardening upgrade, deferred for current memory capacity.
+  Preserve extensible safety state and actual type/size/checksum checks; no scanner chosen.
+
+Expense product direction to refine, not pretend already implemented:
+- Offline receipt capture is required. Distinguish device-saved from uploaded state and
+  define durable local files, interrupted work, account isolation and reconnect recovery.
+- Seek clear receipt images for OCR. Evaluate native scanning/OCR using existing code
+  and actual devices. No engine/vendor selected; Azure structured receipt extraction,
+  local OCR and matching/parsing remain options to measure against real receipts.
+- User regards a three-second extraction delay as significant. Agree measurable cold/
+  warm capture-to-review targets and field accuracy on representative devices before
+  committing. Native text recognition alone is not structured receipt understanding.
+- Give early image-quality/retake guidance; distinguish a bad image from an extraction
+  failure, preserve captured evidence and permit reviewed correction where appropriate.
+- Existing inspection found ordinary camera capture, an installed scanner dependency,
+  and no wired scanner/OCR pipeline in searched Expense source; recheck current files.
+
+Begin by reporting the existing implementation, relevant planning/contracts and the
+smallest proposed delivery sequence for discussion. Continue necessary read-only
+assessment while asking only material missing product questions. This prompt starts
+Expense work through BMAD; it does not authorize bypassing readiness, production changes,
+provider migration, deployment, legacy retirement or implementation of Leave. Do not
+commit/merge/deploy or reset unrelated changes unless separately authorized.

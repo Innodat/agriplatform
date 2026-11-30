@@ -83,6 +83,21 @@ def test_runtime_membership_refuses_changed_expected_source(tmp_path):
         frozen.require_runtime_sources(tmp_path,expected)
 
 
+def test_current_runtime_membership_covers_the_complete_packaged_owner_graph():
+    import runpy
+    packaged=runpy.run_path(str(frozen.owner.ACCESS/'deployment/verify_runtime.py'))['SOURCES']
+    assert set(frozen.RUNTIME_MODULES)==set(packaged)
+
+
+def test_archived_pre_extraction_runtime_graph_cannot_claim_current_membership(tmp_path):
+    for module in frozen.RUNTIME_MODULES:
+        if module not in ('access_errors.py','account_identity.py','database.py'):
+            (tmp_path/module).write_text('historical source bytes remain historical')
+    previous=frozen.runtime_inventory(tmp_path)
+    with pytest.raises(RuntimeError,match='qualification_runtime_membership_invalid'):
+        frozen.require_runtime_sources(tmp_path,previous)
+
+
 def test_container_cleanup_observes_exact_id_and_preserves_forced_outcome(tmp_path):
     run=object.__new__(frozen.FrozenRuntimeQualification)
     run.proof=tmp_path;run.containers={'name':'a'*64};run.container_stops=[]

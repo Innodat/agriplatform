@@ -181,3 +181,30 @@ Access or synthetic organization path is authorized.
 The app now consumes the delivered Access owner through a bounded server-only HTTP adapter and explicit browser enrollment proxy. Registration/public reading never enroll; no synthetic organization or competing Identity/Access implementation is introduced. Synthetic HTTP fixtures verify consumer binding, not live owner/provider readiness. Production consumer activation and recipient/invitation delivery remain gated; standalone signup is preserved. See the [delivery evidence](../../implementation-artifacts/spec-scribeswell-personal-notes-runtime.md) for exact tests and limitations.
 
 Event247 adds [actual local owner integration evidence](../../../apps/scribeswell/docs/STUDIES_OWNER_INTEGRATION_EVIDENCE.md): fresh provider-admin-created synthetic accounts use real verification callbacks and the actual Identity profile hook in the same native database. Checking before enrollment returns the delivered missing-actor503 and creates no actor, membership, grant or study. Explicit enrollment then supports create/write/reload without organization or PtS prerequisites; current app disable denies subsequent protected actions and retries. This qualifies HTTP/domain integration through supported real-database dependency injection. Standalone signup remains required and unqualified because the wrapper disables it; no default startup/readiness or production activation follows. Event250 records all13 review findings addressed without deferral and the final patched-source native pass.
+
+
+## Isolated owner qualification — event458
+
+Fresh real-provider/Access/Identity/Scribeswell HTTP and browser qualification now
+passes on the dedicated Scribeswell55491/55492 fixture, including independent
+attribution/isolation observations and disabled-access denial. It uses actual
+owner migrations and the existing injected Studies database seam, not default
+Access deployment startup. Synthetic admin-confirmed accounts and generated
+magic links do not prove standalone signup or email confirmation. Recipient and
+Notification delivery remain undelivered; actor existence still grants no access.
+
+
+## Real standalone signup qualification — event463
+
+The dedicated local Scribeswell profile now qualifies actual browser registration,
+captured email confirmation and explicit personal enrollment against the real owner
+services. Confirmation alone creates the Identity profile and its existing audit;
+no actor binding, grant or study is implied. Independent SQL verifies enrollment
+attribution and current permission before a separate study-create action. Fresh
+contexts reject consumed and genuinely expired links after actual122-second elapsed
+expiry. The full native proof passes286.15s with289sources unchanged; final focused
+verification passes195tests. [Actual evidence and retained failures](../../../apps/scribeswell/docs/STUDIES_OWNER_INTEGRATION_EVIDENCE.md#real-signup-native-proof--2026-10-27)
+supersede earlier local signup limitations only. Production mail/registration,
+default startup, recipient/invitation/Notification, physical devices and coordinated
+release remain separately gated. No Access implementation or organization authority
+was added; KDG and Leave profiles remain unchanged. All owned runtime is stopped.
