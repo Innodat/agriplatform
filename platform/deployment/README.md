@@ -210,6 +210,8 @@ install -o root -g root -m 0644 retaining_release.py host-release.py registry-de
   /opt/agriplatform-operations/retaining-release/
 install -o root -g root -m 0644 tls/renew.py \
   /opt/agriplatform-operations/retaining-release/tls/
+install -o root -g root -m 0644 ../../apps/scribeswell/migrations/catalogue.py \
+  /opt/agriplatform-operations/retaining-release/
 ```
 
 Use the existing dedicated deploy key on the private WireGuard source. Apply
@@ -243,7 +245,9 @@ has its own root-owned approval directory.
     "version": 1,
     "repository": "ghcr.io/innodat/agriplatform",
     "approval_dir": "/etc/agriplatform/retaining-approvals",
-    "ledger_credentials": "/etc/agriplatform/retaining-ledger-reader"
+    "ledger_credentials": "/etc/agriplatform/retaining-ledger-reader",
+    "ledger_ca": "/etc/agriplatform/retaining-ledger-ca.crt",
+    "ledger_ca_sha256": "<sha256 of the exact Supabase database CA file>"
   }
 }
 ```
@@ -251,16 +255,25 @@ has its own root-owned approval directory.
 The mode 0600 ledger credential file contains a single canonical Supabase
 PostgreSQL URL for `shared_release_ledger_reader` with `sslmode=verify-full`.
 Provision this credential through controlled owner administration. Give it only
-connection rights and `USAGE` on the eight owner schemas and column-level
+connection rights and `USAGE` on the seven managed schemas and column-level
 `SELECT (version_num)` on each schema's `alembic_version`. Set the login
 without owner, inherited, migration, DDL or business-data privileges. Verify the
-reader can observe the eight ledgers and is denied representative business data
+reader can observe the seven ledgers and is denied representative business data
 and ledger writes. The installed `psql` probe runs a bounded, read-only
-repeatable-read transaction against the canonical project with the system trust
-store. The expected schema names are `access`, `content`, `identity`, `leave`,
-`people`, `pts`, `scribeswell` and `scribeswell_studies`. Take ledger readings and
-perform owner migration windows under the same host release lock and the
-applicable database migration coordination.
+repeatable-read transaction against the canonical project. Use the verified
+Supabase database CA in a root-owned file protected from group and other writes.
+The coordinator passes the digest-verified bytes to `psql` and requires hostname verification.
+
+The managed schemas are `access`, `content`, `identity`, `leave`, `people`,
+`pts` and `scribeswell_studies`. Public Scribeswell still uses its legacy corpus
+schema. The reader uses PostgreSQL catalog metadata to verify the schema exists
+without an Alembic ledger and reports only `ledgers.scribeswell.legacy_catalogue_sha256`.
+It needs no rights on the public corpus schema. A missing schema, a newly present
+ledger or a changed catalog fingerprint blocks the corresponding approval or
+release. Public Scribeswell adoption follows the [owner migration runbook](../../apps/scribeswell/docs/MIGRATIONS.md)
+and requires a new hosted compatibility baseline once it lands. Take schema
+observations and perform owner migration windows under the same host release lock
+and the applicable database migration coordination.
 
 #### Exact evidence and artifact preparation
 
@@ -286,9 +299,11 @@ printf '%s\n' '{"schema_version":1,"action":"inspect"}' |
 
 Review the baseline against the required eight healthy services, the supported
 hosted owner ledger state, the seven shared routes, and the verified KDG binding.
-Review candidate and predecessor compatibility for the exact immutable images
-and observed ledgers. Include the owner migration/readback dossier and protected
-authenticated evidence for Leave, signed-in Studies and private PtS access.
+Review candidate and predecessor compatibility for the exact immutable images,
+observed ledgers and the legacy public Scribeswell catalog fingerprint. Include
+the owner migration/readback dossier, the public reader serving check for both
+image sets and protected authenticated evidence for Leave, signed-in Studies and
+private PtS access.
 Store three root-owned mode 0600 evidence files under
 `approval_dir/evidence/<SHA256>.json`. The digest is the SHA-256 of the exact file
 bytes. Store the root-authorized record as mode 0600 `approval_dir/<candidate SHA>.json`.

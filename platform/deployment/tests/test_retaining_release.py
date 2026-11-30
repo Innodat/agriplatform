@@ -18,6 +18,50 @@ import retaining_release as coordinator
 
 
 class RetainingRelease(unittest.TestCase):
+    def test_owner_readback_requires_legacy_catalogue_and_pinned_provider_ca(self):
+        heads = {name: ['fixture_head'] for name in (
+            'access', 'content', 'identity', 'leave', 'people', 'pts', 'scribeswell_studies')}
+        observed = {**heads, 'scribeswell': {'legacy_catalogue_sha256': 'a' * 64}}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            identity, ca = root / 'reader', root / 'provider-ca.crt'
+            identity.write_text('postgresql://shared_release_ledger_reader:synthetic@'
+                                'db.fixture.supabase.co/postgres?sslmode=verify-full\n')
+            ca.write_bytes(b'fixture CA')
+            config = {'supabase_url': 'https://fixture.supabase.co', 'retaining_release': {
+                'ledger_credentials': str(identity), 'ledger_ca': str(ca),
+                'ledger_ca_sha256': coordinator.digest(ca.read_bytes())}}
+            with (patch.object(coordinator, 'protected', side_effect=lambda path: path.stat()),
+                  patch.object(coordinator.host, 'execute') as execute):
+                identity.chmod(0o600)
+                def read_after_ca_rotation(*_args, env, **_kwargs):
+                    ca.write_bytes(b'rotated CA')
+                    self.assertEqual(Path(env['PGSSLROOTCERT']).read_bytes(), b'fixture CA')
+                    return SimpleNamespace(stdout=json.dumps(observed).encode())
+
+                execute.side_effect = read_after_ca_rotation
+                self.assertEqual(coordinator.owner_ledgers(config), observed)
+                ca.write_bytes(b'fixture CA')
+                execute.side_effect = None
+                arguments = execute.call_args.args[0]
+                env = execute.call_args.kwargs['env']
+                self.assertFalse(Path(env['PGSSLROOTCERT']).exists())
+                self.assertEqual(env['PGSSLMODE'], 'verify-full')
+                self.assertIn('REPEATABLE READ READ ONLY', arguments[-1])
+                self.assertNotIn('FROM scribeswell.alembic_version', arguments[-1])
+                self.assertIn('pg_catalog', env['PGOPTIONS'])
+
+                for bad_state in (None, ['unexpected_adoption'], {'legacy_catalogue_sha256': 'invalid'}):
+                    execute.return_value.stdout = json.dumps({**heads, 'scribeswell': bad_state}).encode()
+                    with self.assertRaisesRegex(coordinator.Refusal, 'owner_ledger_unverified'):
+                        coordinator.owner_ledgers(config)
+
+                execute.reset_mock()
+                ca.write_bytes(b'changed CA')
+                with self.assertRaisesRegex(coordinator.Refusal, 'ledger_ca_unverified'):
+                    coordinator.owner_ledgers(config)
+                execute.assert_not_called()
+
     def test_production_build_selects_the_full_runtime_without_migrators(self):
         manifests = release.load_manifests(profile='hosted-retaining')
         registry = release.load_registry(profile='hosted-retaining')
@@ -272,7 +316,8 @@ class RetainingTransaction(unittest.TestCase):
                        'file_origins': {'pts': {'origin': 'https://files.fixture.test'}},
                        'shared_release_protocol': {'version': 'kdg-gateway-v1', 'bootstrap_evidence': '/private/old'},
                        'retaining_release': {'version': 1, 'repository': 'ghcr.io/fixture/platform',
-                                             'approval_dir': str(self.approvals), 'ledger_credentials': '/private/ledger'}}
+                                             'approval_dir': str(self.approvals), 'ledger_credentials': '/private/ledger',
+                                             'ledger_ca': '/private/provider-ca.crt', 'ledger_ca_sha256': '8' * 64}}
         coordinator.tls.save(self.config_path, self.config)
         self.predecessor = {'sha': 'b' * 40, 'images': {
             name: f'ghcr.io/fixture/platform/{name}@sha256:' + '1' * 64 for name in coordinator.HOSTED_RUNTIMES}}
@@ -311,7 +356,8 @@ class RetainingTransaction(unittest.TestCase):
         coordinator.tls.save(self.initial_compose, self.compose)
         self.ledgers = {name: ['fixture_head'] for name in coordinator.LEDGERS}
         self.ledgers.update(leave=['0006_draft_input_version'], people=['0002_employment'],
-                            access=['access_0020_hosted'], identity=['identity_0031_e1_hosted'])
+                            access=['access_0020_hosted'], identity=['identity_0031_e1_hosted'],
+                            scribeswell={'legacy_catalogue_sha256': 'a' * 64})
         self.effects = []
         self.kdg_web_identity = 'kdg web'
         self.fail_serving = False
@@ -400,11 +446,12 @@ class RetainingTransaction(unittest.TestCase):
             self.run_action('deploy', release=self.candidate)
 
     def test_stale_model_and_ledger_or_foreign_pending_refuse_before_activation(self):
-        wrong = dict(self.ledgers)
-        wrong['people'] = ['unknown']
-        self.ledgers, original = wrong, self.ledgers
-        with self.assertRaisesRegex(ValueError, 'owner_ledger_approval_stale'):
-            self.run_action('deploy', release=self.candidate)
+        original = self.ledgers
+        for owner, state in (('people', ['unknown']), ('scribeswell', {'legacy_catalogue_sha256': 'b' * 64})):
+            with self.subTest(owner=owner):
+                self.ledgers = {**original, owner: state}
+                with self.assertRaisesRegex(ValueError, 'owner_ledger_approval_stale'):
+                    self.run_action('deploy', release=self.candidate)
         self.ledgers = original
         self.env.write_text('private-fixture=drifted\n')
         with self.assertRaisesRegex(ValueError, 'retaining_approval_stale'):

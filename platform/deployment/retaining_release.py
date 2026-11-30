@@ -31,8 +31,8 @@ from target_contract import database_url
 from tls import renew as tls
 
 
-def installed_module(filename):
-    spec = importlib.util.spec_from_file_location(filename.removesuffix('.py'), HERE / filename)
+def installed_module(filename, directory=HERE):
+    spec = importlib.util.spec_from_file_location(filename.removesuffix('.py'), directory / filename)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -45,7 +45,7 @@ PROJECT = 'agriplatform-production'
 SERVICES = HOSTED_RUNTIMES | {'gateway'}
 ROUTES = {'directory', 'leave', 'pts', 'pts-file-session', 'pts-file-read', 'scribeswell',
           'scribeswell-studies', 'kdg-api', 'kdg-web'}
-LEDGERS = ('access', 'content', 'identity', 'leave', 'people', 'pts', 'scribeswell', 'scribeswell_studies')
+LEDGERS = ('access', 'content', 'identity', 'leave', 'people', 'pts', 'scribeswell_studies')
 BLOCKERS = ('tls-pending.json', 'maintenance-pending.json', 'maintenance-forward-pending.json',
             'forward-pending.json')
 KIND = 'shared-retaining-runtime-v1'
@@ -160,8 +160,10 @@ def host_config(path):
     selection = config.get('retaining_release')
     require(config.get('environment') == 'production' and 'bootstrap_evidence' not in config
             and fields(protocol, ('version', 'bootstrap_evidence')) and protocol['version'] == 'kdg-gateway-v1'
-            and fields(selection, ('version', 'approval_dir', 'ledger_credentials', 'repository'))
+            and fields(selection, ('version', 'approval_dir', 'ledger_credentials', 'ledger_ca',
+                                   'ledger_ca_sha256', 'repository'))
             and type(selection['version']) is int and selection['version'] == 1
+            and isinstance(selection['ledger_ca'], str) and matches(DIGEST, selection['ledger_ca_sha256'])
             and matches(REPOSITORY, selection['repository']), 'retaining_host_unconfigured')
     return config, digest(data)
 
@@ -194,14 +196,41 @@ def approval_for(config, release_sha, config_digest):
 
 
 def valid_ledgers(ledgers):
-    return (fields(ledgers, LEDGERS)
+    if not fields(ledgers, (*LEDGERS, 'scribeswell')):
+        return False
+    legacy = ledgers['scribeswell']
+    return (fields(legacy, ('legacy_catalogue_sha256',))
+            and matches(DIGEST, legacy['legacy_catalogue_sha256'])
             and all(isinstance(heads, list) and 0 < len(heads) <= 8
                     and all(matches(REVISION, head) for head in heads) and heads == sorted(set(heads))
-                    for heads in ledgers.values()))
+                    for heads in (ledgers[name] for name in LEDGERS)))
+
+
+def legacy_catalogue_sql():
+    if HERE == INSTALL:
+        directory = HERE
+        protected(directory / 'catalogue.py')
+    else:
+        directory = HERE.parents[1] / 'apps/scribeswell/migrations'
+    catalogue = installed_module('catalogue.py', directory)
+    queries = {**catalogue.QUERIES, 'functions': catalogue.HEAD_FUNCTIONS}
+    metadata = ','.join(f"'{name}', (SELECT json_agg(entry) FROM ({query}) AS entry)"
+                        for name, query in queries.items())
+    # The reader sees the catalog, with no grants on the public corpus schema.
+    return f"""CASE WHEN EXISTS (
+        SELECT 1 FROM pg_namespace WHERE nspname = 'scribeswell'
+    ) AND NOT EXISTS (
+        SELECT 1 FROM pg_class JOIN pg_namespace ON relnamespace = pg_namespace.oid
+        WHERE nspname = 'scribeswell' AND relname = 'alembic_version'
+    ) THEN jsonb_build_object('legacy_catalogue_sha256',
+        encode(sha256(convert_to(json_build_object({metadata})::text, 'UTF8')), 'hex')) END"""
 
 
 def owner_ledgers(config):
-    path = Path(config['retaining_release']['ledger_credentials'])
+    settings = config['retaining_release']
+    ca_bytes = read(Path(settings['ledger_ca']), 64 * 1024)
+    require(digest(ca_bytes) == settings['ledger_ca_sha256'], 'ledger_ca_unverified')
+    path = Path(settings['ledger_credentials'])
     value = read(path, 4096, private=True).decode().removesuffix('\n')
     require('\n' not in value and '\r' not in value, 'ledger_credentials_invalid')
     selected = urlsplit(database_url(value, config['supabase_url'], 'shared_release_ledger_reader'))
@@ -209,14 +238,23 @@ def owner_ledgers(config):
     env = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8', 'PGHOST': selected.hostname,
            'PGPORT': str(selected.port or 5432), 'PGDATABASE': 'postgres',
            'PGUSER': unquote(selected.username), 'PGPASSWORD': unquote(selected.password),
-           'PGSSLMODE': 'verify-full', 'PGSSLROOTCERT': '/etc/ssl/certs/ca-certificates.crt',
+           'PGSSLMODE': 'verify-full', 'PGGSSENCMODE': 'disable',
            'PGCONNECT_TIMEOUT': '8', 'PGAPPNAME': KIND,
-           'PGOPTIONS': '-c default_transaction_read_only=on -c statement_timeout=5000 -c lock_timeout=2000'}
-    entries = ','.join(f"'{schema}', (SELECT jsonb_agg(version_num ORDER BY version_num) "
-                       f'FROM {schema}.alembic_version)' for schema in LEDGERS)
-    statement = f'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY; SELECT jsonb_build_object({entries}); COMMIT;'
-    result = host.execute(['psql', '-X', '-qAt', '--no-password', '-v', 'ON_ERROR_STOP=1', '-c', statement],
-                          env=env, timeout=15, stdout=subprocess.PIPE).stdout
+           'PGOPTIONS': '-c search_path=pg_catalog -c default_transaction_read_only=on '
+                        '-c statement_timeout=5000 -c lock_timeout=2000'}
+    entries = [f"'{schema}', (SELECT jsonb_agg(version_num ORDER BY version_num) "
+               f'FROM {schema}.alembic_version)' for schema in LEDGERS]
+    entries.append(f"'scribeswell', {legacy_catalogue_sql()}")
+    statement = (f'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY; '
+                 f'SELECT jsonb_build_object({",".join(entries)}); COMMIT;')
+    # libpq opens the CA itself. Give it the exact bytes checked above even if
+    # the configured file is replaced during a credential or CA rotation.
+    with tempfile.NamedTemporaryFile(prefix='agriplatform-ledger-ca-', suffix='.crt') as ca:
+        ca.write(ca_bytes)
+        ca.flush()
+        env['PGSSLROOTCERT'] = ca.name
+        result = host.execute(['psql', '-X', '-qAt', '--no-password', '-v', 'ON_ERROR_STOP=1', '-c', statement],
+                              env=env, timeout=15, stdout=subprocess.PIPE).stdout
     ledgers = parse(result)
     require(valid_ledgers(ledgers), 'owner_ledger_unverified')
     return ledgers
