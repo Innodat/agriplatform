@@ -1,0 +1,14 @@
+[
+  {
+    "location": "services/content-service/streaming.py:94-111",
+    "trigger_condition": "GET terminal sends or HEAD sends stall beyond the total transfer deadline",
+    "guard_snippet": "async with asyncio.timeout_at(deadline): await super().__call__(scope, receive, observed_send)",
+    "potential_consequence": "Stalled sends retain permits indefinitely, allowing exhausted account or instance capacity."
+  },
+  {
+    "location": "services/content-service/streaming.py:154-155",
+    "trigger_condition": "BaseHTTPMiddleware cancels the response task after an actual downstream HEAD send failure",
+    "guard_snippet": "with anyio.CancelScope(shield=True): await record('read_completed' if completed and verified else 'read_failed')",
+    "potential_consequence": "Cancellation interrupts threadpool dispatch; available audit storage receives requested/started events but no failed observation."
+  }
+]

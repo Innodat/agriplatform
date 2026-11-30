@@ -629,6 +629,11 @@ is not executed. User asked about organization hostnames; ADR-0046 records a pen
 recommendation to retain app hostnames with authorized organization context, deferring
 organization-branded portals until there is a concrete need.
 
+Domain correction, 2026-10-27: [ADR-0065](../../platform/docs/architecture/decisions/0065-machon-platform-domain.md)
+replaces the earlier `boabab.com` platform domain with `machon.io`. Preserve the
+later Scribeswell/PtS routing direction recorded in the studies decision log;
+this correction does not change deployed DNS or routing.
+
 
 Audit discussion, 2026-10-02: user agreed to app-name hostnames with authorized
 organization selection, no organization subdomain system for E1. Returning to
@@ -2634,6 +2639,14 @@ proof follows during authorized implementation; this draft supplies none of that
 ID-A acceptance agreement — 2026-10-05: user approved the verified baseline/adoption
 story criteria. Remaining schema/handover/compatibility inputs and failing-first runtime
 evidence are still required; no migration or readiness assessment was performed.
+
+ID-A acceptance disposition — approved 2026-10-26: the user accepted the existing
+hardened sequential Identity history as Leave's foundation and authorized continuation
+to ID-B. For this delivery, the independent-of-ID-B baseline criterion is satisfied by
+verified reuse of that delivered history, including its later privilege safeguards;
+a separate hardened pre-ID-B history is not required. This does not complete ID-B,
+qualify fresh current-head database/provider execution or authorize live activation.
+See [Leave evidence](../../apps/leave/docs/testing/e1-identity-baseline-evidence.md).
 
 ### Candidate Story E1-ID-B: Link accounts to people and preserve membership history
 

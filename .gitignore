@@ -228,3 +228,6 @@ supabase/.composed-manifest.json
 
 # Private local qualification credentials, fixtures and retained runtime bundles
 /.local/
+
+# Separate opt-in hosted Leave frontend build artifact.
+/platform/deployment/public-release-leave/

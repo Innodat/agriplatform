@@ -600,10 +600,11 @@ spreadsheet editor, recursive organization chart or directory synchronization re
 People owns the relationship change. A consuming application assesses its own approval
 eligibility and offers authorized access/setup repair guidance where necessary; do not
 silently grant roles. Existing setup filters identify missing/invalid relationships or
-routes, while failed checks remain unavailable. Leave resolves new supervisor-based
-requests under its policy and retains submitted workflow snapshots. Selected pending
-approvals may be transferred separately through its authorized reasoned reroute; completed
-decisions remain. Shared-service mutation/batch/history and consequential impact contracts
+routes, while failed checks remain unavailable. Under platform ADR-0060/Leave ADR-0147,
+review explains that unfinished Leave supervisor approvals follow the eligible replacement
+at the effective change, without a separate transfer action. Preserve completed decisions
+and independently selected final steps; use existing change activity and actual decision/
+acting-for attribution. People/Leave retain separate ownership and truthful coordination. Shared-service mutation/batch/history and consequential impact contracts
 must be concrete before affected story readiness. No implementation or runtime proof.
 
 

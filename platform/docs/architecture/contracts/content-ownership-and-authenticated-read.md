@@ -180,10 +180,16 @@ not DNS ownership, a deployed hostname or a new standalone download service.
 
 Concrete target proposal for planning:
 
+Domain correction, 2026-10-27: [ADR-0065](../decisions/0065-machon-platform-domain.md)
+replaces the earlier platform domain with `machon.io`. The PtS row below is an
+earlier ingress proposal, subject to the later `scribeswell.com/pts` routing
+direction and coordinated download-origin/cookie validation; it is not a new
+selection of the PtS frontend hostname.
+
 | Frontend | Download origin | Gateway destination |
 | --- | --- | --- |
-| `https://pts.boabab.com` | `https://files.pts.boabab.com` | Existing PtS API's authenticated document endpoints |
-| `https://leave.boabab.com` | `https://files.leave.boabab.com` | Leave API's authenticated attachment endpoints when E4 is delivered |
+| `https://pts.machon.io` | `https://files.pts.machon.io` | Existing PtS API's authenticated document endpoints; earlier proposal subject to the routing direction above |
+| `https://leave.machon.io` | `https://files.leave.machon.io` | Leave API's authenticated attachment endpoints when E4 is delivered |
 
 Proposed names require DNS/certificate feasibility validation before configuration.
 No Scribeswell file origin is needed for its current public reader. Future personal
@@ -566,3 +572,113 @@ choices and bounds in this contract are adopted under [the acceptance decision](
 Earlier candidate/pending-review wording is historical and superseded for these choices.
 Actual implementation and provider/database/browser/recovery proof remain delivery work.
 The user requires a new Codex session before implementation; no runtime action here.
+
+## Identity current-session implementation evidence — 2026-10-29
+
+The accepted E1-ID-B adapter is implemented at the optional restricted
+`POST /v2/identity/current-session` boundary. It accepts a dedicated PtS service key
+plus the unchanged access bearer, with no body/query/selectors. Closed evidence is
+`account_id`, exact `session_id`, `credential_expires_at` and UTC `observed_at`.
+Provider verification precedes trusted claim extraction; restricted Identity SQL then
+checks the exact live Auth pair and current eligible Identity account. No identity
+result grants application access. The original two-second deadline covers the bounded
+provider read, native check and cleanup; every result is private/no-store and uncached.
+
+The qualified provider policy is GoTrue2.197.0 with timebox/inactivity/low-AAL overrides
+absent and single-per-user disabled. Different versions/policies require qualification;
+activation declares the selected policy explicitly. Actual fresh synthetic password,
+refresh, local logout of an unexpired credential, independent session continuity,
+foreign/missing credentials, native permissions, lock deadline/retry and failed-release
+recovery passed, including through the packaged service image. This supplies the
+Identity prerequisite; it does not establish PtS browser cookie/context races, hosted
+provider policy or deployment ingress. See [the delivery evidence](../../../../apps/leave/docs/testing/e1-current-session-evidence.md)
+and [the Identity operator runbook](../../../../services/access/IDENTITY-MIGRATIONS.md).
+
+## Cleanup recovery refinement — E1-PTS-ADOPT loopback1, 2026-10-31
+
+Read/setup/context current-session semantics are unchanged. Behind its existing
+dedicated PtS key, Identity adds two cleanup-only original-credential operations:
+
+- `POST /v2/identity/file-cleanup/prepare` takes the unchanged bearer and no body,
+  query or selectors. Existing provider and exact current-session verification
+  precede a short owner write. It returns the closed current-session evidence.
+  Missing account-actor mapping refuses preparation; it creates no actor or grant.
+- Identity retains only the exact credential's SHA256 digest, original account and
+  session, credential expiry, UTC creation, verified existing account actor and
+  separate database-executor provenance. Immutable receipts are neither credentials
+  nor live sessions. Runtime has constrained routine execution and no raw receipt,
+  account-mapping or Auth-table access.
+- `POST /v2/identity/file-cleanup/check` requires that exact original bearer and
+  service key, without selectors. Closed evidence is `account_id`, `session_id`,
+  `provider_session` (`present`/`absent`) and UTC `observed_at`. Prior receipt
+  ownership authenticates only invalidation, even after expiry or revocation.
+  `absent` means the exact Auth session row was absent at observation. Account
+  ineligibility, token expiry, generic401 and inability to verify never mean
+  provider revocation. Missing proof is401; service denial403, invalid input422
+  and unavailable verification503 retain the safe Identity envelope. Each owner
+  operation retains the existing two-second total bound and private/no-store
+  policy, with no positive cache.
+
+PtS's exact-origin bearer POST `/api/file-session/prepare` obtains evidence without
+a cookie/context or document grant. Ordinary corpus reading does not wait on this
+write. Cookie/context creation still requires current session, exact document
+capability and successful receipt preparation. Before attempting native setup,
+the UI durably retains original-session recovery custody; ambiguous setup remains
+pending. The shared client owns HTTP only and Supabase is the sole refresh owner.
+
+PtS clear uses only Identity's original-pair proof, deletes only that pair's
+contexts under existing RLS and clears the host cookie. It creates no authority.
+Its response is `status: cleared`, original account/session and observed provider
+state. File invalidation and provider-local logout both get bounded attempts even
+if the other owner is unavailable. Completion requires file invalidation and
+exact-original provider absence. Failure stays visible, retains recovery and
+blocks replacement contexts. Repeated Sign out can recover either partial order
+after reload. Existing auth explicitly refreshes the original expired-live session;
+trusted auth verification must confirm that original session before revocation,
+and rotated recovery credentials must be retained before any later failure.
+
+An account unable to prepare any native file authentication, including a missing
+account-actor mapping, retains ordinary existing auth logout. Preparation itself
+requires no PtS grant; every file action still checks its exact capability.
+That branch makes no claim
+of file cleanup or provider absence from missing receipts/401. It stays distinct
+from attempted or previously receipted native authentication. No native-cookie PtS
+version has been activated in production; unknown contexts are not grandfathered.
+Future supported predecessor/new-version releases preserve receipt interpretation,
+original-session recovery and the current-session contract.
+
+No arbitrary receipt TTL or automatic pruning is introduced: the expired original
+may be the only authenticated evidence after partial logout. Retain minimal
+immutable recovery evidence until an explicitly designed owner reconciliation
+establishes no pending recovery needs it. File cookies/contexts still expire with
+their verified credential; receipts only invalidate and never extend authority.
+No raw credential or complete receipt material enters logs/server receipt rows.
+Browser credentials remain in PtS's private auth/recovery custody and are removed
+on confirmed completion; credentials never appear in URLs.
+
+Identity0030 is separately controlled. Before application migrations/activation,
+PtS release invokes the new Access image's restricted one-shot
+`file_cleanup_preflight.py` to verify the0030 cleanup contract, without Identity
+migration credentials. Missing prerequisites block activation; ordinary
+current-session consumers remain compatible. These refinements require actual
+fresh native/provider/browser/image, permission and recovery proof for closure.
+
+## Same-account provider-session replacement — PtS first consumer, 2026-10-31
+
+The current-session boundary also applies when a fresh login or recovery replaces a
+provider session for the same account. The existing auth owner supplies verified
+account/session evidence to distinguish replacement from same-session refresh;
+account equality alone is insufficient. PtS retains the verified replacement while
+completing the original receipt/pair's cleanup and provider absence check. Pending
+failure/reload/Retry preserves both credentials and same-account return context;
+replacement rotation updates its own recovery custody under current observations.
+No replacement native context is established until original absence and local
+context invalidation are explicit. No second auth client, subscription, refresh
+owner, unverified-claims authority or weaker current-session read is introduced.
+
+PtS's ephemeral durable contexts additionally have bounded owner-local reclamation
+of expired rows from departed sessions. Exact live account/session isolation remains;
+the owner operation accepts no account selector and touches neither Content nor
+Identity tables. PtS owns its fixed batch, invocation and database deadline. This
+is separate from Identity's minimal immutable cleanup receipts, whose retention
+contract above is unchanged. See the PtS owner runbook for actual proof and limits.

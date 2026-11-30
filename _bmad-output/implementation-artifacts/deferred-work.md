@@ -145,14 +145,100 @@
   summary: Investigate the existing mobile public-scroll checkpoint failure; underlying product defect is medium severity if confirmed and currently unverified.
   evidence: Frozen affected run02 had743passes/2expected native skips/1failure16.4m: after the existing synthetic scroll gesture, native history anchor stayed verse3 instead of advancing. Source166-file SHA1b10e1a3fcd202a38f2c803949b5a4d7e9fdcffe155a732c82bada7736fe07a4. The anonymous scenario does not execute the changed Notes read/URL guards. Twelve geometry-instrumented repeats passed; diagnostics were removed without changing original gesture/assertions, then48focused repeats passed on exactly the same166-source manifest. This does not establish the original cause. Retain log/failure context; capture bootstrap completion, painted geometry, gesture delivery and entry ownership during a failing occurrence before attributing it to fixture timing or runtime. Broader suite qualification remains open.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-fenced-importer.md`
+  summary: Investigate stalled optional API reader-integrity regression (medium if confirmed; cause unverified).
+  evidence: Initial temporary-env collection failed for missing jose; after offline dependency restoration the unchanged reader-integrity suite stalled with no result. Exact owned pytest PID86902 did not exit on SIGINT and required SIGTERM (exit143). No reader behavior or assertions changed. Capture a bounded lifecycle/thread diagnostic under a qualified test environment before attributing the cause; importer250-pass suite does not qualify this reader check. Actual owner/native integration remains deferred.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-e1-env-leave-foundation.md`
+  summary: Qualify the full Scribeswell browser suite in its complete owner test environment after root-workspace adoption.
+  evidence: The frontend-only1012-case attempt exceeded the600s harness deadline and reported failures, including missing backend parity modules. Scoped30-case tabs/reader/launcher/privacy checks and54 PtS cases passed, but do not establish whole-app equivalence. Two callback cases passed under both previous/adopted locks; this does not explain every broad-run failure. Preserve the original bounded-run logs and reproduce remaining failures with the complete backend fixture before attributing them to dependencies or declaring whole-suite readiness.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-e1-env-leave-foundation.md`
+  summary: Diagnose the Scribeswell twelve-tab keyboard setup timeout if it recurs under the complete owner browser fixture.
+  evidence: Ordinary-install scoped run had29passes/one30s timeout waiting for New workspace tab while creating eleven tabs. The unchanged focused desktop/mobile scenario then passed2cases and the unchanged complete scoped suite passed30cases. Cause is unverified; do not classify as a dependency regression or a proven host-load issue. Original failure log is retained in the ENV normal-install capsule; no assertion/timeout was weakened.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2-e1-p1-application-foundation.md`
+  summary: Diagnose the incomplete broad builder regression separately from the focused P1 qualification.
+  evidence: The existing all-files builder command with --test-isolation=none was interrupted with exit130 after only the first two browser-proof tests emitted. Cause is unverified; generated-output runtime proof and51 focused recipe/reference/schema/renderer/preservation/public-generation tests passed independently before review patches. Preserve interrupted fixture directories and original outcomes; obtain a bounded per-file/child-phase result before claiming the broad suite or attributing the stall to this change.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-durable-publication.md`
+  summary: Qualify maximum supported durable manifest within PostgreSQL completion budgets.
+  evidence: Blind8 unverified: no SQL executed; actual maximum inventory/digest reconstruction timing must pass before activation.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-durable-publication.md`
+  summary: Qualify prepared corpus audit RLS visibility for operator and all public/application roles.
+  evidence: Blind9 unverified: preservation permits policy additions; final native tests must prove read policies do not broaden other identities.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-durable-publication.md`
+  summary: Prove controlled publication operation retention and hard transport containment.
+  evidence: Blind10 unverified: internal adapter owns neither durable caller journal nor arbitrary transport supervisor; executable final integration must prove both before activation.
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-kdg-provision-contract.md`
   summary: Qualify native protected setup issuance and latest published-version selection before activation.
   evidence: Synthetic result dispatch cannot prove actual PostgreSQL organization/account isolation, least-privilege eligibility INSERT, atomic batch rollback, multiple-version DESC selection or native batch latency. Controlled narrow grants and native qualification remain prerequisites; this delivery explicitly excludes native/live work.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-3-e1-service-foundation.md`
+  summary: Investigate the unqualified whole-builder run's undiagnosed concurrent file failures and cancellation (unverified medium).
+  evidence: Broad session46562/chunk675b88 reported14 pass/4 failed files/1 cancellation without inner diagnostics; all four failed files pass focused reruns. Run the configured combined suite uninterrupted with retained per-child failure output and inspect shared proof-directory ordering before claiming whole-suite acceptance. The original result is retained and is not considered a pass.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-own-copies.md`
+  summary: Existing private HTTP response reader buffers before checking its cap; bounded streaming remains a separate improvement.
+  evidence: personal-notes.ts request used response.text before the4M check prior to this delivery; the compatible larger page allowance does not establish a streaming memory bound. Actual declared page/value guards remain.
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-own-copies.md`
+  summary: Execute the authored provenance-failure rollback and exact-retry native case in final restricted PostgreSQL qualification.
+  evidence: test_native_provenance_failure_rolls_back_complete_copy_and_exact_retry is prepared only; the component transaction cursor records SQL without persistent rollback behavior, and current phase explicitly forbids native execution.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-study-details-discovery.md`
+  summary: Qualify realistic-volume contextual discovery query plan and deadline (medium, unverified).
+  evidence: B8; current bounded SQL has no actual representative-volume timing evidence. Final isolated PostgreSQL execution must settle usability; no readiness claim from string tests.
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-study-details-discovery.md`
+  summary: Execute authored native contextual discovery filtering, metadata migration and permission cases in final qualification.
+  evidence: V2; SQL-string/component/browser doubles cannot establish actual PostgreSQL overlap, isolation, pre-limit visibility or keyset behavior; phase explicitly defers execution until remaining implementation completes.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-supervised-publication.md`
+  summary: Measure supervised publication qualification cost on actual source and supported capacity before optimizing repeated qualification (medium, unverified).
+  evidence: B1; preconnection and public publisher source checks repeat within fixed58/60second containment, but idle connection holds no business transaction and no concrete supported deadline failure is demonstrated. Final native timing must settle it; do not create a trusted prepared-input bypass on speculation.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-final-native-qualification.md`
+  summary: Correct pre-existing private Studies migration success reporting before release activation.
+  evidence: apps/scribeswell/deployment/studies_migrate.py upgrades actual head but returns after scribeswell_studies_0001; deployment/migrate.py expects that hard-coded marker. Native qualification inspects the actual ledger; coordinate both app-owned report consumers and compatibility tests rather than treating the marker as actual head evidence.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-final-native-qualification.md`
+  summary: Coordinate private Studies migration report semantics with the platform release consumer.
+  evidence: Follow-up trace found platform/deployment/host-release.py:206 also requires exact after scribeswell_studies_0001, alongside both app wrappers. Changing only Scribeswell would break activation qualification; owner-coordinated release contract adoption is required. This is not permission to change the separate platform implementation or claim actual head0001.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-kdg-online-admin-read.md`
   summary: Qualify actual administrator history SQL with tied timestamps and multiple pages before activation.
   evidence: New synthetic collaborators independently filter and sort, so native PostgreSQL must prove organization/date predicates, descending tuple keyset traversal and restricted all_read permissions; current user scope excludes native database work.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-final-native-qualification.md`
+  summary: Diagnose startup script transport failure on a real recurrence (unverified cause).
+  evidence: Final desktop/mobile matrix1174passed/2expected native skips; preserved interrupted startup contexts include six failed source-module downloads/root0 but no established underlying network cause or equivalence with earlier blanks. Bounded safe failure-only diagnostics are installed; no runtime fix or root cause is claimed.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-scribeswell-final-native-qualification.md`
+  summary: Restore owning frontend lint tooling before claiming lint qualification.
+  evidence: npm run lint --workspace=apps/scribeswell/web exited2 in1.22s because system ESLint6.4.0 found no project configuration; no checks executed. TypeScript build passed separately. No foreign root dependency/configuration was changed.
+
 - source_spec: `_bmad-output/implementation-artifacts/spec-kdg-online-admin-edit-context.md`
   summary: Clarify shared KDG handler ownership for explicitly injected closing HTTP transports.
   evidence: Synthetic transport-characterization.py reproduces closure on the existing all-read handler second call and on the current pair; existing own pairs share the pattern. Default transport=None is unaffected. Qualify a shared owner fix with closing-transport reuse tests before adopting a pooled custom transport.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-access-driver-fd-diagnostic.md`
+  summary: Revisit diagnostic log custody across the inherited Docker inspection and forced-removal race.
+  evidence: A pending start can complete between exact-ID inspection and the forced-removal fence. Reopen if a follow-on proof requires log retention across that race or an actual run loses evidence in that interval. Any change needs a separate bounded lifecycle or receipt-retention design.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-kdg-first-production-package.md`
+  summary: Verify service-worker installation and cache routing on the hosted KDG origin.
+  evidence: Local proof runs the shell offline in Chromium. The production-target proof verifies the emitted public precache and intercepts HTTP with service workers disabled. The hosted verifier should exercise worker installation, offline root and network-only protected API responses on the selected release.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-kdg-restricted-api-package.md`
+  summary: Bind the frozen KDG API to the production restricted database and private HTTPS service trust.
+  evidence: The packaged runtime passed synthetic process, image and bearer checks. Its existing engines accept numeric test URLs, and the hosted-owner fixture injected an explicit CA-bound transport. The release binding must qualify verified PostgreSQL TLS and both private HTTPS caller paths with their distinct credentials.
+
+- source_spec: spec-kdg-shared-gateway-retention.md
+  summary: Restrict pre-retention production release replays before first KDG activation.
+  evidence: The production workflow runs the host coordinator from its original archived SHA. A compatible predecessor coordinator can still replace the gateway with a shared-only configuration and drop KDG from the current release record.
+
+- source_spec: `spec-kdg-current-shared-gateway-rebinding.md`
+  summary: Verify shared certificate adoption for a current Compose directory with separate APISIX mounts.
+  evidence: The installed coordinator reads APISIX files beside Compose. The November 29 production pointer has neither sibling file. Its gateway has both files mounted read-only from the previous directory. Recovering KDG must restore this exact pointer and a shared TLS successor needs to verify and use its actual mounts.

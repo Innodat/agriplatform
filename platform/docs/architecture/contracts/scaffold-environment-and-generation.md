@@ -1,3 +1,42 @@
+## E1-SERVICE public foundation refinement — 2026-10-26
+
+The existing normal generator now supports the explicit PostgreSQL17 service profile:
+owner HTTP, fail-closed service-owner integration hooks, safe errors, saving.none and
+owner migrations. Recipes carry bounded nonsecret local/service selections and the
+existing owner manifest path; no domain/API/database specification is embedded.
+Verified caller/scope objects must come from an injected verifier; raw headers confer no
+authority. Owner credentials and bounded outbound requests preserve explicit scope.
+This proves integration hooks, not current Access or production service authentication.
+
+Independent Python3.15 locking, empty controlled owner Alembic history, separate restricted
+runtime/migrator identities, separate API/migration image inputs and isolated validation
+through the existing release adapter are qualified with retained actual disposable proofs.
+Packaging binds full selected Python source/history membership and file/directory modes,
+excludes inherited interpreter packages, rejects runtime-module collisions and preserves
+explicit archived rebuilds. Generated tests recheck supported owner extensions.
+Generation preserves owner behavior with the P1 installer and does not register production,
+create business tables or migrate on startup. Native proof is guarded to the Leave acceptance
+run; shared KDG is not migrated. See the builder runbook and Leave E1-SERVICE evidence.
+
+## E1-P1 public shell refinement — 2026-10-26
+
+The normal generator's first supported composition is deliberately health-only:
+API + web shell + safe errors + saving.none, with no Auth pattern. Existing internal
+Auth/service recipe compositions remain candidates. This refines the historical
+requirement below that every application recipe select an Auth candidate: P1 proves
+a runnable foundation before the later authenticated reference. It does not promote
+Auth through an implicit waiver. Public shell recipes add bounded display_name and
+explicit local api_origin/web_port fields to the existing thin version1 structure;
+no embedded credentials or domain specification is introduced.
+
+Use the normal generate command with exactly --config and --output and optional
+--check or --regenerate. The public proof executes this entry against retained disposable
+owner targets. Generation preserves an existing root README by emitting SCAFFOLD.md;
+all actual destination collisions still refuse. The empty owner migration layout and
+local startup entry create no business tables or startup migration side effects.
+Only shell pattern evidence is promoted; candidate Auth/Access/business/release proof
+remains with the owning later stories. See the builder runbook and Leave P1 evidence.
+
 # Minimum scaffold environment and generation contract
 
 2026-10-14. Selected ENV/P1/SERVICE planning baseline, under the sole owner's

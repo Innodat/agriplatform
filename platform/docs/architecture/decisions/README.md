@@ -83,3 +83,6 @@ scaffolding, or more than one application.
 | [0063](./0063-internal-people-access-registration.md) | Accepted | Reuse implemented KDG/platform Access registry/admission foundations for internal People management; explicit independent grants, no launcher/extra customer setup; People-specific current-check integration remains |
 
 | [0064](./0064-approved-onboarding-continuity-and-content-contracts.md) | Accepted | Consolidated approved invitation/continuity, fixed-byte authenticated Content, assisted tenant trust and bounded shared foundation contracts |
+| [0065](./0065-machon-platform-domain.md) | Accepted | Use machon.io in place of the earlier boabab.com platform domain; partially supersedes 0046 hostname direction and preserves the later Scribeswell/PtS routing direction |
+| [0066](./0066-composed-form-opening-data.md) | Accepted | Application-owned opening supplies values, editability and bounded choices together; simple initial failure/Retry, explicit large/dependent-list exceptions and first-consumer scaffold proof |
+| [0067](./0067-people-owned-work-profiles-and-calendars.md) | Proposed | People-owned reusable working arrangements; Leave retains absence/policy/calculation ownership; management and executing-draft freshness choices pending |

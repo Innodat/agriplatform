@@ -5,6 +5,27 @@
 for release verification and support diagnosis. Extend the existing E1-REF foundation;
 retain its bounded generated create/read acceptance and disposable CI generation checks.
 
+## Current hosted topology — user clarification, 2026-11-01
+
+Production is the only hosted environment for the present increment. The user confirmed
+using that environment for now; the deployment README already records this topology.
+This replaces the earlier assumed requirement to publish Reference to separate hosted
+development/staging/production environments and to obtain a staging pass before the
+initial hosted increment. Do not create a second host or persistent Supabase branch.
+
+Keep local/CI qualification before activation, including compatibility, controlled
+migration failure/recovery, isolated authorization and generated-consumer checks.
+Hosted verification then targets the explicitly configured production deployment with
+the existing bounded synthetic journey and known-denied identities. It remains subject
+to the fixture ownership, exact-ID cleanup, storage/run/retention bounds, restricted
+credentials and release-recovery contracts below. Local/CI proof is not hosted proof.
+
+This topology clarification authorizes concrete planning and Entra setup guidance;
+it does not activate Reference, change production Auth, provision live identities/grants,
+run production verification or waive missing fixture/cleanup inputs. The current user
+instruction still excludes live activation. Actual production preparation/execution
+must remain a concrete reviewed operator action with its required authority and evidence.
+
 ## Approved boundary
 
 Maintain a small internal reference application consuming the actual shared clients,

@@ -1687,3 +1687,57 @@ choices and bounds in this contract are adopted under [the acceptance decision](
 Earlier candidate/pending-review wording is historical and superseded for these choices.
 Actual implementation and provider/database/browser/recovery proof remain delivery work.
 The user requires a new Codex session before implementation; no runtime action here.
+
+## E1 accountless People setup references — implemented wire, 2026-10-27
+
+People controlled provisioning observes references through Access's Identity-owned
+`POST /v2/identity/people-setup-references`. The body is exactly `{org_id, person_id}`
+with nonzero UUIDs. A distinct `PEOPLE_SETUP_SERVICE_KEY` in `X-Service-Key` and explicit
+`PEOPLE_SETUP_ORG_IDS` allowlist authenticate this setup caller before parsing input or
+disclosing existence. End-user Bearer credentials are refused on this setup-only surface.
+It neither checks operator authority nor creates identities, memberships or grants.
+
+Success is HTTP200 with exactly `{org_id, person_id, observation_id, checked_at}`;
+IDs match the request, observation is a UUID and checked_at is UTC. Errors use the safe
+`{error_id,error,details:{}}` envelope:403`service_access_denied`,404`reference_not_found`,
+422`validation_failed`,503`dependency_unavailable`. Responses are private/no-store.
+Unknown/duplicate fields, invalid UUIDs and oversized bodies fail safely. No account,
+name, employment or verification document is exposed. A missing reference differs from
+an unavailable dependency.
+
+`PEOPLE_SETUP_DATABASE_URL` uses the distinct `identity_people_setup_runtime` login,
+which has only execute access to `identity.people_setup_references()`; its transaction-local
+org/person selectors constrain the security-definer projection. Identity27 owns the
+routine, policies and grants; no People or browser role receives Identity table grants.
+The caller must separately derive current owner-command authority from its protected
+operator binding. Reference observations precede People write locks and are evidence
+for that execution, never a reusable authorization decision.
+
+
+## E1-A1 local entry adoption — 2026-11-01
+
+Access implements private `POST /v2/organizations/entry` for the Leave caller only,
+with the closed `{org_id}` body and fixed `leave.request.own.read` permission.
+Current organization admission, membership and capability checks return verified
+account/actor/membership/scope/decision/time; no person or employment is required.
+Employee actions retain their existing independent setup checks. The published
+OpenAPI and generated client types include the fixed entry permission and closed body.
+
+`/v2/identity/current-session` accepts distinct Leave and PtS active/previous keys;
+all key-collision/length rules apply. File-cleanup prepare/check remain PtS-only.
+Leave mediates Identity language preferences and never writes Identity tables.
+Local HTTP provider origins/issuer permit exact `localhost` and `127.0.0.1` only;
+non-loopback origins require HTTPS and credential/query URLs remain refused.
+
+Leave records one immutable `leave.organization_context_selected` v1 row per
+organization/actor/operation, preserving verified account/membership/decision/time.
+Its scoped SELECT/INSERT runtime has no mutation/DDL authority. Response acknowledgement
+follows commit; missing lookup stays unresolved, and every retry/recovery rechecks
+current authority before disclosure. This adopts the existing selection wire in
+[e1-security-audit-ownership.md](e1-security-audit-ownership.md), without new active-org
+state, person prerequisite, automatic event pruning or employment copy.
+
+[Local A1 evidence](../../../../apps/leave/docs/testing/e1-a1-evidence.md) binds the
+maintained/fresh synthetic integration, paired current-session caller compatibility,
+controlled migrations and release recovery. Actual Microsoft/provider/device and hosted
+VERIFY acceptance remain open. Accepted ADRs are unchanged.

@@ -1,0 +1,14 @@
+[
+  {
+    "location": "services/content-service/client.py:37-47",
+    "trigger_condition": "A HEAD request returns a typed Content error.",
+    "guard_snippet": "if method == 'HEAD': code = response.headers.get('X-Content-Error-ID', 'content.invalid_response')",
+    "potential_consequence": "Bodyless HEAD errors lose their identifiers; actual not-ready responses become content.invalid_response."
+  },
+  {
+    "location": "services/content-service/streaming.py:142-145",
+    "trigger_condition": "The downstream HEAD response send fails after prepare returns.",
+    "guard_snippet": "return ManagedHeadResponse(headers=headers, cleanup=cleanup)  # record completion after successful terminal send",
+    "potential_consequence": "Audit and diagnostics falsely record completion before any response has been delivered."
+  }
+]
