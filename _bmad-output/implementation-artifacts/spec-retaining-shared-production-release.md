@@ -1,0 +1,78 @@
+---
+title: 'Retaining shared production releases'
+type: 'bugfix'
+created: '2026-11-30'
+status: 'done'
+route: 'dispatch'
+review_loop_iteration: 0
+baseline_commit: '3f8e34d318cf9e929166e5972bc6403c3e71de7e'
+context: ['AGENTS.md', 'platform/docs/architecture/decisions/0020-safe-schema-changes-and-release-recovery.md']
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** The ordinary shared release model omits live services and can prune them. The hosted owner histories and active KDG gateway make archived or incomplete release invocations unsafe.
+
+**Approach:** Qualify a repeatable Platform Deployment path for compatible shared runtime releases and rollback from the current eight-service baseline. CI and supported operator recovery use an installed, host-controlled coordinator against canonical production state.
+
+## Boundaries & Constraints
+
+**Always:** Before any migration or container change, validate the candidate, retained model, and live inventory under the shared release lock. Keep People, Leave, all existing shared routes, and KDG routes, TLS, and private ingress. An omitted service never implies retirement. Require immutable images and exact compatibility evidence for the actual hosted owner ledgers and the recovery version.
+
+**Never:** Run generic canonical migrations against hosted ledgers, downgrade databases on rollback, execute Python from uploaded/saved archives, replace gateway/TLS or alter KDG private services for runtime releases, touch live production, lift holds during development, or reopen Leave E1 or KDG acceptance.
+
+</frozen-after-approval>
+
+## Code Map
+
+Work only in the isolated checkout containing this spec. `platform/deployment/{release.py,registry.json,ci-build.py,prepare-runtime-bundles.py}` selects owners and images. The hosted retaining profile needs both Leave and People. People uses `services/people/{package_production.py,verify_bundle.py}`. Its legacy migration-group definition depends on ignored packaging output. Explicit hosted runtime releases consume prequalified owner migration evidence and use no generic group execution. Schema changes stay under separately controlled, owner-specific migration and compatibility verification.
+
+- `platform/deployment/{host-release.py,render_gateway.py,tls/renew.py}` supply the lock/journal conventions, installed TLS and live KDG probes, private attachment verification and split gateway-mount resolution. The existing ordinary path hardcodes older hosted-incompatible migrations. Remove implicit orphan pruning there as well. Reuse the live Compose and preserve exact gateway config mounts so the gateway and installed certificates can stay in place during runtime-only promotion. Keep TLS renewals compatible with the new pointer.
+- `platform/deployment/{ci-deploy.sh,registry-deploy.py,wireguard/runner.py}` and `.github/workflows/production.yml` currently dispatch uploaded code or probe with `true`. Use a narrowly validated stdin request to an installed root-owned Python entry without caller-selected paths. Share credential cleanup/signal handling with the registry wrapper. Legacy SSH shell/SCP/archive commands refuse. Staging behavior remains supported.
+- `platform/deployment/LEAVE_PILOT.md` records the actual eight services and prior gateway-only proof boundary. The `kdg-gateway-v1` bootstrap evidence is gateway-only evidence and cannot authorize application changes.
+
+## Tasks & Acceptance
+
+- [x] `platform/deployment/tests/test_retaining_release.py` — demonstrate failing inventory/rollback/legacy-caller behavior before implementation and run focused plus existing affected checks.
+- [x] `platform/deployment/{release.py,ci-build.py,prepare-runtime-bundles.py,host-release.py}` — select a complete hosted runtime inventory, package People through its owning build and remove implicit cleanup. Keep build-time compatibility and staging paths.
+- [x] `platform/deployment/retaining_release.py` and production transport — implement canonical trusted request admission, immutable compatibility binding, journaled exact deploy and compatible rollback. Validate observed Compose service/image/health and KDG attachment. Recover durable pending intent and keep it when verification is uncertain. CI and documented manual/replay use the same admission.
+- [x] `platform/deployment/{README.md,LEAVE_PILOT.md}` — describe installing and testing the forced command, approval evidence, rollback entry and production hold acceptance.
+
+Given the exact eight-service hosted predecessor and its active KDG binding, when an approved compatible deployment and rollback run, then both keep all services and shared routes, KDG private attachment/TLS/frontend, and the settled owner ledgers. Given an omitted or unexpected service, incompatible or stale approval, other pending operation, archived command, or saved override config, when an invocation is attempted, then it refuses before effect. Given interruption or failed serving verification, when the operator reconciles, then the journal remains until the validated compatible deployment or rollback is settled.
+
+## Implementation Notes
+
+The user approved the local correction after reviewing the inventory, replay, deploy and rollback plan. Installation, live admission and workflow re-enable require the separate production qualification. Product UI, scaffolds and accepted ADRs remain unaffected. Root project instructions are reused, and deployment operations documentation captures the change.
+
+The initial three contract checks failed against the original inventory and entry points. GPT-6.2 Sol High implemented the local correction. The clean checkout ran the independent historical checks, with archive-dependent cases explicitly skipped. All 14 historical profile cases subsequently passed with the retained checkout and interpreter. Native Docker/APISIX passed a People and Leave deploy and rollback in a uniquely named eight-service fixture. Seven HTTPS probes passed in each phase and the unchanged gateway and private KDG upstreams kept their container identities. A network-isolated PostgreSQL 17 fixture verified all eight ledger reads plus representative business-read and ledger-write denial. Both isolated fixtures were removed. Actual hosted compatibility readback and production integration are pending.
+
+## Spec Change Log
+
+## Review Triage Log
+
+| Review finding | Verdict | Evidence and resolution |
+| --- | --- | --- |
+| Blind reviewer: public build target lost its host binding | High | The CI request could approve runtime images while the frontend used another Auth project. The frame now binds the canonical four public origins before effects. |
+| Blind reviewer: three shared routes could be broken at settlement | High | PtS API, private file reads and public Scribeswell now have explicit post-activation probes. The app-specific probes use the existing body, status and cache contracts. |
+| Blind reviewer: reconciliation dropped forced-stop and failure evidence | High | The reproduced zero-activation reconciliation previously replaced the original journal. Prior attempts now carry their failure and supervisor records into settlement. |
+| Edge reviewer: unhealthy same-image recovery could reuse the container | High | Compose now force-recreates only the named changed or unhealthy services. The native fixture exercises the exact selector. |
+| Edge reviewer: previous failure and supervisor information was reset | High | The recovery fixture now asserts the prior attempt survives in the final receipt. |
+| Edge reviewer: KDG work could exhaust the later shared probe deadline | Medium | The shared probe gets a separate bounded verification budget after KDG returns. |
+| Edge reviewer: missing shared serving checks | High | The new analogous route coverage test checks both PtS read paths and public Scribeswell. |
+| Verification reviewer: installed SSH dispatcher was bypassed by tests | High | The test now calls `main()` for probe, deployment, operator rollback, and refusal of both SSH recovery and a legacy command. |
+| Verification reviewer: build-only and replay guards were substring-checked | Medium | The matrix evaluates the workflow's actual predicates for the three modes and executes the artifact-input Bash validator. Live GitHub behavior remains a hosted check. |
+| Verification reviewer: post-activation ledger drift was uncovered | High | A changed People head during activation now verifies that settlement is refused and pending retained. |
+| Verification reviewer: KDG identity producer and recheck were uncovered | High | The host helper fixture asserts the exact identity projection. The transaction asserts that replacing the private web member prevents settlement. |
+| Verification reviewer: frozen TLS isolation check did not run in clean CI | Medium | A small synthetic archive exercises the real loader in the ordinary suite. Retained-source and interpreter checks still run with their fixture when available. |
+| Initial review: exact replay skipped public retained frontend evidence | High | The replay path now captures the existing frontend identity before host activation and verifies it alongside the public API before reporting success. |
+| Initial review: production gateway could admit loopback-only publication | High | The observed TLS bindings must match the known dual-stack baseline. Unpublished APISIX port metadata is still accepted. |
+| Clean checkout: image fixture was hard-coded to the original workspace | Medium | The test now supplies a disposable target naming the current checkout. Tool behavior and expectations remain the same. |
+
+## Verification
+
+- `python3 -B -m unittest discover -s platform/deployment/tests -p test_retaining_release.py` passed 15 after review. The repaired workflow, host, production record, and archive/checkout fixture checks passed. The PostgreSQL bootstrap prerequisite suite passed after binding its disposable target to this checkout. Nine fixture-dependent historical checks skipped in the clean profile run. The retained-carrier run passed all 14 historical cases before replacing the import-isolation case with a synthetic fixture that also runs in clean CI.
+- `python3 -B -m unittest discover -s platform/deployment/tests -p test_tls_renewal.py` passed 35 with loopback enabled. `node --test platform/deployment/tests/*.test.mjs` passed 15 with disposable Git fixtures. Both release-profile contract checks, shell/YAML parsing, Supabase composition dry run and `git diff --check` passed.
+- The final native eight-service Docker/APISIX deployment and rollback passed with 21 HTTPS probes in three phases. The PostgreSQL 17 fixture confirmed eight ledger reads and denied business reads and ledger writes. The documented installation path accepted the readiness probe and refused legacy commands and SSH rollback in a network-isolated container. The fixtures used synthetic traffic and credentials. The function hashes and fixture cleanup results are retained locally.
+- The code and local verification are complete. The actual host installation, authenticated hosted probes, controlled production deploy and rollback, and workflow release hold remain governed by the runbook.

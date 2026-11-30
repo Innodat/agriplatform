@@ -1,4 +1,5 @@
 """Temporary GHCR credentials; cancellation drains the release lock owner safely."""
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import re
@@ -13,11 +14,16 @@ class Control:
     def stop(self, signum, frame): self.cancelled = True
 
 
-def deploy(actor, token, command, control=None):
-    control = control or Control()
-    if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,100}(?:\[bot\])?', actor)
-            or not re.fullmatch(r'[A-Za-z0-9_.-]{1,4096}', token) or not command):
+def validate_credentials(actor, token):
+    if (not isinstance(actor, str) or not isinstance(token, str)
+            or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,100}(?:\[bot\])?', actor)
+            or not re.fullmatch(r'[A-Za-z0-9_.-]{1,4096}', token)):
         raise ValueError('invalid registry inputs')
+
+
+@contextmanager
+def registry_session(actor, token, control):
+    validate_credentials(actor, token)
     if os.geteuid() != 0:
         raise ValueError('root wrapper required')
     env = os.environ.copy()
@@ -40,6 +46,14 @@ def deploy(actor, token, command, control=None):
                        input=(token+'\n').encode(), env=env, check=True, timeout=45,
                        start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if control.cancelled: raise RuntimeError('cancelled')
+        yield env
+
+
+def deploy(actor, token, command, control=None):
+    control = control or Control()
+    if not command:
+        raise ValueError('invalid registry inputs')
+    with registry_session(actor, token, control) as env:
         # Detach the coordinator from SSH's process group. TERM/HUP/INT mark this
         # invocation cancelled but must not release its flock while a separately
         # supervised Docker migration still runs. Its own per-stage deadlines drain

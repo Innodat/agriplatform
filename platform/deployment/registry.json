@@ -6,6 +6,10 @@
     "services/content-service/deployment/manifest.json",
     "services/app-directory/deployment/manifest.json"
   ],
+  "hosted_runtime_manifests": [
+    "apps/leave/deployment/manifest.json",
+    "services/people/deployment/manifest.json"
+  ],
   "migration_groups": [
     {
       "id": "pts-owned",

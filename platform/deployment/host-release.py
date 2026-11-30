@@ -204,7 +204,7 @@ def validate_kdg_ingress():
         raise ValueError('kdg_ingress_invalid')
     fields = ('Config.Labels', 'NetworkSettings.Networks', 'NetworkSettings.Ports', 'State.Running')
     template = '[' + ','.join('{{json .' + field + '}}' for field in fields) + ']'
-    observed = set()
+    observed = {}
     for identity in members:
         labels, networks, ports, running = json.loads(execute(
             ['docker', 'container', 'inspect', '--format', template, identity],
@@ -215,13 +215,14 @@ def validate_kdg_ingress():
         role = (project, service)
         if (role == ('agriplatform-production', 'gateway') and running
                 and set(networks) == {'agriplatform-production_default', name}):
-            observed.add(role)
+            observed[role] = identity
         elif project == 'kdg-production' and service in ('api', 'web') and running and not any((ports or {}).values()):
             expected = {name, 'kdg-production-owners'} if service == 'api' else {name}
             if set(networks) == expected and 'kdg-' + service in networks[name]['Aliases']:
-                observed.add(role)
-    if observed != {('agriplatform-production', 'gateway'), ('kdg-production', 'api'), ('kdg-production', 'web')}:
+                observed[role] = identity
+    if set(observed) != {('agriplatform-production', 'gateway'), ('kdg-production', 'api'), ('kdg-production', 'web')}:
         raise ValueError('kdg_ingress_invalid')
+    return {'network': network.get('Id'), **{service: identity for (_, service), identity in observed.items()}}
 
 
 def verify_kdg_gateway(fingerprint, frontend):
@@ -265,7 +266,7 @@ def deploy(environment,sha,images_path,config_path,release_dir,public_config_pat
  # Hosted owners have independent ancestry and an active retained Studies
  # deployment. Ordinary registry groups/rendering are not a qualified invocation.
  # Prepare retained Leave-only artifacts; production execution is separately gated.
- if config.get('owner_profile') is not None:raise ValueError('hosted_leave_prepared_invocation_required')
+ if config.get('owner_profile') is not None or 'retaining_release' in config:raise ValueError('hosted_leave_prepared_invocation_required')
  manifests=load_manifests();migration_inputs={}
  secrets=preflight(config,environment,manifests,json.loads(public_config_path.read_text()),migration_inputs=migration_inputs)
  images=json.loads(images_path.read_text());registry=load_registry(ROOT)
@@ -401,7 +402,7 @@ def deploy(environment,sha,images_path,config_path,release_dir,public_config_pat
     candidate['kdg_frontend']=kdg_frontend
    save_state(state/'release-pending.json',{'candidate':candidate,'previous':report['previous'],'environment':environment})
    activation_started=int(time.time());report['supervisor']={'status':'observing','previous_container_ids':previous_ids};save()
-   try:execute([*command,'up','-d','--wait','--wait-timeout','120','--remove-orphans'],timeout=240)
+   try:execute([*command,'up','-d','--wait','--wait-timeout','120'],timeout=240)
    finally:report['supervisor']=supervisor_events(environment,activation_started,previous_ids);save()
    # Gateway has no health endpoint: verify a real public route through TLS and CORS.
    probe=execute(['curl','--fail','--silent','--show-error','--retry','10','--retry-all-errors','--retry-delay','2','--connect-timeout','5','--max-time','45','--resolve',origin(config['api']).hostname+':443:127.0.0.1',config['api']+'/directory/api/v2/me/apps'],timeout=600,stdout=subprocess.PIPE)
@@ -422,5 +423,6 @@ if __name__=='__main__':
  os.environ['RELEASE_PROFILE']=a.profile
  if a.fingerprint:print(json.dumps({'schema_fingerprint':fingerprint(),'migration_compatibility_fingerprint':migration_fingerprint()},indent=2))
  else:
+  if a.environment!='staging':raise SystemExit('Production requires the installed retaining release coordinator')
   try:deploy(a.environment,a.sha,a.images,a.config,a.release_dir,a.public_config)
   except Exception:raise SystemExit('Release blocked or failed; inspect safe release evidence and reconcile before retry') from None

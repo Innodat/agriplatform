@@ -75,8 +75,10 @@ def published(env,fetch):
  if (target(env,fetch).get('published_deploy') or {}).get('id')!=deploy_id:raise VerificationError('published_deploy_changed')
  return {'site_id':env['NETLIFY_SITE_ID'],'deploy_id':deploy_id,'identity':identity}
 
-def select_frontend(env,fetch):
+def select_frontend(env,fetch,*,retained_only=False):
  plan={'version':1,'backend_sha':env['RELEASE_SHA'],'release_attempt':env['GITHUB_RUN_ID']+'-'+env['GITHUB_RUN_ATTEMPT'],'build':True,'reason':'uncertain_published_baseline'}
+ if retained_only:
+  return {**plan,'build':False,'reason':'exact_runtime_promotion','baseline':published(env,fetch)}
  if env.get('FORCE_FRONTEND_BUILD','').lower()=='true':return {**plan,'reason':'manual_force'}
  try:
   baseline=published(env,fetch)
@@ -134,15 +136,16 @@ def error_code(error):
  return 'verification_failed'
 
 def main():
- parser=argparse.ArgumentParser();mode=parser.add_mutually_exclusive_group();mode.add_argument('--preflight',action='store_true');mode.add_argument('--select',action='store_true');mode.add_argument('--retained',action='store_true');args=parser.parse_args()
+ parser=argparse.ArgumentParser();mode=parser.add_mutually_exclusive_group();mode.add_argument('--preflight',action='store_true');mode.add_argument('--select',action='store_true');mode.add_argument('--select-retained',action='store_true');mode.add_argument('--retained',action='store_true');args=parser.parse_args()
  stage='target_preflight' if args.preflight else ('retained_frontend' if args.retained else 'published_release')
  def fetch(url,authenticated):
   headers={'Authorization':'Bearer '+os.environ['NETLIFY_AUTH_TOKEN']} if authenticated else {'Cache-Control':'no-cache'}
   with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=15) as response:
    if response.geturl()!=url:raise VerificationError('verification_redirect')
    return json.load(response)
- if args.select:
-  plan=select_frontend(os.environ,fetch)
+ if args.select or args.select_retained:
+  try:plan=select_frontend(os.environ,fetch,retained_only=args.select_retained)
+  except Exception as error:raise SystemExit('Production frontend selection failed: code='+error_code(error)) from None
   Path('frontend-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
   if os.environ.get('GITHUB_OUTPUT'):
    with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('build='+str(plan['build']).lower()+'\n')

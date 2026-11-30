@@ -257,11 +257,16 @@ def frozen_mechanics():
     spec = importlib.util.spec_from_file_location('_leave_frozen_topology', path)
     module = importlib.util.module_from_spec(spec)
     before = sys.path[:]
+    local_imports = ('release_profile', 'studies_release_contract', 'target_contract', 'tls', 'tls.renew')
+    original_modules = {name: sys.modules.pop(name) for name in local_imports if name in sys.modules}
     try:
         sys.path[:0] = [str(FROZEN/'apps/scribeswell/deployment'), str(FROZEN/'platform/deployment')]
         spec.loader.exec_module(module)
     finally:
         sys.path[:] = before
+        for name in local_imports:
+            sys.modules.pop(name, None)
+        sys.modules.update(original_modules)
     return module
 
 

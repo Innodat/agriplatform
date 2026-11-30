@@ -2,16 +2,17 @@
 
 Frozen runtime preparation is now an explicit production-CI prerequisite.
 `prepare-runtime-bundles.py` inventories registered PtS, Access, Content and
-Directory owners, retaining each owner's existing frozen lock/package/verifier.
+Directory owners and, for `hosted-retaining`, Leave and People. Each uses its
+owner's frozen lock, packager and verifier.
 CI acquires exact uv0.13.1 and managed standalone Python3.15.0, runs
 `--prepare-cache --allow-network`, then `--package-offline`. `ci-build.py` requires
 `RUNTIME_PYTHON`, `RUNTIME_UV` and `RUNTIME_CACHE` and re-verifies all bundles before
 Docker. Package stages refuse existing outputs; an ignored local bundle is never a
 clean-checkout prerequisite. Network/installers stay in explicit build preparation,
-outside Docker and runtime. Unregistered People/Reference bundle owners retain
-their separate scaffold/owner prerequisites.
+outside Docker and runtime. The People runtime uses its owner package and explicit
+application imports. Reference retains its separate scaffold/owner prerequisites.
 
-PtS file activation additionally runs the new immutable Access image's restricted
+The legacy staging path runs the immutable Access image's restricted
 one-shot `file_cleanup_preflight.py`, before application migrations or activation.
 It verifies Identity0030 cleanup routines, execution boundary and forced receipt
 RLS using only the existing Identity session runtime DSN. Identity retains its
@@ -27,9 +28,9 @@ never weaken certificate validation to satisfy a smoke test.
 This package is preparation, not evidence that an uninspected target is ready.
 Nothing here provisions accounts, DNS, Supabase branches, schemas or production data
 automatically. Obtain final approval for the concrete target plan before enabling
-the workflow or applying infrastructure. Main deploys **production directly** after
-all release checks pass. There is no active staging workflow or staging prerequisite.
-Manual dispatch also uses the exact main event SHA; other branches cannot release.
+the workflow or applying infrastructure. The current production hold and hosted
+release procedure are documented below. There is no active staging workflow or
+staging prerequisite.
 
 ## Architecture and inputs
 
@@ -38,7 +39,8 @@ PtS, Scribeswell, directory, access and content. Frontends share one origin: PtS
 Scribeswell `/scribeswell/`, unchanged `pts-auth` storage. Only APISIX publishes 443.
 Access and content are reachable only on the Compose network. All browser business
 requests go through explicit API origins. Supabase provides Auth, PostgreSQL and
-private Storage; no local database, etcd, workers, Temporal or Leave is deployed.
+private Storage. The current hosted production inventory adds Leave and People.
+KDG retains its separate private upstreams behind the shared gateway.
 
 Production inputs already selected: `https://scribeswell.com`,
 `https://api.scribeswell.com`, Supabase Pro project
@@ -182,6 +184,170 @@ bridge. The KDG `web` and `api` services run in the separate
 `kdg-production` Compose project under the aliases `kdg-web` and `kdg-api`.
 The API also joins the existing KDG owner network. Only the public
 gateway joins both the shared edge and the KDG ingress bridge.
+
+### Compatible shared production runtime releases
+
+The `hosted-retaining` profile builds seven runtime images. The host reuses
+the eighth service, APISIX, with its exact current mounts. The release
+coordinator projects the approved runtime digests onto the current Compose
+model and verifies the same live services, network attachments, published
+ports and healthy container images before and after activation. Omission
+requires an explicit, separately approved retirement. Runtime-only rollout
+leaves KDG API, web, their private network attachments, and the gateway and its
+installed certificates in place.
+
+#### Installation and release hold
+
+Keep the existing production workflow, manual-release and saved-artifact hold
+through hosted qualification. The following steps are an authorized host
+installation procedure. Review the exact installed source revision. From the
+reviewed `platform/deployment` directory, install this fixed host toolset.
+
+```sh
+install -d -o root -g root -m 0755 /opt/agriplatform-operations/retaining-release/tls
+install -o root -g root -m 0644 retaining_release.py host-release.py registry-deploy.py \
+  release.py render_gateway.py target_contract.py content_policy.py \
+  /opt/agriplatform-operations/retaining-release/
+install -o root -g root -m 0644 tls/renew.py \
+  /opt/agriplatform-operations/retaining-release/tls/
+```
+
+Use the existing dedicated deploy key on the private WireGuard source. Apply
+the source restriction already selected for the CI peer and this forced command
+to its `authorized_keys` entry. Keep all containing directories and installed
+files root-owned and free of group/other write access.
+
+```text
+from="<CI-WIREGUARD-ADDRESS>",restrict,command="/usr/bin/python3 -I -B /opt/agriplatform-operations/retaining-release/retaining_release.py" <dedicated-ci-public-key>
+```
+
+Only `retaining-release-probe` and `retaining-release` are valid SSH commands.
+Before enabling the workflow, verify strict SSH host checking, the exact probe,
+and refusal of no command, `true`, shell strings, SCP/SFTP, and the former
+archive upload/replay command. The SSH release accepts a bounded JSON deployment
+request on stdin. It accepts exact runtime inventory and optional temporary GHCR
+credentials. CI also sends its public frontend target for comparison with the
+canonical site, API, Supabase and PtS file origins before runtime activation.
+An approved local operator uses the same installed entry and
+parser. Recovery and read-only inventory inspection are local root operations.
+
+Keep the `kdg-gateway-v1` block in canonical
+`/etc/agriplatform/production.json`. Under the shared `release.lock`, add the
+following sibling object to the root-owned mode 0600 config. The existing KDG
+bootstrap evidence covers the gateway operation. Runtime compatibility evidence
+has its own root-owned approval directory.
+
+```json
+{
+  "retaining_release": {
+    "version": 1,
+    "repository": "ghcr.io/innodat/agriplatform",
+    "approval_dir": "/etc/agriplatform/retaining-approvals",
+    "ledger_credentials": "/etc/agriplatform/retaining-ledger-reader"
+  }
+}
+```
+
+The mode 0600 ledger credential file contains a single canonical Supabase
+PostgreSQL URL for `shared_release_ledger_reader` with `sslmode=verify-full`.
+Provision this credential through controlled owner administration. Give it only
+connection rights and `USAGE` on the eight owner schemas and column-level
+`SELECT (version_num)` on each schema's `alembic_version`. Set the login
+without owner, inherited, migration, DDL or business-data privileges. Verify the
+reader can observe the eight ledgers and is denied representative business data
+and ledger writes. The installed `psql` probe runs a bounded, read-only
+repeatable-read transaction against the canonical project with the system trust
+store. The expected schema names are `access`, `content`, `identity`, `leave`,
+`people`, `pts`, `scribeswell` and `scribeswell_studies`. Take ledger readings and
+perform owner migration windows under the same host release lock and the
+applicable database migration coordination.
+
+#### Exact evidence and artifact preparation
+
+Build with `RELEASE_PROFILE=hosted-retaining`, the pinned runtime tools and
+`ci-build.py --push` under authorized registry publication. When the workflow
+is available for approved build preparation, dispatch `runtime_build_only`.
+It publishes immutable registry images and the seven-image
+`hosted-runtime-<SHA>-<ATTEMPT>` artifact without connecting to the host or
+publishing a frontend. The same CI build commands can prepare the artifact
+through a separately authorized build while the workflow is disabled. Preserve
+the exact `images.json`, and qualify its digests as a group with the recorded
+hosted owner histories and the retained predecessor. Any necessary schema
+change uses an owner-specific migration and separate compatibility evidence
+before runtime activation.
+
+With the containing approvals and evidence directories root-owned and mode
+0700, obtain the baseline under the host lock using the installed tool.
+
+```sh
+printf '%s\n' '{"schema_version":1,"action":"inspect"}' |
+  sudo /usr/bin/python3 -I -B /opt/agriplatform-operations/retaining-release/retaining_release.py request
+```
+
+Review the baseline against the required eight healthy services, the supported
+hosted owner ledger state, the seven shared routes, and the verified KDG binding.
+Review candidate and predecessor compatibility for the exact immutable images
+and observed ledgers. Include the owner migration/readback dossier and protected
+authenticated evidence for Leave, signed-in Studies and private PtS access.
+Store three root-owned mode 0600 evidence files under
+`approval_dir/evidence/<SHA256>.json`. The digest is the SHA-256 of the exact file
+bytes. Store the root-authorized record as mode 0600 `approval_dir/<candidate SHA>.json`.
+The approval contains these exact members.
+
+- `schema_version` set to `1` and `environment` set to `"production"`.
+- `host_config_sha256`, `model_sha256`, `routes_sha256`,
+  `kdg_frontend_sha256`, `predecessor` and `ledgers` from the verified inspection.
+- `candidate` containing the earlier artifact's exact `sha` and `images`.
+- `evidence` containing the raw file digests under `candidate_compatibility`,
+  `predecessor_compatibility` and `owner_migration_readback`.
+
+Approval binds the retained topology and protected runtime inputs, exact images,
+route configuration, KDG frontend and current ledgers. It remains valid across
+verified certificate renewal that changes only the selected TLS mounts and
+material. A different runtime image, host config, ledger, route or runtime input
+requires a new qualification. Retain the approval and its evidence for rollback.
+
+For CI activation, dispatch `runtime_artifact_run_id`,
+`runtime_artifact_attempt` and `runtime_artifact_sha` together. The workflow
+takes only `images.json` from that previously recorded artifact, verifies and
+loads the digests, then submits the deployment request. This path leaves the
+frontend at its current identity. CI captures that published identity before
+promotion and verifies it and the public API again afterward. For approved manual use, place the unchanged
+digest manifest in the `release` field of a `{"schema_version":1,"action":"deploy"}`
+request and pipe it to the same installed `request` entry above. Images already
+in the host cache need no registry credentials. When a digest needs pulling,
+use the request's `registry` object with `actor` and `token` through a protected
+stdin pipe. Keep tokens out of command arguments, saved requests and diagnostic
+files. The registry session cleans its private Docker configuration.
+
+#### Rollback, reconciliation and hold acceptance
+
+Submit `{"schema_version":1,"action":"rollback","release_sha":"<deployed candidate SHA>"}`
+to the installed `request` entry. The coordinator checks the original approval
+and rereads the actual owner ledgers. It restores the approved predecessor
+runtime digests with the current gateway, preserves the mounted TLS and KDG
+binding, and verifies serving before updating `current.json`. Database ledgers
+remain as observed. This operation uses the exact compatible predecessor.
+
+If activation or rollback leaves `state_dir/release-pending.json`, preserve the
+journal. Inspect daemon and supervisor evidence to establish that interrupted
+Docker work has settled. Use the local installed `request` entry with
+`{"schema_version":1,"action":"reconcile","release_sha":"<candidate SHA>","daemon_settled":true,"target":"predecessor"}`.
+Select `"candidate"` to complete the compatible deployment. The coordinator
+rechecks the approval, surviving service identities and ledgers. It can restore
+an absent service only when the journal authorizes replacing that service.
+Unknown services, missing retained services, or uncertified images leave
+the intent pending. Each reconciliation preserves previous failure and
+supervisor evidence in the settled record. If serving remains uncertain, retain the journal and
+diagnostics and reconcile the underlying fault under the lock.
+
+Before accepting the hold release, record the installed source identity, SSH
+refusals, owner ledger/image evidence and a hosted deploy and rollback from the
+eight-service baseline. Verify all shared routes, signed-in Studies, Leave and
+private PtS behavior, KDG private ingress and hosted frontend continuity, and
+certificate renewal with the new pointer. Record the actual recovery results and
+obtain the separate authority to re-enable the workflow. Keep the historic Leave
+and KDG proof scopes separate from this release qualification.
 
 ### First KDG gateway activation and recovery
 
@@ -556,7 +722,9 @@ For coordinated operator recovery:
    operation and its service-specific recovery procedure. Confirm daemon
    settlement and use the candidate and retained checks in that procedure.
    [Leave recovery procedure](LEAVE_PILOT.md#compatible-release-recovery-for-leave-epic-1).
-   For remaining release journals, reconcile the application release first under
+   For a `shared-retaining-runtime-v1` journal use the [installed
+   reconciliation request](#rollback-reconciliation-and-hold-acceptance).
+   For earlier remaining release journals, reconcile the application release first under
    `release.lock`: its `candidate` and `previous` records identify the exact Compose
    files/images/evidence. Reconcile migrations against actual database state; do not
    reverse them. Select a compatible release, restore/complete its services using
@@ -687,8 +855,8 @@ Before any host or publishing effects, the workflow binds NETLIFY_SITE_ID to the
 intended production hostname using the provider site/domain metadata.
 Main serializes contract tests, frontend builds, browser/session/artifact tests,
 gateway acceptance, separate image builds, immutable registry digest recording and
-isolated API health tests before any host migrations. Ordered migrations and
-health-gated activation precede Netlify publishing. A production success artifact
+isolated API health tests before the host request. The installed coordinator uses
+owner migration evidence and health-gated runtime activation before Netlify publishing. A production success artifact
 for a newly published frontend is written only after Netlify confirms the site has
 published this ready production deploy and the actual production origin serves the
 exact SHA, workflow attempt and public configuration in `release-identity.json`.
@@ -696,13 +864,13 @@ Retained-frontend releases instead verify the selected existing frontend identit
 and record frontend and backend SHAs separately, as described below. A public HTTPS request from CI to
 Anonymous `/directory/api/v2/me/apps` must also pass DNS/TLS, status, exact-origin CORS
 and exact empty `sign_in_required` body checks. The full catalogue route is removed.
-When Directory is included, host preflight requires matching dedicated nonempty
+For legacy staging, host preflight requires matching dedicated nonempty
 `DIRECTORY_SERVICE_KEY` values in `access.env` and `directory.env`, rejecting missing,
 mismatched, blank or reused caller keys before migration/activation. Access-only releases
 retain their existing runtime requirements.
 Failure messages identify safe verification codes without credentials or response bodies.
 No staging evidence or Supabase
-branch is required. Concurrency never cancels running migrations; GitHub may coalesce
+branch is required. GitHub release concurrency preserves running work; GitHub may coalesce
 pending main pushes. A later successful main contains skipped commits.
 
 ### Frontend input selection
@@ -805,7 +973,9 @@ scaffold, shared UI, agent-context or API changes; accepted ADRs remain unchange
 
 ## Failure, rollback and operations
 
-Host flock and the database migration lock prevent competing runs. All candidate
+Shared production recovery uses the [installed runtime coordinator](#compatible-shared-production-runtime-releases).
+For the legacy staging workflow and separately controlled migrations, the
+host flock and database migration lock prevent competing runs. All candidate
 images, including pinned APISIX, are pulled before migrations. Every migrator URL
 is validated before the first owner. Database connections are bounded to5s, lock
 waits10s, statements120s, and each Alembic process180s. The container supervisor
@@ -889,25 +1059,11 @@ verification working directory and run `record-production.py` there with the ori
 release identity inputs. If publication succeeded and only verification failed, fix
 DNS/CORS/configuration as appropriate and rerun verification before republishing.
 
-If the backend itself needs retry after schema reconciliation, reuse the saved
-incoming source and **original images.json** on the host. For an approved exact SHA
-and a unique recovery directory, run the existing coordinator explicitly (no build):
-
-```sh
-python3 /srv/agriplatform/incoming/<SHA>/platform/deployment/host-release.py \
-  --environment production --sha <SHA> \
-  --images /srv/agriplatform/incoming/<SHA>/images.json \
-  --public-config /srv/agriplatform/incoming/<SHA>/public-config.json \
-  --config /etc/agriplatform/production.json \
-  --release-dir /srv/agriplatform/releases/<SHA>-recovery-<UNIQUE_ID>
-```
-
-Confirm the incoming manifest matches the failed-run artifact before this command;
-a later rerun of the same SHA may have replaced incoming files. Restore verified
-original inputs from the retained artifact if needed. The coordinator preserves
-all target, fingerprint, migration, health and lock gates and pulls exact digests.
-If required artifacts or registry digests are unavailable, stop exact recovery and
-plan a new verified release or a compatible rollback.
+For shared runtime recovery, the saved `images.json` is the exact artifact
+input. Use the installed coordinator's [rollback or reconciliation
+request](#rollback-reconciliation-and-hold-acceptance). Keep incoming source
+archives as evidence. The production SSH key refuses shell, SCP and archive
+execution forms.
 
 APISIX selected JSON logs include status, duration and request ID only, excluding
 URI/query/body/headers/signed URLs. Raw gateway error logging is disabled because

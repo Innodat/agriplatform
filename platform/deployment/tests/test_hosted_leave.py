@@ -39,7 +39,10 @@ class HostedLeave(unittest.TestCase):
   leave=next(item for item in candidate if item['id']=='leave')
   self.assertEqual(leave['host'],'api.scribeswell.com')
   self.assertEqual(leave['plugins']['proxy-rewrite']['regex_uri'],['^/leave/api/(.*)','/$1'])
-  self.assertEqual(leave['uris'],['/leave/api/v1/me/organizations','/leave/api/v1/me/preferences/language','/leave/api/v1/organizations/*/context/selection','/leave/api/v1/organizations/*/context/operations/*'])
+  self.assertEqual(leave['uris'],['/leave/api/v1/me/organizations','/leave/api/v1/me/preferences/language','/leave/api/v1/organizations/*/context/selection','/leave/api/v1/organizations/*/context/operations/*',
+      '/leave/api/v1/organizations/*/me/draft-context', '/leave/api/v1/organizations/*/draft-choices',
+      '/leave/api/v1/organizations/*/me/draft/start', '/leave/api/v1/organizations/*/drafts/*',
+      '/leave/api/v1/organizations/*/operations/*', '/leave/api/v1/organizations/*/drafts/*/input'])
   self.assertNotIn('/api/*',leave['uris'])
 
  def test_preferences_authority_is_declared_and_partial_input_refuses(self):
@@ -59,7 +62,7 @@ class HostedLeave(unittest.TestCase):
     root=Path(temporary);config,public,manifests=Host().setup_target(root)
     access_path=root/'env/access.env';access=host.env_values(access_path)
     access.update(LEAVE_SERVICE_KEY='leave-admission-pair',LEAVE_CURRENT_SESSION_SERVICE_KEY='synthetic-leave-session-pair-000001',IDENTITY_PREFERENCES_SERVICE_KEY='leave-preference-pair',IDENTITY_PREFERENCES_DATABASE_URL='postgresql+psycopg://identity_preferences_runtime:fixture@db.stage.supabase.co/postgres?sslmode=require')
-    leave={'LEAVE_DATABASE_URL':'postgresql+psycopg://leave_runtime:fixture@db.stage.supabase.co/postgres?sslmode=require','LEAVE_ACCESS_ORIGIN':'http://access:8000','LEAVE_SERVICE_KEY':access['LEAVE_SERVICE_KEY'],'LEAVE_CURRENT_SESSION_SERVICE_KEY':access['LEAVE_CURRENT_SESSION_SERVICE_KEY'],'LEAVE_PREFERENCES_SERVICE_KEY':access['IDENTITY_PREFERENCES_SERVICE_KEY']}
+    leave={'LEAVE_DATABASE_URL':'postgresql+psycopg://leave_runtime:fixture@db.stage.supabase.co/postgres?sslmode=require','LEAVE_ACCESS_ORIGIN':'http://access:8000','LEAVE_PEOPLE_ORIGIN':'http://people:8000','LEAVE_PEOPLE_SERVICE_KEY':'fixture-people-pair','LEAVE_SERVICE_KEY':access['LEAVE_SERVICE_KEY'],'LEAVE_CURRENT_SESSION_SERVICE_KEY':access['LEAVE_CURRENT_SESSION_SERVICE_KEY'],'LEAVE_PREFERENCES_SERVICE_KEY':access['IDENTITY_PREFERENCES_SERVICE_KEY']}
     if change=='missing':access.pop('LEAVE_SERVICE_KEY')
     elif change=='mismatch':leave['LEAVE_CURRENT_SESSION_SERVICE_KEY']='different'
     elif change=='reused':leave['LEAVE_PREFERENCES_SERVICE_KEY']=access['IDENTITY_PREFERENCES_SERVICE_KEY']=leave['LEAVE_SERVICE_KEY']
@@ -83,7 +86,7 @@ class HostedLeave(unittest.TestCase):
   access.update(LEAVE_SERVICE_KEY='fixture-pilot-admission-key',LEAVE_CURRENT_SESSION_SERVICE_KEY='fixture-pilot-current-session-key-00001',IDENTITY_PREFERENCES_SERVICE_KEY='fixture-pilot-preferences-key',IDENTITY_PREFERENCES_DATABASE_URL='postgresql+psycopg://identity_preferences_runtime:fixture@db.stage.supabase.co/postgres?sslmode=require')
   save_environment('access.env',access)
   leave=json.loads((ROOT/'apps/leave/deployment/manifest.json').read_text());manifests.append(leave)
-  save_environment('leave.env',{'LEAVE_DATABASE_URL':'postgresql+psycopg://leave_runtime:fixture@db.stage.supabase.co/postgres?sslmode=require','LEAVE_ACCESS_ORIGIN':'http://access:8000','LEAVE_SERVICE_KEY':access['LEAVE_SERVICE_KEY'],'LEAVE_CURRENT_SESSION_SERVICE_KEY':access['LEAVE_CURRENT_SESSION_SERVICE_KEY'],'LEAVE_PREFERENCES_SERVICE_KEY':access['IDENTITY_PREFERENCES_SERVICE_KEY']})
+  save_environment('leave.env',{'LEAVE_DATABASE_URL':'postgresql+psycopg://leave_runtime:fixture@db.stage.supabase.co/postgres?sslmode=require','LEAVE_ACCESS_ORIGIN':'http://access:8000','LEAVE_PEOPLE_ORIGIN':'http://people:8000','LEAVE_PEOPLE_SERVICE_KEY':'fixture-people-pair','LEAVE_SERVICE_KEY':access['LEAVE_SERVICE_KEY'],'LEAVE_CURRENT_SESSION_SERVICE_KEY':access['LEAVE_CURRENT_SESSION_SERVICE_KEY'],'LEAVE_PREFERENCES_SERVICE_KEY':access['IDENTITY_PREFERENCES_SERVICE_KEY']})
   save_environment('leave-migrations.env',{'SUPABASE_URL':config['supabase_url'],'LEAVE_MIGRATION_DATABASE_URL':'postgresql+psycopg://leave_migrator:fixture@db.stage.supabase.co/postgres?sslmode=require'})
   directory=host.env_values(root/'env/directory.env');directory.update(CORS_ORIGINS=json.dumps([config['site'],'https://leave.machon.io']),APP_PUBLISH_LEAVE='true',APP_URL_LEAVE='https://leave.machon.io');save_environment('directory.env',directory)
   config.update(release_profile='leave-pilot',leave_site='https://leave.machon.io');public.update(release_profile='leave-pilot',leave_site='https://leave.machon.io')

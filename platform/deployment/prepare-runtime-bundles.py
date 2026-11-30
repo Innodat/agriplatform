@@ -16,14 +16,16 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from release import load_registry
 
 ROOT=Path(__file__).resolve().parents[2]
+OWNER_PACKAGERS={'apps/leave/api','services/people'}
+PEOPLE_IMPORTS=('access_client.py','contracts.py','employment.py','repository.py')
 
 
 def packaging(root,owner):
- return ('package_production.py','verify_bundle.py') if owner=='apps/leave/api' else ('deployment/package_runtime.py','deployment/verify_runtime.py')
+ return ('package_production.py','verify_bundle.py') if owner in OWNER_PACKAGERS else ('deployment/package_runtime.py','deployment/verify_runtime.py')
 
 
-def owners(root):
- registry=load_registry(root);selected=[]
+def owners(root,*,profile=None):
+ registry=load_registry(root,profile=profile);selected=[]
  for name in registry['manifests']:
   manifest=json.loads((root/name).read_text())
   if 'runtime-bundle' not in (root/manifest['dockerfile']).read_text():continue
@@ -62,11 +64,11 @@ def tools(python,uv,cache,root):
   raise ValueError('runtime_selected_tool_version_invalid')
 
 
-def prepare(root,python,uv,cache,*,allow_network=False):
+def prepare(root,python,uv,cache,*,allow_network=False,profile=None):
  if not allow_network:raise ValueError('runtime_network_preparation_not_authorized')
  tools(python,uv,cache,root)
  results=[]
- for owner in owners(root):
+ for owner in owners(root,profile=profile):
   lock=root/owner/'uv.lock';before=sha256(lock.read_bytes()).hexdigest()
   with tempfile.TemporaryDirectory(prefix='frozen-cache-',dir=cache) as temporary:
    clean={**environment(cache,False),'UV_PROJECT_ENVIRONMENT':str(Path(temporary)/'environment')}
@@ -80,17 +82,19 @@ def package_owner(root,owner,python,uv,cache):
  output=root/owner/'runtime-bundle'
  if output.exists() or output.is_symlink():raise ValueError('runtime_bundle_already_exists')
  clean=environment(cache,True)
- arguments=[python,*([] if owner=='apps/leave/api' else ['-I']),'-B',root/owner/packaging(root,owner)[0],'--python',python,'--uv',uv,'--cache',cache]
- if owner!='apps/leave/api':arguments+=['--output',output]
+ arguments=[python,*([] if owner in OWNER_PACKAGERS else ['-I']),'-B',root/owner/packaging(root,owner)[0],'--python',python,'--uv',uv,'--cache',cache]
+ if owner not in OWNER_PACKAGERS:arguments+=['--output',output]
+ if owner=='services/people':
+  for name in PEOPLE_IMPORTS:arguments+=['--owner-import',name]
  run(arguments,root,clean)
  run([python,'-I','-B',root/owner/packaging(root,owner)[1],'--root',root/owner,'--bundle',output],root,clean)
  return {'owner':owner,'provenance_sha256':sha256((output/'provenance.json').read_bytes()).hexdigest()}
 
 
-def verify(root,python,uv,cache):
+def verify(root,python,uv,cache,*,profile=None):
  tools(python,uv,cache,root)
  results=[]
- for owner in owners(root):
+ for owner in owners(root,profile=profile):
   output=root/owner/'runtime-bundle'
   run([python,'-I','-B',root/owner/packaging(root,owner)[1],'--root',root/owner,'--bundle',output],root,environment(cache,True))
   results.append({'owner':owner,'provenance_sha256':sha256((output/'provenance.json').read_bytes()).hexdigest()})
@@ -100,14 +104,14 @@ def verify(root,python,uv,cache):
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--python',type=Path,required=True);parser.add_argument('--uv',type=Path,required=True);parser.add_argument('--cache',type=Path,required=True)
  stage=parser.add_mutually_exclusive_group(required=True);stage.add_argument('--prepare-cache',action='store_true');stage.add_argument('--package-offline',action='store_true');stage.add_argument('--verify',action='store_true')
- parser.add_argument('--allow-network',action='store_true');parser.add_argument('--output',type=Path);args=parser.parse_args()
+ parser.add_argument('--profile');parser.add_argument('--allow-network',action='store_true');parser.add_argument('--output',type=Path);args=parser.parse_args()
  try:
   root=args.root.resolve()
-  if args.prepare_cache:results=prepare(root,args.python,args.uv,args.cache,allow_network=args.allow_network)
+  if args.prepare_cache:results=prepare(root,args.python,args.uv,args.cache,allow_network=args.allow_network,profile=args.profile)
   else:
    if args.allow_network:raise ValueError('runtime_offline_network_flag_invalid')
    tools(args.python,args.uv,args.cache,root)
-   results=[package_owner(root,owner,args.python,args.uv,args.cache) for owner in owners(root)] if args.package_offline else verify(root,args.python,args.uv,args.cache)
+   results=[package_owner(root,owner,args.python,args.uv,args.cache) for owner in owners(root,profile=args.profile)] if args.package_offline else verify(root,args.python,args.uv,args.cache,profile=args.profile)
   receipt={'schema_version':1,'python_version':'3.15.0','uv_version':'0.13.1','stage':'network-cache' if args.prepare_cache else 'offline-package' if args.package_offline else 'verify','owners':results}
   if args.output:
    with args.output.open('x') as handle:handle.write(json.dumps(receipt,sort_keys=True,indent=2)+'\n')

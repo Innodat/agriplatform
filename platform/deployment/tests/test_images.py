@@ -68,11 +68,14 @@ def manifest_responses(pins):
 
 class PublicAcceptance(unittest.TestCase):
     def test_public_missing_preparation_refuses_safely(self):
-        result = subprocess.run([
-            sys.executable, str(ROOT / 'platform/deployment/images.py'), 'qualify',
-            '--target', str(ROOT / 'platform/deployment/environments/kdg-local.json'),
-            '--run-id', str(uuid.uuid4())],
-            capture_output=True, text=True, cwd='/tmp')
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / 'target.json'
+            fixture = json.loads((ROOT / 'platform/deployment/environments/kdg-local.json').read_text())
+            target.write_text(json.dumps({**fixture, 'workspace_root': str(ROOT)}))
+            result = subprocess.run([
+                sys.executable, str(ROOT / 'platform/deployment/images.py'), 'qualify',
+                '--target', str(target), '--run-id', str(uuid.uuid4())],
+                capture_output=True, text=True, cwd='/tmp')
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stderr, '')
         data = json.loads(result.stdout)

@@ -20,7 +20,17 @@ class HostedLeave(unittest.TestCase):
         import leave_hosted
         return leave_hosted
 
+    def require_retained_source(self):
+        if not self.adapter().FROZEN.is_dir():
+            self.skipTest('Historical hosted Leave test requires the retained owner checkout')
+
+    def require_retained_tools(self):
+        self.require_retained_source()
+        if not (self.adapter().ROOT/'services/access/.venv/bin/python').is_file():
+            self.skipTest('Historical hosted Leave test requires the retained Python interpreter')
+
     def test_actual_hosted_mapping_is_explicit_and_source_bound(self):
+        self.require_retained_source()
         adapter = self.adapter()
         selected = adapter.owner_binding()
         self.assertEqual(selected['profile'], 'hosted-e1-v1')
@@ -47,7 +57,26 @@ class HostedLeave(unittest.TestCase):
             with self.assertRaises(ValueError):
                 adapter.owner_binding(root)
 
+    def test_archived_helpers_leave_current_tls_imports_intact(self):
+        from tls import renew
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            entry = root/'apps/scribeswell/deployment/studies_rollout.py'
+            entry.parent.mkdir(parents=True)
+            entry.write_text('from tls.renew import save as durable_save\n')
+            modules = root/'platform/deployment/tls'
+            modules.mkdir(parents=True)
+            (modules/'__init__.py').touch()
+            (modules/'renew.py').write_text("def save():\n    return 'fixture archive'\n")
+            with patch.object(self.adapter(), 'FROZEN', root):
+                mechanics = self.adapter().frozen_mechanics()
+
+        self.assertIs(sys.modules['tls.renew'], renew)
+        self.assertEqual(mechanics.durable_save(), 'fixture archive')
+
     def test_changed_present_frozen_source_refuses_before_preparation_output(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); inputs = self.target(root); overlay = root/'owner-overlay'
@@ -133,6 +162,7 @@ class HostedLeave(unittest.TestCase):
                 'bindings': {key: None for key in ('source_revision', 'site', 'provider', 'pilot', 'recovery', 'catalog')}}
 
     def test_preparation_preserves_retained_studies_pts_frontend_and_recovery(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); inputs = self.target(root)
@@ -165,6 +195,7 @@ class HostedLeave(unittest.TestCase):
             with self.assertRaises(FileExistsError): adapter.prepare(inputs, root/'prepared')
 
     def test_invented_truncated_stale_and_cross_target_qualification_refuse(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         for change in ('boolean', 'truncated', 'stale-source', 'wrong-image', 'mixed-target', 'changed-evidence', 'duplicate-key'):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
@@ -184,6 +215,7 @@ class HostedLeave(unittest.TestCase):
                 with self.assertRaises(ValueError): adapter.qualified_adoption(adoption)
 
     def test_preparation_refusals_have_no_output_effect(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         for change in ('missing-service', 'wrong-image', 'relative-env', 'studies-off', 'enrollment-on', 'unsafe-migration', 'reused-key', 'missing-preferences', 'privileged-addition', 'bad-source'):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
@@ -210,6 +242,7 @@ class HostedLeave(unittest.TestCase):
                 self.assertFalse((root/'prepared').exists())
 
     def test_actual_consumer_url_constraints_refuse_before_output(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         cases = ('runtime-native-scheme', 'migration-native-scheme', 'runtime-pooler-user', 'migration-pooler-user',
                  'session-sqlalchemy-scheme', 'session-no-port', 'session-zero-port', 'session-pooler-user', 'preferences-pooler-user')
@@ -233,6 +266,7 @@ class HostedLeave(unittest.TestCase):
                 self.assertFalse((root/'prepared').exists())
 
     def test_directory_environment_and_gateway_route_refusals_precede_output(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         for change in ('cors-override', 'publication-override', 'missing-route', 'duplicate-route'):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
@@ -250,6 +284,7 @@ class HostedLeave(unittest.TestCase):
                 self.assertFalse((root/'prepared').exists())
 
     def test_preparation_dependencies_bind_qualification(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         dependencies = ('platform/deployment/target_contract.py', 'platform/deployment/render_gateway.py', 'apps/leave/deployment/manifest.json')
         for name in dependencies:
@@ -264,6 +299,7 @@ class HostedLeave(unittest.TestCase):
                 self.assertFalse((root/'prepared').exists())
 
     def test_rehashed_bad_migration_reports_refuse_before_output(self):
+        self.require_retained_tools()
         adapter = self.adapter()
         for change in ('incomplete', 'reconciliation-required', 'wrong-revision', 'activation-despite-failure'):
             with self.subTest(report=change), tempfile.TemporaryDirectory() as directory:
