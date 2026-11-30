@@ -21,12 +21,16 @@ STEPS = {
     "Scribeswell session acceptance": (("scribeswell",), "testing", "browser-session"),
     "Scribeswell release browser acceptance": (("scribeswell",), "testing", "browser-release"),
     "Gateway acceptance": (PUBLIC_APPS, "testing", "shared-gateway"),
-    "Build immutable silo images": (PUBLIC_APPS, "development", "shared-image-build"),
+    "Build immutable hosted runtime images": (PUBLIC_APPS, "development", "shared-image-build"),
     "Isolated API container health": (PUBLIC_APPS, "testing", "shared-api-health"),
-    "Migrate and activate production APIs": (PUBLIC_APPS, "release", "shared-api-activation"),
+    "Activate approved hosted runtime images": (PUBLIC_APPS, "release", "shared-api-activation"),
     "Publish production frontend": (PUBLIC_APPS, "release", "frontend-publication"),
     "Verify published frontend and production API": (PUBLIC_APPS, "production", "public-readback"),
     "Verify retained frontend and production API": (PUBLIC_APPS, "production", "public-readback"),
+}
+STEP_ALIASES = {
+    "Build immutable silo images": "Build immutable hosted runtime images",
+    "Migrate and activate production APIs": "Activate approved hosted runtime images",
 }
 RESULTS = {
     "success": "passed", "failure": "failed", "timed_out": "failed",
@@ -105,7 +109,8 @@ def select(payload, repository, run_id, attempt):
     repo = hashlib.sha256(repository.lower().encode()).hexdigest()[:16]
     rollout = f"github-{repo}-{run_id}"
     for step in steps:
-        mapping = STEPS.get(step["name"])
+        name = step["name"]
+        mapping = STEPS.get(STEP_ALIASES.get(name, name))
         if not mapping:
             continue
         number = step["number"]
