@@ -13,7 +13,8 @@ const legacySignature=Buffer.alloc(32,47).toString('base64url');
 test('production public configuration binds the exact KDG app and Auth origins',()=>{
  const input=production();
  const parsed=parseKdgLocalPublicConfig(input,PRODUCTION_ORIGIN);
- assert.deepEqual(parsed,{org:ORG,url:PRODUCTION_AUTH,publicKey:input.auth_public_key});
+ assert.deepEqual(parsed,{org:ORG,url:PRODUCTION_AUTH,publicKey:input.auth_public_key,
+  codeLength:8,emailRedirectTo:'https://kdg.machon.io/'});
  assert.ok(Object.isFrozen(parsed));
 });
 test('production accepts an explicit legacy anon key',()=>{
@@ -51,6 +52,8 @@ for(const [name,change] of Object.entries({
  auth_url_question:v=>v.auth_url+='?',
  nil_org:v=>v.org_id='00000000-0000-0000-0000-000000000000',
  extra_api_origin:v=>v.api_origin='http://127.0.0.1:5177',
+ extra_email_redirect:v=>v.emailRedirectTo='https://foreign.example.invalid/',
+ extra_code_length:v=>v.codeLength=6,
  extra_private_field:v=>v.service_key='PRIVATE',
  secret_key:v=>v.auth_public_key='sb_secret_synthetic_private',
  service_role_key:v=>v.auth_public_key='e30.'+Buffer.from(JSON.stringify({role:'service_role'})).toString('base64url')+'.synthetic',
@@ -78,7 +81,8 @@ test('local public config refuses missing/nonobject values and non-loopback page
  for(const origin of ['https://app.example.com','http://localhost.evil.invalid','file:///tmp/app','null','http://u:PRIVATE@localhost:5188','http://localhost:5188/path'])assert.equal(parseKdgLocalPublicConfig(config(),origin),null);
 });
 test('local public config supports explicit CI, loopback IPv6 and public legacy anon keys',()=>{
- const input=config();input.environment_kind='ci_disposable';input.auth_url='http://[::1]:55481';input.auth_public_key='e30.'+Buffer.from(JSON.stringify({role:'anon'})).toString('base64url')+'.synthetic';assert.ok(parseKdgLocalPublicConfig(input,'http://[::1]:5188'));
+ const input=config();input.environment_kind='ci_disposable';input.auth_url='http://[::1]:55481';input.auth_public_key='e30.'+Buffer.from(JSON.stringify({role:'anon'})).toString('base64url')+'.synthetic';
+ assert.deepEqual(parseKdgLocalPublicConfig(input,'http://[::1]:5188'),{org:ORG,url:input.auth_url,publicKey:input.auth_public_key});
 });
 
 test('device public config binds both the page and Auth to the exact private HTTPS origin',()=>{

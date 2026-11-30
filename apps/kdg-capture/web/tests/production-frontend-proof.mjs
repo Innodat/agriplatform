@@ -9,6 +9,8 @@ import {chromium} from '@playwright/test';
 import {inventory} from '../scripts/build-production.mjs';
 
 const app = 'https://kdg.machon.io';
+const email = 'facilitator@example.invalid';
+const validCode = '01234567';
 const auth = 'https://gjbsnxmbhxsvcblzgfts.supabase.co';
 const foreign = 'https://kdg-foreign.invalid';
 const org = '33333333-3333-4333-8333-333333333333';
@@ -200,7 +202,7 @@ try {
       const request = route.request();
       const url = new URL(request.url());
       const headers = request.headers();
-      calls.push({origin: url.origin, path: url.pathname, method: request.method()});
+      calls.push({origin: url.origin, path: url.pathname, method: request.method(), search: url.search});
       const cors = {'access-control-allow-origin': app,
         'access-control-allow-headers': 'authorization,apikey,content-type,x-client-info,x-supabase-api-version',
         'access-control-allow-methods': 'POST, OPTIONS'};
@@ -208,13 +210,15 @@ try {
         if (request.method() === 'OPTIONS') return route.fulfill({status: 204, headers: cors});
         if (headers.apikey !== key || request.method() !== 'POST') return route.abort();
         if (url.pathname === '/auth/v1/otp') {
-          assert.equal(request.postDataJSON().create_user, false);
+          const body = request.postDataJSON();
+          assert.equal(body.email, email);
+          assert.equal(body.create_user, false);
           return route.fulfill({status: 200, headers: cors, json: {}});
         }
         if (url.pathname === '/auth/v1/verify') {
           const body = request.postDataJSON();
-          assert.equal(body.email, 'facilitator@example.invalid');
-          assert.equal(body.token, '123456');
+          assert.equal(body.email, email);
+          assert.equal(body.token, validCode);
           assert.equal(body.type, 'email');
           return route.fulfill({status: 200, headers: cors, json: {access_token: token,
             refresh_token: 'synthetic-unused-refresh', expires_in: 3600, token_type: 'bearer', user: {
@@ -262,13 +266,35 @@ try {
     return {page, calls};
   }
 
-  async function signIn(page) {
+  async function signIn({page, calls}) {
     await page.getByRole('button', {name: 'Sign in', exact: true}).click();
-    const email = page.getByLabel('Email address', {exact: true});
-    await email.fill('facilitator@example.invalid');
-    await email.press('Enter');
+    const emailInput = page.getByLabel('Email address', {exact: true});
+    await emailInput.fill(email);
+    await emailInput.press('Enter');
     const code = page.getByLabel('One-time code', {exact: true});
-    await code.fill('123456');
+    await code.waitFor();
+    const otpCalls = calls.filter(call => call.origin === auth && call.path === '/auth/v1/otp' && call.method === 'POST');
+    assert.deepEqual(otpCalls.map(call => [...new URLSearchParams(call.search)]), [[['redirect_to', app + '/']]]);
+    assert.equal(await code.getAttribute('minlength'), '8');
+    for (const invalid of ['123456', '1234567a', '１２３４５６７８']) {
+      await code.fill(invalid);
+      assert.equal(await code.evaluate(input => input.validity.patternMismatch), true);
+      await code.press('Enter');
+      assert.equal(await code.inputValue(), invalid);
+    }
+    const overlength = validCode + '9';
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin: app});
+    await page.evaluate(value => navigator.clipboard.writeText(value), overlength);
+    await code.fill('');
+    await code.press('Control+V');
+    assert.equal(await code.inputValue(), overlength);
+    assert.equal(await code.getAttribute('maxlength'), '9');
+    assert.equal(await code.evaluate(input => input.validity.patternMismatch), true);
+    await code.press('Enter');
+    assert.equal(await code.inputValue(), overlength);
+    assert.ok(!calls.some(call => call.origin === auth && call.path === '/auth/v1/verify'));
+    await code.fill(validCode);
+    assert.equal(await code.inputValue(), validCode);
     await code.press('Enter');
   }
 
@@ -277,11 +303,11 @@ try {
   await page.getByRole('heading', {name: 'Meld aan om voort te gaan', exact: true}).waitFor();
   assert.equal(await page.evaluate(() => isSecureContext), true);
   assert.equal(await page.evaluate(async () => (await fetch('/api/v1/context')).status), 401);
-  const checked = page.waitForResponse(app + '/api/v1/context');
-  const setup = page.waitForResponse(app + '/api/v1/provision');
-  await signIn(page);
-  assert.equal((await checked).status(), 200);
-  assert.equal((await setup).status(), 403);
+  const [checked, setup] = await Promise.all([
+    page.waitForResponse(app + '/api/v1/context'), page.waitForResponse(app + '/api/v1/provision'), signIn(trusted),
+  ]);
+  assert.equal(checked.status(), 200);
+  assert.equal(setup.status(), 403);
   assert.deepEqual(trusted.calls.filter(call => call.origin === auth && call.method === 'POST')
     .map(call => call.path), ['/auth/v1/otp', '/auth/v1/verify']);
   assert.ok(trusted.calls.every(call => [app, auth].includes(call.origin)));
@@ -289,8 +315,10 @@ try {
 
   const admin = await open(app, '/admin');
   await admin.page.getByRole('heading', {name: 'Sign in to review', exact: true}).waitFor();
-  await signIn(admin.page);
+  await signIn(admin);
   await admin.page.getByRole('heading', {name: 'Observation history', exact: true}).waitFor();
+  assert.deepEqual(admin.calls.filter(call => call.origin === auth && call.method === 'POST')
+    .map(call => call.path), ['/auth/v1/otp', '/auth/v1/verify']);
   assert.ok(admin.calls.some(call => call.origin === app && call.path === '/api/v1/admin/captures'));
   assert.ok(admin.calls.every(call => [app, auth].includes(call.origin) && !['/api/v1/context', '/api/v1/provision'].includes(call.path)));
   checks.push('direct_admin_startup_and_selected_org_history');

@@ -336,6 +336,28 @@ test('email code flow requests only existing accounts and verifies the pinned em
  assert.ok(!JSON.stringify(f.states).includes('123456'));assert.ok(!JSON.stringify(f.states).includes('facilitator@'));f.controller.dispose();
 });
 
+test('configured email OTP sends the selected redirect and verifies exactly eight ASCII digits',async()=>{
+ const email='person@example.invalid',emailRedirectTo='https://app.example.invalid/';
+ const f=emailFixture({codeLength:8,emailRedirectTo});
+ await f.controller.send(email);
+ assert.deepEqual(f.calls,[['send',{email,options:{shouldCreateUser:false,emailRedirectTo}}]]);
+ for(const value of ['123456','1234567','123456789','1234567a','１２３４５６７８','1234567\n']){
+  await f.controller.verify(value);
+  assert.equal(f.controller.state().notice,'invalid_code');
+ }
+ assert.equal(f.calls.length,1);
+ await f.controller.verify('01234567');
+ assert.deepEqual(f.calls[1],['verify',{email,token:'01234567',type:'email'}]);
+ assert.equal(f.controller.state().kind,'verified');
+ f.controller.dispose();
+});
+
+test('email OTP configuration refuses invalid code lengths',()=>{
+ for(const codeLength of [0,-1,1.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1,null,'8']){
+  assert.throws(()=>emailFixture({codeLength}),{message:'email_code_configuration_invalid'});
+ }
+});
+
 test('email validation and six ASCII digits refuse unsupported input before SDK work',async()=>{
  const f=emailFixture();for(const value of ['',null,'not-email','a@','a b@example.invalid','a\n@example.invalid','x'.repeat(255)+'@x.invalid'])await f.controller.send(value);
  assert.equal(f.calls.length,0);assert.equal(f.controller.state().notice,'invalid_email');await f.controller.send('person@example.invalid');

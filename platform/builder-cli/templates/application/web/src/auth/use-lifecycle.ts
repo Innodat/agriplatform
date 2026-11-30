@@ -20,7 +20,7 @@ export function useEmailCode(options:Omit<import('./lifecycle.js').EmailCodeOpti
   const configured={...options,publish:setState};settings.current=configured;
   const controller=createEmailCodeController(configured);current.current=controller;setState(controller.state());
   return()=>{settings.current=null;current.current=null;controller.dispose();};
- },[options.auth,options.timeoutMs,options.now]);
+ },[options.auth,options.timeoutMs,options.now,options.codeLength,options.emailRedirectTo]);
  useLayoutEffect(()=>{if(settings.current)Object.assign(settings.current,{online:options.online});},[options.online]);
  return{state,send:(email:unknown)=>current.current?.send(email)??Promise.resolve(),verify:(code:unknown)=>current.current?.verify(code)??Promise.resolve(),restart:()=>current.current?.restart()};
 }

@@ -131,13 +131,17 @@ device qualification remain consumer delivery gates; synthetic proof is not acti
 ## Numeric email-code candidate
 
 The generated Auth module includes `createEmailCodeController`, `useEmailCode` and
-`protectSessionStorage`. Send uses shouldCreateUser:false; verify uses the pinned
-email, six ASCII digits and type email. Sending acknowledges no identity, membership
-or app grant. The controller publishes only safe state/notice/account identity, never
-email/code/token content. Explicit resend is locally throttled for60 seconds; Auth
-remains authoritative for rate limits and expiry. Restart/disposal/deadline invalidates
-old publication; the SDK can still save a late session, so keep admission closed until
-a current successful attempt and always recheck through the owner API.
+`protectSessionStorage`. Send uses `shouldCreateUser: false`. Verify uses the pinned
+email and `type: 'email'`. The controller and hook default to six ASCII digits and
+omit the explicit email redirect. Set `codeLength` to a positive safe integer that
+matches the provider's code length. When selecting `emailRedirectTo`, supply an exact
+application URL allowed by the provider and qualify its code-delivery template.
+Sending acknowledges no identity, membership or app grant. The controller publishes
+only safe state, notice and account identity. The local resend cooldown is 60 seconds.
+Auth remains authoritative for rate limits and expiry. Restart, disposal and deadlines
+prevent an obsolete attempt from publishing. The SDK can still save a late session,
+so keep admission closed until a current successful attempt and always recheck through
+the owner API.
 
 Use a stable Auth object for the hook. Suspend the previous admission view during code
 entry and bind the resumed view to its accepted account; a stale SDK account event must

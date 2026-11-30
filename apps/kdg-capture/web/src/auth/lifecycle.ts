@@ -359,14 +359,16 @@ export function createOAuthController<T>(options:OAuthOptions<T>) {
 }
 
 export type EmailCodeState=Readonly<{kind:'email'|'sending'|'code'|'verifying'|'verified';notice:'none'|'check_email'|'invalid_email'|'invalid_code'|'code_rejected'|'rate_limited'|'unavailable';resendAt:number;account_id?:string}>;
+export const DEFAULT_EMAIL_CODE_LENGTH=6;
 export type EmailCodeAuth={
- signInWithOtp(input:{email:string;options:{shouldCreateUser:false}}):Promise<{error:unknown}>;
+ signInWithOtp(input:{email:string;options:{shouldCreateUser:false;emailRedirectTo?:string}}):Promise<{error:unknown}>;
  verifyOtp(input:{email:string;token:string;type:'email'}):Promise<{data:{session:ProviderSession|null};error:unknown}>;
 };
-export type EmailCodeOptions=Readonly<{auth:EmailCodeAuth;publish(state:EmailCodeState):void;timeoutMs?:number;now?:()=>number;online?:boolean}>;
+export type EmailCodeOptions=Readonly<{auth:EmailCodeAuth;publish(state:EmailCodeState):void;timeoutMs?:number;now?:()=>number;online?:boolean;codeLength?:number;emailRedirectTo?:string}>;
 export function createEmailCodeController(options:EmailCodeOptions){
- const {auth,publish}=options,now=options.now??Date.now,duration=options.timeoutMs??10000;
- if(!Number.isFinite(duration)||duration<=0||duration>10000)throw new Error('email_code_configuration_invalid');
+ const {auth,publish,emailRedirectTo,codeLength=DEFAULT_EMAIL_CODE_LENGTH}=options;
+ const now=options.now??Date.now,duration=options.timeoutMs??10000;
+ if(!Number.isFinite(duration)||duration<=0||duration>10000||!Number.isSafeInteger(codeLength)||codeLength<=0)throw new Error('email_code_configuration_invalid');
  let state:EmailCodeState=Object.freeze({kind:'email',notice:'none',resendAt:0}),email:string|null=null,epoch=0,disposed=false;
  let timer:ReturnType<typeof setTimeout>|undefined,finish:(()=>void)|undefined,active:Promise<void>|null=null;
  const set=(kind:EmailCodeState['kind'],notice:EmailCodeState['notice'],account_id?:string)=>{
@@ -399,7 +401,7 @@ export function createEmailCodeController(options:EmailCodeOptions){
    if(time<state.resendAt){set(email?'code':'email','rate_limited');return Promise.resolve();}
    email=address;state=Object.freeze({...state,resendAt:time+60000});
    return run('sending','email',async valid=>{
-    const result=await auth.signInWithOtp({email:address,options:{shouldCreateUser:false}});if(!valid())return;
+    const result=await auth.signInWithOtp({email:address,options:{shouldCreateUser:false,...(emailRedirectTo===undefined?{}:{emailRedirectTo})}});if(!valid())return;
     const code=result.error&&typeof result.error==='object'?(result.error as {code?:unknown}).code:undefined;
     if(result.error&& !['user_not_found','signup_disabled','otp_disabled','signups_not_allowed','user_banned'].includes(String(code))){email=null;set('email',notice(result.error));return;}
     set('code','check_email');
@@ -408,7 +410,7 @@ export function createEmailCodeController(options:EmailCodeOptions){
   verify(value:unknown):Promise<void>{
    if(disposed)return Promise.resolve();if(active)return active;if(!email||state.kind!=='code')return Promise.resolve();
    if(options.online===false){set('code','unavailable');return Promise.resolve();}
-   if(typeof value!=='string'||value.length!==6||!/^[0-9]{6}$/.test(value)){set('code','invalid_code');return Promise.resolve();}
+   if(typeof value!=='string'||value.length!==codeLength||/[^0-9]/.test(value)){set('code','invalid_code');return Promise.resolve();}
    const address=email;
    return run('verifying','code',async valid=>{
     const result=await auth.verifyOtp({email:address,token:value,type:'email'});if(!valid())return;

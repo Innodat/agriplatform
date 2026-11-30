@@ -1,5 +1,5 @@
 import {validateKdgEmailAuthConfig} from './auth-public-input.js';
-export type KdgLocalPublicConfig=Readonly<{org:string;url:string;publicKey:string}>;
+export type KdgLocalPublicConfig=Readonly<{org:string;url:string;publicKey:string;codeLength?:number;emailRedirectTo?:string}>;
 export const KDG_PRODUCTION_ORIGIN='https://kdg.machon.io';
 const productionAuthOrigin='https://gjbsnxmbhxsvcblzgfts.supabase.co';
 const publicFields=['schema_version','environment_kind','org_id','auth_url','auth_public_key'];
@@ -43,6 +43,9 @@ export function parseKdgLocalPublicConfig(input:unknown,pageOrigin:string):KdgLo
    if(!privateDeviceOrigin(page)||value.auth_url!==pageOrigin)return null;
   }else if((value.environment_kind!=='local_disposable'&&value.environment_kind!=='ci_disposable')||!loopback(page)||!loopback(new URL(value.auth_url)))return null;
   validateKdgEmailAuthConfig({url:value.auth_url,publicKey:value.auth_public_key});
-  return Object.freeze({org:value.org_id,url:value.auth_url,publicKey:value.auth_public_key});
+  const config={org:value.org_id,url:value.auth_url,publicKey:value.auth_public_key};
+  return Object.freeze(value.environment_kind==='production'
+   ?{...config,codeLength:8,emailRedirectTo:KDG_PRODUCTION_ORIGIN+'/'}
+   :config);
  }catch{return null;}
 }

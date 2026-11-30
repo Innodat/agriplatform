@@ -3,17 +3,21 @@ import {AdminEntry} from './AdminEntry';
 import {OwnWorkspace} from './OwnWorkspace';
 import {acceptOwnSignIn,invalidateOwnSelection,observeOwnAccount,hasExplicitOwnSignout} from './own-workspace';
 import type {EntryAuth} from './auth-entry';
-import type {EmailCodeAuth,EmailCodeState} from './auth/lifecycle';
+import {DEFAULT_EMAIL_CODE_LENGTH,type EmailCodeAuth,type EmailCodeState} from './auth/lifecycle';
 import {useEmailCode} from './auth/use-lifecycle';
-export type EmailCodeEntryProps=Readonly<{org:string;auth?:EntryAuth&EmailCodeAuth;request?:typeof fetch;online?:boolean;timeoutMs?:number;surface?:'own'|'admin'}>;
-const messages:Record<EmailCodeState['notice'],string>={
+export type EmailCodeEntryProps=Readonly<{org:string;auth?:EntryAuth&EmailCodeAuth;request?:typeof fetch;online?:boolean;timeoutMs?:number;surface?:'own'|'admin';codeLength?:number;emailRedirectTo?:string}>;
+const messages:Record<Exclude<EmailCodeState['notice'],'invalid_code'>,string>={
  none:'Enter your details to sign in.',check_email:'If this account can sign in, a code has been sent. Check your email.',
- invalid_email:'Enter a valid email address.',invalid_code:'Enter the six-digit code from your email.',
+ invalid_email:'Enter a valid email address.',
  code_rejected:'That code is invalid or has expired. Try again.',rate_limited:'Please wait before trying again.',
  unavailable:'Could not complete sign-in. Check your connection and try again.',
 };
-function EmailForm({auth,online,timeoutMs,onVerified,onCancel}:Pick<EmailCodeEntryProps,'timeoutMs'>&{auth:EntryAuth&EmailCodeAuth;online:boolean;onVerified(account:string):void;onCancel():void}){
- const {state,send,verify,restart}=useEmailCode({auth,online,timeoutMs});
+function EmailForm({auth,online,timeoutMs,codeLength=DEFAULT_EMAIL_CODE_LENGTH,emailRedirectTo,onVerified,onCancel}:Pick<EmailCodeEntryProps,'timeoutMs'|'codeLength'|'emailRedirectTo'>&{auth:EntryAuth&EmailCodeAuth;online:boolean;onVerified(account:string):void;onCancel():void}){
+ const {state,send,verify,restart}=useEmailCode({auth,online,timeoutMs,codeLength,emailRedirectTo});
+ // Retain one extra pasted character so the exact pattern can reject a long hosted code.
+ const maxCodeLength=codeLength===8?9:codeLength;
+ const codeLengthLabel=codeLength===DEFAULT_EMAIL_CODE_LENGTH?'six':codeLength===8?'eight':codeLength;
+ const notice=state.notice==='invalid_code'?`Enter the ${codeLengthLabel}-digit code from your email.`:messages[state.notice];
  const [email,setEmail]=useState(''),[code,setCode]=useState(''),[clock,setClock]=useState(Date.now());
  const emailInput=useRef<HTMLInputElement>(null),codeInput=useRef<HTMLInputElement>(null),id=useId();
  const busy=state.kind==='sending'||state.kind==='verifying'||state.kind==='verified',codeStep=state.kind==='code'||state.kind==='verifying'||state.kind==='verified';
@@ -24,9 +28,9 @@ function EmailForm({auth,online,timeoutMs,onVerified,onCancel}:Pick<EmailCodeEnt
  return <div className="kdg-entry" lang="en"><a className="kdg-entry-skip" href="#kdg-entry-content">Skip to content</a>
   <main id="kdg-entry-content" tabIndex={-1}><h1>KDG Capture</h1><p className="kdg-entry-organization">Khula Development Group</p>
    <h2>{!online?'Connect to the internet':codeStep?'Check your email':'Sign in with an email code'}</h2>
-   <div role="status" aria-live="polite" aria-atomic="true"><p id={id+'-notice'}>{!online?'Online sign-in is required.':state.kind==='sending'?'Requesting a code…':state.kind==='verifying'?'Checking the code…':!codeStep&&!busy&&clock<state.resendAt?'Please wait before requesting another code.':messages[state.notice]}</p></div>
+   <div role="status" aria-live="polite" aria-atomic="true"><p id={id+'-notice'}>{!online?'Online sign-in is required.':state.kind==='sending'?'Requesting a code…':state.kind==='verifying'?'Checking the code…':!codeStep&&!busy&&clock<state.resendAt?'Please wait before requesting another code.':notice}</p></div>
    <form onSubmit={event=>{event.preventDefault();if(blocked)return;if(codeStep){const entered=code;setCode('');void verify(entered);}else void send(email);}}>
-    {codeStep?<><label htmlFor={id+'-code'}>One-time code</label><input ref={codeInput} id={id+'-code'} aria-describedby={id+'-notice'} type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required value={code} disabled={blocked} onChange={event=>setCode(event.target.value)}/></>:
+    {codeStep?<><label htmlFor={id+'-code'}>One-time code</label><input ref={codeInput} id={id+'-code'} aria-describedby={id+'-notice'} type="text" inputMode="numeric" autoComplete="one-time-code" pattern={`[0-9]{${codeLength}}`} minLength={codeLength} maxLength={maxCodeLength} required value={code} disabled={blocked} onChange={event=>setCode(event.target.value)}/></>:
      <><label htmlFor={id+'-email'}>Email address</label><input ref={emailInput} id={id+'-email'} aria-describedby={id+'-notice'} type="email" autoComplete="email" maxLength={254} required value={email} disabled={blocked} onChange={event=>setEmail(event.target.value)}/></>}
     <button type="submit" aria-disabled={blocked||(!codeStep&&clock<state.resendAt)||undefined} aria-busy={busy} onClick={event=>{if(blocked||(!codeStep&&clock<state.resendAt))event.preventDefault();}}>{codeStep?'Verify code':'Send code'}</button>
     {codeStep&&<><button type="button" aria-disabled={resendBlocked||undefined} onClick={()=>{if(!resendBlocked){setCode('');void send(email);}}}>Resend code</button>
@@ -66,6 +70,6 @@ function OwnedEmailCodeEntry(props:EmailCodeEntryProps&{bootstrap:boolean}){
   };
  },[props.auth,accepted,props.org,failStorage]);
  if(storageFailure)return <div className="kdg-entry" lang="en"><main><h1>KDG Capture</h1><h2>Device storage needs attention</h2><p role="alert">Could not secure saved work. Check device storage, then Retry. Saved work is retained.</p><button type="button" onClick={()=>{void invalidateOwnSelection(localStorage,props.org,failureAccount.current,failStorage).then(result=>{if(result.kind==='locked'){setAccepted(null);setForm(false);setStorageFailure(false);}});}}>Retry</button></main></div>;
- return form&&props.auth?<EmailForm auth={props.auth} online={props.online??true} timeoutMs={props.timeoutMs} onVerified={complete} onCancel={cancel}/>:
+ return form&&props.auth?<EmailForm auth={props.auth} online={props.online??true} timeoutMs={props.timeoutMs} codeLength={props.codeLength} emailRedirectTo={props.emailRedirectTo} onVerified={complete} onCancel={cancel}/>:
   props.surface==='admin'&&auth?<AdminEntry {...props} auth={auth} beginSignIn={open}/>:<OwnWorkspace {...props} auth={auth} beginSignIn={open}/>;
 }

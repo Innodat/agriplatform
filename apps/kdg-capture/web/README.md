@@ -9,6 +9,13 @@ JSON file outside `apps/kdg-capture` containing `schema_version` set to `1`,
 organization UUID in `org_id`, and the project's browser publishable or anon key
 in `auth_public_key`. The build embeds these public values in the served HTML.
 
+On `/` and `/admin`, the hosted shell requests email sign-in for existing accounts
+and expects eight ASCII digits. Supabase Auth must issue eight-digit codes and
+allow the exact redirect `https://kdg.machon.io/`, including the trailing slash.
+The magic-link template must send only the code for that redirect and use the
+existing link body for other redirects. Disposable builds use the scaffold's
+six-digit default and omit the explicit redirect.
+
 ```sh
 npm ci --workspace apps/kdg-capture/web --include=dev
 KDG_PRODUCTION_WEB_CONFIG=/absolute/public-config.json \
@@ -54,7 +61,8 @@ KDG_CHROMIUM_EXECUTABLE=/absolute/chromium \
 ```
 
 The proof uses synthetic values and intercepted browser requests to check trusted
-HTTPS entry, same-origin API traffic, and refusal at a different origin. The
+HTTPS entry, the exact Auth redirect and eight-digit verification on both routes,
+same-origin API traffic, and refusal at a different origin. The
 existing `own-shell-proof.mjs` covers service worker installation and offline
 caching on a disposable loopback origin.
 
