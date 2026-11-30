@@ -8,11 +8,25 @@ on:
         description: Rebuild and publish the frontend even without input changes
         type: boolean
         default: false
+      runtime_build_only:
+        description: Build and record hosted runtime digests without connecting to production
+        type: boolean
+        default: false
+      runtime_artifact_run_id:
+        description: Prior workflow run ID for exact runtime-only promotion
+        type: string
+      runtime_artifact_attempt:
+        description: Prior run attempt that produced the exact runtime artifact
+        type: string
+      runtime_artifact_sha:
+        description: Full source revision on the prior runtime artifact
+        type: string
 concurrency:
   group: platform-production
   cancel-in-progress: false
 permissions:
   contents: read
+  actions: read
   packages: write
 jobs:
   release:
@@ -34,7 +48,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Validate exact artifact selection
+        env:
+          ARTIFACT_RUN: ${{ inputs.runtime_artifact_run_id }}
+          ARTIFACT_ATTEMPT: ${{ inputs.runtime_artifact_attempt }}
+          ARTIFACT_SHA: ${{ inputs.runtime_artifact_sha }}
+          RUNTIME_BUILD_ONLY: ${{ inputs.runtime_build_only || false }}
+        run: |
+          if [[ -n "$ARTIFACT_RUN$ARTIFACT_ATTEMPT$ARTIFACT_SHA" ]]; then
+            [[ "$RUNTIME_BUILD_ONLY" == false && "$ARTIFACT_RUN" =~ ^[0-9]+$ && "$ARTIFACT_ATTEMPT" =~ ^[0-9]+$ && "$ARTIFACT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          fi
       - name: Fail closed on missing target inputs
+        if: inputs.runtime_build_only != true && inputs.runtime_artifact_run_id == ''
         env:
           WG_CLIENT_PRIVATE_KEY: ${{ secrets.WG_CLIENT_PRIVATE_KEY }}
           WG_SERVER_PUBLIC_KEY: ${{ secrets.WG_SERVER_PUBLIC_KEY }}
@@ -56,11 +81,13 @@ jobs:
       - name: Install pinned npm
         run: npm install --global --ignore-scripts npm@12.2.0
       - name: Acquire pinned runtime build tools
+        if: inputs.runtime_artifact_run_id == ''
         uses: astral-sh/setup-uv@v6
         with:
           version: '0.13.1'
           enable-cache: false
       - name: Acquire selected standalone Python
+        if: inputs.runtime_artifact_run_id == ''
         env:
           UV_PYTHON_DOWNLOADS: manual
         run: |
@@ -71,10 +98,12 @@ jobs:
       - name: Validate contracts
         run: |
           python3 platform/deployment/release.py check
+          RELEASE_PROFILE=hosted-retaining python3 platform/deployment/release.py check
           python3 -m unittest discover -s platform/deployment/tests -p 'test_*.py'
           node --test platform/deployment/tests/*.test.mjs
           python3 tools/py/run_compose_supabase.py --check-only
       - name: Select frontend publication
+        if: inputs.runtime_build_only != true && inputs.runtime_artifact_run_id == ''
         id: frontend
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -113,16 +142,44 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build immutable silo images
+      - name: Build immutable hosted runtime images
+        if: inputs.runtime_artifact_run_id == ''
+        env:
+          RELEASE_PROFILE: hosted-retaining
         run: |
           "$RUNTIME_PYTHON" -B platform/deployment/prepare-runtime-bundles.py --python "$RUNTIME_PYTHON" --uv "$RUNTIME_UV" --cache "$RUNTIME_CACHE" --prepare-cache --allow-network --output runtime-cache.json
           "$RUNTIME_PYTHON" -B platform/deployment/prepare-runtime-bundles.py --python "$RUNTIME_PYTHON" --uv "$RUNTIME_UV" --cache "$RUNTIME_CACHE" --package-offline --output runtime-bundles.json
           python3 platform/deployment/ci-build.py --sha "$RELEASE_SHA" --repository "${GITHUB_REPOSITORY,,}" --output images.json --push
+      - name: Recover exact hosted runtime artifact
+        if: inputs.runtime_artifact_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: hosted-runtime-${{ inputs.runtime_artifact_sha }}-${{ inputs.runtime_artifact_attempt }}
+          run-id: ${{ inputs.runtime_artifact_run_id }}
+          path: ${{ runner.temp }}/retaining-runtime-artifact
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Load recorded runtime digests without rebuilding
+        if: inputs.runtime_artifact_run_id != ''
+        env:
+          ARTIFACT_SHA: ${{ inputs.runtime_artifact_sha }}
+          RELEASE_PROFILE: hosted-retaining
+          RUNTIME_ARTIFACT: ${{ runner.temp }}/retaining-runtime-artifact
+        run: |
+          python3 platform/deployment/ci-build.py --reuse --artifact "$RUNTIME_ARTIFACT" --sha "$ARTIFACT_SHA" --repository "${GITHUB_REPOSITORY,,}" --output images.json
+      - name: Bind the retained frontend for exact runtime promotion
+        if: inputs.runtime_artifact_run_id != ''
+        env:
+          RELEASE_SHA: ${{ inputs.runtime_artifact_sha }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: python3 platform/deployment/record-production.py --select-retained
       - name: Isolated API container health
-        run: python3 platform/deployment/tests/container_smoke.py --images images.json
+        run: RELEASE_PROFILE=hosted-retaining python3 platform/deployment/tests/container_smoke.py --images images.json
       - name: Install WireGuard tools
+        if: inputs.runtime_build_only != true
         run: sudo apt-get update -qq && sudo apt-get install -y -qq wireguard-tools
       - name: Connect private deployment tunnel and verify SSH
+        if: inputs.runtime_build_only != true
         env:
           WG_CLIENT_PRIVATE_KEY: ${{ secrets.WG_CLIENT_PRIVATE_KEY }}
           WG_SERVER_PUBLIC_KEY: ${{ secrets.WG_SERVER_PUBLIC_KEY }}
@@ -134,8 +191,11 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: sudo --preserve-env=WG_CLIENT_PRIVATE_KEY,WG_SERVER_PUBLIC_KEY,WG_ENDPOINT,WG_SERVER_ADDRESS,WG_CLIENT_ADDRESS,DEPLOY_HOST,DEPLOY_USER,SSH_PRIVATE_KEY,SSH_KNOWN_HOSTS python3 platform/deployment/wireguard/runner.py setup
-      - name: Migrate and activate production APIs
+      - name: Activate approved hosted runtime images
+        if: inputs.runtime_build_only != true
         env:
+          RELEASE_PROFILE: hosted-retaining
+          RELEASE_SHA: ${{ inputs.runtime_artifact_sha || github.sha }}
           REGISTRY_ACTOR: ${{ github.actor }}
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WG_CLIENT_PRIVATE_KEY: ${{ secrets.WG_CLIENT_PRIVATE_KEY }}
@@ -166,11 +226,19 @@ jobs:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: python3 platform/deployment/record-production.py
       - name: Verify retained frontend and production API
-        if: steps.frontend.outputs.build == 'false'
+        if: steps.frontend.outputs.build == 'false' || inputs.runtime_artifact_run_id != ''
         env:
+          RELEASE_SHA: ${{ inputs.runtime_artifact_sha || github.sha }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: python3 platform/deployment/record-production.py --retained
+      - name: Record built runtime digests
+        if: always() && inputs.runtime_artifact_run_id == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-runtime-${{ github.sha }}-${{ github.run_attempt }}
+          path: images.json
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:

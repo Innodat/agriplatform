@@ -1,6 +1,8 @@
 """Acceptance contracts for one production environment and fail-stop sequencing."""
 from pathlib import Path
 import re
+import subprocess
+from textwrap import dedent
 import unittest
 ROOT=Path(__file__).resolve().parents[3]
 class ProductionWorkflow(unittest.TestCase):
@@ -48,10 +50,51 @@ class ProductionWorkflow(unittest.TestCase):
   for command in ['install-frontends.py','build-release.mjs','playwright.release.config.cjs','publish-frontend.py']:
    step=next(step for step in steps if command in step)
    self.assertIn("if: steps.frontend.outputs.build == 'true'",step)
-  for command in ['gateway_smoke.py','ci-build.py','container_smoke.py','ci-deploy.sh']:
+  for command in ['gateway_smoke.py','container_smoke.py']:
    step=next(step for step in steps if command in step)
    self.assertNotIn('if:',step)
   self.assertLess(text.index('record-production.py --select'),text.index('install-frontends.py'))
+  for command in ['runner.py setup', 'ci-deploy.sh']:
+   step=next(step for step in steps if command in step)
+   self.assertIn('if: inputs.runtime_build_only != true',step)
+  replay=next(step for step in steps if 'ci-build.py --reuse' in step)
+  self.assertIn("if: inputs.runtime_artifact_run_id != ''",replay)
+  self.assertIn('actions/download-artifact@v4',text)
+  self.assertIn('hosted-runtime-${{ github.sha }}-${{ github.run_attempt }}',text)
+
+ def test_runtime_dispatch_separates_build_and_exact_replay(self):
+  text=(ROOT/'.github/workflows/production.yml').read_text()
+  steps={step.splitlines()[0]:step for step in re.split(r'^      - name: ',text,flags=re.M)[1:]}
+
+  def enabled(name,build_only,replay,frontend):
+   condition=re.search(r'^        if: (.*)$',steps[name],re.M)
+   if not condition:return True
+   values={"inputs.runtime_build_only != true":not build_only,
+           "inputs.runtime_artifact_run_id == ''":not replay,
+           "inputs.runtime_artifact_run_id != ''":replay,
+           "steps.frontend.outputs.build == 'true'":frontend=='true',
+           "steps.frontend.outputs.build == 'false'":frontend=='false'}
+   return any(all(values[term] for term in group.split(' && ')) for group in condition[1].split(' || '))
+
+  operations=('Build immutable hosted runtime images','Recover exact hosted runtime artifact',
+              'Select frontend publication','Bind the retained frontend for exact runtime promotion',
+              'Connect private deployment tunnel and verify SSH','Activate approved hosted runtime images',
+              'Publish production frontend','Verify retained frontend and production API')
+  for arguments,expected in (((True,False,''),(True,False,False,False,False,False,False,False)),
+                             ((False,True,''),(False,True,False,True,True,True,False,True)),
+                             ((False,False,'true'),(True,False,True,False,True,True,True,False))):
+   with self.subTest(arguments=arguments):
+    self.assertEqual(tuple(enabled(step,*arguments) for step in operations),expected)
+  self.assertLess(text.index('record-production.py --select-retained'),text.index('ci-deploy.sh'))
+
+  validator=dedent(steps['Validate exact artifact selection'].split('        run: |\n',1)[1])
+  for run,attempt,sha,build_only,success in (('', '', '', 'true', True),
+           ('123', '2', 'a'*40, 'false', True), ('123', '', 'a'*40, 'false', False),
+           ('123', '2', 'a'*40, 'true', False)):
+   with self.subTest(run=run,attempt=attempt,build_only=build_only):
+    result=subprocess.run(['/bin/bash','-e','-c',validator],check=False,env={
+     'ARTIFACT_RUN':run,'ARTIFACT_ATTEMPT':attempt,'ARTIFACT_SHA':sha,'RUNTIME_BUILD_ONLY':build_only})
+    self.assertEqual(result.returncode==0,success)
 
  def test_pinned_proven_node_and_npm_precede_frontend_install(self):
   text=(ROOT/'.github/workflows/production.yml').read_text()

@@ -620,14 +620,16 @@ class KdgHostBinding(unittest.TestCase):
             peer('kdg-production', 'api', {name, 'kdg-production-owners'}, {'8000/tcp': None}),
             peer('kdg-production', 'web', {name}),
         ]
-        network = [{'Name': name, 'Driver': 'bridge', 'Internal': True, 'Containers': dict.fromkeys('123', {})}]
+        network = [{'Name': name, 'Id': 'network-id', 'Driver': 'bridge', 'Internal': True,
+                    'Containers': dict.fromkeys('123', {})}]
 
         def check(payload):
             return patch.object(host, 'execute', side_effect=[
                 SimpleNamespace(stdout=json.dumps(entry)) for entry in (network, *payload)
             ])
         with check(members):
-            host.validate_kdg_ingress()
+            self.assertEqual(host.validate_kdg_ingress(),
+                             {'network': 'network-id', 'gateway': '1', 'api': '2', 'web': '3'})
         for invalid in (
             peer('agriplatform-production', 'web', {name}),
             peer('kdg-production', 'web', {name, 'agriplatform-production_default'}),

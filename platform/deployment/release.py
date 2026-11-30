@@ -6,6 +6,8 @@ import re
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
+HOSTED_RETAINING='hosted-retaining'
+HOSTED_RUNTIMES=frozenset({'access','content','directory','leave','people','pts','scribeswell'})
 
 def safe_path(root,value):
  path=Path(value)
@@ -112,10 +114,15 @@ def runtime_contract(manifest,values,root=ROOT):
  roles.update(feature['database_roles'])
  return required,roles
 
-def load_registry(root=ROOT):
+def load_registry(root=ROOT,*,profile=None):
  registry=json.loads((root/'platform/deployment/registry.json').read_text())
- profile=os.environ.get('RELEASE_PROFILE','default')
- if profile not in ('default','leave-pilot'):raise ValueError('invalid release profile')
+ hosted_manifests=registry.pop('hosted_runtime_manifests',[])
+ profile=os.environ.get('RELEASE_PROFILE','default') if profile is None else profile
+ if profile not in ('default','leave-pilot',HOSTED_RETAINING):raise ValueError('invalid release profile')
+ if profile==HOSTED_RETAINING:
+  registry['manifests'].extend(hosted_manifests)
+  # The hosted ledger is independently qualified. Runtime builds carry no migrators.
+  registry['migration_groups']=[]
  if profile=='leave-pilot':
   # Extend the complete maintained inventory; never replace the shared Compose set.
   registry['manifests'].append('apps/leave/deployment/manifest.json')
@@ -123,8 +130,9 @@ def load_registry(root=ROOT):
   registry['migration_groups'].append(group)
  return registry
 
-def load_manifests(root=ROOT):
- registry=load_registry(root)
+def load_manifests(root=ROOT,*,profile=None):
+ profile=os.environ.get('RELEASE_PROFILE','default') if profile is None else profile
+ registry=load_registry(root,profile=profile)
  manifests=validate_manifests([json.loads(safe_path(root,path).read_text()) for path in registry['manifests']],root)
  owners=[m['migration']['owner'] for m in manifests if 'migration' in m]
  covered=[];groups=[]
@@ -135,7 +143,9 @@ def load_manifests(root=ROOT):
   if not isinstance(inputs,list) or any(not isinstance(path,str) or not safe_path(root,path).is_file() for path in inputs):raise ValueError('invalid migration compatibility input')
   if 'evidence_uid' in group and (group['id']!='leave-owned' or group['evidence_uid']!=65532):raise ValueError('invalid evidence owner')
   groups.append(group['id']);covered.extend(group['owners'])
- if sorted(owners)!=sorted(covered):raise ValueError('migration owners require exactly one group')
+ if profile==HOSTED_RETAINING:
+  if {m['id'] for m in manifests}!=HOSTED_RUNTIMES:raise ValueError('incomplete hosted runtime inventory')
+ elif sorted(owners)!=sorted(covered):raise ValueError('migration owners require exactly one group')
  for path in registry['bootstrap_paths']:
   if not safe_path(root,path).is_dir():raise ValueError('invalid bootstrap path')
  return manifests

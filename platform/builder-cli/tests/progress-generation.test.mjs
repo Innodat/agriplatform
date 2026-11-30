@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import {dirname, join} from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
@@ -92,6 +93,21 @@ test('first-story client and build reporting upgrades an existing generated shel
   assert.equal(JSON.parse(readFileSync(manifest, 'utf8')).files[reporterPath].classification, 'generated');
 
   const web = join(output, 'web');
+  // Resolve the same locked versions as the maintained scaffold consumer. A
+  // disposable app under platform/deployment can otherwise pick up root Vite 7.
+  const consumer = createRequire(join(root, 'apps/leave/web/package.json'));
+  const dependencies = join(web, 'node_modules');
+  mkdirSync(join(dependencies, '.bin'), {recursive: true});
+  mkdirSync(join(dependencies, '@vitejs'), {recursive: true});
+  const expected = JSON.parse(readFileSync(join(web, 'package.json'), 'utf8')).devDependencies;
+  for (const name of ['vite', '@vitejs/plugin-react']) {
+    const base = consumer.resolve.paths(name).map(path => join(path, name))
+      .find(path => existsSync(join(path, 'package.json')));
+    assert.ok(base, `missing ${name} in the selected build fixture dependencies`);
+    assert.equal(JSON.parse(readFileSync(join(base, 'package.json'), 'utf8')).version, expected[name]);
+    symlinkSync(base, join(dependencies, name), 'dir');
+  }
+  symlinkSync('../vite/bin/vite.js', join(dependencies, '.bin/vite'));
   const ownerSeed = join(web, 'src/api/health.ts');
   const before = readFileSync(ownerSeed, 'utf8');
   const command = (name) => run(process.execPath, [npm, '--prefix', web, 'run', name], fixture, {

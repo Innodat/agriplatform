@@ -19,6 +19,18 @@ class ProductionRecord(unittest.TestCase):
  def test_exact_published_release(self):
   result,env,data,fetch=self.fixtures()
   self.assertTrue(record.verify(result,env,fetch,lambda env:None)['complete'])
+ def test_exact_runtime_promotion_captures_and_rechecks_retained_frontend(self):
+  _,env,data,fetch=self.fixtures();env['RELEASE_SHA']='b'*40
+  plan=record.select_frontend(env,fetch,retained_only=True)
+  self.assertFalse(plan['build'])
+  probe=[]
+  receipt=record.verify_retained(plan,env,fetch,probe.append)
+  self.assertEqual(receipt['backend_sha'],'b'*40)
+  self.assertEqual(receipt['frontend_sha'],'a'*40)
+  self.assertEqual(probe,[env])
+  data['identity']={**data['identity'],'sha':'c'*40}
+  with self.assertRaisesRegex(ValueError,'retained_frontend_changed'):
+   record.verify_retained(plan,env,fetch,lambda *_:self.fail('unverified frontend'))
  def test_wrong_site_draft_unpublished_failed_or_stale_release_rejected(self):
   mutations=[('site','id','other'),('site','published_deploy',{'id':'old'}),('deploy','context','branch-deploy'),('deploy','state','error'),('deploy','site_id','other'),('deploy','id','other'),('identity','sha','b'*40),('identity','environment','staging'),('identity','release_attempt','42-0'),('identity','supabase_url','https://stage.supabase.co')]
   for group,key,value in mutations:

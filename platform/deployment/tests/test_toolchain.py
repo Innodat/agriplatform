@@ -1,6 +1,6 @@
 """Local archive guards and public qualification refusal; no downloads or tool substitutes."""
 import hashlib
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 from concurrent.futures import ThreadPoolExecutor
 import base64
 import http.client
@@ -20,7 +20,7 @@ import unittest
 from unittest.mock import patch
 import uuid
 
-from test_dev import FILES, ROOT
+from test_dev import FILES, ROOT, reserve_loopback_pair, synthetic_url
 
 sys.path.insert(0, str(ROOT / 'platform/deployment'))
 import toolchain
@@ -38,6 +38,17 @@ class QualificationGuards(unittest.TestCase):
             shutil.copyfile(ROOT / name, path)
         target = json.loads((self.root / FILES[2]).read_text())
         target['workspace_root'] = str(self.root)
+        original_ports = target['ports'].copy()
+        with ExitStack() as reservations:
+            target['ports'] = {name: reserve_loopback_pair(reservations) for name in original_ports}
+        schema_path = self.root / FILES[1]
+        schema = json.loads(schema_path.read_text())
+        for name, port in target['ports'].items():
+            schema['properties']['ports']['properties'][name]['const'] = port
+        for name in ('origins', 'callback_urls'):
+            target[name] = [synthetic_url(url, original_ports, target['ports']) for url in target[name]]
+            schema['properties'][name]['const'] = target[name]
+        schema_path.write_text(json.dumps(schema))
         self.target = self.root / 'target.json'
         self.target.write_text(json.dumps(target))
         self.run_id = str(uuid.uuid4())

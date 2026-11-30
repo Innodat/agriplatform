@@ -96,11 +96,11 @@ def setup(env, state=STATE):
         command(['ip', 'link', 'set', 'dev', INTERFACE, 'up'])
         command(['ip', 'route', 'add', values['WG_SERVER_ADDRESS'], 'dev', INTERFACE])
         # Authentication and host verification complete before ci-deploy can mutate the host.
-        command(['ssh', '-i', str(state / 'ssh_key'), '-o', 'IdentitiesOnly=yes',
+        command(['ssh', '-n', '-i', str(state / 'ssh_key'), '-o', 'IdentitiesOnly=yes',
                  '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
                  '-o', 'GlobalKnownHostsFile=/dev/null', '-o', 'UserKnownHostsFile=' + str(state / 'known_hosts'),
                  '-o', 'ConnectTimeout=10', '-o', 'ConnectionAttempts=2',
-                 values['DEPLOY_USER'] + '@' + values['DEPLOY_HOST'], 'true'])
+                 values['DEPLOY_USER'] + '@' + values['DEPLOY_HOST'], 'retaining-release-probe'])
     except BaseException:
         try:
             teardown(state)

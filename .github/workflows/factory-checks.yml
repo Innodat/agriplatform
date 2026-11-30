@@ -59,8 +59,8 @@ jobs:
           node-version: '26.11.1'
       - name: Select pinned npm
         run: npm install --global --ignore-scripts npm@12.2.0
-      - name: Install only builder dependencies
-        run: npm ci --workspace platform/builder-cli --include-workspace-root=false --ignore-scripts --no-audit --no-fund --allow-remote=all
+      - name: Install the builder and its application build fixture dependencies
+        run: npm ci --workspace platform/builder-cli --workspace apps/leave/web --include-workspace-root=false --ignore-scripts --no-audit --no-fund --allow-remote=all
       - name: Generation, preservation and declared profile checks
         working-directory: platform/builder-cli
         run: node --test tests/application-public-generation.test.mjs tests/reference-generation.test.mjs tests/schema.test.mjs tests/launcher-generation.test.mjs tests/progress-generation.test.mjs

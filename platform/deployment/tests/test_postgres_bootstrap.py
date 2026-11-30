@@ -533,6 +533,15 @@ class BoundedInput(unittest.TestCase):
 
 
 class PublicPrerequisites(unittest.TestCase):
+    def setUp(self):
+        from tempfile import TemporaryDirectory
+
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        fixture = json.loads((dev.ROOT / 'platform/deployment/environments/kdg-local.json').read_text())
+        self.target = Path(directory.name) / 'target.json'
+        self.target.write_text(json.dumps({**fixture, 'workspace_root': str(dev.ROOT)}))
+
     def invoke(self, target, run_id=RUN):
         import contextlib
         import io
@@ -578,7 +587,7 @@ class PublicPrerequisites(unittest.TestCase):
         run_path = dev.ROOT / 'platform/deployment/.local/kdg' / run_id
         self.assertFalse(run_path.exists())
         with patch.object(lifecycle, 'run_bootstrap') as run, patch.object(images, 'bounded_command') as command:
-            result = self.invoke(dev.ROOT / 'platform/deployment/environments/kdg-local.json', run_id)
+            result = self.invoke(self.target, run_id)
         self.assertEqual(result['code'], 'prepared_run_required')
         self.assertFalse(run_path.exists())
         run.assert_not_called()
@@ -591,7 +600,7 @@ class PublicPrerequisites(unittest.TestCase):
         with patch.object(dev, 'validate_prepared'), \
              patch.object(startup, 'existing_images', side_effect=dev.Refusal('startup', 'existing_images_required')), \
              patch.object(lifecycle, 'run_bootstrap') as run, patch.object(images, 'bounded_command') as command:
-            result = self.invoke(dev.ROOT / 'platform/deployment/environments/kdg-local.json')
+            result = self.invoke(self.target)
         self.assertEqual(result['code'], 'existing_images_required')
         run.assert_not_called()
         command.assert_not_called()
@@ -607,7 +616,7 @@ class PublicPrerequisites(unittest.TestCase):
                  patch.object(dev, 'source_evidence', side_effect=[{'source': 'initial'}, {'source': 'changed'}]), \
                  patch.object(lifecycle, 'run_bootstrap', return_value=lifecycle.bootstrap_success()) as run, \
                  patch.object(images, 'bounded_command') as command, patch('shutil.which', return_value='/usr/bin/docker'):
-                result = self.invoke(dev.ROOT / 'platform/deployment/environments/kdg-local.json')
+                result = self.invoke(self.target)
             self.assertEqual(result['code'], 'source_changed')
             self.assertNotIn('initialized', result)
             run.assert_called_once()

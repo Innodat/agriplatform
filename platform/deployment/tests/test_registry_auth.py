@@ -164,13 +164,8 @@ elif name=='ssh' and 'registry-deploy.py' in sys.argv[-1]:
 '''
    for name in ('git','ssh','scp'):
     path=binpath/name;path.write_text(transport);path.chmod(0o755)
-   env={**os.environ,'PATH':str(binpath)+os.pathsep+os.environ['PATH'],'REGISTRY_ACTOR':'fixture-actor','REGISTRY_TOKEN':'ghs_123_fixture.payload.signature-with_dash','GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2','DEPLOY_ENV':'staging','RELEASE_SHA':'a'*40,'DEPLOY_HOST':'host.test','DEPLOY_USER':'root','SSH_PRIVATE_KEY':'fixture-key','SSH_KNOWN_HOSTS':'fixture-known-host','PUBLIC_SITE_ORIGIN':'https://site.test','PUBLIC_API_ORIGIN':'https://api.test','VITE_SUPABASE_URL':'https://project.test','WRAPPER_PATH':str(PATH),'PARSER_DRIVER':str(driver),'CAPTURE':str(root/'captured.json'),'TRANSPORT_LOG':str(root/'transport.jsonl')}
-   archive=Path('/tmp/release-source.tar');before=archive.read_bytes() if archive.exists() else None
-   try:
-    result=subprocess.run(['bash',str(PATH.parent/'ci-deploy.sh')],cwd=root,env=env,capture_output=True,text=True,timeout=10)
-   finally:
-    if before is None:archive.unlink(missing_ok=True)
-    else:archive.write_bytes(before)
+   env={**os.environ,'PATH':str(binpath)+os.pathsep+os.environ['PATH'],'REGISTRY_ACTOR':'fixture-actor','REGISTRY_TOKEN':'ghs_123_fixture.payload.signature-with_dash','GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2','DEPLOY_ENV':'staging','RELEASE_SHA':'a'*40,'DEPLOY_HOST':'host.test','DEPLOY_USER':'root','SSH_PRIVATE_KEY':'fixture-key','SSH_KNOWN_HOSTS':'fixture-known-host','PUBLIC_SITE_ORIGIN':'https://site.test','PUBLIC_API_ORIGIN':'https://api.test','PUBLIC_PTS_FILE_ORIGIN':'https://files.test','VITE_SUPABASE_URL':'https://project.test','WRAPPER_PATH':str(PATH),'PARSER_DRIVER':str(driver),'CAPTURE':str(root/'captured.json'),'TRANSPORT_LOG':str(root/'transport.jsonl')}
+   result=subprocess.run(['bash',str(PATH.parent/'ci-deploy.sh')],cwd=root,env=env,capture_output=True,text=True,timeout=10)
    self.assertEqual(result.returncode,0,result.stderr)
    import hashlib
    capture=json.loads((root/'captured.json').read_text());self.assertEqual(capture['actor'],'fixture-actor');self.assertEqual(capture['token_hash'],hashlib.sha256(b'ghs_123_fixture.payload.signature-with_dash').hexdigest())

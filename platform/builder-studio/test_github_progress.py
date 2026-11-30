@@ -27,7 +27,8 @@ class GitHubProgressTests(unittest.TestCase):
                 "started_at": "2026-11-30T01:00:00Z", "steps": [],
             }
 
-            def sync(attempt, result):
+            def sync(attempt, result, image_build="Build immutable silo images",
+                     activation="Migrate and activate production APIs"):
                 run["run_attempt"] = attempt
                 base = f"2026-11-30T0{attempt}:00:"
                 job["steps"] = [
@@ -38,7 +39,8 @@ class GitHubProgressTests(unittest.TestCase):
                         ("Unallowlisted private artifact", "success"),
                         ("Scribeswell browser acceptance", "success"),
                         ("PtS browser acceptance", result),
-                        ("Migrate and activate production APIs", "success"),
+                        (image_build, "success"),
+                        (activation, "success"),
                         ("Verify retained frontend and production API", "success"),
                         ("Publish production frontend", "skipped"),
                     ), 1)
@@ -46,7 +48,7 @@ class GitHubProgressTests(unittest.TestCase):
                 fixture.write_text(json.dumps({"run": run, "jobs": {"jobs": [job], "total_count": 1}}))
                 return subprocess.run(
                     [sys.executable, "-B", str(Path(__file__).with_name("sync_github_progress.py")),
-                     "--root", str(root), "--repository", "owner/repository", "--run-id", "70",
+                     "--root", str(root), "--repository", "owner/repository", "--run-id", str(run["id"]),
                      "--attempt", str(attempt), "--metadata", str(fixture)],
                     capture_output=True, text=True, check=False,
                 )
@@ -69,6 +71,28 @@ class GitHubProgressTests(unittest.TestCase):
             before = (root / "apps/pts/studio-delivery.json").read_bytes()
             self.assertEqual(sync(3, "success").returncode, 2)
             self.assertEqual((root / "apps/pts/studio-delivery.json").read_bytes(), before)
+
+            run.update(id=71, path=".github/workflows/production.yml")
+            job["run_id"] = 71
+            retained = sync(1, "success", "Build immutable hosted runtime images",
+                            "Activate approved hosted runtime images")
+            self.assertEqual(retained.returncode, 0, retained.stderr)
+            for app in ("pts", "scribeswell"):
+                activity = json.loads((root / f"apps/{app}/studio-delivery.json").read_text())["activity"]
+                common_checks = {"shared-image-build", "shared-api-activation"}
+                for run_id in (70, 71):
+                    observed = {item["check"] for item in activity.values() if item["rollout"].endswith(f"-{run_id}")}
+                    self.assertLessEqual(common_checks, observed)
+
+            run["id"] = job["run_id"] = 72
+            replay = sync(1, "success", "Load recorded runtime digests without rebuilding",
+                          "Activate approved hosted runtime images")
+            self.assertEqual(replay.returncode, 0, replay.stderr)
+            pts = json.loads((root / "apps/pts/studio-delivery.json").read_text())["activity"]
+            replay_checks = {item["check"] for item in pts.values() if item["rollout"].endswith("-72")}
+            self.assertIn("shared-api-activation", replay_checks)
+            self.assertNotIn("shared-image-build", replay_checks)
+            self.assertFalse((root / "apps/leave/studio-delivery.json").exists())
 
     def test_import_allowlist_matches_actual_workflow_commands(self):
         import re

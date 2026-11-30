@@ -1169,6 +1169,16 @@ qualified with People, Leave and the active KDG routes and TLS.
 [Replay safeguard runbook](README.md#kdg-release-cutover-and-renewal) ·
 [Hosted KDG acceptance](../../apps/kdg-capture/docs/implementation-readiness.md#public-khula-pilot-acceptance--2026-11-30).
 
+The local Platform Deployment correction adds a hosted runtime profile with
+People and Leave, an installed forced-command coordinator, and exact artifact
+replay, rollback and reconciliation. It uses the existing hosting model and
+owner ledgers as its qualification inputs. The live workflow and manual-release
+hold remain the acceptance state. Record the controlled host installation,
+forced-command tests, owner readback, and compatible deploy/rollback against
+the active eight-service baseline before resuming shared releases. The current
+Leave E1 and KDG acceptance records remain their owner evidence.
+[Compatible shared production runtime release runbook](README.md#compatible-shared-production-runtime-releases).
+
 ## Post-rollout physical mobile run card
 
 After production rollout, record each actual mobile
