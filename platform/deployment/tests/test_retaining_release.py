@@ -37,7 +37,8 @@ class RetainingRelease(unittest.TestCase):
                 def read_after_ca_rotation(*_args, env, **_kwargs):
                     ca.write_bytes(b'rotated CA')
                     self.assertEqual(Path(env['PGSSLROOTCERT']).read_bytes(), b'fixture CA')
-                    return SimpleNamespace(stdout=json.dumps(observed).encode())
+                    return SimpleNamespace(stdout=json.dumps({'managed_ledgers': heads,
+                                                              'scribeswell': observed['scribeswell']}).encode())
 
                 execute.side_effect = read_after_ca_rotation
                 self.assertEqual(coordinator.owner_ledgers(config), observed)
@@ -48,11 +49,19 @@ class RetainingRelease(unittest.TestCase):
                 self.assertFalse(Path(env['PGSSLROOTCERT']).exists())
                 self.assertEqual(env['PGSSLMODE'], 'verify-full')
                 self.assertIn('REPEATABLE READ READ ONLY', arguments[-1])
-                self.assertNotIn('FROM scribeswell.alembic_version', arguments[-1])
+                self.assertIn('FROM release_verification.ledger_versions', arguments[-1])
+                self.assertNotRegex(arguments[-1], r'FROM [a-z_]+\.alembic_version\b')
                 self.assertIn('pg_catalog', env['PGOPTIONS'])
 
                 for bad_state in (None, ['unexpected_adoption'], {'legacy_catalogue_sha256': 'invalid'}):
-                    execute.return_value.stdout = json.dumps({**heads, 'scribeswell': bad_state}).encode()
+                    execute.return_value.stdout = json.dumps({'managed_ledgers': heads,
+                                                              'scribeswell': bad_state}).encode()
+                    with self.assertRaisesRegex(coordinator.Refusal, 'owner_ledger_unverified'):
+                        coordinator.owner_ledgers(config)
+                for bad_heads in ({key: value for key, value in heads.items() if key != 'people'},
+                                  {**heads, 'scribeswell': ['unexpected_owner']}):
+                    execute.return_value.stdout = json.dumps({'managed_ledgers': bad_heads,
+                                                              'scribeswell': observed['scribeswell']}).encode()
                     with self.assertRaisesRegex(coordinator.Refusal, 'owner_ledger_unverified'):
                         coordinator.owner_ledgers(config)
 

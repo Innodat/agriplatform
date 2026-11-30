@@ -242,11 +242,14 @@ def owner_ledgers(config):
            'PGCONNECT_TIMEOUT': '8', 'PGAPPNAME': KIND,
            'PGOPTIONS': '-c search_path=pg_catalog -c default_transaction_read_only=on '
                         '-c statement_timeout=5000 -c lock_timeout=2000'}
-    entries = [f"'{schema}', (SELECT jsonb_agg(version_num ORDER BY version_num) "
-               f'FROM {schema}.alembic_version)' for schema in LEDGERS]
-    entries.append(f"'scribeswell', {legacy_catalogue_sql()}")
-    statement = (f'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY; '
-                 f'SELECT jsonb_build_object({",".join(entries)}); COMMIT;')
+    statement = f"""BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
+        SELECT jsonb_build_object('managed_ledgers', (
+            SELECT jsonb_object_agg(owner_name, heads) FROM (
+                SELECT owner_name, jsonb_agg(version_num ORDER BY version_num) AS heads
+                FROM release_verification.ledger_versions GROUP BY owner_name
+            ) AS grouped
+        ), 'scribeswell', {legacy_catalogue_sql()});
+        COMMIT;"""
     # libpq opens the CA itself. Give it the exact bytes checked above even if
     # the configured file is replaced during a credential or CA rotation.
     with tempfile.NamedTemporaryFile(prefix='agriplatform-ledger-ca-', suffix='.crt') as ca:
@@ -255,7 +258,10 @@ def owner_ledgers(config):
         env['PGSSLROOTCERT'] = ca.name
         result = host.execute(['psql', '-X', '-qAt', '--no-password', '-v', 'ON_ERROR_STOP=1', '-c', statement],
                               env=env, timeout=15, stdout=subprocess.PIPE).stdout
-    ledgers = parse(result)
+    observed = parse(result)
+    require(fields(observed, ('managed_ledgers', 'scribeswell'))
+            and fields(observed['managed_ledgers'], LEDGERS), 'owner_ledger_unverified')
+    ledgers = {**observed['managed_ledgers'], 'scribeswell': observed['scribeswell']}
     require(valid_ledgers(ledgers), 'owner_ledger_unverified')
     return ledgers
 

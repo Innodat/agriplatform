@@ -254,16 +254,17 @@ has its own root-owned approval directory.
 
 The mode 0600 ledger credential file contains a single canonical Supabase
 PostgreSQL URL for `shared_release_ledger_reader` with `sslmode=verify-full`.
-Provision this credential through controlled owner administration after the
-exact hosted migration profiles have qualified the reader access. The current
-Access and Identity profiles fingerprint ledger and schema ACLs, so an additional
-grant requires a compatible owner readback contract before production configuration.
-The reader should have only
-connection rights and `USAGE` on the seven managed schemas and column-level
-`SELECT (version_num)` on each schema's `alembic_version`. Set the login
-without owner, inherited, migration, DDL or business-data privileges. Verify the
-reader can observe the seven ledgers and is denied representative business data
-and ledger writes. The installed `psql` probe runs a bounded, read-only
+Use controlled PostgreSQL administration to create the scoped login and apply
+[the private ledger view](retaining-ledger-view.sql) in one transaction. Use the
+managed administrator's existing read access to all seven base ledgers and preserve
+the owner grants checked by Access and Identity migrations. The login receives
+`USAGE` on `release_verification` and column-level `SELECT` on the view's two
+columns. Set the login without owner, inherited, migration, DDL, base-ledger or
+business-data privileges. Verify the reader can observe the seven ledgers through
+the view and cannot read base ledgers or business data or write through the view.
+Reconcile an interrupted attempt from the database catalog and the protected
+credential before repeating provisioning. A planned migration that replaces a base
+ledger table must account for the view dependency. The installed `psql` probe runs a bounded, read-only
 repeatable-read transaction against the canonical project. Use the verified
 Supabase database CA in a root-owned file protected from group and other writes.
 The coordinator passes the digest-verified bytes to `psql` and requires hostname verification.
