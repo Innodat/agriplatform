@@ -231,3 +231,7 @@ supabase/.composed-manifest.json
 
 # Separate opt-in hosted Leave frontend build artifact.
 /platform/deployment/public-release-leave/
+
+# Temporary directories created by the scaffold recipe tests and Playwright's last-run marker.
+/platform/builder-cli/tests/fixture-??????/
+/test-results/.last-run.json
