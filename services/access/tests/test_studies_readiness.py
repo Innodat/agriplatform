@@ -108,3 +108,16 @@ def test_qualification_refuses_old_pair_changed_stage_and_runtime(monkeypatch,tm
         with pytest.raises(ValueError):readiness.validate_qualification(record|change,tmp_path)
     name=next(iter(proofs));(tmp_path/name).write_text('{}')
     with pytest.raises(ValueError,match='studies_qualification_proof_changed'):readiness.validate_qualification(record,tmp_path)
+
+
+def test_neutral_helpers_are_bound_and_pre_extraction_artifacts_refuse():
+    import runpy
+    packaged=runpy.run_path(str(Path(readiness.__file__).parent/'deployment/verify_runtime.py'))['SOURCES']
+    assert set(readiness.RUNTIME_SOURCES)==set(packaged)
+    sources=readiness.source_hashes();runtime=readiness.runtime_hashes()
+    for name in ('access_errors.py','account_identity.py','database.py'):
+        assert name in runtime and 'services/access/'+name in sources
+        missing=dict(sources);missing.pop('services/access/'+name)
+        with pytest.raises(ValueError,match='studies_qualification_missing_or_stale'):readiness.validate_sources(missing)
+    old=current_artifact();old['runtime_sources']={name:digest for name,digest in runtime.items() if name not in ('access_errors.py','account_identity.py','database.py')}
+    with pytest.raises(ValueError,match='studies_readiness_missing_or_stale'):readiness.validate_artifact(json.dumps(old))

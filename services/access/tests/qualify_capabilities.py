@@ -27,6 +27,28 @@ ROLES=frozenset(('access_runtime','access_operator','identity_operator','identit
 SERVICE_ENV={name:name.upper()+'_SERVICE_KEY' for name in ('leave','pts','reference','people','kdg','scribeswell','content','directory')}
 COMMON={'account_id','actor_id','permission','authorization_scope','decision_id','checked_at'}
 CONTEXT={'account_id','actor_id','org_id','membership_id','person_id','observation_id','checked_at'}
+LEAVE_OWN_PATH = '/v2/organizations/leave-own-context'
+OWN_FIELDS = {'read', 'manage'}
+OWN_IDENTITY_FIELDS = {'account_id', 'actor_id', 'membership_id', 'person_id', 'authorization_scope'}
+LEAVE_OWN_HTTP_COVERAGE = {
+    'leave-own-read-only': (200, False),
+    'leave-own-both': (200, True),
+    'leave-own-manage-only': (403, False),
+    'leave-own-neither': (403, False),
+    'leave-own-wrong-org': (403, False),
+    'leave-own-app-disabled': (403, False),
+    'leave-own-org-app-disabled': (403, False),
+    'leave-own-membership-ended': (403, False),
+    'leave-own-membership-rejoined': (403, False),
+    'leave-own-manage-revoked': (200, False),
+    'leave-own-read-revoked': (403, False),
+}
+LEAVE_OWN_SQL_COVERAGE = {
+    'leave-own-manage-revoked-sql': ('access_operator', {'expected_rows': [['changed']]}),
+    'leave-own-read-revoked-sql': ('access_operator', {'expected_rows': [['changed']]}),
+    'leave-own-restricted-read': ('access_runtime', {'expected_sqlstate': '42501'}),
+    'leave-own-restricted-write': ('access_runtime', {'expected_sqlstate': '42501'}),
+}
 
 
 def private_bytes(path):
@@ -149,16 +171,51 @@ def binding_fields(request):
     return fields
 
 
+def own_decision_request(request, field):
+    return {
+        'path': '/v2/check',
+        'caller': request['caller'],
+        'body': {
+            'permission': f'leave.request.own.{field}',
+            'authorization_scope': {'kind': 'organization', 'org_id': request['body']['org_id']},
+        },
+    }
+
+
+def validate_own_oracle(fields, request):
+    if not isinstance(fields, dict) or set(fields) != OWN_FIELDS:
+        raise ValueError('fixture_binding_oracle_required')
+    probe = {}
+    for field in ('read', 'manage'):
+        binding = fields[field]
+        if field == 'manage' and binding is None:
+            probe[field] = None
+            continue
+        decision_request = own_decision_request(request, field)
+        if not isinstance(binding, dict) or set(binding) != binding_fields(decision_request):
+            raise ValueError('fixture_binding_oracle_required')
+        probe[field] = {**binding, 'checked_at': '2026-10-27T00:00:00Z',
+                        'decision_id': ('11111111-1111-4111-8111-111111111111' if field == 'read' else
+                                        '22222222-2222-4222-8222-222222222222')}
+    validate_own_success(probe, request)
+
+
 def validate_http_case(case,fixture):
     request=case.get('request',case);expected=case.get('expected',request.get('expected'))
+    own = request.get('path') == LEAVE_OWN_PATH
     if (not isinstance(expected,dict) or type(expected.get('status')) is not int
         or expected['status'] not in (200,401,403,409,422,503)
         or request.get('caller') not in fixture['service_keys'] or request.get('token') not in fixture['tokens']
-        or request.get('path') not in ('/v2/check','/v2/identity/organization-context')
+        or request.get('path') not in ('/v2/check','/v2/identity/organization-context',LEAVE_OWN_PATH)
         or not isinstance(request.get('body'),dict)):raise ValueError('fixture_http_invalid')
     if expected['status']!=200:
         if not isinstance(expected.get('error_id'),str) or not re.fullmatch(r'[a-z][a-z0-9_.]{0,100}',expected['error_id']):raise ValueError('fixture_error_oracle_required')
-        if expected.get('error_envelope','canonical') not in ('canonical','legacy'):raise ValueError('fixture_error_oracle_required')
+        if expected.get('error_envelope','canonical') not in (('canonical',) if own else ('canonical','legacy')):raise ValueError('fixture_error_oracle_required')
+    elif own:
+        if request['caller'] != 'leave' or set(request['body']) != {'org_id'}:
+            raise ValueError('fixture_http_invalid')
+        identifier(request['body']['org_id'])
+        validate_own_oracle(expected.get('fields'), request)
     else:
         fields=expected.get('fields')
         if not isinstance(fields,dict) or not binding_fields(request)<=fields.keys():raise ValueError('fixture_binding_oracle_required')
@@ -190,7 +247,57 @@ def validate_case(case,fixture,concurrent=False):
         for item in cases:validate_case(item,fixture,True)
 
 
-def load(fixture,target,run):
+def validate_leave_own_coverage(steps, fixture, *, verify_database_url=database_url):
+    required = LEAVE_OWN_HTTP_COVERAGE.keys() | LEAVE_OWN_SQL_COVERAGE.keys()
+    witnessed = {}
+    for index, step in enumerate(steps):
+        labels = required.intersection(step.get('coverage', []))
+        if labels:
+            if len(labels) != 1 or labels.intersection(witnessed):
+                raise ValueError('fixture_leave_own_coverage_invalid')
+            label = labels.pop()
+            witnessed[label] = (index, step)
+    if witnessed.keys() != required:
+        raise ValueError('fixture_leave_own_coverage_incomplete')
+
+    requests = {}
+    for label, (status, manage) in LEAVE_OWN_HTTP_COVERAGE.items():
+        _, step = witnessed[label]
+        request = step.get('request', {})
+        expected = step.get('expected', request.get('expected', {}))
+        if (request.get('path') != LEAVE_OWN_PATH or request.get('caller') != 'leave'
+            or expected.get('status') != status
+            or (status == 200 and (expected['fields']['manage'] is not None) != manage)
+            or (status == 403 and expected.get('error_id') != 'access_denied')):
+            raise ValueError('fixture_leave_own_coverage_invalid')
+        requests[label] = request
+
+    for label, (role, expected) in LEAVE_OWN_SQL_COVERAGE.items():
+        _, step = witnessed[label]
+        case = step.get('sql', {})
+        if ('statement' not in case or 'statements' in case
+            or any(case.get(key) != value for key, value in expected.items())):
+            raise ValueError('fixture_leave_own_coverage_invalid')
+        verify_database_url(case['database_url'], fixture['database'], role)
+
+    order = ('leave-own-both', 'leave-own-manage-revoked-sql', 'leave-own-manage-revoked',
+             'leave-own-read-revoked-sql', 'leave-own-read-revoked')
+    indices = [witnessed[label][0] for label in order]
+    baseline = requests['leave-own-both']
+    independent = ('leave-own-read-only', 'leave-own-both', 'leave-own-manage-only', 'leave-own-neither')
+    if len({fixture['tokens'][requests[label]['token']] for label in independent}) != len(independent):
+        raise ValueError('fixture_leave_own_coverage_invalid')
+    wrong_org = requests['leave-own-wrong-org']
+    if (wrong_org['token'] != baseline['token']
+        or UUID(wrong_org['body']['org_id']) == UUID(baseline['body']['org_id'])):
+        raise ValueError('fixture_leave_own_coverage_invalid')
+    same_bearer = ('leave-own-manage-revoked', 'leave-own-read-revoked')
+    if (indices != sorted(set(indices))
+        or any(requests[label][field] != baseline[field] for label in same_bearer for field in ('token', 'body'))):
+        raise ValueError('fixture_leave_own_revocation_order_invalid')
+
+
+def load(fixture,target,run,*,leave_own_context=False):
     import dev,native_cli
     required={'schema_version','run_id','database','container','network','provider_url','api_url','api_process_id','runtime_database_url','service_keys','tokens','steps'}
     if set(fixture)!=required or fixture['schema_version']!=1 or fixture['run_id']!=RUN:raise ValueError('fixture_shape_invalid')
@@ -204,7 +311,10 @@ def load(fixture,target,run):
     for step in fixture['steps']:
         if not isinstance(step,dict) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,100}',step.get('name','')) or step['name'] in names:raise ValueError('fixture_step_invalid')
         names.add(step['name']);covered.update(step.get('coverage',[]));validate_case(step,fixture)
-    if not COVERAGE<=covered:raise ValueError('fixture_coverage_incomplete')
+    if leave_own_context:
+        validate_leave_own_coverage(fixture['steps'], fixture)
+    elif not COVERAGE<=covered:
+        raise ValueError('fixture_coverage_incomplete')
     process_binding(fixture)
     return fixture
 
@@ -240,16 +350,44 @@ def validate_success(value,request):
         else:raise ValueError('http_scope_mismatch')
 
 
+def validate_own_success(value, request):
+    if not isinstance(value, dict) or set(value) != OWN_FIELDS:
+        raise ValueError('http_response_shape_invalid')
+    read, manage = value['read'], value['manage']
+    validate_success(read, own_decision_request(request, 'read'))
+    if manage is not None:
+        validate_success(manage, own_decision_request(request, 'manage'))
+        if any(read[field] != manage[field] for field in OWN_IDENTITY_FIELDS):
+            raise ValueError('http_binding_mismatch')
+        if read['decision_id'] == manage['decision_id']:
+            raise ValueError('http_response_shape_invalid')
+
+
 def validate_response(response,case):
     request=case['request'];expected=case.get('expected',request.get('expected'))
     if response.status_code!=expected['status']:raise ValueError('http_status_mismatch')
-    if 'no-store' not in response.headers.get('cache-control',''):raise ValueError('http_cache_policy_mismatch')
+    cache = response.headers.get('cache-control', '')
+    own = request['path'] == LEAVE_OWN_PATH
+    if own:
+        if {part.strip().lower() for part in cache.split(',')} != {'private', 'no-store'}:
+            raise ValueError('http_cache_policy_mismatch')
+    elif 'no-store' not in cache:
+        raise ValueError('http_cache_policy_mismatch')
     value=response.json()
     if response.status_code!=200:
         if expected.get('error_envelope','canonical')=='legacy':
             if value!={'detail':{'code':expected['error_id']}}:raise ValueError('http_error_mismatch')
         elif (not isinstance(value,dict) or set(value)!={'error_id','error','details'} or value['error_id']!=expected['error_id']
               or not isinstance(value['error'],str) or value['details']!={}):raise ValueError('http_error_mismatch')
+    elif own:
+        validate_own_success(value, request)
+        for field, binding in expected['fields'].items():
+            actual = value[field]
+            if actual is None or binding is None:
+                if actual is not binding:
+                    raise ValueError('http_binding_mismatch')
+            elif any(actual[key] != item for key, item in binding.items()):
+                raise ValueError('http_binding_mismatch')
     else:
         validate_success(value,request)
         for key,item in expected['fields'].items():
@@ -260,7 +398,11 @@ def validate_response(response,case):
 def normalize(rows):return json.loads(json.dumps([list(row) for row in rows],default=str))
 
 class Qualification:
-    def __init__(self,fixture,journal):self.fixture=fixture;self.journal=journal;self.checks=[]
+    def __init__(self, fixture, journal, *, verify_database_url=database_url):
+        self.fixture = fixture
+        self.journal = journal
+        self.checks = []
+        self.verify_database_url = verify_database_url
     def record(self,value):
         self.journal.write(json.dumps(value,sort_keys=True)+'\n');self.journal.flush();os.fsync(self.journal.fileno())
     def request(self,case):
@@ -269,7 +411,7 @@ class Qualification:
             response=client.post(self.fixture['api_url']+request['path'],json=request['body'],headers={'X-Service-Key':key,'Authorization':'Bearer '+token})
         validate_response(response,case)
     def sql(self,case):
-        url=database_url(case['database_url'],self.fixture['database']);statements=case.get('statements',[case])
+        url=self.verify_database_url(case['database_url'],self.fixture['database']);statements=case.get('statements',[case])
         with psycopg.connect(url,connect_timeout=2,autocommit=True) as connection:
             if connection.execute('SELECT current_database()').fetchone()[0]!=self.fixture['database']:raise ValueError('actual_database_binding_invalid')
             for statement in statements:
@@ -302,7 +444,9 @@ class Qualification:
 
 def main():
     if not __debug__:raise ValueError('capability_optimized_python_prohibited')
-    parser=argparse.ArgumentParser();parser.add_argument('--fixture',required=True);parser.add_argument('--output',required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--fixture',required=True);parser.add_argument('--output',required=True)
+    parser.add_argument('--leave-own-context', action='store_true')
+    args=parser.parse_args()
     output=Path(args.output);journal=output.with_suffix('.journal.jsonl')
     fd=os.open(output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
     with os.fdopen(fd,'w') as destination:
@@ -311,12 +455,15 @@ def main():
         with os.fdopen(journal_fd,'w') as events:
             events.write('{"state":"reserved"}\n');events.flush();os.fsync(events.fileno())
             raw=private_bytes(args.fixture);fixture=parse_fixture(raw);before=source_manifest()
-            target,run=guard();fixture=load(fixture,target,run)
+            target,run=guard()
+            fixture=load(fixture,target,run,leave_own_context=True) if args.leave_own_context else load(fixture,target,run)
             checks=Qualification(fixture,events).run()
             if private_bytes(args.fixture)!=raw:raise ValueError('fixture_changed')
             if source_manifest()!=before:raise ValueError('runtime_source_changed')
             process_binding(fixture)
             result={'status':'passed','checks':checks,'fixture_sha256':sha256(raw).hexdigest(),'journal_sha256':sha256(journal.read_bytes()).hexdigest(),'sources':before}
+            if args.leave_own_context:
+                result['scope'] = 'leave-own-context'
             destination.seek(0);json.dump(result,destination,indent=2);destination.write('\n');destination.truncate();destination.flush();os.fsync(destination.fileno())
 if __name__=='__main__':
     try:main()

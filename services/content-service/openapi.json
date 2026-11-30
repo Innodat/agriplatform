@@ -1,0 +1,2108 @@
+{
+  "components": {
+    "schemas": {
+      "ContentErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Details",
+            "type": "object"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error_id",
+          "error"
+        ],
+        "title": "ContentErrorResponse",
+        "type": "object"
+      },
+      "ContentMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          },
+          "application_id": {
+            "title": "Application Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          },
+          "scope_kind": {
+            "enum": [
+              "application",
+              "organization",
+              "account"
+            ],
+            "title": "Scope Kind",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "finalizing",
+              "ready",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "application_id",
+          "scope_kind",
+          "sha256",
+          "size",
+          "media_type",
+          "state"
+        ],
+        "title": "ContentMetadata",
+        "type": "object"
+      },
+      "ContentSession": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          },
+          "application_id": {
+            "title": "Application Id",
+            "type": "string"
+          },
+          "expires_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires In"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          },
+          "scope_kind": {
+            "enum": [
+              "application",
+              "organization",
+              "account"
+            ],
+            "title": "Scope Kind",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "finalizing",
+              "ready",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "id",
+          "application_id",
+          "scope_kind",
+          "sha256",
+          "size",
+          "media_type",
+          "state"
+        ],
+        "title": "ContentSession",
+        "type": "object"
+      },
+      "CreateContent": {
+        "additionalProperties": false,
+        "properties": {
+          "media_type": {
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png",
+              "text/plain",
+              "application/xml",
+              "text/html",
+              "application/json",
+              "application/octet-stream"
+            ],
+            "title": "Media Type",
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Owner"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 134217728.0,
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "owner",
+          "sha256",
+          "size",
+          "media_type"
+        ],
+        "title": "CreateContent",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Owner": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          },
+          "application_id": {
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "title": "Application Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "application",
+              "organization",
+              "account"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          }
+        },
+        "required": [
+          "application_id",
+          "kind"
+        ],
+        "title": "Owner",
+        "type": "object"
+      },
+      "OwnerCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "$ref": "#/components/schemas/Owner"
+          }
+        },
+        "required": [
+          "owner"
+        ],
+        "title": "OwnerCommand",
+        "type": "object"
+      },
+      "Session": {
+        "properties": {
+          "content_id": {
+            "format": "uuid",
+            "title": "Content Id",
+            "type": "string"
+          },
+          "expires_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires In"
+          },
+          "media_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Type"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "content_id",
+          "state"
+        ],
+        "title": "Session",
+        "type": "object"
+      },
+      "Upload": {
+        "properties": {
+          "media_type": {
+            "pattern": "^(application/pdf|image/jpeg|image/png|text/plain|application/xml|text/html|application/json|application/octet-stream)$",
+            "title": "Media Type",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 134217728.0,
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sha256",
+          "size",
+          "media_type"
+        ],
+        "title": "Upload",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Private Content Service",
+    "version": "2.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/objects": {
+      "post": {
+        "operationId": "upload_v1_objects_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-org-id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Org-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload"
+      }
+    },
+    "/v1/objects/{content_id}/finalize": {
+      "post": {
+        "operationId": "finalize_v1_objects__content_id__finalize_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "content_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Content Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-org-id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Org-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finalize"
+      }
+    },
+    "/v1/objects/{content_id}/read": {
+      "post": {
+        "operationId": "read_v1_objects__content_id__read_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "content_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Content Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-org-id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Org-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Authorization",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      }
+    },
+    "/v2/objects": {
+      "post": {
+        "operationId": "create_v2_objects_post",
+        "parameters": [
+          {
+            "description": "Restricted server service credential",
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Restricted server service credential",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Asserted initiator UUID; paired with account",
+            "in": "header",
+            "name": "x-initiator-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Asserted initiator UUID; paired with account",
+              "title": "X-Initiator-Actor-Id"
+            }
+          },
+          {
+            "description": "Verified initiating account UUID; paired with actor",
+            "in": "header",
+            "name": "x-initiator-account-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Verified initiating account UUID; paired with actor",
+              "title": "X-Initiator-Account-Id"
+            }
+          },
+          {
+            "description": "Operation UUID; generated if omitted",
+            "in": "header",
+            "name": "x-operation-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Operation UUID; generated if omitted",
+              "title": "X-Operation-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateContent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "416": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create"
+      }
+    },
+    "/v2/objects/{identity}": {
+      "get": {
+        "operationId": "get_v2_objects__identity__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "title": "Application Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "org_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Org Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account Id"
+            }
+          },
+          {
+            "description": "Restricted server service credential",
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Restricted server service credential",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Asserted initiator UUID; paired with account",
+            "in": "header",
+            "name": "x-initiator-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Asserted initiator UUID; paired with account",
+              "title": "X-Initiator-Actor-Id"
+            }
+          },
+          {
+            "description": "Verified initiating account UUID; paired with actor",
+            "in": "header",
+            "name": "x-initiator-account-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Verified initiating account UUID; paired with actor",
+              "title": "X-Initiator-Account-Id"
+            }
+          },
+          {
+            "description": "Operation UUID; generated if omitted",
+            "in": "header",
+            "name": "x-operation-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Operation UUID; generated if omitted",
+              "title": "X-Operation-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentMetadata"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "416": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get"
+      }
+    },
+    "/v2/objects/{identity}/bytes": {
+      "get": {
+        "operationId": "read_owned_content",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "title": "Application Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "org_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Org Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account Id"
+            }
+          },
+          {
+            "description": "One bounded, open or suffix byte range",
+            "in": "header",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "One bounded, open or suffix byte range",
+              "title": "Range"
+            }
+          },
+          {
+            "description": "Strong representation ETag; mismatch returns full bytes",
+            "in": "header",
+            "name": "if-range",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Strong representation ETag; mismatch returns full bytes",
+              "title": "If-Range"
+            }
+          },
+          {
+            "description": "Restricted server service credential",
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Restricted server service credential",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Asserted initiator UUID; paired with account",
+            "in": "header",
+            "name": "x-initiator-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Asserted initiator UUID; paired with account",
+              "title": "X-Initiator-Actor-Id"
+            }
+          },
+          {
+            "description": "Verified initiating account UUID; paired with actor",
+            "in": "header",
+            "name": "x-initiator-account-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Verified initiating account UUID; paired with actor",
+              "title": "X-Initiator-Account-Id"
+            }
+          },
+          {
+            "description": "Operation UUID; generated if omitted",
+            "in": "header",
+            "name": "x-operation-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Operation UUID; generated if omitted",
+              "title": "X-Operation-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Exact private representation"
+          },
+          "206": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Single range of exact private representation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "416": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read"
+      },
+      "head": {
+        "operationId": "head_owned_content",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "title": "Application Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "org_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Org Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account Id"
+            }
+          },
+          {
+            "description": "One bounded, open or suffix byte range",
+            "in": "header",
+            "name": "range",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "One bounded, open or suffix byte range",
+              "title": "Range"
+            }
+          },
+          {
+            "description": "Strong representation ETag; mismatch returns full bytes",
+            "in": "header",
+            "name": "if-range",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Strong representation ETag; mismatch returns full bytes",
+              "title": "If-Range"
+            }
+          },
+          {
+            "description": "Restricted server service credential",
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Restricted server service credential",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Asserted initiator UUID; paired with account",
+            "in": "header",
+            "name": "x-initiator-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Asserted initiator UUID; paired with account",
+              "title": "X-Initiator-Actor-Id"
+            }
+          },
+          {
+            "description": "Verified initiating account UUID; paired with actor",
+            "in": "header",
+            "name": "x-initiator-account-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Verified initiating account UUID; paired with actor",
+              "title": "X-Initiator-Account-Id"
+            }
+          },
+          {
+            "description": "Operation UUID; generated if omitted",
+            "in": "header",
+            "name": "x-operation-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Operation UUID; generated if omitted",
+              "title": "X-Operation-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "416": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read"
+      }
+    },
+    "/v2/objects/{identity}/finalize": {
+      "post": {
+        "operationId": "finalize_v2_objects__identity__finalize_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Restricted server service credential",
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Restricted server service credential",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Asserted initiator UUID; paired with account",
+            "in": "header",
+            "name": "x-initiator-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Asserted initiator UUID; paired with account",
+              "title": "X-Initiator-Actor-Id"
+            }
+          },
+          {
+            "description": "Verified initiating account UUID; paired with actor",
+            "in": "header",
+            "name": "x-initiator-account-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Verified initiating account UUID; paired with actor",
+              "title": "X-Initiator-Account-Id"
+            }
+          },
+          {
+            "description": "Operation UUID; generated if omitted",
+            "in": "header",
+            "name": "x-operation-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Operation UUID; generated if omitted",
+              "title": "X-Operation-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnerCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentMetadata"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "416": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentErrorResponse"
+                }
+              }
+            },
+            "description": "Safe typed Content error; HEAD has no body",
+            "headers": {
+              "X-Content-Error-ID": {
+                "description": "Stable identifier equal to JSON error_id; available for bodyless HEAD errors",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Finalize"
+      }
+    }
+  }
+}

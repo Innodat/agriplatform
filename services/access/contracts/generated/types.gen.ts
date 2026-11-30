@@ -241,6 +241,28 @@ export type Closed = {
 };
 
 /**
+ * CurrentSessionResponse
+ */
+export type CurrentSessionResponse = {
+    /**
+     * Account Id
+     */
+    account_id: string;
+    /**
+     * Credential Expires At
+     */
+    credential_expires_at: string;
+    /**
+     * Observed At
+     */
+    observed_at: string;
+    /**
+     * Session Id
+     */
+    session_id: string;
+};
+
+/**
  * Decision
  */
 export type Decision = {
@@ -349,6 +371,30 @@ export type ErrorDetails = {
 };
 
 /**
+ * FileCleanupProof
+ *
+ * Historical original-credential ownership; never current read authority.
+ */
+export type FileCleanupProof = {
+    /**
+     * Account Id
+     */
+    account_id: string;
+    /**
+     * Observed At
+     */
+    observed_at: string;
+    /**
+     * Provider Session
+     */
+    provider_session: 'present' | 'absent';
+    /**
+     * Session Id
+     */
+    session_id: string;
+};
+
+/**
  * HTTPValidationError
  */
 export type HttpValidationError = {
@@ -370,6 +416,14 @@ export type LanguagePreference = {
      * Revision
      */
     revision: string;
+};
+
+/**
+ * LeaveOwnContext
+ */
+export type LeaveOwnContext = {
+    manage: OwnDecision | null;
+    read: OwnDecision;
 };
 
 /**
@@ -443,6 +497,38 @@ export type OrganizationDecision = {
     } & OwnAccountScope) | ({
         kind: 'organization';
     } & OrganizationScope);
+};
+
+/**
+ * OrganizationEntryDecision
+ */
+export type OrganizationEntryDecision = {
+    /**
+     * Account Id
+     */
+    account_id: string;
+    /**
+     * Actor Id
+     */
+    actor_id: string;
+    authorization_scope: CapabilityOrganizationScope;
+    /**
+     * Checked At
+     */
+    checked_at: string;
+    /**
+     * Decision Id
+     */
+    decision_id: string;
+    /**
+     * Membership Id
+     */
+    membership_id: string;
+    /**
+     * Permission
+     */
+    permission: 'leave.request.own.read';
+    resource_scope: CapabilityOrganizationScope;
 };
 
 /**
@@ -555,6 +641,43 @@ export type PreferenceErrorResponse = {
 };
 
 /**
+ * ReferenceError
+ */
+export type ReferenceError = {
+    details?: Closed;
+    /**
+     * Error
+     */
+    error?: string;
+    /**
+     * Error Id
+     */
+    error_id: 'service_access_denied' | 'reference_not_found' | 'validation_failed' | 'dependency_unavailable';
+};
+
+/**
+ * ReferencesObservation
+ */
+export type ReferencesObservation = {
+    /**
+     * Checked At
+     */
+    checked_at: string;
+    /**
+     * Observation Id
+     */
+    observation_id: string;
+    /**
+     * Org Id
+     */
+    org_id: string;
+    /**
+     * Person Id
+     */
+    person_id: string;
+};
+
+/**
  * ResolvedActorDisplay
  */
 export type ResolvedActorDisplay = {
@@ -570,6 +693,66 @@ export type ResolvedActorDisplay = {
      * Status
      */
     status: 'resolved';
+};
+
+/**
+ * SessionAuthenticationRequired
+ */
+export type SessionAuthenticationRequired = {
+    details: Closed;
+    /**
+     * Error
+     */
+    error: 'Request could not be completed';
+    /**
+     * Error Id
+     */
+    error_id: 'authentication_required';
+};
+
+/**
+ * SessionDenied
+ */
+export type SessionDenied = {
+    details: Closed;
+    /**
+     * Error
+     */
+    error: 'Request could not be completed';
+    /**
+     * Error Id
+     */
+    error_id: 'service_access_denied' | 'access_denied' | 'identity.verification_required';
+};
+
+/**
+ * SessionInvalid
+ */
+export type SessionInvalid = {
+    details: Closed;
+    /**
+     * Error
+     */
+    error: 'Request could not be completed';
+    /**
+     * Error Id
+     */
+    error_id: 'validation_failed';
+};
+
+/**
+ * SessionUnavailable
+ */
+export type SessionUnavailable = {
+    details: Closed;
+    /**
+     * Error
+     */
+    error: 'Request could not be completed';
+    /**
+     * Error Id
+     */
+    error_id: 'identity.current_session_unavailable';
 };
 
 /**
@@ -950,6 +1133,117 @@ export type IdentityActorDisplaysResponses = {
 
 export type IdentityActorDisplaysResponse = IdentityActorDisplaysResponses[keyof IdentityActorDisplaysResponses];
 
+export type IdentityCurrentSessionData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v2/identity/current-session';
+};
+
+export type IdentityCurrentSessionErrors = {
+    /**
+     * Unauthorized
+     */
+    401: SessionAuthenticationRequired;
+    /**
+     * Forbidden
+     */
+    403: SessionDenied;
+    /**
+     * Unprocessable Content
+     */
+    422: SessionInvalid;
+    /**
+     * Service Unavailable
+     */
+    503: SessionUnavailable;
+};
+
+export type IdentityCurrentSessionError = IdentityCurrentSessionErrors[keyof IdentityCurrentSessionErrors];
+
+export type IdentityCurrentSessionResponses = {
+    /**
+     * Successful Response
+     */
+    200: CurrentSessionResponse;
+};
+
+export type IdentityCurrentSessionResponse = IdentityCurrentSessionResponses[keyof IdentityCurrentSessionResponses];
+
+export type IdentityFileCleanupCheckData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v2/identity/file-cleanup/check';
+};
+
+export type IdentityFileCleanupCheckErrors = {
+    /**
+     * Unauthorized
+     */
+    401: SessionAuthenticationRequired;
+    /**
+     * Forbidden
+     */
+    403: SessionDenied;
+    /**
+     * Unprocessable Content
+     */
+    422: SessionInvalid;
+    /**
+     * Service Unavailable
+     */
+    503: SessionUnavailable;
+};
+
+export type IdentityFileCleanupCheckError = IdentityFileCleanupCheckErrors[keyof IdentityFileCleanupCheckErrors];
+
+export type IdentityFileCleanupCheckResponses = {
+    /**
+     * Successful Response
+     */
+    200: FileCleanupProof;
+};
+
+export type IdentityFileCleanupCheckResponse = IdentityFileCleanupCheckResponses[keyof IdentityFileCleanupCheckResponses];
+
+export type IdentityFileCleanupPrepareData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v2/identity/file-cleanup/prepare';
+};
+
+export type IdentityFileCleanupPrepareErrors = {
+    /**
+     * Unauthorized
+     */
+    401: SessionAuthenticationRequired;
+    /**
+     * Forbidden
+     */
+    403: SessionDenied;
+    /**
+     * Unprocessable Content
+     */
+    422: SessionInvalid;
+    /**
+     * Service Unavailable
+     */
+    503: SessionUnavailable;
+};
+
+export type IdentityFileCleanupPrepareError = IdentityFileCleanupPrepareErrors[keyof IdentityFileCleanupPrepareErrors];
+
+export type IdentityFileCleanupPrepareResponses = {
+    /**
+     * Successful Response
+     */
+    200: CurrentSessionResponse;
+};
+
+export type IdentityFileCleanupPrepareResponse = IdentityFileCleanupPrepareResponses[keyof IdentityFileCleanupPrepareResponses];
+
 export type ContextV2IdentityOrganizationContextPostData = {
     /**
      * ContextInput
@@ -1008,6 +1302,61 @@ export type ContextV2IdentityOrganizationContextPostResponses = {
 };
 
 export type ContextV2IdentityOrganizationContextPostResponse = ContextV2IdentityOrganizationContextPostResponses[keyof ContextV2IdentityOrganizationContextPostResponses];
+
+export type ObserveV2IdentityPeopleSetupReferencesPostData = {
+    /**
+     * ReferencesInput
+     */
+    body: {
+        /**
+         * Org Id
+         */
+        org_id: string;
+        /**
+         * Person Id
+         */
+        person_id: string;
+    };
+    headers?: {
+        /**
+         * X-Service-Key
+         */
+        'x-service-key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v2/identity/people-setup-references';
+};
+
+export type ObserveV2IdentityPeopleSetupReferencesPostErrors = {
+    /**
+     * Forbidden
+     */
+    403: ReferenceError;
+    /**
+     * Not Found
+     */
+    404: ReferenceError;
+    /**
+     * Unprocessable Content
+     */
+    422: ReferenceError;
+    /**
+     * Service Unavailable
+     */
+    503: ReferenceError;
+};
+
+export type ObserveV2IdentityPeopleSetupReferencesPostError = ObserveV2IdentityPeopleSetupReferencesPostErrors[keyof ObserveV2IdentityPeopleSetupReferencesPostErrors];
+
+export type ObserveV2IdentityPeopleSetupReferencesPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: ReferencesObservation;
+};
+
+export type ObserveV2IdentityPeopleSetupReferencesPostResponse = ObserveV2IdentityPeopleSetupReferencesPostResponses[keyof ObserveV2IdentityPeopleSetupReferencesPostResponses];
 
 export type ReadV2MePreferencesLanguageGetData = {
     body?: never;
@@ -1149,3 +1498,121 @@ export type DiscoverOrganizationsV2OrganizationsGetResponses = {
 };
 
 export type DiscoverOrganizationsV2OrganizationsGetResponse = DiscoverOrganizationsV2OrganizationsGetResponses[keyof DiscoverOrganizationsV2OrganizationsGetResponses];
+
+export type EntryV2OrganizationsEntryPostData = {
+    /**
+     * ContextInput
+     */
+    body: {
+        /**
+         * Org Id
+         */
+        org_id: string;
+    };
+    headers?: {
+        /**
+         * Authorization
+         */
+        authorization?: string;
+        /**
+         * X-Service-Key
+         */
+        'x-service-key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v2/organizations/entry';
+};
+
+export type EntryV2OrganizationsEntryPostErrors = {
+    /**
+     * Unauthorized
+     */
+    401: CapabilityError;
+    /**
+     * Forbidden
+     */
+    403: CapabilityError;
+    /**
+     * Conflict
+     */
+    409: CapabilityError;
+    /**
+     * Unprocessable Content
+     */
+    422: CapabilityError;
+    /**
+     * Service Unavailable
+     */
+    503: CapabilityError;
+};
+
+export type EntryV2OrganizationsEntryPostError = EntryV2OrganizationsEntryPostErrors[keyof EntryV2OrganizationsEntryPostErrors];
+
+export type EntryV2OrganizationsEntryPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrganizationEntryDecision;
+};
+
+export type EntryV2OrganizationsEntryPostResponse = EntryV2OrganizationsEntryPostResponses[keyof EntryV2OrganizationsEntryPostResponses];
+
+export type LeaveOwnContextV2OrganizationsLeaveOwnContextPostData = {
+    /**
+     * ContextInput
+     */
+    body: {
+        /**
+         * Org Id
+         */
+        org_id: string;
+    };
+    headers?: {
+        /**
+         * Authorization
+         */
+        authorization?: string;
+        /**
+         * X-Service-Key
+         */
+        'x-service-key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v2/organizations/leave-own-context';
+};
+
+export type LeaveOwnContextV2OrganizationsLeaveOwnContextPostErrors = {
+    /**
+     * Unauthorized
+     */
+    401: CapabilityError;
+    /**
+     * Forbidden
+     */
+    403: CapabilityError;
+    /**
+     * Conflict
+     */
+    409: CapabilityError;
+    /**
+     * Unprocessable Content
+     */
+    422: CapabilityError;
+    /**
+     * Service Unavailable
+     */
+    503: CapabilityError;
+};
+
+export type LeaveOwnContextV2OrganizationsLeaveOwnContextPostError = LeaveOwnContextV2OrganizationsLeaveOwnContextPostErrors[keyof LeaveOwnContextV2OrganizationsLeaveOwnContextPostErrors];
+
+export type LeaveOwnContextV2OrganizationsLeaveOwnContextPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: LeaveOwnContext;
+};
+
+export type LeaveOwnContextV2OrganizationsLeaveOwnContextPostResponse = LeaveOwnContextV2OrganizationsLeaveOwnContextPostResponses[keyof LeaveOwnContextV2OrganizationsLeaveOwnContextPostResponses];

@@ -1,0 +1,1 @@
+{"name":"@platform/people-contracts","private":true,"type":"module","engines":{"node":"26.11.1"},"scripts":{"test:contracts":"node tests/contracts.test.ts","type-check":"tsc -p tsconfig.contracts.json"}}

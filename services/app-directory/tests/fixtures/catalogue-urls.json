@@ -1,0 +1,13 @@
+[
+ ["https://machon.io/pts/",true],
+ ["http://localhost:5179",true],
+ ["http://127.0.0.1:5179",true],
+ ["http://[::1]:5179",true],
+ ["http://127.0.0.2:5179",false],
+ ["http://example.test",false],
+ ["javascript:alert(1)",false],
+ ["https://user:password@example.test",false],
+ ["https://example.test/?token=secret",false],
+ ["https://example.test/#secret",false],
+ ["https://example.test:99999",false]
+]

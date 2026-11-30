@@ -9,7 +9,7 @@ HERE=Path(__file__).resolve().parent
 IDENTITY_HEAD='identity_0026'
 ACCESS_HEAD='access_0019'
 ARTIFACT_VERSION=2
-RUNTIME_SOURCES=('main.py','organization_check.py','studies_access.py','studies_identity.py','studies_contract.py','studies_readiness.py','identity_preferences.py','caller_policy.py','capability_contract.py','capability_check.py','identity_context.py','discovery.py','discovery_contract.py','discovery_query.py')
+RUNTIME_SOURCES=('main.py', 'organization_check.py', 'organization_entry.py', 'studies_access.py', 'studies_identity.py', 'access_errors.py', 'account_identity.py', 'database.py', 'studies_contract.py', 'studies_readiness.py', 'identity_preferences.py', 'caller_policy.py', 'capability_contract.py', 'capability_check.py', 'identity_context.py', 'discovery.py', 'discovery_contract.py', 'discovery_query.py', 'people_setup.py', 'actor_display_runtime.py', 'actor_display_http.py', 'actor_display_contract.py', 'actor_display_native.py', 'current_session_runtime.py', 'current_session_http.py', 'current_session_contract.py', 'current_session_native.py', 'file_cleanup_native.py', 'file_cleanup_preflight.py')
 DATABASE_ROLES={'STUDIES_ACCESS_DATABASE_URL':'access_studies_runtime',
  'STUDIES_IDENTITY_DATABASE_URL':'identity_studies_reader_runtime',
  'STUDIES_IDENTITY_SETUP_DATABASE_URL':'identity_studies_setup_runtime'}

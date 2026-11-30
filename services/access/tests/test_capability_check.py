@@ -1,8 +1,10 @@
 """ACCESS-B current typed decisions, disclosure ordering and caller isolation."""
 import sys
+import asyncio
 from pathlib import Path
 from contextlib import asynccontextmanager
 from uuid import UUID
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -28,6 +30,166 @@ def fixture(monkeypatch):
 
 def post(fixture,permission='pts.poetry.read',scope=None,key='pts',path='/v2/check',body=None):
     return fixture[0].post(path,json=body or dict(permission=permission,authorization_scope=scope or {'kind':'account'}),headers={'Authorization':'Bearer synthetic','X-Service-Key':'synthetic-'+key})
+
+OWN_CONTEXT_PATH = '/v2/organizations/leave-own-context'
+OWN_CONTEXT_HEADERS = [('Authorization', 'Bearer synthetic'), ('X-Service-Key', 'synthetic-leave')]
+
+
+def own_context_request(app, query='', **kwargs):
+    kwargs.setdefault('headers', OWN_CONTEXT_HEADERS)
+    if 'content' not in kwargs:
+        kwargs.setdefault('json', {'org_id': str(ORG)})
+
+    async def send():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as client:
+            return await client.post(OWN_CONTEXT_PATH + query, **kwargs)
+
+    return asyncio.run(send())
+
+
+def own_binding(row, manage=True):
+    return {**row, 'manage_present': manage, **{f'manage_{field}': value if manage else None
+                                              for field, value in row.items()}}
+
+
+@pytest.mark.parametrize('manage', [True, False])
+def test_leave_own_context_returns_one_current_snapshot(fixture, monkeypatch, manage):
+    client, db, provider_calls = fixture
+    db.row = own_binding(db.row, manage)
+    transactions = []
+
+    @asynccontextmanager
+    async def begin():
+        assert provider_calls == ['Bearer synthetic']
+        transactions.append(True)
+        yield db
+
+    monkeypatch.setattr(db, 'begin', begin)
+    response = own_context_request(client.app)
+    assert response.status_code == 200
+    assert response.headers['cache-control'] == 'private, no-store'
+    result = response.json()
+    assert set(result) == {'read', 'manage'}
+    for field in ('read', 'manage') if manage else ('read',):
+        decision = result[field]
+        assert set(decision) == {'account_id', 'actor_id', 'permission', 'authorization_scope', 'decision_id',
+                                 'checked_at', 'person_id', 'membership_id', 'resource_scope'}
+        assert decision['permission'] == f'leave.request.own.{field}'
+        assert decision['authorization_scope'] == {'kind': 'organization', 'org_id': str(ORG)}
+        assert decision['resource_scope'] == {'kind': 'own', 'person_id': str(PERSON)}
+        assert (decision['account_id'], decision['actor_id'], decision['person_id'], decision['membership_id']) == (
+            str(ACCOUNT), str(ACTOR), str(PERSON), '19')
+        assert UUID(decision['decision_id']).int and decision['checked_at'].endswith('Z')
+    if manage:
+        assert result['read']['decision_id'] != result['manage']['decision_id']
+    else:
+        assert result['manage'] is None
+    assert transactions == [True]
+    assert len(db.calls) == 3
+    assert db.calls[0][0] == 'SET TRANSACTION READ ONLY'
+    assert db.calls[1][1] == {'account': str(ACCOUNT), 'org': str(ORG)}
+    assert "'statement_timeout','2000'" in db.calls[1][0] and "'lock_timeout','1000'" in db.calls[1][0]
+    sql, parameters = db.calls[2]
+    assert sql.count('access.check_organization_capability(') == 2 and 'LEFT JOIN' in sql
+    assert parameters == {'read_permission': 'leave.request.own.read', 'manage_permission': 'leave.request.own.manage'}
+
+
+@pytest.mark.parametrize('kwargs,status,error_id', [
+    ({'headers': OWN_CONTEXT_HEADERS[:1]}, 403, 'service_access_denied'),
+    ({'headers': [OWN_CONTEXT_HEADERS[0], ('X-Service-Key', 'synthetic-pts')]}, 403, 'service_access_denied'),
+    ({'headers': [OWN_CONTEXT_HEADERS[0], ('X-Service-Key', 'synthetic-people')]}, 403, 'service_access_denied'),
+    ({'headers': OWN_CONTEXT_HEADERS + [OWN_CONTEXT_HEADERS[1]]}, 403, 'service_access_denied'),
+    ({'headers': OWN_CONTEXT_HEADERS + [OWN_CONTEXT_HEADERS[0]]}, 403, 'service_access_denied'),
+    ({'headers': OWN_CONTEXT_HEADERS[1:]}, 401, 'authentication_required'),
+    ({'query': '?org_id=' + str(ORG)}, 422, 'validation_failed'),
+    ({'json': {'org_id': str(ORG), 'permission': 'leave.request.own.manage'}}, 422, 'validation_failed'),
+    ({'json': {'org_id': str(UUID(int=0))}}, 422, 'validation_failed'),
+    ({'content': '{"org_id":null,"org_id":null}'}, 422, 'validation_failed'),
+])
+def test_leave_own_context_validates_before_dependencies(fixture, kwargs, status, error_id):
+    client, db, provider_calls = fixture
+    response = own_context_request(client.app, **kwargs)
+    assert response.status_code == status
+    assert response.json()['error_id'] == error_id
+    assert response.headers['cache-control'] == 'private, no-store'
+    assert not db.calls and not provider_calls
+
+
+@pytest.mark.parametrize('status,error_id,actor', [
+    (403, 'access_denied', None),
+    (409, 'identity.actor_setup_required', None),
+    (409, 'identity.person_link_required', ACTOR),
+])
+def test_leave_own_context_checks_read_before_setup_disclosure(fixture, status, error_id, actor):
+    client, db, _ = fixture
+    db.row.update(actor_id=actor, person_id=None)
+    db.row = None if status == 403 else own_binding(db.row, False)
+    response = own_context_request(client.app)
+    assert response.status_code == status
+    assert response.json()['error_id'] == error_id
+
+
+@pytest.mark.parametrize('field,bad', [
+    ('manage_present', None), ('manage_present', 1), ('manage_actor_id', ACCOUNT),
+    ('manage_account_id', ACTOR), ('manage_org_id', ACTOR), ('manage_person_id', None),
+    ('manage_membership_id', 20), ('manage_membership_id', True),
+])
+def test_leave_own_context_rejects_conflicting_or_invalid_manage(fixture, field, bad):
+    client, db, _ = fixture
+    db.row = own_binding(db.row)
+    db.row[field] = bad
+    response = own_context_request(client.app)
+    assert response.status_code == 503
+    assert response.json()['error_id'] == 'authorization_unavailable'
+    assert response.json()['details'] == {}
+
+
+def test_leave_own_context_rechecks_provider_and_decisions(fixture):
+    client, db, calls = fixture
+    row = db.row
+    db.row = own_binding(row)
+    assert own_context_request(client.app).json()['manage'] is not None
+    db.row = own_binding(row, False)
+    assert own_context_request(client.app).json()['manage'] is None
+    db.row = None
+    assert own_context_request(client.app).status_code == 403
+    assert calls == ['Bearer synthetic'] * 3
+    assert len(db.calls) == 9
+
+
+def test_leave_own_context_invalid_provider_bearer_does_no_sql(fixture, monkeypatch):
+    from access_errors import AccessFailure
+    db = fixture[1]
+    provider_calls = []
+
+    async def revoked(token, deadline):
+        provider_calls.append(token)
+        raise AccessFailure(401, 'authentication_required')
+
+    app = create_app(Database(), capability_db=db, capability_provider=revoked)
+    response = own_context_request(app)
+    assert response.status_code == 401
+    assert response.json()['error_id'] == 'authentication_required'
+    assert provider_calls == ['Bearer synthetic'] and not db.calls
+
+
+def test_leave_own_context_rejects_duplicate_joined_rows(fixture, monkeypatch):
+    from database import AsyncRows
+    client, db, _ = fixture
+    row = own_binding(db.row)
+    monkeypatch.setattr(db, 'mappings', lambda: AsyncRows([row, row]))
+    response = own_context_request(client.app)
+    assert response.status_code == 503
+    assert response.json()['error_id'] == 'authorization_unavailable'
+
+
+def test_leave_own_context_requires_both_credentials_in_openapi(fixture):
+    operation = fixture[0].app.openapi()['paths'][OWN_CONTEXT_PATH]['post']
+    assert operation['security'] == [{'KdgBearer': [], 'KdgServiceKey': []}]
+    body = operation['requestBody']['content']['application/json']['schema']
+    assert body['additionalProperties'] is False and body['required'] == ['org_id']
+    schema = fixture[0].app.openapi()['components']['schemas']['LeaveOwnContext']
+    assert schema['additionalProperties'] is False and set(schema['required']) == {'read', 'manage'}
 
 def test_account_decision_without_membership_or_person(fixture):
     fixture[1].row=dict(account_id=ACCOUNT,actor_id=ACTOR)
@@ -261,15 +423,19 @@ def test_async_body_reception_timeout_cancels_stream_before_provider(fixture,mon
     assert cancelled==[True] and not provider and not db.calls
 
 
-def timeout_request():
+def timeout_request(own=False):
     import json
     from starlette.requests import Request
-    raw=json.dumps({'permission':'pts.poetry.read','authorization_scope':{'kind':'account'}}).encode()
+    body = {'org_id': str(ORG)} if own else {'permission':'pts.poetry.read','authorization_scope':{'kind':'account'}}
+    raw=json.dumps(body).encode()
     async def receive():return {'type':'http.request','body':raw,'more_body':False}
-    return Request({'type':'http','method':'POST','path':'/v2/check','headers':[(b'x-service-key',b'synthetic-pts'),(b'authorization',b'Bearer synthetic')]},receive)
+    return Request({'type':'http','method':'POST','path':OWN_CONTEXT_PATH if own else '/v2/check',
+                    'headers': [(b'x-service-key', b'synthetic-leave' if own else b'synthetic-pts'),
+                                (b'authorization', b'Bearer synthetic')]},receive)
 
 
-def test_async_provider_timeout_cancels_before_connect(monkeypatch):
+@pytest.mark.parametrize('own', [False, True])
+def test_async_provider_timeout_cancels_before_connect(monkeypatch, own):
     import asyncio,json
     import capability_check
     monkeypatch.setattr(capability_check,'PROVIDER_SECONDS',0.01)
@@ -277,7 +443,10 @@ def test_async_provider_timeout_cancels_before_connect(monkeypatch):
     async def stalled(*args):
         try:await asyncio.Event().wait()
         finally:cancelled.append(True)
-    async def run():return await capability_check.CapabilityAccess(db,{'PTS_SERVICE_KEY':'synthetic-pts'},stalled).handle(timeout_request(),'Bearer synthetic','synthetic-pts')
+    key = 'synthetic-leave' if own else 'synthetic-pts'
+    async def run():
+        endpoint = capability_check.CapabilityAccess(db, {'PTS_SERVICE_KEY': 'synthetic-pts', 'LEAVE_SERVICE_KEY': 'synthetic-leave'}, stalled)
+        return await endpoint.handle(timeout_request(own), 'Bearer synthetic', key, 'leave_own' if own else 'check')
     response=asyncio.run(run())
     assert response.status_code==503 and json.loads(response.body)['error_id']=='authorization_unavailable'
     assert cancelled==[True] and not db.calls
@@ -287,7 +456,7 @@ def test_async_connect_timeout_cancels_without_transaction(monkeypatch):
     import asyncio,json,psycopg
     import identity_context
     from capability_check import CapabilityAccess
-    from studies_identity import AsyncDatabase
+    from database import AsyncDatabase
     monkeypatch.setattr(identity_context,'SQL_SECONDS',0.01)
     cancelled=[]
     async def connect(*args,**kwargs):
@@ -301,11 +470,12 @@ def test_async_connect_timeout_cancels_without_transaction(monkeypatch):
     assert cancelled==[True]
 
 
-def test_async_sql_timeout_cancels_and_closes_connection_context(monkeypatch):
+@pytest.mark.parametrize('own', [False, True])
+def test_async_sql_timeout_cancels_and_closes_connection_context(monkeypatch, own):
     import asyncio,json,psycopg
     import identity_context
     from capability_check import CapabilityAccess
-    from studies_identity import AsyncDatabase
+    from database import AsyncDatabase
     monkeypatch.setattr(identity_context,'SQL_SECONDS',0.02)
     observed=[];context={}
     class Socket:
@@ -321,7 +491,7 @@ def test_async_sql_timeout_cancels_and_closes_connection_context(monkeypatch):
             finally:context.clear();observed.append('transaction_exited')
         async def execute(self,sql,parameters=None):
             if 'set_config' in sql:context.update(parameters)
-            if 'check_account_capability' in sql:
+            if ('check_organization_capability' if own else 'check_account_capability') in sql:
                 try:await asyncio.Event().wait()
                 finally:observed.append('sql_cancelled')
             return Cursor()
@@ -329,7 +499,11 @@ def test_async_sql_timeout_cancels_and_closes_connection_context(monkeypatch):
     async def connect(*args,**kwargs):return Connection()
     monkeypatch.setattr(psycopg.AsyncConnection,'connect',connect)
     async def provider(*args):return ACCOUNT
-    async def run():return await CapabilityAccess(AsyncDatabase('postgresql://access_runtime@localhost/synthetic'),{'PTS_SERVICE_KEY':'synthetic-pts'},provider).handle(timeout_request(),'Bearer synthetic','synthetic-pts')
+    key = 'synthetic-leave' if own else 'synthetic-pts'
+    async def run():
+        db = AsyncDatabase('postgresql://access_runtime@localhost/synthetic')
+        endpoint = CapabilityAccess(db, {'PTS_SERVICE_KEY': 'synthetic-pts', 'LEAVE_SERVICE_KEY': 'synthetic-leave'}, provider)
+        return await endpoint.handle(timeout_request(own), 'Bearer synthetic', key, 'leave_own' if own else 'check')
     response=asyncio.run(run())
     assert response.status_code==503 and json.loads(response.body)['error_id']=='authorization_unavailable'
     assert observed[0]=='transaction_entered'

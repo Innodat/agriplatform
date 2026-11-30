@@ -1,70 +1,37 @@
-"""
-App Directory — /me/apps, /me/context, /apps endpoints.
+"""Current admission is Access-owned; Directory supplies published presentation only."""
+from fastapi import APIRouter, Request
+from catalog import visible_apps
+import discovery
+from schemas.app_schemas import MeContext, MeAppsResponse, CurrentAppsResponse, DirectoryErrorPayload
 
-Phase 2 entitlement rule:
-  - Anonymous (no JWT): returns empty apps list + null context.
-  - Authenticated (valid JWT): returns all enabled apps + resolved context.
+router=APIRouter()
+ERRORS={status:{"model":DirectoryErrorPayload} for status in (401,403,422,500,503)}
 
-Extension point (Phase 3+): filter apps by org/role/license.
-"""
-from fastapi import APIRouter
-from auth.jwt_optional import OptionalUser
-from catalog import get_enabled_apps, get_all_apps
-from schemas.app_schemas import AppEntry, MeContext, MeAppsResponse
+async def observation(request):
+    authorization=discovery.bearer(request)
+    if authorization is None:return None,[]
+    rows=await discovery.current_applications(authorization)
+    return authorization,rows
 
-router = APIRouter()
+@router.get('/v2/me/apps',response_model=CurrentAppsResponse,tags=['me'],responses=ERRORS)
+async def get_current_apps(request:Request):
+    try:
+        authorization,rows=await observation(request)
+        return CurrentAppsResponse(apps=visible_apps(rows),protected_access_status='complete' if authorization else 'sign_in_required')
+    except discovery.DiscoveryFailure as failure:
+        if failure.status>=500:return CurrentAppsResponse(apps=[],protected_access_status='unavailable')
+        return discovery.error_response(failure.status,failure.error_id)
 
+@router.get('/me/apps',response_model=MeAppsResponse,tags=['me'],responses=ERRORS)
+async def get_my_apps(request:Request):
+    try:
+        authorization,rows=await observation(request)
+        return MeAppsResponse(apps=visible_apps(rows),context=discovery.legacy_context(authorization))
+    except discovery.DiscoveryFailure as failure:return discovery.error_response(failure.status,failure.error_id)
 
-def _resolve_context(user: dict | None) -> MeContext:
-    """Extract org_id, member_id, roles from JWT payload."""
-    if not user:
-        return MeContext()
-    return MeContext(
-        org_id=user.get("org_id"),
-        member_id=user.get("member_id"),
-        roles=user.get("user_roles") or [],
-    )
-
-
-@router.get(
-    "/me/apps",
-    response_model=MeAppsResponse,
-    summary="Get apps available to the current user",
-    tags=["me"],
-)
-async def get_my_apps(user: OptionalUser) -> MeAppsResponse:
-    """
-    Returns the list of enabled apps the current user can access,
-    plus their resolved identity context.
-
-    Phase 2 rule: signed-in → all enabled apps; anonymous → empty list.
-    """
-    context = _resolve_context(user)
-    apps = get_enabled_apps() if user else []
-    return MeAppsResponse(apps=apps, context=context)
-
-
-@router.get(
-    "/me/context",
-    response_model=MeContext,
-    summary="Get the current user's identity context",
-    tags=["me"],
-)
-async def get_my_context(user: OptionalUser) -> MeContext:
-    """Returns org_id, member_id, and roles from the JWT."""
-    return _resolve_context(user)
-
-
-@router.get(
-    "/apps",
-    response_model=list[AppEntry],
-    summary="Get the full app catalog (admin)",
-    tags=["apps"],
-)
-async def list_all_apps(user: OptionalUser) -> list[AppEntry]:
-    """
-    Returns the full catalog including disabled apps.
-    Phase 2: open to any caller (no admin gate yet).
-    Phase 3+: gate behind admin role.
-    """
-    return get_all_apps()
+@router.get('/me/context',response_model=MeContext,tags=['me'],responses=ERRORS)
+async def get_my_context(request:Request):
+    try:
+        authorization,_=await observation(request)
+        return discovery.legacy_context(authorization)
+    except discovery.DiscoveryFailure as failure:return discovery.error_response(failure.status,failure.error_id)

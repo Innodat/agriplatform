@@ -95,6 +95,146 @@ def test_complete_response_oracles_accept_all_variants():
         qualification.validate_http_case(case,{'tokens':{'user':'synthetic'},'service_keys':{case['request']['caller']:'synthetic'}})
         qualification.validate_response(response(success(case)),case)
 
+
+def combined_case(manage=True):
+    fields = http_case('own')['expected']['fields']
+    return {
+        'request': {'caller': 'leave', 'token': 'user', 'path': '/v2/organizations/leave-own-context',
+                    'body': {'org_id': ORG}},
+        'expected': {'status': 200, 'fields': {
+            'read': fields,
+            'manage': {**fields, 'permission': 'leave.request.own.manage'} if manage else None,
+        }},
+    }
+
+
+def combined_success(case):
+    return {field: None if binding is None else
+            {**binding, 'checked_at': '2026-10-27T12:00:00Z', 'decision_id': ACCOUNT if field == 'read' else ACTOR}
+            for field, binding in case['expected']['fields'].items()}
+
+
+@pytest.mark.parametrize('manage', [True, False])
+def test_combined_response_has_independent_nested_oracles(manage):
+    case = combined_case(manage)
+    fixture = {'tokens': {'user': 'synthetic'}, 'service_keys': {'leave': 'synthetic'}}
+    qualification.validate_http_case(case, fixture)
+    qualification.validate_response(response(combined_success(case)), case)
+    for field in ('read', 'manage'):
+        altered = combined_case(manage)
+        del altered['expected']['fields'][field]
+        with pytest.raises(ValueError):
+            qualification.validate_http_case(altered, fixture)
+        actual = combined_success(case)
+        del actual[field]
+        with pytest.raises(ValueError):
+            qualification.validate_response(response(actual), case)
+        if not manage and field == 'manage':
+            continue
+        for binding in case['expected']['fields'][field]:
+            altered = combined_case(manage)
+            del altered['expected']['fields'][field][binding]
+            with pytest.raises(ValueError):
+                qualification.validate_http_case(altered, fixture)
+
+
+def test_combined_response_rejects_unexpected_manage_and_cache_policy():
+    case = combined_case(False)
+    with pytest.raises(ValueError):
+        qualification.validate_response(response(combined_success(combined_case())), case)
+    result = response(combined_success(case))
+    result.headers['cache-control'] = 'no-store'
+    with pytest.raises(ValueError, match='http_cache_policy_mismatch'):
+        qualification.validate_response(result, case)
+
+
+@pytest.mark.parametrize('status,error_id', [(403, 'access_denied'), (503, 'authorization_unavailable')])
+def test_combined_failure_oracle_is_private_and_closed(status, error_id):
+    case = combined_case(False)
+    case['expected'] = {'status': status, 'error_id': error_id}
+    fixture = {'tokens': {'user': 'synthetic'}, 'service_keys': {'leave': 'synthetic'}}
+    qualification.validate_http_case(case, fixture)
+    payload = {'error_id': error_id, 'error': 'Request could not be completed', 'details': {}}
+    qualification.validate_response(response(payload, status), case)
+    with pytest.raises(ValueError, match='http_error_mismatch'):
+        qualification.validate_response(response({**payload, 'details': {'person_id': PERSON}}, status), case)
+
+
+def test_combined_oracle_rejects_distinct_bindings_and_wrong_permissions():
+    case = combined_case()
+    fixture = {'tokens': {'user': 'synthetic'}, 'service_keys': {'leave': 'synthetic'}}
+    for field, value in [('account_id', ACTOR), ('membership_id', '20'), ('permission', 'leave.request.own.read')]:
+        bad = combined_case()
+        bad['expected']['fields']['manage'][field] = value
+        with pytest.raises(ValueError):
+            qualification.validate_http_case(bad, fixture)
+        with pytest.raises(ValueError):
+            qualification.validate_response(response(combined_success(bad)), case)
+
+
+def combined_steps():
+    def request(name, status, *, manage=False, token='user', org=ORG):
+        case = combined_case(manage)
+        case['request']['token'] = token
+        case['request']['body']['org_id'] = org
+        if status == 403:
+            case['expected'] = {'status': status, 'error_id': 'access_denied'}
+        return {**case, 'name': name, 'coverage': [name]}
+
+    def sql(name, role, expected):
+        return {'name': name, 'coverage': [name], 'sql': {
+            'database_url': URL.replace('access_runtime', role),
+            'statement': 'SELECT 1',
+            **expected,
+        }}
+
+    return [
+        request('leave-own-read-only', 200, token='reader'),
+        request('leave-own-both', 200, manage=True),
+        request('leave-own-manage-only', 403, token='manager'),
+        request('leave-own-neither', 403, token='ungranted'),
+        request('leave-own-wrong-org', 403, org=ACTOR),
+        request('leave-own-app-disabled', 403),
+        request('leave-own-org-app-disabled', 403),
+        request('leave-own-membership-ended', 403),
+        request('leave-own-membership-rejoined', 403),
+        sql('leave-own-manage-revoked-sql', 'access_operator', {'expected_rows': [['changed']]}),
+        request('leave-own-manage-revoked', 200),
+        sql('leave-own-read-revoked-sql', 'access_operator', {'expected_rows': [['changed']]}),
+        request('leave-own-read-revoked', 403),
+        sql('leave-own-restricted-read', 'access_runtime', {'expected_sqlstate': '42501'}),
+        sql('leave-own-restricted-write', 'access_runtime', {'expected_sqlstate': '42501'}),
+    ]
+
+
+def test_focused_combined_coverage_requires_actual_route_and_order():
+    fixture = {'database': 'acb_88a737ddad7b_12345678',
+               'tokens': {label: f'synthetic-{label}' for label in ('user', 'reader', 'manager', 'ungranted')}}
+    steps = combined_steps()
+    qualification.validate_leave_own_coverage(steps, fixture)
+    for wrong in (
+        [step for step in steps if step['name'] != 'leave-own-app-disabled'],
+        [{**http_case(), 'coverage': ['leave-own-both']}, *steps[:1], *steps[2:]],
+        [*steps[:9], steps[10], steps[9], *steps[11:]],
+        [*steps[:10], {**steps[10], 'request': {**steps[10]['request'], 'token': 'different'}}, *steps[11:]],
+        [*steps[:3], {**steps[3], 'request': {**steps[3]['request'], 'token': 'manager'}}, *steps[4:]],
+        [*steps[:4], {**steps[4], 'request': {**steps[4]['request'], 'body': {'org_id': ORG}}}, *steps[5:]],
+        [*steps[:4], {**steps[4], 'request': {**steps[4]['request'], 'body': {'org_id': ORG.replace('-', '')}}}, *steps[5:]],
+        [*steps[:4], {**steps[4], 'request': {**steps[4]['request'], 'token': 'ungranted'}}, *steps[5:]],
+        [*steps[:-1], {**steps[-1], 'sql': {**steps[-1]['sql'], 'database_url': URL.replace('access_runtime', 'access_operator')}}],
+        [*steps[:5], {**steps[5], 'coverage': steps[5]['coverage'] + steps[6]['coverage']}, *steps[7:]],
+        [*steps[:9], {**steps[9], 'sql': {**steps[9]['sql'], 'statements': [
+            {'statement': 'SELECT 1', 'expected_rows': [[1]]},
+        ]}}, *steps[10:]],
+    ):
+        with pytest.raises(ValueError):
+            qualification.validate_leave_own_coverage(wrong, fixture)
+
+    reused_bearer = {**fixture, 'tokens': {**fixture['tokens'], 'reader': fixture['tokens']['user']}}
+    with pytest.raises(ValueError):
+        qualification.validate_leave_own_coverage(steps, reused_bearer)
+
+
 @pytest.mark.parametrize('kind',['account','own','organization','context'])
 def test_success_requires_all_independent_expected_binding_fields(kind):
     case=http_case(kind)
@@ -165,7 +305,7 @@ def test_process_binding_rejects_unrelated_api_without_disclosing_env(tmp_path,c
 
 def test_manifest_captures_all_packaged_runtime_sources():
     manifest=qualification.source_manifest()
-    required=('studies_identity.py','studies_contract.py','studies_access.py','studies_readiness.py','identity_preferences.py')
+    required=('access_errors.py','account_identity.py','database.py','studies_identity.py','studies_contract.py','studies_access.py','studies_readiness.py','identity_preferences.py')
     assert all('services/access/'+name in manifest for name in required)
 
 @pytest.mark.parametrize('changed',['fixture','sources'])

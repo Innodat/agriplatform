@@ -17,7 +17,7 @@ from sqlalchemy.engine import make_url
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'services/access'))
 from main import create_app
-from studies_identity import AsyncDatabase
+from database import AsyncDatabase
 from fastapi.testclient import TestClient
 RUN='88a737dd-ad7b-429a-a83c-5d103716d659'
 

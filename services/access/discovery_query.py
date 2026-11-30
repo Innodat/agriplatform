@@ -4,12 +4,13 @@ import time
 import psycopg
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from studies_identity import AsyncDatabase,StudiesFailure,remaining
+from database import AsyncDatabase
+from access_errors import AccessFailure,remaining
 
 SQL_SECONDS=2.0
 
 async def read(db,account,deadline,app=None,after=None,page_size=None):
-    if db is None:raise StudiesFailure(503,'authorization_unavailable')
+    if db is None:raise AccessFailure(503,'authorization_unavailable')
     budget=min(SQL_SECONDS,remaining(deadline))
     try:
         async with asyncio.timeout(budget):
@@ -25,7 +26,7 @@ async def read(db,account,deadline,app=None,after=None,page_size=None):
                 remaining(deadline)
             remaining(deadline)
             return rows
-    except StudiesFailure:raise
+    except AccessFailure:raise
     except (SQLAlchemyError,psycopg.Error,TimeoutError,OSError,ValueError,TypeError,KeyError) as error:
-        if getattr(getattr(error,'orig',error),'sqlstate',None)=='ID003':raise StudiesFailure(403,'access_denied') from None
-        raise StudiesFailure(503,'authorization_unavailable') from None
+        if getattr(getattr(error,'orig',error),'sqlstate',None)=='ID003':raise AccessFailure(403,'access_denied') from None
+        raise AccessFailure(503,'authorization_unavailable') from None

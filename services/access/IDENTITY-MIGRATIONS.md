@@ -1,5 +1,39 @@
 # Identity baseline and durable actor foundation (ID-A / ID-B)
 
+**PtS cleanup successor — 2026-10-31:** `identity_0030` adds narrowly scoped
+original-credential cleanup receipts; it does not change `identity_0029` or the
+current-session read contract. Run the existing controlled Identity upgrade with
+its separate `identity_migrator` credential before activating the consuming PtS
+release. Never put that credential in PtS or its migration group. The release runs
+`file_cleanup_preflight.py` from the new immutable Access image using only
+`IDENTITY_CURRENT_SESSION_DATABASE_URL` before application migration/activation;
+missing0030 routines, restricted execution or forced receipt RLS fails closed.
+
+The existing `identity_current_session_runtime` can execute preparation/proof
+routines but cannot read/write receipt, account mapping or Auth tables directly.
+The existing NOLOGIN session owner gains only receipt SELECT/INSERT and three
+account-actor mapping columns. Preparation verifies the exact current provider
+credential before a short write, resolves an existing account actor and refuses a
+missing mapping. Creation attribution is that actor, separate from the database
+transport executor. No account/actor/membership/grant is created by file setup.
+
+Cleanup proof accepts only an exact previously verified credential digest; it can
+identify its original account/session for invalidation after expiry/revocation.
+Its `present`/`absent` state observes the actual provider session row independently
+of account eligibility. No receipt, generic401 or owner outage establishes absence.
+Receipts are immutable minimal recovery evidence, retained without an arbitrary
+TTL until an owner reconciliation can prove no pending recovery needs them. This
+never extends cookie/context/read authority or introduces refresh tokens/server
+refresh ownership. The original current-session endpoint remains read-only and
+does not consume cleanup evidence.
+
+`tests/prepare_file_cleanup_reference.py` owns the generated0030 reference. It runs
+exact28/29/30 in a rollback-only observation on a fresh verified27 clone. Explicit
+regeneration preserves the prior reference in the NEW attempt before updating the
+source pin. Never edit generated reference data or historical migration bytes.
+Actual native/provider/browser/image and failed-release checks are recorded by the
+PtS delivery; a generated reference or import smoke alone is not qualification.
+
 **Leave acceptance update — 2026-10-26:** The user approved reuse of this existing
 hardened sequential history as Leave's ID-A foundation. The earlier independent-ID-B
 acceptance question below is resolved; no separate pre-ID-B history is required.
@@ -1912,6 +1946,22 @@ installer-generated wire types, including typed conflict recovery. See the
 [Leave review evidence](../../apps/leave/docs/testing/e1-identity-links-preferences-evidence.md)
 for the corrected reference, fresh native frames and preserved earlier attempts.
 
+People setup-reference increment (Identity27, E1-PEOPLE): the new
+`0027_people_setup_references.py` revision extends the verified Identity26 head with a
+read-only accountless organization/person projection. Its separate restricted login is
+prepared explicitly through `tools/prepare_people_setup_role.sql`; passwords remain in
+protected target storage. `people-setup-reference.json` binds the new source, predecessor
+reference and rehearsed catalogue. Existing historical references remain unchanged.
+
+Run the normal controlled Identity upgrade before enabling the new Access setup route.
+Configure a distinct `PEOPLE_SETUP_DATABASE_URL` (`identity_people_setup_runtime`),
+`PEOPLE_SETUP_SERVICE_KEY` and explicit `PEOPLE_SETUP_ORG_IDS`. The new key is not the
+ordinary People current-user context credential and does not authenticate an operator.
+No setup writes, Auth account requirement, names or browser access are introduced.
+Native proof uses new isolated databases and real owner commands/HTTP, keeping predecessor
+fixtures and failed attempts. Failure blocks activation; reconcile actual history and
+retry forward, without automatic downgrade or another owner's rollback.
+
 ## Retained actor display prerequisite — Identity28, 2026-10-28
 
 Implementation status: **reviewed**, with [synthetic native evidence](ACTOR_DISPLAY_NATIVE_EVIDENCE.md).
@@ -1946,3 +1996,62 @@ packaging is configured by this increment. Later integration must preserve the
 original HTTP deadline, private errors/no-store, restricted-role checks and release
 compatibility before activating a running consumer. Scratch SQL Auth helpers do
 not establish real provider lifecycle, and KDG Story3.1 remains incomplete.
+
+## Restricted current Auth session proof (identity_0029)
+
+`POST /v2/identity/current-session` is an optional dedicated PtS server boundary.
+Send one `X-Service-Key` and one `Authorization: Bearer …`; send no body or query.
+A success contains only `account_id`, exact `session_id`, `credential_expires_at`
+and UTC `observed_at`. It is identity evidence, never an application capability.
+All owner responses are private/no-store. There is no positive cache or refresh owner.
+
+The owner remotely verifies the unchanged credential at its configured Auth `/user`
+without redirects, ambient proxies or unbounded bodies. Only verified credentials
+supply canonical subject/session claims, exact issuer/audience and current timestamps.
+The native routine independently joins that exact Auth session/account with the
+current non-system, nondeleted Identity account; it rejects absent, foreign, expired,
+banned, anonymous or unverified authority. Credential expiry is checked again before
+publishing. An original two-second deadline includes provider, SQL and owned cleanup.
+Authentication denial is401, caller/account denial403, invalid request422, and inability
+to verify503 (`identity.current_session_unavailable`); no provider error text escapes.
+Pinned GoTrue `/user`400 codes `bad_jwt`/`validation_failed` are authentication denial.
+
+Activation requires all commented current-session settings in
+`deployment/runtime.env.example`, using a distinct 32–256 printable-ASCII
+`PTS_CURRENT_SESSION_SERVICE_KEY`; optional previous key permits bounded coordinated
+rotation and must differ from every other service credential. Omit every session
+setting to leave the route denied. Partial/unsupported configuration fails startup;
+the release manifest also rejects partial inputs before activation. The qualified
+policy is `supabase-auth-2.197.0-default`: no session timebox, inactivity, low-AAL or
+single-per-user override. Different provider versions/policies need qualification;
+the string is an operator declaration, not runtime discovery of provider settings.
+
+Before a controlled owner upgrade, the authorized true administrator runs
+`tools/prepare_identity_session_roles.sql` and sets the runtime password privately.
+The actual Auth owner separately runs `tools/prepare_identity_session_auth.sql`.
+Existing role/policy names refuse; do not reset retained passwords or memberships.
+The NOLOGIN `identity_current_session_owner` reads only selected Auth/Identity columns
+through a fixed-search-path SECURITY DEFINER routine. The distinct LOGIN
+`identity_current_session_runtime` gets schema USAGE and only exact-pair EXECUTE;
+application roles get no Auth reads. The migration validates effective privileges,
+including excess columns/writes, and preserves all historical source/reference pins.
+The29 reference is generated by the owner qualifier's rollback-only exact28/29
+execution, never hand-edited. Ordinary Alembic upgrade/retry and the existing private
+ledger/owner lock remain authoritative; no migration runs at API startup.
+
+Preparation or migration failure blocks activation. Inspect actual role grants,
+provider schema and private owner ledger before retry; use the same controlled
+upgrade after reconciliation. An applied migration is never automatically reversed.
+The native fixture proves an injected postcondition failure leaves27 and neither28
+nor29 routine, blocks activation, then recovers by a normal upgrade/repeat. This is
+synthetic recovery evidence, not authorization to provision or migrate a live target.
+
+Qualification commands and requirement traceability are recorded in
+`apps/leave/docs/testing/e1-current-session-evidence.md`. The owner-local
+`tests/qualify_current_session.py --help` describes fresh-clone custody, pinned genuine
+GoTrue initialization, actual password/refresh/local logout, native denial/timeout,
+release failure and packaged-image checks. Failed attempts remain retained; its
+`--cleanup-failed` option stops only the exact newly owned provider after custody
+checks. It never resets the retained source, reuses retained Auth or touches KDG's
+prohibited fixture. PtS cookies, contexts, browser races and file ingress remain
+E1-PTS-ADOPT work; hosted provider/Entra and browser qualification are not claimed.

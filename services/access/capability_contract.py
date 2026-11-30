@@ -47,6 +47,10 @@ class OwnDecision(CommonDecision):
     membership_id: Annotated[str,Field(pattern=r'^[1-9][0-9]{0,18}$')]
     resource_scope: OwnResource
 
+class LeaveOwnContext(Closed):
+    read: OwnDecision
+    manage: OwnDecision | None
+
 class CapabilityOrganizationDecision(CommonDecision):
     authorization_scope: CapabilityOrganizationScope
     membership_id: Annotated[str,Field(pattern=r'^[1-9][0-9]{0,18}$')]

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+runtime-bundle/
+runtime-bundle.archive-*/
+.production-package-*/

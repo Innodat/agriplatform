@@ -1,0 +1,19 @@
+{
+  "id": "people-owned",
+  "dockerfile": "services/people/deployment/Migrations.Dockerfile",
+  "env_file": "people-migrations.env",
+  "owners": [
+    "people"
+  ],
+  "compatibility_inputs": [
+    "services/people/migrate.py",
+    "services/people/owned_migration.py",
+    "services/people/alembic.ini",
+    "services/people/migrations/env.py",
+    "services/people/migrations/script.py.mako",
+    "services/people/migrations/versions/0001_baseline.py",
+    "services/people/pyproject.toml",
+    "services/people/uv.lock",
+    "services/people/runtime-bundle/provenance.json"
+  ]
+}

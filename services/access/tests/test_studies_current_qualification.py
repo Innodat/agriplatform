@@ -10,7 +10,7 @@ from sqlalchemy.engine import make_url
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import qualify_studies_current as qualification
-from studies_identity import StudiesFailure
+from access_errors import AccessFailure as StudiesFailure
 
 
 @pytest.mark.parametrize('expected',[(403,'access_denied'),(403,'identity.verification_required'),(503,'identity.setup_unavailable')])

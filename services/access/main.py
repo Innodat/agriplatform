@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from organization_check import router as organization_router
 from pydantic import BaseModel
 from sqlalchemy import create_engine
-from studies_identity import AsyncDatabase
+from database import AsyncDatabase
 from studies_access import StudiesAccess
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -20,19 +20,22 @@ class Decision(BaseModel):
     actor_id: UUID
 
 
-def create_app(db=None, authenticate=None, *, studies_provider=None, studies_identity_db=None, studies_setup_db=None, studies_db=None, preferences_db=None, capability_db=None, capability_provider=None, actor_display_configuration=None):
+def create_app(db=None, authenticate=None, *, studies_provider=None, studies_identity_db=None, studies_setup_db=None, studies_db=None, preferences_db=None, capability_db=None, capability_provider=None, people_setup_db=None, actor_display_configuration=None, current_session_configuration=None):
     app=FastAPI(title='Shared current access',version='1.0.0')
-    from actor_display_runtime import create_router as actor_display_router
-    if actor_display_configuration is not None:
-        from actor_display_http import ACTIVE, PREVIOUS, ORG, ActorDisplayPolicy
-        # Other host routes use their ambient credentials. An explicit display
-        # mapping cannot hide those keys or import ambient display activation.
-        host_policy={name:value for name,value in os.environ.items()
-                     if name.endswith('_SERVICE_KEY') and name not in (ACTIVE,PREVIOUS)}
-        host_policy.update({name:actor_display_configuration[name] for name in (ACTIVE,PREVIOUS,ORG)
-                            if name in actor_display_configuration})
-        ActorDisplayPolicy(host_policy)
-    app.include_router(actor_display_router(os.environ if actor_display_configuration is None else actor_display_configuration))
+    from actor_display_runtime import create_router as actor_display_router, SETTINGS as DISPLAY_SETTINGS
+    from current_session_runtime import create_router as current_session_router, SETTINGS as SESSION_SETTINGS
+    # Each injected owner controls only its own activation inputs. Other routes
+    # continue to use their real host credentials; disabled owners remove only
+    # their own ambient settings before both policies check the effective map.
+    owner_configuration = dict(os.environ)
+    for supplied, names in ((actor_display_configuration, DISPLAY_SETTINGS),
+                            (current_session_configuration, SESSION_SETTINGS)):
+        if supplied is not None:
+            for name in names:
+                owner_configuration.pop(name, None)
+            owner_configuration.update({name: supplied[name] for name in names if name in supplied})
+    app.include_router(actor_display_router(owner_configuration))
+    app.include_router(current_session_router(owner_configuration))
     db=db or create_engine(os.environ.get('ACCESS_DATABASE_URL','postgresql+psycopg://access_runtime@localhost/pts'),pool_pre_ping=True,pool_timeout=5,hide_parameters=True,connect_args={'connect_timeout':5})
 
     def optional_pool(name,role):
@@ -72,7 +75,7 @@ def create_app(db=None, authenticate=None, *, studies_provider=None, studies_ide
     @app.middleware('http')
     async def no_store(request, call_next):
         response = await call_next(request)
-        if request.url.path in ('/v2/organizations','/v2/applications'):
+        if request.url.path in ('/v2/organizations','/v2/organizations/entry','/v2/applications','/v2/identity/people-setup-references',LEAVE_OWN_CONTEXT_PATH):
             response.headers['Cache-Control']='private, no-store'
         if request.url.path == '/v2/enrollments/scribeswell-studies' or (request.url.path == '/v2/check' and studies.matches(request.headers.get('x-service-key',''))):
             response.headers['Cache-Control'] = 'private, no-store'
@@ -80,12 +83,16 @@ def create_app(db=None, authenticate=None, *, studies_provider=None, studies_ide
             response.headers.setdefault('Cache-Control', 'private, no-store' if capabilities.matches(request.headers.get('x-service-key','')) or request.url.path.endswith('organization-context') else 'no-store')
         return response
 
-    from capability_check import CapabilityAccess
+    from capability_check import CapabilityAccess, LEAVE_OWN_CONTEXT_PATH
     capabilities=CapabilityAccess(capability_db if capability_db is not None else optional_pool('CAPABILITY_ACCESS_DATABASE_URL','access_runtime'),os.environ,capability_provider)
     if capabilities.policy.callers and capabilities.db is None:
         raise RuntimeError('capability_configuration_invalid')
     app.include_router(organization_router(db, authenticate or auth, os.environ, studies, capabilities))
     app.include_router(capabilities.router())
+    from organization_entry import OrganizationEntry
+    app.include_router(OrganizationEntry(capabilities.db,os.environ,capability_provider).router())
+    from people_setup import PeopleSetup
+    app.include_router(PeopleSetup(people_setup_db if people_setup_db is not None else optional_pool('PEOPLE_SETUP_DATABASE_URL','identity_people_setup_runtime'),os.environ).router())
     from discovery import Discovery
     app.include_router(Discovery(capabilities.db,os.environ,capability_provider).router())
 
@@ -99,8 +106,10 @@ def create_app(db=None, authenticate=None, *, studies_provider=None, studies_ide
     original_openapi = app.openapi
     def openapi():
         schema = original_openapi()
-        for path in ('/v2/check','/v2/enrollments/scribeswell-studies','/v2/identity/organization-context'):
+        for path in ('/v2/check','/v2/enrollments/scribeswell-studies','/v2/identity/organization-context','/v2/organizations/entry',LEAVE_OWN_CONTEXT_PATH):
             schema['paths'][path]['post']['security'] = [{'KdgBearer': [], 'KdgServiceKey': []}]
+        for path in ('/v2/identity/current-session','/v2/identity/file-cleanup/prepare','/v2/identity/file-cleanup/check'):
+            schema['paths'][path]['post']['security']=[{'PtsCurrentSessionKey': [], 'CurrentSessionBearer': []}]
         from identity_preferences import SECURITY as preference_security
         for method in ('get','put'):
             schema['paths']['/v2/me/preferences/language'][method]['security']=preference_security

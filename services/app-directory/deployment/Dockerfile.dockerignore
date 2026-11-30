@@ -1,9 +1,11 @@
 **
-!services/app-directory/requirements.txt
+!services/
+!services/app-directory/
 !services/app-directory/**
 **/.env*
 **/__pycache__/**
 **/.pytest_cache/**
-**/tests/**
+services/app-directory/tests/**
 **/*.pyc
 **/.local/**
+**/.venv/**

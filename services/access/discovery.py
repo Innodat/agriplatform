@@ -12,7 +12,8 @@ from caller_policy import CallerPolicy
 from discovery_contract import (ApplicationsDiscovery,OrganizationsDiscovery,DiscoveryError,
     DiscoveryOrganization,DiscoveryApplication,CATALOGUE_LIMIT,APP_PATTERN,query,cursor_encode)
 from discovery_query import read
-from studies_identity import StudiesFailure,account_uuid,live_account
+from access_errors import AccessFailure
+from account_identity import account_uuid,live_account
 
 LOGGER=logging.getLogger('access.discovery')
 EXECUTION_SECONDS=3.0
@@ -46,24 +47,24 @@ class Discovery:
         trace=str(uuid4())
         try:
             caller=self.policy.caller(key)
-            if caller is None or (apps and caller.name!='directory') or (not apps and caller.name not in ('leave','reference')):raise StudiesFailure(403,'service_access_denied')
-            if len(request.headers.getlist('x-service-key'))!=1 or len(request.headers.getlist('authorization'))>1:raise StudiesFailure(403,'service_access_denied')
+            if caller is None or (apps and caller.name!='directory') or (not apps and caller.name not in ('leave','reference')):raise AccessFailure(403,'service_access_denied')
+            if len(request.headers.getlist('x-service-key'))!=1 or len(request.headers.getlist('authorization'))>1:raise AccessFailure(403,'service_access_denied')
             try:app,after,size=query(request,apps)
-            except (ValueError,TypeError,UnicodeError):raise StudiesFailure(422,'validation_failed') from None
-            if not apps and app!=caller.name:raise StudiesFailure(403,'service_access_denied')
+            except (ValueError,TypeError,UnicodeError):raise AccessFailure(422,'validation_failed') from None
+            if not apps and app!=caller.name:raise AccessFailure(403,'service_access_denied')
             deadline=time.monotonic()+EXECUTION_SECONDS
             async with asyncio.timeout(EXECUTION_SECONDS):
-                if not authorization.startswith('Bearer ') or not authorization[7:].strip():raise StudiesFailure(401,'authentication_required')
+                if not authorization.startswith('Bearer ') or not authorization[7:].strip():raise AccessFailure(401,'authentication_required')
                 async with asyncio.timeout(min(PROVIDER_SECONDS,EXECUTION_SECONDS)):
                     try:account=await live_account(authorization,deadline,self.environment) if self.provider is None else account_uuid(await self.provider(authorization,deadline))
-                    except StudiesFailure as error:
-                        if error.error_id=='identity.verification_required':raise StudiesFailure(403,'access_denied') from None
+                    except AccessFailure as error:
+                        if error.error_id=='identity.verification_required':raise AccessFailure(403,'access_denied') from None
                         raise
-                    except (ValueError,TypeError,KeyError):raise StudiesFailure(503,'authorization_unavailable') from None
+                    except (ValueError,TypeError,KeyError):raise AccessFailure(503,'authorization_unavailable') from None
                 rows=await read(self.db,account,deadline,app,after,size)
                 try:return applications(rows) if apps else organizations(rows,after,size)
-                except (ValueError,TypeError,KeyError):raise StudiesFailure(503,'authorization_unavailable') from None
-        except StudiesFailure as error:return self.error(error.status,error.error_id,trace)
+                except (ValueError,TypeError,KeyError):raise AccessFailure(503,'authorization_unavailable') from None
+        except AccessFailure as error:return self.error(error.status,error.error_id,trace)
         except (TimeoutError,OSError):return self.error(503,'authorization_unavailable',trace)
         except Exception:return self.error(500,'internal_error',trace)
     def error(self,status,error_id,trace):

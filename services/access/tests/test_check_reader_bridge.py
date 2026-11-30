@@ -85,9 +85,22 @@ def test_head20_dispatch_retains_exact19(monkeypatch):
     assert seen[-1]=='capability_reader'
     with pytest.raises(b.BaselineError,match='identity_unknown_history'):
         b.verify_owned_postcondition(object(),require_head=True)
-    monkeypatch.setattr(b,'verify_owned_history',lambda c:b.DISCOVERY_REVISION)
-    b.verify_owned_postcondition(object(),require_head=True)
-    assert seen[-1]=='discovery'
+    for revision, kind in ((b.DISCOVERY_REVISION, 'discovery'),
+                           (b.PEOPLE_SETUP_REVISION, 'people_setup'),
+                           (b.ACTOR_DISPLAY_REVISION, 'actor_display')):
+        monkeypatch.setattr(b, 'verify_owned_history', lambda c, selected=revision: selected)
+        b.verify_owned_postcondition(object())
+        assert seen[-1] == kind
+        with pytest.raises(b.BaselineError, match='identity_unknown_history'):
+            b.verify_owned_postcondition(object(), require_head=True)
+    monkeypatch.setattr(b, 'verify_owned_history', lambda c: b.CURRENT_SESSION_REVISION)
+    b.verify_owned_postcondition(object())
+    assert seen[-1] == 'current_session'
+    with pytest.raises(b.BaselineError, match='identity_unknown_history'):
+        b.verify_owned_postcondition(object(), require_head=True)
+    monkeypatch.setattr(b, 'verify_owned_history', lambda c: b.FILE_CLEANUP_REVISION)
+    b.verify_owned_postcondition(object(), require_head=True)
+    assert seen[-1] == 'file_cleanup'
 
 
 @pytest.mark.parametrize('defect', [None, 'migration', 'missing_reference', 'modified_reference', 'source_pins'])

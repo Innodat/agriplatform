@@ -404,6 +404,39 @@
         "title": "Closed",
         "type": "object"
       },
+      "CurrentSessionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "credential_expires_at": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "title": "Credential Expires At",
+            "type": "string"
+          },
+          "observed_at": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "session_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "session_id",
+          "credential_expires_at",
+          "observed_at"
+        ],
+        "title": "CurrentSessionResponse",
+        "type": "object"
+      },
       "Decision": {
         "properties": {
           "actor_id": {
@@ -586,6 +619,43 @@
         "title": "ErrorDetails",
         "type": "object"
       },
+      "FileCleanupProof": {
+        "additionalProperties": false,
+        "description": "Historical original-credential ownership; never current read authority.",
+        "properties": {
+          "account_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "observed_at": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "provider_session": {
+            "enum": [
+              "present",
+              "absent"
+            ],
+            "title": "Provider Session",
+            "type": "string"
+          },
+          "session_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_id",
+          "session_id",
+          "provider_session",
+          "observed_at"
+        ],
+        "title": "FileCleanupProof",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -620,6 +690,30 @@
           "revision"
         ],
         "title": "LanguagePreference",
+        "type": "object"
+      },
+      "LeaveOwnContext": {
+        "additionalProperties": false,
+        "properties": {
+          "manage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OwnDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "read": {
+            "$ref": "#/components/schemas/OwnDecision"
+          }
+        },
+        "required": [
+          "read",
+          "manage"
+        ],
+        "title": "LeaveOwnContext",
         "type": "object"
       },
       "OrganizationContext": {
@@ -745,6 +839,59 @@
           "resource_scope"
         ],
         "title": "OrganizationDecision",
+        "type": "object"
+      },
+      "OrganizationEntryDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "authorization_scope": {
+            "$ref": "#/components/schemas/CapabilityOrganizationScope"
+          },
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "decision_id": {
+            "format": "uuid",
+            "title": "Decision Id",
+            "type": "string"
+          },
+          "membership_id": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Membership Id",
+            "type": "string"
+          },
+          "permission": {
+            "const": "leave.request.own.read",
+            "title": "Permission",
+            "type": "string"
+          },
+          "resource_scope": {
+            "$ref": "#/components/schemas/CapabilityOrganizationScope"
+          }
+        },
+        "required": [
+          "account_id",
+          "actor_id",
+          "permission",
+          "authorization_scope",
+          "decision_id",
+          "checked_at",
+          "membership_id",
+          "resource_scope"
+        ],
+        "title": "OrganizationEntryDecision",
         "type": "object"
       },
       "OrganizationScope": {
@@ -932,6 +1079,67 @@
         "title": "PreferenceErrorResponse",
         "type": "object"
       },
+      "ReferenceError": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "$ref": "#/components/schemas/Closed"
+          },
+          "error": {
+            "default": "Request could not be completed",
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "service_access_denied",
+              "reference_not_found",
+              "validation_failed",
+              "dependency_unavailable"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error_id"
+        ],
+        "title": "ReferenceError",
+        "type": "object"
+      },
+      "ReferencesObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "observation_id": {
+            "format": "uuid",
+            "title": "Observation Id",
+            "type": "string"
+          },
+          "org_id": {
+            "format": "uuid",
+            "title": "Org Id",
+            "type": "string"
+          },
+          "person_id": {
+            "format": "uuid",
+            "title": "Person Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "org_id",
+          "person_id",
+          "observation_id",
+          "checked_at"
+        ],
+        "title": "ReferencesObservation",
+        "type": "object"
+      },
       "ResolvedActorDisplay": {
         "additionalProperties": false,
         "properties": {
@@ -958,6 +1166,117 @@
           "display_name"
         ],
         "title": "ResolvedActorDisplay",
+        "type": "object"
+      },
+      "SessionAuthenticationRequired": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "$ref": "#/components/schemas/Closed"
+          },
+          "error": {
+            "const": "Request could not be completed",
+            "default": "Request could not be completed",
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "const": "authentication_required",
+            "default": "authentication_required",
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "details",
+          "error_id"
+        ],
+        "title": "SessionAuthenticationRequired",
+        "type": "object"
+      },
+      "SessionDenied": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "$ref": "#/components/schemas/Closed"
+          },
+          "error": {
+            "const": "Request could not be completed",
+            "default": "Request could not be completed",
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "service_access_denied",
+              "access_denied",
+              "identity.verification_required"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "details",
+          "error_id"
+        ],
+        "title": "SessionDenied",
+        "type": "object"
+      },
+      "SessionInvalid": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "$ref": "#/components/schemas/Closed"
+          },
+          "error": {
+            "const": "Request could not be completed",
+            "default": "Request could not be completed",
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "const": "validation_failed",
+            "default": "validation_failed",
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "details",
+          "error_id"
+        ],
+        "title": "SessionInvalid",
+        "type": "object"
+      },
+      "SessionUnavailable": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "$ref": "#/components/schemas/Closed"
+          },
+          "error": {
+            "const": "Request could not be completed",
+            "default": "Request could not be completed",
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "const": "identity.current_session_unavailable",
+            "default": "identity.current_session_unavailable",
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "details",
+          "error_id"
+        ],
+        "title": "SessionUnavailable",
         "type": "object"
       },
       "StudiesError": {
@@ -1059,6 +1378,10 @@
       }
     },
     "securitySchemes": {
+      "CurrentSessionBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      },
       "IdentityPreferenceBearer": {
         "scheme": "bearer",
         "type": "http"
@@ -1078,6 +1401,16 @@
         "type": "http"
       },
       "KdgServiceKey": {
+        "in": "header",
+        "name": "X-Service-Key",
+        "type": "apiKey"
+      },
+      "PeopleSetupKey": {
+        "in": "header",
+        "name": "X-Service-Key",
+        "type": "apiKey"
+      },
+      "PtsCurrentSessionKey": {
         "in": "header",
         "name": "X-Service-Key",
         "type": "apiKey"
@@ -1790,6 +2123,198 @@
         "summary": "Actor Displays"
       }
     },
+    "/v2/identity/current-session": {
+      "post": {
+        "operationId": "identity_current_session",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentSessionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionAuthenticationRequired"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDenied"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionInvalid"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionUnavailable"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "CurrentSessionBearer": [],
+            "PtsCurrentSessionKey": []
+          }
+        ],
+        "summary": "Current Session"
+      }
+    },
+    "/v2/identity/file-cleanup/check": {
+      "post": {
+        "operationId": "identity_file_cleanup_check",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileCleanupProof"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionAuthenticationRequired"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDenied"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionInvalid"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionUnavailable"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "CurrentSessionBearer": [],
+            "PtsCurrentSessionKey": []
+          }
+        ],
+        "summary": "File Cleanup"
+      }
+    },
+    "/v2/identity/file-cleanup/prepare": {
+      "post": {
+        "operationId": "identity_file_cleanup_prepare",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentSessionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionAuthenticationRequired"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDenied"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionInvalid"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionUnavailable"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "CurrentSessionBearer": [],
+            "PtsCurrentSessionKey": []
+          }
+        ],
+        "summary": "File Cleanup"
+      }
+    },
     "/v2/identity/organization-context": {
       "post": {
         "operationId": "context_v2_identity_organization_context_post",
@@ -1906,6 +2431,109 @@
           }
         ],
         "summary": "Context"
+      }
+    },
+    "/v2/identity/people-setup-references": {
+      "post": {
+        "operationId": "observe_v2_identity_people_setup_references_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "org_id": {
+                    "format": "uuid",
+                    "title": "Org Id",
+                    "type": "string"
+                  },
+                  "person_id": {
+                    "format": "uuid",
+                    "title": "Person Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "org_id",
+                  "person_id"
+                ],
+                "title": "ReferencesInput",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferencesObservation"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferenceError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferenceError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferenceError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferenceError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "PeopleSetupKey": []
+          }
+        ],
+        "summary": "Observe"
       }
     },
     "/v2/me/preferences/language": {
@@ -2214,6 +2842,242 @@
           }
         ],
         "summary": "Discover Organizations"
+      }
+    },
+    "/v2/organizations/entry": {
+      "post": {
+        "operationId": "entry_v2_organizations_entry_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Authorization",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "org_id": {
+                    "format": "uuid",
+                    "title": "Org Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "org_id"
+                ],
+                "title": "ContextInput",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationEntryDecision"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "KdgBearer": [],
+            "KdgServiceKey": []
+          }
+        ],
+        "summary": "Entry"
+      }
+    },
+    "/v2/organizations/leave-own-context": {
+      "post": {
+        "operationId": "leave_own_context_v2_organizations_leave_own_context_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Authorization",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-service-key",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "X-Service-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "org_id": {
+                    "format": "uuid",
+                    "title": "Org Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "org_id"
+                ],
+                "title": "ContextInput",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaveOwnContext"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "KdgBearer": [],
+            "KdgServiceKey": []
+          }
+        ],
+        "summary": "Leave Own Context"
       }
     }
   }

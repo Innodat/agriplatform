@@ -10,8 +10,10 @@ from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader,HTTPBearer
 from studies_contract import (AccountCheck,AccountDecision,AccountScope,EnrollmentAck,
     EnrollmentResult,Operation,StudiesError,decode,inline_schema)
-from studies_identity import (StudiesFailure,account_uuid,bound_actor,evidence,live_account,
-    prepare,remaining,transaction)
+from access_errors import AccessFailure as StudiesFailure,remaining
+from account_identity import account_uuid,live_account
+from studies_identity import bound_actor,evidence,prepare
+from database import transaction
 
 LOGGER=logging.getLogger('access.studies')
 TOTAL_SECONDS=3.0

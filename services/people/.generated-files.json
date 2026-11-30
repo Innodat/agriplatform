@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "identity": {
+    "generator": "builder-v1",
+    "template": "service-v1",
+    "recipe": "ec0d3f364949ad365a6bd273adc253ff757f6121080cd87c2dda4eff4ed48a3d",
+    "source": "5a9dca80061014fc6dd23368e51b4e966afe51368ab5c13ae01a73dd35650e29"
+  },
+  "files": {
+    ".dockerignore": {
+      "classification": "generated",
+      "sha256": "c33b3ec6f0a879444339beac97523c58e12e9a3e3fd4c05e4cb6c679f99335f0"
+    },
+    "AGENTS.md": {
+      "classification": "generated",
+      "sha256": "73e858e010410694d68201336dd269681eb188d2d09ac3bd8e764a6527aa2732"
+    },
+    "SCAFFOLD.md": {
+      "classification": "generated",
+      "sha256": "fca4389a02e82709933b353ccfbc39340fe7f32301d16f06c6dbd3993ad70eee"
+    },
+    "alembic.ini": {
+      "classification": "generated",
+      "sha256": "cc3adf4c2870b38afa204e0c54bc1edd5aaf137bcbc32a062a921948cd0e9319"
+    },
+    "caller_context.py": {
+      "classification": "generated",
+      "sha256": "d7ef2c878f9a435ad49637db427cb61d458603acee2ae9f037388a243b76c692"
+    },
+    "deployment/Dockerfile": {
+      "classification": "generated",
+      "sha256": "c5b8ad395c4501ab1929457617ed227614bb745335224634e56d4f489798d919"
+    },
+    "deployment/Dockerfile.dockerignore": {
+      "classification": "seed",
+      "sha256": "b7d0d7c920c03e70ada9fdcefaecc2ee65ceb7b1456a4b1cc1266f827239a7c1"
+    },
+    "deployment/Migrations.Dockerfile": {
+      "classification": "generated",
+      "sha256": "10f8954c1e60b351d9e88cc64cc53129ada3f265790b1f1d3c5cd35de01f4185"
+    },
+    "deployment/Migrations.Dockerfile.dockerignore": {
+      "classification": "seed",
+      "sha256": "b7d0d7c920c03e70ada9fdcefaecc2ee65ceb7b1456a4b1cc1266f827239a7c1"
+    },
+    "deployment/manifest.json": {
+      "classification": "generated",
+      "sha256": "a616aeec3c22fc5cf17a82785a9b5cb145aa167221e5ef86164f0753ff0a3b25"
+    },
+    "deployment/migration-group.example.json": {
+      "classification": "generated",
+      "sha256": "5c72f41e7ccead7263ab8f6fe7318bbbc250a162d165eacef3fab6c9e5700bd5"
+    },
+    "export_openapi.py": {
+      "classification": "seed",
+      "sha256": "564cdd231f1401ce2ed125e53f047b9e674fa16bbec08fb253ff38e67c51fe69"
+    },
+    "generation-inputs.json": {
+      "classification": "generated",
+      "sha256": "58a10f535de06bb1df92d5b6efffb43d7ea1749414d6b93742188425f3ec9964"
+    },
+    "local.example.json": {
+      "classification": "generated",
+      "sha256": "185ec48c54d40fc96ba4b261a2a18e0ee00a0e576aa67bb4c07521c3e944fd5f"
+    },
+    "local.json": {
+      "classification": "seed",
+      "sha256": "185ec48c54d40fc96ba4b261a2a18e0ee00a0e576aa67bb4c07521c3e944fd5f"
+    },
+    "main.py": {
+      "classification": "seed",
+      "sha256": "7461a8c9358c601a5de3a376904db5b2125c081325a4678b5d5446512be2ca5c"
+    },
+    "migrate.py": {
+      "classification": "generated",
+      "sha256": "6f541e6389a6aa57637106f7a37667d874efe391799d1665e8f922b5dd8bfc99"
+    },
+    "migration.env.example": {
+      "classification": "generated",
+      "sha256": "490940381d2ce8f9640b14a96307d25eda0d249e8a5cc599307632225851840b"
+    },
+    "migrations/env.py": {
+      "classification": "seed",
+      "sha256": "6dbae800a9c027b23ab9cf26f4da3f347791689f6692db56b919cd78d8cd8935"
+    },
+    "migrations/script.py.mako": {
+      "classification": "seed",
+      "sha256": "279902f4984e843cac28e91694c671bc8cb084f245d9a5b9ca940de9df2de063"
+    },
+    "migrations/versions/0001_baseline.py": {
+      "classification": "seed",
+      "sha256": "d44c056d9d0cf2e8156c1b3c5e10f9499585c9339b29e0169ee814749bd81c3f"
+    },
+    "native_migration_checks.py": {
+      "classification": "generated",
+      "sha256": "cbfbdacf7b54d1bcb13bd4a5644ca5a6fcb7c978514d1722514960540fc1bc21"
+    },
+    "outbound_http.py": {
+      "classification": "generated",
+      "sha256": "d4af468a5bf9bc4b743a40e54826af3506f55944696e3263137dfb79fe20039f"
+    },
+    "owned_migration.py": {
+      "classification": "generated",
+      "sha256": "6b8f96aea6fba39f21fc9134917be0776088f92f9cdc80b2d2224a50c3b12cf0"
+    },
+    "package_production.py": {
+      "classification": "generated",
+      "sha256": "67218fd0613466672a4e20a6e4eb0df58f3506e05dda918dcd2e3eff3cb18dbe"
+    },
+    "pyproject.toml": {
+      "classification": "seed",
+      "sha256": "26d843d2497232388476b1cb131b4f2f7ae8132b256b2be99a29d6fb73ccbb6a"
+    },
+    "runtime.env.example": {
+      "classification": "generated",
+      "sha256": "df95a2abe6997e3a8fec2e74fee5c90fee85d914ccfe7de6507502b753da1b33"
+    },
+    "runtime_database.py": {
+      "classification": "generated",
+      "sha256": "24e6c3dca4127a5ab1159cf4a00a59acf3ef0af98068cfc55f40e44e565b1f82"
+    },
+    "safe_errors.py": {
+      "classification": "generated",
+      "sha256": "18a1359b2b1f9bb8c79c91644582c9d320bf22ed56d53afac179ff3fce6901df"
+    },
+    "start.py": {
+      "classification": "generated",
+      "sha256": "9d324b50fa139033b5b05a3f31dbe2aba39f077e0f3b0fa2c3ebd5f25170da8e"
+    },
+    "tests/test_native_migration_checks.py": {
+      "classification": "generated",
+      "sha256": "a56d7fcdbcedebea491d3967ff927b36c37b47a45920f63e358367533a36c80b"
+    },
+    "tests/test_owned_migration.py": {
+      "classification": "generated",
+      "sha256": "95f0be531a0370f64a2cbe98ee670092214772c9ed41678ca1e9d394bda801c2"
+    },
+    "tests/test_packaging.py": {
+      "classification": "generated",
+      "sha256": "044ef40f20f17c740e0a1698414c55b44cee502b879496e56bc2fcb4f3a9b8fb"
+    },
+    "tests/test_runtime.py": {
+      "classification": "generated",
+      "sha256": "4289e16d12cad276aa72aee9cce6f342caa5706a4b89ac62030db7ec609411a9"
+    },
+    "tests/test_service_contracts.py": {
+      "classification": "generated",
+      "sha256": "28cfa0f6afdaa2223d59506d62d78e0f8c66b4cc09e3370c1446392b55f984b2"
+    },
+    "verify_bundle.py": {
+      "classification": "generated",
+      "sha256": "e6789a4af787cbed18b46672609c82f6214dc40c76e96c363788574229e403e5"
+    }
+  }
+}

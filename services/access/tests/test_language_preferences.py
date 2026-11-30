@@ -114,3 +114,15 @@ def test_database_failures_use_typed_safe_error_codes(monkeypatch,state,status,c
     r=client(monkeypatch,Failed()).put('/v2/me/preferences/language',headers=HEADERS,json=BODY)
     assert r.status_code==status and r.json()=={'detail':{'code':code}}
     assert 'PRIVATE' not in r.text
+
+@pytest.mark.parametrize('query',['?sslmode=require','?sslmode=verify-full&connect_timeout=5',''])
+def test_preferences_explicit_bounded_tls_options(query):
+    from identity_preferences import configured_database
+    database=configured_database({'IDENTITY_PREFERENCES_DATABASE_URL':'postgresql+psycopg://identity_preferences_runtime:private@db.fixture.supabase.co/postgres'+query})
+    assert database is not None
+
+@pytest.mark.parametrize('query',['?sslmode=disable','?sslmode=prefer','?sslmode=require&connect_timeout=11','?sslmode=require&sslmode=disable','?options=-c%20role%3Didentity_owner','?connect_timeout=5'])
+def test_preferences_refuse_unqualified_tls_options(query):
+    from identity_preferences import configured_database
+    with pytest.raises(RuntimeError,match='identity_preferences_configuration_invalid'):
+        configured_database({'IDENTITY_PREFERENCES_DATABASE_URL':'postgresql+psycopg://identity_preferences_runtime:private@db.fixture.supabase.co/postgres'+query})

@@ -99,3 +99,23 @@ def test_bundle_includes_native_actor_display_and_refuses_missing_or_stale_paylo
     target.write_text('stale-native-reader')
     manifest['files']=m.inventory(bundle);(bundle/'provenance.json').write_text(json.dumps(manifest))
     with pytest.raises(ValueError,match='access_bundle_owner_source_mismatch'):m.verify(root,bundle)
+
+
+@pytest.mark.parametrize('name',['access_errors.py','account_identity.py','database.py'])
+def test_neutral_runtime_source_is_packaged_and_cannot_be_omitted_or_stale(tmp_path,name):
+    m,root,bundle,manifest=binding(tmp_path)
+    assert name in m.SOURCES
+    assert '!services/access/'+name in (OWNER/'deployment/Dockerfile.dockerignore').read_text()
+    target=bundle/'owner-code'/name
+    target.unlink();manifest['files']=m.inventory(bundle)
+    (bundle/'provenance.json').write_text(json.dumps(manifest))
+    with pytest.raises(ValueError,match='access_bundle_owner_source_mismatch'):m.verify(root,bundle)
+
+    target.write_text('stale helper');manifest['files']=m.inventory(bundle)
+    (bundle/'provenance.json').write_text(json.dumps(manifest))
+    with pytest.raises(ValueError,match='access_bundle_owner_source_mismatch'):m.verify(root,bundle)
+
+
+def test_docker_context_includes_every_authoritative_runtime_input():
+    context=(OWNER/'deployment/Dockerfile.dockerignore').read_text().splitlines()
+    for name in module().SOURCES:assert '!services/access/'+name in context,name

@@ -3,8 +3,10 @@ import os
 import secrets
 from contextlib import contextmanager
 from uuid import UUID,uuid4
-import httpx
-from fastapi import FastAPI,Header,HTTPException
+from fastapi import FastAPI,Header,HTTPException,Request
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from contracts import error_headers
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel,Field
 from sqlalchemy import create_engine,text
@@ -30,7 +32,7 @@ def scoped(db,org,actor):
         yield c
 
 
-def create_app(db=None,storage=None,verify=None):
+def create_app(db=None,storage=None,verify=None,policy=None):
     app=FastAPI(title='Private Content Service',version='1.0.0')
     db=db or create_engine(os.environ.get('CONTENT_DATABASE_URL','postgresql+psycopg://content_runtime@localhost/pts'),pool_pre_ping=True,hide_parameters=True,connect_args={'connect_timeout':5})
     def provider(): return storage or Storage()
@@ -40,23 +42,30 @@ def create_app(db=None,storage=None,verify=None):
     def import_scope(key,org):
         service(key,'import')
         if str(org)!=os.environ.get('PTS_IMPORT_ORG_ID'): raise HTTPException(403,{'code':'scope_denied'})
-    def access(token,org):
-        if verify:return verify(token,org)
-        try:
-            r=httpx.post(os.environ['ACCESS_URL'].rstrip('/')+'/v1/check',headers={'Authorization':token,'X-Service-Key':os.environ['CONTENT_SERVICE_KEY']},json={'org_id':str(org),'permission':'pts.poetry.documents'},timeout=5)
-            if r.status_code in (401,403):raise HTTPException(r.status_code,{'code':'access_denied'})
-            r.raise_for_status();data=r.json()
-            if data['org_id']!=str(org):raise ValueError()
-            return data['actor_id']
-        except (httpx.HTTPError,ValueError,KeyError):raise HTTPException(503,{'code':'access_unavailable'}) from None
     def audit(org,actor,content_id,operation):
         with scoped(db,org,actor) as c:
             c.execute(text('INSERT INTO content.events(org_id,id,content_id,operation) VALUES(:org,:id,:content,:operation)'),{'org':org,'id':uuid4(),'content':str(content_id),'operation':operation})
+    def typed_error(code,status,headers=None):
+        identifier='content.'+code.removeprefix('content_')
+        safe={key:value for key,value in (headers or {}).items() if key.lower() in {'allow','retry-after','content-range'}}
+        return JSONResponse({'error_id':identifier,'error':'Request could not be completed','details':{}},status_code=status,headers={**safe,**error_headers(identifier)})
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request,error):
+        if request.url.path.startswith('/v2/'):
+            code=error.detail.get('code','request_failed') if isinstance(error.detail,dict) else 'request_failed'
+            return typed_error(code,error.status_code,error.headers)
+        return JSONResponse({'detail':error.detail},status_code=error.status_code,headers=error.headers)
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request,error):
+        if request.url.path.startswith('/v2/'):return typed_error('request_invalid',400)
+        return JSONResponse({'detail':{'code':'request_invalid'}},status_code=422)
     @app.exception_handler(SQLAlchemyError)
-    async def unavailable(request,error):return JSONResponse({'detail':{'code':'content_unavailable'}},status_code=503)
+    async def unavailable(request,error):
+        if request.url.path.startswith('/v2/'):return typed_error('unavailable',503)
+        return JSONResponse({'detail':{'code':'content_unavailable'}},status_code=503)
     @app.middleware('http')
     async def private(request,call_next):
-        response=await call_next(request);response.headers['Cache-Control']='no-store';return response
+        response=await call_next(request);response.headers['Cache-Control']='private, no-store';return response
     @app.post('/v1/objects',response_model=Session)
     def upload(body:Upload,x_org_id:UUID=Header(),x_service_key:str=Header(default='')):
         import_scope(x_service_key,x_org_id)
@@ -90,16 +99,23 @@ def create_app(db=None,storage=None,verify=None):
         return {'content_id':content_id,'state':'ready'}
     @app.post('/v1/objects/{content_id}/read')
     def read(content_id:UUID,x_org_id:UUID=Header(),x_service_key:str=Header(default=''),authorization:str=Header(default='')):
-        service(x_service_key,'read');actor=access(authorization,x_org_id)
-        with scoped(db,x_org_id,actor) as c:
-            state=c.execute(text('SELECT state FROM content.objects WHERE id=:id'),{'id':str(content_id)}).scalar()
-        if state!='ready':raise HTTPException(404,{'code':'content_missing'})
-        try:url=provider().read(f'{x_org_id}/sealed/{content_id}')
-        except Exception:raise HTTPException(503,{'code':'document_unavailable'}) from None
-        audit(x_org_id,actor,content_id,'read_issued')
-        return {'url':url,'expires_in':300}
+        # Retained route fails closed until the owning PtS consumer is adopted.
+        raise HTTPException(410,{'code':'legacy_read_disabled'})
     @app.get('/health')
     def health():return {'status':'running'}
+    from owned_api import install
+    install(app,db,provider,policy)
+    from fastapi.openapi.utils import get_openapi
+    def openapi():
+        if app.openapi_schema is None:
+            schema=get_openapi(title=app.title,version='2.0.0',routes=app.routes)
+            for path,methods in schema['paths'].items():
+                if path.startswith('/v2/'):
+                    for operation in methods.values():
+                        if isinstance(operation,dict):operation.get('responses',{}).pop('422',None)
+            app.openapi_schema=schema
+        return app.openapi_schema
+    app.openapi=openapi
     return app
 
 app=create_app()

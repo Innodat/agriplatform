@@ -75,8 +75,12 @@ def test_directory_endpoint_resolves_current_session(verifier,monkeypatch):
  spec=importlib.util.spec_from_file_location('config',directory/'config.py');config=importlib.util.module_from_spec(spec);spec.loader.exec_module(config)
  monkeypatch.setitem(sys.modules,'config',config)
  from routers.apps import router
- def get(url,**kw):return httpx.Response(200,json={'id':'reader'},request=httpx.Request('GET',url))
- monkeypatch.setattr(httpx,'get',get)
+ import routers.apps as route_module
+ discovery=route_module.discovery
+ async def current(authorization):
+  if authorization=='Bearer malformed':raise discovery.DiscoveryFailure(401,'authentication_required')
+  return [{'app_id':'pts','eligible_scope_kinds':['account']}]
+ monkeypatch.setattr(discovery,'current_applications',current)
  app=FastAPI();app.include_router(router,prefix='/api')
  with TestClient(app) as client:
   response=client.get('/api/me/apps',headers={'Authorization':'Bearer '+asymmetric_token()})
@@ -84,7 +88,8 @@ def test_directory_endpoint_resolves_current_session(verifier,monkeypatch):
   assert response.json()['context']['org_id']=='organization'
   assert any(entry['id']=='pts' for entry in response.json()['apps'])
   rejected=client.get('/api/me/apps',headers={'Authorization':'Bearer malformed'})
-  assert rejected.json()['apps']==[]
+  assert rejected.status_code==401
+  assert rejected.json()['error_id']=='authentication_required'
 
 
 def test_legacy_without_secret_fails_closed(verifier,monkeypatch):

@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel,Field
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from studies_identity import AsyncDatabase
+from database import AsyncDatabase
 
 LIMIT=2048
 REVISION=re.compile(r'0|[1-9][0-9]{0,18}')
@@ -106,7 +106,12 @@ def configured_database(environment):
     from sqlalchemy.engine import make_url
     try:
         parsed=make_url(url)
-        if parsed.username!='identity_preferences_runtime' or parsed.drivername not in ('postgresql','postgresql+psycopg') or parsed.query:raise ValueError()
+        if parsed.username!='identity_preferences_runtime' or parsed.drivername not in ('postgresql','postgresql+psycopg'):raise ValueError()
+        if set(parsed.query)-{'sslmode','connect_timeout'}:raise ValueError()
+        if parsed.query:
+            if parsed.query.get('sslmode') not in ('require','verify-full'):raise ValueError()
+            timeout=parsed.query.get('connect_timeout')
+            if timeout is not None and (not isinstance(timeout,str) or not timeout.isascii() or not timeout.isdigit() or not 1<=int(timeout)<=10):raise ValueError()
     except (SQLAlchemyError,TypeError,ValueError):
         raise RuntimeError('identity_preferences_configuration_invalid') from None
     return AsyncDatabase(url)

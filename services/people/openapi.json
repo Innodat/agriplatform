@@ -1,0 +1,571 @@
+{
+  "components": {
+    "schemas": {
+      "Closed": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Closed",
+        "type": "object"
+      },
+      "EffectivePeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of_date": {
+            "format": "date",
+            "title": "As Of Date",
+            "type": "string"
+          },
+          "employment_id": {
+            "format": "uuid",
+            "title": "Employment Id",
+            "type": "string"
+          },
+          "employment_state": {
+            "enum": [
+              "current",
+              "future",
+              "ended"
+            ],
+            "title": "Employment State",
+            "type": "string"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "org_id": {
+            "format": "uuid",
+            "title": "Org Id",
+            "type": "string"
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "person_id": {
+            "format": "uuid",
+            "title": "Person Id",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          },
+          "status": {
+            "const": "effective",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "org_id",
+          "person_id",
+          "observed_at",
+          "status",
+          "employment_id",
+          "revision",
+          "as_of_date",
+          "employment_state",
+          "period"
+        ],
+        "title": "EffectivePeriod",
+        "type": "object"
+      },
+      "EffectiveSetup": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of_date": {
+            "format": "date",
+            "title": "As Of Date",
+            "type": "string"
+          },
+          "employment_id": {
+            "format": "uuid",
+            "title": "Employment Id",
+            "type": "string"
+          },
+          "employment_state": {
+            "const": "setup_required",
+            "title": "Employment State",
+            "type": "string"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "org_id": {
+            "format": "uuid",
+            "title": "Org Id",
+            "type": "string"
+          },
+          "period": {
+            "title": "Period",
+            "type": "null"
+          },
+          "person_id": {
+            "format": "uuid",
+            "title": "Person Id",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          },
+          "status": {
+            "const": "effective",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "org_id",
+          "person_id",
+          "observed_at",
+          "status",
+          "employment_id",
+          "revision",
+          "as_of_date",
+          "employment_state",
+          "period"
+        ],
+        "title": "EffectiveSetup",
+        "type": "object"
+      },
+      "Error": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "$ref": "#/components/schemas/Closed"
+          },
+          "error": {
+            "default": "Request could not be completed",
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "enum": [
+              "authentication_required",
+              "access_denied",
+              "identity.actor_setup_required",
+              "identity.person_link_required",
+              "identity.verification_required",
+              "validation_failed",
+              "authorization_unavailable",
+              "dependency_unavailable",
+              "internal_error"
+            ],
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error_id"
+        ],
+        "title": "Error",
+        "type": "object"
+      },
+      "ErrorEnvelope": {
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "error_id": {
+            "title": "Error Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_id"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "Found": {
+        "additionalProperties": false,
+        "properties": {
+          "employment_id": {
+            "format": "uuid",
+            "title": "Employment Id",
+            "type": "string"
+          },
+          "has_periods": {
+            "title": "Has Periods",
+            "type": "boolean"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "org_id": {
+            "format": "uuid",
+            "title": "Org Id",
+            "type": "string"
+          },
+          "person_id": {
+            "format": "uuid",
+            "title": "Person Id",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          },
+          "status": {
+            "const": "found",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "org_id",
+          "person_id",
+          "observed_at",
+          "status",
+          "employment_id",
+          "revision",
+          "has_periods"
+        ],
+        "title": "Found",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "NotFound": {
+        "additionalProperties": false,
+        "properties": {
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "org_id": {
+            "format": "uuid",
+            "title": "Org Id",
+            "type": "string"
+          },
+          "person_id": {
+            "format": "uuid",
+            "title": "Person Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "not_found",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "org_id",
+          "person_id",
+          "observed_at",
+          "status"
+        ],
+        "title": "NotFound",
+        "type": "object"
+      },
+      "Period": {
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "period_id": {
+            "format": "uuid",
+            "title": "Period Id",
+            "type": "string"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period_id",
+          "start_date",
+          "end_date"
+        ],
+        "title": "Period",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "PeopleBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "PeopleConsumerKey": {
+        "in": "header",
+        "name": "X-Service-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "People employment",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/organizations/{org_id}/employment/me": {
+      "get": {
+        "operationId": "me_v1_organizations__org_id__employment_me_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "title": "Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Finite Gregorian date,0001-01-01 through9999-12-31. Absent means discovery; unknown or repeated query parameters are refused.",
+            "in": "query",
+            "name": "as_of_date",
+            "required": false,
+            "schema": {
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "effective": {
+                        "discriminator": {
+                          "mapping": {
+                            "current": "#/components/schemas/EffectivePeriod",
+                            "ended": "#/components/schemas/EffectivePeriod",
+                            "future": "#/components/schemas/EffectivePeriod",
+                            "setup_required": "#/components/schemas/EffectiveSetup"
+                          },
+                          "propertyName": "employment_state"
+                        },
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/EffectivePeriod"
+                          },
+                          {
+                            "$ref": "#/components/schemas/EffectiveSetup"
+                          }
+                        ]
+                      },
+                      "found": "#/components/schemas/Found",
+                      "not_found": "#/components/schemas/NotFound"
+                    },
+                    "propertyName": "status"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/NotFound"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Found"
+                    },
+                    {
+                      "discriminator": {
+                        "mapping": {
+                          "current": "#/components/schemas/EffectivePeriod",
+                          "ended": "#/components/schemas/EffectivePeriod",
+                          "future": "#/components/schemas/EffectivePeriod",
+                          "setup_required": "#/components/schemas/EffectiveSetup"
+                        },
+                        "propertyName": "employment_state"
+                      },
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/EffectivePeriod"
+                        },
+                        {
+                          "$ref": "#/components/schemas/EffectiveSetup"
+                        }
+                      ]
+                    }
+                  ],
+                  "title": "Response Me V1 Organizations  Org Id  Employment Me Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "PeopleBearer": [],
+            "PeopleConsumerKey": []
+          }
+        ],
+        "summary": "Me"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/api"
+    }
+  ]
+}

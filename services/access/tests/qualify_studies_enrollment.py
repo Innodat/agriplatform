@@ -254,7 +254,7 @@ def runtime_app():
     sys.path.insert(0,str(ACCESS))
     from unittest.mock import patch
     from main import create_app
-    from studies_identity import AsyncDatabase
+    from database import AsyncDatabase
     provider=json.loads((PROOF/'provider.json').read_text());runtime=json.loads((PROOF/'runtime.json').read_text());urls=runtime_urls()
     env={'SCRIBESWELL_SERVICE_KEY':runtime['service_key'],'SUPABASE_URL':provider['api'],'SUPABASE_ANON_KEY':provider['anon_key']}
     with patch.dict(os.environ,env):
@@ -367,7 +367,9 @@ def prepare_final():
 async def boundaries():
     import time,httpx
     sys.path.insert(0,str(ACCESS))
-    from studies_identity import AsyncDatabase,evidence,prepare,transaction,StudiesFailure
+    from database import AsyncDatabase,transaction
+    from studies_identity import evidence,prepare
+    from access_errors import AccessFailure as StudiesFailure
     provider=json.loads((PROOF/'provider.json').read_text());runtime=json.loads((PROOF/'runtime.json').read_text());urls=runtime_urls()
     subjects={name:str(uuid4()) for name in ('partial','adopted','collision','unverified','deleted')}
     write_private(PROOF/'boundary-subjects.json',subjects)
@@ -537,7 +539,9 @@ def clean_upgrade(label='clean'):
 async def current_denials():
     import time,httpx
     sys.path.insert(0,str(ACCESS))
-    from studies_identity import AsyncDatabase,evidence,prepare,transaction,StudiesFailure
+    from database import AsyncDatabase,transaction
+    from studies_identity import evidence,prepare
+    from access_errors import AccessFailure as StudiesFailure
     from access_operator import execute
     names=('banned','missing_profile','deleted_profile','system_profile','keyed_profile')
     subjects={name:str(uuid4()) for name in names};write_private(PROOF/'current-denial-subjects.json',subjects)
@@ -642,7 +646,9 @@ async def lock_eligibility():
     import time
     from uuid import UUID
     sys.path.insert(0,str(ACCESS))
-    from studies_identity import AsyncDatabase,prepare,StudiesFailure
+    from database import AsyncDatabase
+    from studies_identity import prepare
+    from access_errors import AccessFailure as StudiesFailure
     source=inputs();private=json.loads((PROOF/'private.json').read_text())
     admin=source.set(username='supabase_admin',database=private['databases']['upgrade'])
     setup=AsyncDatabase(runtime_urls()['identity_studies_setup_runtime'])

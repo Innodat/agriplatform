@@ -14,6 +14,9 @@
 !services/access/organization_check.py
 !services/access/studies_access.py
 !services/access/studies_identity.py
+!services/access/access_errors.py
+!services/access/account_identity.py
+!services/access/database.py
 !services/access/studies_contract.py
 !services/access/studies_readiness.py
 !services/access/identity_preferences.py
@@ -24,7 +27,15 @@
 !services/access/discovery.py
 !services/access/discovery_contract.py
 !services/access/discovery_query.py
+!services/access/people_setup.py
 !services/access/actor_display_runtime.py
 !services/access/actor_display_http.py
 !services/access/actor_display_contract.py
 !services/access/actor_display_native.py
+!services/access/current_session_runtime.py
+!services/access/current_session_http.py
+!services/access/current_session_contract.py
+!services/access/current_session_native.py
+!services/access/organization_entry.py
+!services/access/file_cleanup_native.py
+!services/access/file_cleanup_preflight.py

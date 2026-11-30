@@ -2,6 +2,21 @@
 
 ---
 
+## 2026-10-28 — Internal Reference publication
+
+Add configurable Platform verification presentation for E1-REF, hidden by default.
+Explicit publication and current Reference entry access are both required. No grant,
+wire-shape, public fallback, migration or live configuration change.
+
+## 2026-10-28 — Current application navigation
+
+Access-backed bounded HTTP discovery, closed v2 states, filtered compatible v1/context,
+typed safe errors and private/no-store responses. Remove full-catalogue HTTP exposure;
+Leave publication defaults hidden and account-scoped PtS controls Scribeswell visibility.
+Add independent frozen Python3.15 packaging and local nonroot image qualification.
+No Auth template changes, owner migrations or live activation. See Leave launcher evidence.
+
+
 ## 2026-06-14 — Phase 2: initial build
 
 ### Delivered

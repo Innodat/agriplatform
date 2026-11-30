@@ -1,0 +1,23 @@
+{
+  "id": "people",
+  "depends_on": [],
+  "dockerfile": "services/people/deployment/Dockerfile",
+  "env_file": "people.env",
+  "health_path": "/health",
+  "migration": {
+    "owner": "people",
+    "config": "services/people/alembic.ini",
+    "url_env": "PEOPLE_MIGRATION_DATABASE_URL",
+    "role": "people_migrator"
+  },
+  "required_env": [
+    "PEOPLE_DATABASE_URL"
+  ],
+  "database_roles": {
+    "PEOPLE_DATABASE_URL": "people_runtime"
+  },
+  "smoke_env": {
+    "PEOPLE_DATABASE_URL": "postgresql+psycopg://people_runtime:fixture@localhost/fixture"
+  },
+  "smoke_artifacts": []
+}

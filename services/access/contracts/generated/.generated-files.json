@@ -4,16 +4,16 @@
     "generator": "platform-api-client",
     "template": "hey-api-0.99.0-types-v1",
     "recipe": "d3e06e4788695ffaa9ce45bcc8d62724af3870669d43ea340ea9d6342d976d3d",
-    "source": "86ec85ad998a7856143699e0ea668b01c7993619738e28b9572e097966c61b23"
+    "source": "f42441d55631c8b93b6464a23e95aa02b692db19dc04258a16122d0ef7546beb"
   },
   "files": {
     "index.ts": {
       "classification": "generated",
-      "sha256": "d080707c761f5c5d815ac4e362c8e77699c985d64dfc8d435fdafebb840eb4e8"
+      "sha256": "e45e7a409f35c3068d9292e797af659d283de3f865a80a315490e9ce7e27191f"
     },
     "types.gen.ts": {
       "classification": "generated",
-      "sha256": "32615db51c09e7d5ffedd26d1e55a944226044e75f5a3160e67e80da514ea1b2"
+      "sha256": "f6405c8c8689572ec2c8ee94b03192e87d77dc6341538d6c58cf8d0037c7221b"
     }
   }
 }

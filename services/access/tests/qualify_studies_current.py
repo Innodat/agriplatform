@@ -39,7 +39,7 @@ def runtime_urls():return {role:FIXTURE.urls[role].render_as_string(hide_passwor
 def runtime_app():
     from unittest.mock import patch
     from main import create_app
-    from studies_identity import AsyncDatabase
+    from database import AsyncDatabase
     env=runtime_environment()
     with patch.dict(os.environ,env,clear=True):
         return create_app(object(),studies_db=AsyncDatabase(env['STUDIES_ACCESS_DATABASE_URL']),studies_identity_db=AsyncDatabase(env['STUDIES_IDENTITY_DATABASE_URL']),studies_setup_db=AsyncDatabase(env['STUDIES_IDENTITY_SETUP_DATABASE_URL']))
@@ -47,7 +47,7 @@ def runtime_environment():
     return {**FIXTURE.environment,'SCRIBESWELL_SERVICE_KEY':FIXTURE.service_key,'SUPABASE_URL':FIXTURE.status['api_url'],'SUPABASE_ANON_KEY':FIXTURE.status['anon_key'],**{key:FIXTURE.urls[role].render_as_string(hide_password=False) for key,role in readiness.DATABASE_ROLES.items()}}
 
 async def require_studies_failure(call,expected,label):
-    from studies_identity import StudiesFailure
+    from access_errors import AccessFailure as StudiesFailure
     try:await call()
     except StudiesFailure as failure:
         assert (failure.status,failure.error_id)==expected,'unexpected_studies_refusal:'+label
@@ -58,7 +58,9 @@ async def require_studies_failure(call,expected,label):
 async def boundaries():
     import time,httpx
     sys.path.insert(0,str(ACCESS))
-    from studies_identity import AsyncDatabase,evidence,prepare,transaction,StudiesFailure
+    from database import AsyncDatabase,transaction
+    from studies_identity import evidence,prepare
+    from access_errors import AccessFailure as StudiesFailure
     provider=json.loads((PROOF/'provider.json').read_text());runtime=json.loads((PROOF/'runtime.json').read_text());urls=runtime_urls()
     subjects={name:str(uuid4()) for name in ('partial','adopted','collision','unverified','deleted')}
     write_private(PROOF/'boundary-subjects.json',subjects)
@@ -185,7 +187,9 @@ async def first_use_race(prefix='race'):
 async def current_denials():
     import time,httpx
     sys.path.insert(0,str(ACCESS))
-    from studies_identity import AsyncDatabase,evidence,prepare,transaction,StudiesFailure
+    from database import AsyncDatabase,transaction
+    from studies_identity import evidence,prepare
+    from access_errors import AccessFailure as StudiesFailure
     from access_operator import execute
     names=('banned','missing_profile','deleted_profile','system_profile','keyed_profile')
     subjects={name:str(uuid4()) for name in names};write_private(PROOF/'current-denial-subjects.json',subjects)
@@ -249,7 +253,9 @@ async def lock_eligibility():
     import time
     from uuid import UUID
     sys.path.insert(0,str(ACCESS))
-    from studies_identity import AsyncDatabase,prepare,StudiesFailure
+    from database import AsyncDatabase
+    from studies_identity import prepare
+    from access_errors import AccessFailure as StudiesFailure
     source=inputs();private=json.loads((PROOF/'private.json').read_text())
     admin=source.set(username='supabase_admin',database=private['databases']['upgrade'])
     setup=AsyncDatabase(runtime_urls()['identity_studies_setup_runtime'])
@@ -318,7 +324,8 @@ async def confirmed_http_denials():
     """
     import httpx
     from unittest.mock import patch
-    from studies_identity import live_account,AsyncDatabase
+    from account_identity import live_account
+    from database import AsyncDatabase
     from main import create_app
     provider=json.loads((PROOF/'provider.json').read_text());env=runtime_environment();results=[]
     for assignment,error in (("email_confirmed_at=NULL",'identity.verification_required'),("banned_until='9999-01-01T00:00:00Z'",'access_denied')):

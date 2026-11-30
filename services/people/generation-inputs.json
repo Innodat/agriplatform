@@ -1,0 +1,30 @@
+{
+  "generator": "builder-service-v1",
+  "template": "service-v1",
+  "recipe": {
+    "schema_version": 1,
+    "owner_id": "people",
+    "owner_kind": "service",
+    "sources": [
+      "platform/docs/architecture/decisions/0040-shared-employment-core-and-application-settings.md",
+      "platform/docs/architecture/decisions/0042-person-account-employment-and-legacy-adoption.md"
+    ],
+    "contracts": [
+      "platform/docs/architecture/contracts/identity-access-employment-e1.md",
+      "platform/docs/architecture/contracts/e1-controlled-provisioning-and-evidence.md"
+    ],
+    "patterns": [
+      "api.owner-http.v1",
+      "auth.service-owner.v1",
+      "errors.safe-envelope.v1",
+      "saving.none.v1",
+      "db.owner-migrations.v1"
+    ],
+    "extensions": [],
+    "deployment_manifest": "services/people/deployment/manifest.json",
+    "service": {
+      "database": "postgresql17",
+      "api_origin": "http://127.0.0.1:58384"
+    }
+  }
+}
