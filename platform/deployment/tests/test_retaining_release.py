@@ -97,6 +97,7 @@ class RetainingRelease(unittest.TestCase):
         def docker(arguments):
             if arguments[0] == 'ps':
                 return '\n'.join(row[0] for row in rows.values()).encode()
+            self.assertIn('{{with index .State "Health"}}{{json .Status}}{{else}}null{{end}}', arguments[3])
             return b'\n'.join(json.dumps(row).encode() for row in rows.values())
 
         with (patch.object(coordinator, 'docker_read', side_effect=docker),

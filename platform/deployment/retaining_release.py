@@ -313,7 +313,7 @@ def observe(compose, binds, allowed, *, recovering=False):
     selectors = ('Id', 'Config.Labels', 'Config.Image', 'Image', 'State.Status', 'State.StartedAt',
                  'State.OOMKilled', 'NetworkSettings.Networks', 'NetworkSettings.Ports', 'Mounts')
     expressions = ['{{json .' + key + '}}' for key in selectors]
-    expressions.insert(7, '{{if .State.Health}}{{json .State.Health.Status}}{{else}}null{{end}}')
+    expressions.insert(7, '{{with index .State "Health"}}{{json .Status}}{{else}}null{{end}}')
     template = '[' + ','.join(expressions) + ']'
     rows = docker_read(['container', 'inspect', '--format', template, *ids]).splitlines() if ids else []
     require(len(rows) == len(ids), 'live_inventory_mismatch')
