@@ -18,6 +18,13 @@ from create_profile_fixtures import (expected_request, expected_environment, bou
                                      target_fixture, test_plan, test_observations, RUN, SYNTHETIC_CLI_SOURCE)
 
 class StartupAcceptance(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        fixture = json.loads((ROOT / 'platform/deployment/environments/kdg-local.json').read_text())
+        self.target_path = Path(directory.name) / 'target.json'
+        self.target_path.write_text(json.dumps({**fixture, 'workspace_root': str(ROOT)}))
+
     def test_public_fresh_controls_bypass_volume_acquisition_and_observation(self):
         from contextlib import nullcontext, redirect_stdout
         import io
@@ -33,10 +40,11 @@ class StartupAcceptance(unittest.TestCase):
             with patch.object(qualify_startup.volumes, 'acquire') as acquire, \
                     patch.object(qualify_startup.qualify_volumes, 'SyntheticDaemon') as volume_daemon, \
                     patch.object(qualify_startup.startup, 'existing_images'), \
+                    patch.object(qualify_startup.qualify_daemon_images, 'expected_images', return_value=test_observations()), \
                     patch.object(qualify_startup.qualify_daemon_images, 'SyntheticDaemon', return_value=daemon), \
                     patch.object(qualify_startup.daemon_images, 'acquire', return_value=test_observations()), \
                     patch.object(startup, 'qualify', side_effect=qualified), redirect_stdout(io.StringIO()):
-                self.assertEqual(qualify_startup.main(['--target', str(ROOT / 'platform/deployment/environments/kdg-local.json'),
+                self.assertEqual(qualify_startup.main(['--target', str(self.target_path),
                                                      '--run-id', RUN, '--control', control]), 0)
                 acquire.assert_not_called()
                 volume_daemon.assert_not_called()
@@ -154,7 +162,7 @@ class StartupAcceptance(unittest.TestCase):
 
     def test_missing_preparation_fails_before_execution(self):
         result = subprocess.run([sys.executable, str(ROOT / 'platform/deployment/tests/qualify_startup.py'),
-                                 '--target', str(ROOT / 'platform/deployment/environments/kdg-local.json'),
+                                 '--target', str(self.target_path),
                                  '--run-id', str(uuid.uuid4())],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
