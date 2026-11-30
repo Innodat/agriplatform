@@ -15,6 +15,14 @@
         "access",
         "content",
         "pts"
+      ],
+      "compatibility_inputs": [
+        "services/content-service/database-tools/owned_migration.py",
+        "services/content-service/migrations/versions/0005_owned_content.py",
+        "platform/deployment/content_policy.py",
+        "apps/pts/tools/prepare_account_roles.sql",
+        "apps/pts/tools/bind_corpus.py",
+        "apps/pts/deployment/migrate.py"
       ]
     },
     {
@@ -51,6 +59,7 @@
   "bootstrap_paths": [
     "platform/supabase",
     "apps/scribeswell/supabase",
-    "apps/scribeswell/deployment/bootstrap"
+    "apps/scribeswell/deployment/bootstrap",
+    "apps/pts/tools"
   ]
 }

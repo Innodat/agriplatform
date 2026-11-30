@@ -14,8 +14,8 @@ spec=importlib.util.spec_from_file_location('frontend_record',Path(__file__).par
 record=importlib.util.module_from_spec(spec);spec.loader.exec_module(record)
 class Selection(unittest.TestCase):
  def fixture(self):
-  env={'DEPLOY_ENV':'production','NETLIFY_SITE_ID':'site-id','RELEASE_SHA':'b'*40,'PUBLIC_SITE_ORIGIN':'https://site.test','PUBLIC_API_ORIGIN':'https://api.test','VITE_SUPABASE_URL':'https://db.test','VITE_SUPABASE_ANON_KEY':'sb_publishable_fixture','GITHUB_RUN_ID':'43','GITHUB_RUN_ATTEMPT':'1'}
-  identity={'sha':'a'*40,'environment':'production','site':env['PUBLIC_SITE_ORIGIN'],'api':env['PUBLIC_API_ORIGIN'],'supabase_url':env['VITE_SUPABASE_URL'],'release_attempt':'42-1','public_build_fingerprint':'f'*64}
+  env={'PUBLIC_PTS_FILE_ORIGIN':'https://files.pts.site.test','DEPLOY_ENV':'production','NETLIFY_SITE_ID':'site-id','RELEASE_SHA':'b'*40,'PUBLIC_SITE_ORIGIN':'https://site.test','PUBLIC_API_ORIGIN':'https://api.test','VITE_SUPABASE_URL':'https://db.test','VITE_SUPABASE_ANON_KEY':'sb_publishable_fixture','GITHUB_RUN_ID':'43','GITHUB_RUN_ATTEMPT':'1'}
+  identity={'sha':'a'*40,'environment':'production','site':env['PUBLIC_SITE_ORIGIN'],'api':env['PUBLIC_API_ORIGIN'],'supabase_url':env['VITE_SUPABASE_URL'],'pts_file_origin':env['PUBLIC_PTS_FILE_ORIGIN'],'release_attempt':'42-1','public_build_fingerprint':'f'*64}
   data={'site':{'id':'site-id','name':'boabab','custom_domain':'site.test','published_deploy':{'id':'deploy-id'}},'deploy':{'id':'deploy-id','site_id':'site-id','state':'ready','context':'production','deploy_ssl_url':'https://deploy-id--fixture.netlify.app'},'identity':identity,'immutable':copy.deepcopy(identity)}
   def fetch(url,authenticated):
    if url.endswith('/release-identity.json'):return data['identity'] if url.startswith(env['PUBLIC_SITE_ORIGIN']) else data['immutable']
@@ -113,7 +113,7 @@ class Selection(unittest.TestCase):
    def geturl(self):return self.url
   def urlopen(request,timeout):
    url=request.full_url
-   payload=[] if url.endswith('/directory/api/apps') else fetch(url,request.has_header('Authorization'))
+   payload={'apps':[],'protected_access_status':'sign_in_required'} if url.endswith('/directory/api/v2/me/apps') else fetch(url,request.has_header('Authorization'))
    return Response(url,payload)
   return urlopen
  def test_selection_cli_persists_plan_and_lowercase_actions_output(self):

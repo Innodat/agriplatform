@@ -55,7 +55,7 @@ class StudiesReadiness(unittest.TestCase):
   path=ROOT/'services/access/studies_readiness.py'
   spec=importlib.util.spec_from_file_location('studies_readiness_test',path)
   module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-  return {'schema_version':1,'release_id':'synthetic-release','identity_revision':'identity_0021','access_revision':'access_0016','service_actor_id':'11111111-1111-4111-8111-111111111111','runtime_sources':module.runtime_hashes(),'qualification_sha256':'a'*64,'profile_hook_qualified':True,'live_provider_qualified':True}
+  return {'schema_version':module.ARTIFACT_VERSION,'release_id':'synthetic-release','identity_revision':module.IDENTITY_HEAD,'access_revision':module.ACCESS_HEAD,'service_actor_id':'11111111-1111-4111-8111-111111111111','runtime_sources':module.runtime_hashes(),'qualification_sha256':'a'*64,'profile_hook_qualified':True,'live_provider_qualified':True}
  def test_previous_consumers_need_no_studies_inputs(self):
   manifest=self.manifest();required,roles=release.runtime_contract(manifest,manifest['smoke_env'],ROOT)
   self.assertEqual(required,set(manifest['required_env']));self.assertEqual(roles,manifest['database_roles'])
@@ -68,7 +68,7 @@ class StudiesReadiness(unittest.TestCase):
   required,roles=release.runtime_contract(manifest,values,ROOT)
   self.assertTrue(set(manifest['studies_enrollment']['required_env'])<=required)
   self.assertEqual(roles['STUDIES_IDENTITY_SETUP_DATABASE_URL'],'identity_studies_setup_runtime')
-  for field,bad in [('identity_revision','identity_0020'),('access_revision','access_0015'),('profile_hook_qualified',False),('live_provider_qualified',False),('runtime_sources',{})]:
+  for field,bad in [('schema_version',1),('identity_revision','identity_0020'),('access_revision','access_0015'),('profile_hook_qualified',False),('live_provider_qualified',False),('runtime_sources',{})]:
    artifact=self.artifact();artifact[field]=bad;values['STUDIES_READINESS_JSON']=json.dumps(artifact)
    with self.subTest(field=field),self.assertRaises(ValueError):release.runtime_contract(manifest,values,ROOT)
  def test_partial_studies_inputs_without_caller_key_fail(self):

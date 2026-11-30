@@ -13,6 +13,10 @@ from urllib.parse import quote, urlsplit
 class VerificationError(ValueError):
  pass
 
+class LeaveNoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,request,response,code,message,headers,new_url):
+  raise VerificationError('leave_api_redirect')
+
 def target(env,fetch):
  site_id=env['NETLIFY_SITE_ID']
  site=fetch('https://api.netlify.com/api/v1/sites/'+quote(site_id,safe=''),True)
@@ -31,7 +35,8 @@ DETECTOR=Path(__file__).with_name('frontend-inputs.mjs')
 
 def fingerprint(env):
  # The same Node implementation writes the build identity and selects releases.
- public={key:env[key] for key in ('DEPLOY_ENV','PUBLIC_SITE_ORIGIN','PUBLIC_API_ORIGIN','VITE_SUPABASE_URL','VITE_SUPABASE_ANON_KEY')}
+ fields=('RELEASE_PROFILE','PUBLICATION','DEPLOY_ENV','PUBLIC_SITE_ORIGIN','PUBLIC_API_ORIGIN','VITE_LEAVE_AUTH_URL','VITE_LEAVE_AUTH_ANON_KEY','VITE_LEAVE_DIRECTORY_ORIGIN') if env.get('PUBLICATION')=='leave' else ('DEPLOY_ENV','PUBLIC_SITE_ORIGIN','PUBLIC_API_ORIGIN','VITE_SUPABASE_URL','VITE_SUPABASE_ANON_KEY','PUBLIC_PTS_FILE_ORIGIN')
+ public={key:env[key] for key in fields}
  result=subprocess.run(['node',str(DETECTOR),'fingerprint'],env={'PATH':os.environ.get('PATH',''),**public},capture_output=True,text=True,check=True)
  return result.stdout.strip()
 
@@ -42,7 +47,8 @@ def changes(baseline,current):
  return decision
 
 def configuration(env):
- return {'environment':'production','site':env['PUBLIC_SITE_ORIGIN'],'api':env['PUBLIC_API_ORIGIN'],'supabase_url':env['VITE_SUPABASE_URL'],'public_build_fingerprint':fingerprint(env)}
+ if env.get('PUBLICATION')=='leave':return {'environment':'production','publication':'leave','site':env['PUBLIC_SITE_ORIGIN'],'api':env['PUBLIC_API_ORIGIN'],'supabase_url':env['VITE_LEAVE_AUTH_URL'],'directory_origin':env['VITE_LEAVE_DIRECTORY_ORIGIN'],'pts_file_origin':None,'public_build_fingerprint':fingerprint(env)}
+ return {'environment':'production','site':env['PUBLIC_SITE_ORIGIN'],'api':env['PUBLIC_API_ORIGIN'],'supabase_url':env['VITE_SUPABASE_URL'],'pts_file_origin':env['PUBLIC_PTS_FILE_ORIGIN'],'public_build_fingerprint':fingerprint(env)}
 
 def published(env,fetch):
  site=target(env,fetch)
@@ -104,13 +110,21 @@ def verify_retained(plan,env,fetch,probe_api):
  return evidence(env,baseline,True)
 
 def probe_api(env):
- url=env['PUBLIC_API_ORIGIN']+'/directory/api/apps'
+ url=(env['PUBLIC_SITE_ORIGIN']+'/api/v1/me/organizations') if env.get('PUBLICATION')=='leave' else env['PUBLIC_API_ORIGIN']+'/directory/api/v2/me/apps'
+ if env.get('PUBLICATION')=='leave':
+  request=urllib.request.Request(url)
+  try:
+   with urllib.request.build_opener(LeaveNoRedirect()).open(request,timeout=15):pass
+  except urllib.error.HTTPError as response:
+   with response:
+    if response.code==401 and response.geturl()==url and json.load(response).get('error_id')=='authentication_required':return
+  raise VerificationError('leave_public_denial_failed')
  request=urllib.request.Request(url,headers={'Origin':env['PUBLIC_SITE_ORIGIN']})
  with urllib.request.urlopen(request,timeout=15) as response:
   if response.status!=200 or response.geturl()!=url:raise VerificationError('public_api_status_or_redirect')
   if response.headers.get('Access-Control-Allow-Origin')!=env['PUBLIC_SITE_ORIGIN']:
    raise VerificationError('public_api_cors_mismatch')
-  if not isinstance(json.load(response),list):raise VerificationError('public_api_invalid_directory')
+  if json.load(response)!={'apps':[],'protected_access_status':'sign_in_required'}:raise VerificationError('public_api_invalid_directory')
 
 def error_code(error):
  if isinstance(error,VerificationError):return str(error)

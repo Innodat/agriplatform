@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "zone": {
+    "name": "machon.io",
+    "id": "4d4573aa94f74f445b236c599ce85843",
+    "account_id": "9080e7cb5b873caeb2c7b1675ff9d306"
+  },
+  "apps": {
+    "kdg-capture": {
+      "hostname": "kdg.machon.io",
+      "kind": "dns-only-a",
+      "address": "138.199.217.158",
+      "ttl": 300
+    },
+    "leave": {
+      "hostname": "leave.machon.io",
+      "kind": "worker-custom-domain",
+      "worker": "machon-leave"
+    }
+  }
+}

@@ -8,7 +8,8 @@ def openssl(*args):
 
 def certificates(root, host='api.example.test'):
     ca=root/'ca.pem';cakey=root/'ca.key';key=root/'server.key';csr=root/'server.csr'
-    openssl('req','-x509','-newkey','rsa:2048','-nodes','-days','5','-keyout',cakey,'-out',ca,'-subj','/CN=Disposable test CA')
+    openssl('req','-x509','-newkey','rsa:2048','-nodes','-days','5','-keyout',cakey,'-out',ca,'-subj','/CN=Disposable test CA',
+            '-addext','basicConstraints=critical,CA:TRUE','-addext','keyUsage=critical,keyCertSign,cRLSign')
     openssl('req','-new','-newkey','rsa:2048','-nodes','-keyout',key,'-out',csr,'-subj','/CN='+host)
     ext=root/'extensions';ext.write_text('subjectAltName=DNS:'+host+'\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n')
     leaf=root/'leaf.pem'

@@ -1,6 +1,8 @@
 """Public CLI acceptance/guard tests; all writes use a copied synthetic workspace."""
 import copy
+import errno
 import base64
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
@@ -42,6 +44,69 @@ FILES += ['platform/deployment/fixtures/supabase-kong-image-api-config.json',
 FILES += [str(path.relative_to(ROOT)) for path in sorted((ROOT / 'platform/deployment/fixtures/supabase-gotrue-source').iterdir())]
 
 
+def synthetic_url(url, original_ports, ports):
+    # A single replacement avoids applying another mapping to a newly chosen
+    # port that happens to equal a different original port.
+    from urllib.parse import urlsplit, urlunsplit
+    parts = urlsplit(url)
+    for name, original in original_ports.items():
+        if parts.port == original:
+            return urlunsplit(parts._replace(netloc=parts.hostname + ':' + str(ports[name])))
+    return url
+
+
+def reserve_loopback_pair(reservations):
+    for attempt in range(16):
+        with ExitStack() as candidate:
+            try:
+                ipv4 = candidate.enter_context(socket.socket(socket.AF_INET))
+                ipv4.bind(('127.0.0.1', 0))
+                port = ipv4.getsockname()[1]
+                ipv6 = candidate.enter_context(socket.socket(socket.AF_INET6))
+                ipv6.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+                ipv6.bind(('::1', port))
+            except OSError as error:
+                if error.errno != errno.EADDRINUSE or attempt == 15:
+                    raise
+            else:
+                reservations.enter_context(candidate.pop_all())
+                return port
+
+
+class PortReservationRegression(unittest.TestCase):
+    def test_ipv6_conflict_retries_and_closes_failed_pair(self):
+        from unittest.mock import Mock, patch
+        sockets = [Mock() for _ in range(4)]
+        for item in sockets:
+            item.__enter__ = Mock(return_value=item)
+            item.__exit__ = Mock()
+        sockets[0].getsockname.return_value = ('127.0.0.1', 1234)
+        sockets[2].getsockname.return_value = ('127.0.0.1', 5678)
+        sockets[1].bind.side_effect = OSError(errno.EADDRINUSE, 'occupied')
+        with patch.object(socket, 'socket', side_effect=sockets), ExitStack() as reservations:
+            self.assertEqual(reserve_loopback_pair(reservations), 5678)
+            for item in sockets[:2]:
+                item.__exit__.assert_called_once()
+            for item in sockets[2:]:
+                item.__exit__.assert_not_called()
+        for item in sockets:
+            item.__exit__.assert_called_once()
+
+    def test_retry_is_bounded_and_unexpected_errors_propagate(self):
+        from unittest.mock import MagicMock, patch
+        for code, count in [(errno.EADDRINUSE, 16), (errno.EACCES, 1)]:
+            with self.subTest(code=code):
+                candidate = MagicMock()
+                candidate.__enter__.return_value = candidate
+                candidate.bind.side_effect = OSError(code, 'blocked')
+                with patch.object(socket, 'socket', return_value=candidate) as factory, ExitStack() as reservations:
+                    with self.assertRaises(OSError) as failure:
+                        reserve_loopback_pair(reservations)
+                    self.assertEqual(failure.exception.errno, code)
+                    self.assertEqual(factory.call_count, count)
+                    self.assertEqual(candidate.__exit__.call_count, count)
+
+
 class PreparationAcceptance(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -56,6 +121,23 @@ class PreparationAcceptance(unittest.TestCase):
         sample = self.root / FILES[2]
         self.target = json.loads(sample.read_text()) if sample.exists() else {}
         self.target['workspace_root'] = str(self.root)
+        # Legacy acceptance exercises copied sources, so it must not reserve the
+        # real shared development target's ports. Keep both loopback families held
+        # while choosing distinct temporary ports, then release before invocation.
+        original_ports = self.target['ports'].copy()
+        with ExitStack() as reservations:
+            for name in original_ports:
+                self.target['ports'][name] = reserve_loopback_pair(reservations)
+        for field in ['origins', 'callback_urls']:
+            self.target[field] = [synthetic_url(url, original_ports, self.target['ports']) for url in self.target[field]]
+        sample.write_text(json.dumps(self.target))
+        schema_path = self.root / FILES[1]
+        schema = json.loads(schema_path.read_text())
+        for name, port in self.target['ports'].items():
+            schema['properties']['ports']['properties'][name]['const'] = port
+        for field in ['origins', 'callback_urls']:
+            schema['properties'][field]['const'] = self.target[field]
+        schema_path.write_text(json.dumps(schema))
         self.input = self.root / 'target.json'
         self.run_id = str(uuid.uuid4())
         self.run = self.root / 'platform/deployment/.local/kdg' / self.run_id
@@ -159,8 +241,8 @@ class PreparationAcceptance(unittest.TestCase):
         self.assertEqual(list(outside.iterdir()), [])
 
     def test_occupied_port_refuses_before_run_write(self):
-        for family, host, port in [(socket.AF_INET, '127.0.0.1', 5188),
-                                   (socket.AF_INET6, '::1', 55482)]:
+        for family, host, port in [(socket.AF_INET, '127.0.0.1', self.target['ports']['web']),
+                                   (socket.AF_INET, '0.0.0.0', self.target['ports']['database'])]:
             with self.subTest(host=host, port=port), socket.socket(family) as listener:
                 if family == socket.AF_INET6:
                     listener.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)

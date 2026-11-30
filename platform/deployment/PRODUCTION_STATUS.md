@@ -650,3 +650,22 @@ https://scribeswell.com/scribeswell/. User-entered password login and any desire
 password change remain a manual user check; the production password was not copied
 or changed. Recovery email delivery was previously confirmed; request a fresh link
 from Forgot password if the earlier link has expired.
+
+### 2026-11-05 PtS reader update — current publication
+
+The historical route/bootstrap statements above are superseded by the completed
+shared account-access adoption and subsequent reader release. Current Scribeswell
+is `https://scribeswell.com/`; PtS is `https://scribeswell.com/pts/`.
+Reader frontend/API source is `7470628602584e3d912f624171c6889b3b79d91e`; the later
+PtS-only gateway CORS correction is `7d3781317d6bd18b4ff476cb5671c5b6333db343`.
+Netlify primary deploy is `6aec2d0ce1915d44f8a21907`, attempt `2026110501-1`.
+Only PtS and then gateway restarted under separate explicit user approvals; other
+API container IDs and Scribeswell static bytes were preserved. No migrations or
+adoption/bootstrap replay occurred. Six services run, all five APIs are healthy,
+and pending release/maintenance/TLS markers are absent. Live conditional CORS,
+anonymous protection, ten served artifact hashes and desktop/mobile checks pass.
+
+The [PtS release card](../../apps/pts/docs/READER_RELEASE_CANDIDATE.md) is the current
+operational handoff and recovery reference. Its linked sanitized evidence preserves
+component source/image/deployment identities and verification limits. Live signed-in
+download timing and private-file transfer were not measured in this reader release.

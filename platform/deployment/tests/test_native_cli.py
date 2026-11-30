@@ -414,5 +414,151 @@ class LeaveNetworkAcceptance(unittest.TestCase):
                 self.assertEqual(failure.exception.code, 'network_not_run_owned')
 
 
+
+class ScribeswellNativeAcceptance(NativeAcceptance):
+    test_shared_local_readable_parent_allowed_writable_parent_refused = None
+
+    def setUp(self):
+        super().setUp()
+        schema = 'schema/scribeswell-development-target-v1.json'
+        source = ROOT / 'platform/deployment' / schema
+        if source.exists():
+            shutil.copyfile(source, self.root / 'platform/deployment' / schema)
+        self.target = json.loads((ROOT / 'platform/deployment/environments/scribeswell-local.json').read_text())
+        self.target['workspace_root'] = str(self.root)
+        self.target_path.write_text(json.dumps(self.target))
+        self.run = self.root / 'platform/deployment/.local/scribeswell' / self.run_id
+
+    def test_sequential_fresh_networks_are_removed_only_after_stop(self):
+        networks = {}
+        removed = []
+        stages = []
+        def docker(arguments, path, missing=False):
+            action = arguments[1]
+            if action == 'create':
+                self.assertFalse(networks, 'Prior subnet must have been released')
+                labels = {}
+                for index, argument in enumerate(arguments):
+                    if argument == '--label':
+                        key, value = arguments[index + 1].split('=', 1)
+                        labels[key] = value
+                networks[arguments[-1]] = dict(Name=arguments[-1], Driver='bridge',
+                    Id=('%064x' % (len(removed) + 1)), Labels=labels,
+                    Options={native_cli.BINDING: '127.0.0.1'},
+                    IPAM={'Config': [{'Subnet': self.target['docker_subnet']}]}, Containers={})
+                return b'created'
+            if action == 'inspect':
+                value = networks.get(arguments[-1])
+                return json.dumps(value).encode() if value else None
+            self.assertEqual(action, 'rm')
+            self.assertEqual(stages[-1], 'stop')
+            name, value = next(iter(networks.items()))
+            self.assertEqual(arguments[-1], value['Id'])
+            removed.append(value['Id'])
+            del networks[name]
+            return b'removed'
+        with patch.object(dev, 'ROOT', self.root), patch.object(native_cli, 'docker', side_effect=docker), \
+                patch.object(native_cli, 'docker_prerequisite'), \
+                patch.object(native_cli, 'vendor', side_effect=lambda executable, args, path, stage: stages.append(stage)):
+            for _ in range(2):
+                self.run_id = str(uuid.uuid4())
+                self.run = self.root / 'platform/deployment/.local/scribeswell' / self.run_id
+                native_cli.prepare(self.run, self.target, self.target_path.read_bytes(), self.run_id)
+                native_cli.network(self.target, self.run_id, True, self.run)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    status = native_cli.main(['stop', '--target', str(self.target_path),
+                        '--run-id', self.run_id, '--supabase', str(self.vendor)])
+                self.assertEqual(status, 0)
+                self.assertFalse(networks)
+        self.assertEqual(len(set(removed)), 2)
+
+    def test_scribeswell_ancestor_permissions(self):
+        local = self.root / 'platform/deployment/.local'
+        local.mkdir(mode=0o755)
+        local.chmod(0o755)
+        self.assertEqual(self.invoke().returncode, 0)
+        self.assertEqual((local / 'scribeswell').stat().st_mode & 0o777, 0o700)
+        self.assertEqual(self.run.stat().st_mode & 0o777, 0o700)
+        for mode in (0o775, 0o777):
+            local.chmod(mode)
+            self.run_id = str(uuid.uuid4())
+            self.assertNotEqual(self.invoke().returncode, 0)
+            self.assertFalse((local / 'scribeswell' / self.run_id).exists())
+        local.chmod(0o755)
+        (local / 'scribeswell').chmod(0o755)
+        self.run_id = str(uuid.uuid4())
+        self.assertNotEqual(self.invoke().returncode, 0)
+        self.assertFalse((local / 'scribeswell' / self.run_id).exists())
+
+    def test_scribeswell_namespace_fixed_ports_and_configuration(self):
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertTrue((self.run / 'native.json').is_file())
+        self.assertFalse((self.run.parent.parent / 'kdg').exists())
+        self.assertFalse((self.run.parent.parent / 'leave').exists())
+        config = tomllib.loads((self.run / 'supabase/config.toml').read_text())
+        self.assertEqual(config['db']['port'], 55492)
+        self.assertEqual(config['api']['port'], 55491)
+        self.assertTrue(config['auth']['enable_signup'])
+        self.assertTrue(config['auth']['email']['enable_signup'])
+        self.assertEqual(len(dev.project_identity(self.target, self.run_id)), 39)
+        self.target['ports']['database'] = 55482
+        self.target_path.write_text(json.dumps(self.target))
+        self.assertNotEqual(self.invoke().returncode, 0)
+
+    def test_scribeswell_signup_requires_confirmation_and_local_mail(self):
+        self.assertEqual(self.invoke().returncode, 0)
+        config = tomllib.loads((self.run / 'supabase/config.toml').read_text())
+        self.assertTrue(config['auth']['enable_signup'])
+        self.assertTrue(config['auth']['email']['enable_signup'])
+        self.assertTrue(config['auth']['email']['enable_confirmations'])
+        self.assertEqual(config['auth']['email']['otp_expiry'], 120)
+        self.assertTrue(config['local_smtp']['enabled'])
+        self.assertEqual(config['local_smtp']['port'], 15494)
+        self.assertFalse(config['auth']['sms']['enable_signup'])
+        self.assertFalse(config['auth']['enable_anonymous_sign_ins'])
+
+    def test_signup_change_preserves_other_target_configuration_bytes(self):
+        import hashlib
+        run_id = '11111111-1111-4111-8111-111111111111'
+        for name, digest in (
+            ('kdg', 'cc3a6b096948f303ac46e5d79ccbc14c8a223e99a91064be5f277a63aef923ee'),
+            ('leave', 'dfdde31f7f1aba997cb6fea822a0886dc3d57c6a7346a572079dc4e66bbf5161'),
+        ):
+            target = json.loads((ROOT / f'platform/deployment/environments/{name}-local.json').read_text())
+            self.assertEqual(hashlib.sha256(dev.configuration(target, run_id)).hexdigest(), digest)
+
+
+class ScribeswellNetworkAcceptance(unittest.TestCase):
+    def test_exact_run_subnet_and_foreign_network_refused(self):
+        target = json.loads((ROOT / 'platform/deployment/environments/scribeswell-local.json').read_text())
+        run_id = str(uuid.uuid4())
+        project = dev.project_identity(target, run_id)
+        valid = dict(Name=project + '-network', Driver='bridge', Id='a'*64,
+            Options={native_cli.BINDING: '127.0.0.1'},
+            IPAM={'Config': [{'Subnet': target['docker_subnet']}]},
+            Labels={native_cli.LABEL_PREFIX + key: value for key, value in
+                dict(owner='platform/deployment', target=target['target_id'], run=run_id, project=project).items()})
+        with patch.object(native_cli, 'docker', side_effect=[None, b'created', json.dumps(valid).encode()]) as docker:
+            native_cli.network(target, run_id, True, ROOT)
+        create = docker.call_args_list[1].args[0]
+        self.assertEqual(create[create.index('--subnet') + 1], '10.254.27.0/24')
+        valid['Containers'] = {}
+        with patch.object(native_cli, 'docker', return_value=json.dumps(valid).encode()) as docker:
+            native_cli.remove_stopped_network(target, run_id, ROOT, valid['Id'])
+            self.assertEqual(docker.call_args.args[0], ['network', 'rm', valid['Id']])
+        for wrong in (dict(valid, Containers={'foreign': {}}),
+                      dict(valid, Containers=None),
+                      dict(valid, Id='b'*64),
+                      dict(valid, Options={native_cli.BINDING: '0.0.0.0'}),
+                      dict(valid, IPAM={'Config': [{'Subnet': '10.254.26.0/24'}]}),
+                      dict(valid, Labels={**valid['Labels'], native_cli.LABEL_PREFIX + 'target': 'kdg-local'})):
+            with patch.object(native_cli, 'docker', return_value=json.dumps(wrong).encode()):
+                with self.assertRaises(dev.Refusal) as failure:
+                    native_cli.remove_stopped_network(target, run_id, ROOT, valid['Id'])
+                self.assertIn(failure.exception.code, ('network_not_run_owned', 'network_not_empty'))
+                self.assertFalse(any(call.args[0][:2] == ['network', 'rm'] for call in native_cli.docker.call_args_list))
+
+
 if __name__ == '__main__':
     unittest.main()

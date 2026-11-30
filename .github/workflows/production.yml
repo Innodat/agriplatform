@@ -24,8 +24,12 @@ jobs:
       RELEASE_SHA: ${{ github.sha }}
       PUBLIC_SITE_ORIGIN: ${{ vars.PUBLIC_SITE_ORIGIN }}
       PUBLIC_API_ORIGIN: ${{ vars.PUBLIC_API_ORIGIN }}
+      PUBLIC_PTS_FILE_ORIGIN: ${{ vars.PUBLIC_PTS_FILE_ORIGIN }}
       VITE_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_KEY }}
+      UV_CACHE_DIR: ${{ runner.temp }}/frozen-runtime-cache
+      UV_PYTHON_INSTALL_DIR: ${{ runner.temp }}/selected-runtime-python
+      UV_PYTHON_DOWNLOADS: never
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +52,22 @@ jobs:
           python3 platform/deployment/record-production.py --preflight
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '26.11.1'
+      - name: Install pinned npm
+        run: npm install --global --ignore-scripts npm@12.2.0
+      - name: Acquire pinned runtime build tools
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.1'
+          enable-cache: false
+      - name: Acquire selected standalone Python
+        env:
+          UV_PYTHON_DOWNLOADS: manual
+        run: |
+          uv python install 3.15.0 --no-bin
+          echo "RUNTIME_PYTHON=$(uv python find --managed-python --no-python-downloads 3.15.0)" >> "$GITHUB_ENV"
+          echo "RUNTIME_UV=$(command -v uv)" >> "$GITHUB_ENV"
+          echo "RUNTIME_CACHE=$UV_CACHE_DIR" >> "$GITHUB_ENV"
       - name: Validate contracts
         run: |
           python3 platform/deployment/release.py check
@@ -69,15 +88,23 @@ jobs:
       - name: Build isolated production static artifact
         if: steps.frontend.outputs.build == 'true'
         run: node platform/deployment/build-release.mjs
-      - name: Browser acceptance
+      - name: Install browser acceptance dependencies
         if: steps.frontend.outputs.build == 'true'
         run: |
           npm exec --workspace=apps/scribeswell/web -- playwright install --with-deps chromium
-          apps/pts/web/node_modules/.bin/playwright install --with-deps chromium
-          npm run test:browser --workspace=apps/scribeswell/web
-          npm run test:browser --prefix apps/pts/web
-          npm exec --workspace=apps/scribeswell/web -- playwright test --config playwright.session.config.cjs
-          npx --prefix apps/scribeswell/web playwright test --config apps/scribeswell/web/playwright.release.config.cjs
+          npm exec --workspace=apps/pts/web -- playwright install --with-deps chromium
+      - name: Scribeswell browser acceptance
+        if: steps.frontend.outputs.build == 'true'
+        run: npm run test:browser --workspace=apps/scribeswell/web
+      - name: PtS browser acceptance
+        if: steps.frontend.outputs.build == 'true'
+        run: npm run test:browser --workspace=apps/pts/web
+      - name: Scribeswell session acceptance
+        if: steps.frontend.outputs.build == 'true'
+        run: npm exec --workspace=apps/scribeswell/web -- playwright test --config playwright.session.config.cjs
+      - name: Scribeswell release browser acceptance
+        if: steps.frontend.outputs.build == 'true'
+        run: npx --prefix apps/scribeswell/web playwright test --config apps/scribeswell/web/playwright.release.config.cjs
       - name: Gateway acceptance
         run: python3 platform/deployment/tests/gateway_smoke.py
       - name: Registry authentication
@@ -87,7 +114,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build immutable silo images
-        run: python3 platform/deployment/ci-build.py --sha "$RELEASE_SHA" --repository "${GITHUB_REPOSITORY,,}" --output images.json --push
+        run: |
+          "$RUNTIME_PYTHON" -B platform/deployment/prepare-runtime-bundles.py --python "$RUNTIME_PYTHON" --uv "$RUNTIME_UV" --cache "$RUNTIME_CACHE" --prepare-cache --allow-network --output runtime-cache.json
+          "$RUNTIME_PYTHON" -B platform/deployment/prepare-runtime-bundles.py --python "$RUNTIME_PYTHON" --uv "$RUNTIME_UV" --cache "$RUNTIME_CACHE" --package-offline --output runtime-bundles.json
+          python3 platform/deployment/ci-build.py --sha "$RELEASE_SHA" --repository "${GITHUB_REPOSITORY,,}" --output images.json --push
       - name: Isolated API container health
         run: python3 platform/deployment/tests/container_smoke.py --images images.json
       - name: Install WireGuard tools
@@ -121,7 +151,7 @@ jobs:
       - name: Remove private deployment tunnel and runner secrets
         if: always()
         run: sudo python3 platform/deployment/wireguard/runner.py teardown
-      - name: Publish and verify production frontend
+      - name: Publish production frontend
         if: steps.frontend.outputs.build == 'true'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -129,7 +159,12 @@ jobs:
         run: |
           test -n "$NETLIFY_AUTH_TOKEN" && test -n "$NETLIFY_SITE_ID"
           python3 platform/deployment/publish-frontend.py
-          python3 platform/deployment/record-production.py
+      - name: Verify published frontend and production API
+        if: steps.frontend.outputs.build == 'true'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: python3 platform/deployment/record-production.py
       - name: Verify retained frontend and production API
         if: steps.frontend.outputs.build == 'false'
         env:
@@ -142,6 +177,8 @@ jobs:
           name: production-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             images.json
+            runtime-cache.json
+            runtime-bundles.json
             production.json
             frontend-plan.json
             netlify-deploy.json

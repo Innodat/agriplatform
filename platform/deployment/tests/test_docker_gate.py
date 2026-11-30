@@ -99,7 +99,7 @@ class StartupAcceptance(unittest.TestCase):
     def test_occupied_port_prevents_daemon_probe(self):
         self.assertEqual(self.invoke().returncode, 0)
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
-            listener.bind(('127.0.0.1', 5188))
+            listener.bind(('127.0.0.1', self.target['ports']['web']))
             with patch.object(dev, 'ROOT', self.root), patch.object(dev, 'docker_prerequisite') as probe:
                 output = io.StringIO()
                 with redirect_stdout(output):

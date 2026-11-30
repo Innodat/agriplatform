@@ -7,9 +7,9 @@ record=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(record)
 class ProductionRecord(unittest.TestCase):
  def fixtures(self):
-  env={'NETLIFY_SITE_ID':'site-id','RELEASE_SHA':'a'*40,'PUBLIC_SITE_ORIGIN':'https://scribeswell.test','PUBLIC_API_ORIGIN':'https://api.scribeswell.test','VITE_SUPABASE_URL':'https://prod.supabase.co','GITHUB_RUN_ID':'42','GITHUB_RUN_ATTEMPT':'1','DEPLOY_ENV':'production','VITE_SUPABASE_ANON_KEY':'sb_publishable_fixture'}
+  env={'PUBLIC_PTS_FILE_ORIGIN':'https://files.pts.scribeswell.test','NETLIFY_SITE_ID':'site-id','RELEASE_SHA':'a'*40,'PUBLIC_SITE_ORIGIN':'https://scribeswell.test','PUBLIC_API_ORIGIN':'https://api.scribeswell.test','VITE_SUPABASE_URL':'https://prod.supabase.co','GITHUB_RUN_ID':'42','GITHUB_RUN_ATTEMPT':'1','DEPLOY_ENV':'production','VITE_SUPABASE_ANON_KEY':'sb_publishable_fixture'}
   result={'site_id':'site-id','deploy_id':'deploy-id'}
-  data={'site':{'id':'site-id','name':'fixture','custom_domain':'scribeswell.test','published_deploy':{'id':'deploy-id'}},'deploy':{'id':'deploy-id','site_id':'site-id','state':'ready','context':'production','deploy_ssl_url':'https://deploy-id--fixture.netlify.app'},'identity':{'sha':'a'*40,'environment':'production','site':env['PUBLIC_SITE_ORIGIN'],'api':env['PUBLIC_API_ORIGIN'],'supabase_url':env['VITE_SUPABASE_URL'],'release_attempt':'42-1','public_build_fingerprint':record.fingerprint(env)}}
+  data={'site':{'id':'site-id','name':'fixture','custom_domain':'scribeswell.test','published_deploy':{'id':'deploy-id'}},'deploy':{'id':'deploy-id','site_id':'site-id','state':'ready','context':'production','deploy_ssl_url':'https://deploy-id--fixture.netlify.app'},'identity':{'sha':'a'*40,'environment':'production','site':env['PUBLIC_SITE_ORIGIN'],'api':env['PUBLIC_API_ORIGIN'],'supabase_url':env['VITE_SUPABASE_URL'],'pts_file_origin':env['PUBLIC_PTS_FILE_ORIGIN'],'release_attempt':'42-1','public_build_fingerprint':record.fingerprint(env)}}
   def fetch(url,authenticated):
    if url.endswith('/release-identity.json'):
     self.assertFalse(authenticated);return data['identity']
@@ -49,12 +49,12 @@ class ProductionRecord(unittest.TestCase):
   class Response(io.StringIO):
    status=200
    headers={'Access-Control-Allow-Origin':env['PUBLIC_SITE_ORIGIN']}
-   def geturl(self):return env['PUBLIC_API_ORIGIN']+'/directory/api/apps'
-  with patch.object(record.urllib.request,'urlopen',return_value=Response('[]')) as call:
+   def geturl(self):return env['PUBLIC_API_ORIGIN']+'/directory/api/v2/me/apps'
+  with patch.object(record.urllib.request,'urlopen',return_value=Response('{"apps":[],"protected_access_status":"sign_in_required"}')) as call:
    record.probe_api(env)
    self.assertEqual(call.call_args.args[0].headers['Origin'],env['PUBLIC_SITE_ORIGIN'])
   for cors in [None,'*','https://other.test']:
-   response=Response('[]');response.headers={'Access-Control-Allow-Origin':cors}
+   response=Response('{"apps":[],"protected_access_status":"sign_in_required"}');response.headers={'Access-Control-Allow-Origin':cors}
    with patch.object(record.urllib.request,'urlopen',return_value=response):
     with self.assertRaisesRegex(record.VerificationError,'public_api_cors_mismatch'):record.probe_api(env)
  def test_verification_failure_never_writes_success(self):
@@ -70,3 +70,46 @@ class ProductionRecord(unittest.TestCase):
      with self.assertRaisesRegex(SystemExit,'stage=published_release code=site_origin_mismatch'):record.main()
     self.assertFalse(Path('production.json').exists())
    finally:os.chdir(previous)
+
+ def test_incorrect_anonymous_200_body_never_writes_production_success(self):
+  import io
+  import os
+  import tempfile
+  from unittest.mock import patch
+  result,env,data,fetch=self.fixtures();verify=record.verify
+  class Response(io.StringIO):
+   status=200
+   headers={'Access-Control-Allow-Origin':env['PUBLIC_SITE_ORIGIN']}
+   def geturl(self):return env['PUBLIC_API_ORIGIN']+'/directory/api/v2/me/apps'
+  for body in ('[{"id":"pts"}]','{"apps":[{"id":"pts"}],"protected_access_status":"sign_in_required"}','{"apps":[],"protected_access_status":"unavailable"}','not-json'):
+   with self.subTest(body=body),tempfile.TemporaryDirectory() as directory:
+    previous=Path.cwd()
+    try:
+     os.chdir(directory);Path('netlify-deploy.json').write_text(__import__('json').dumps(result))
+     with patch.object(record.urllib.request,'urlopen',side_effect=lambda *args,**kwargs:Response(body)) as probe,patch.object(record,'verify',side_effect=lambda *args:verify(result,env,fetch,record.probe_api)),patch.object(record.time,'sleep'),patch('sys.argv',['record-production.py']):
+      with self.assertRaisesRegex(SystemExit,'code='+('invalid_verification_data' if body=='not-json' else 'public_api_invalid_directory')):record.main()
+     self.assertEqual(probe.call_count,6);self.assertFalse(Path('production.json').exists())
+    finally:os.chdir(previous)
+
+class LeaveProductionProbe(unittest.TestCase):
+ def test_leave_denial_is_direct_and_redirect_target_is_never_requested(self):
+  import json
+  from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+  from threading import Thread
+  requests=[]
+  class Handler(BaseHTTPRequestHandler):
+   def do_GET(self):
+    requests.append(self.path)
+    if self.path.startswith('/redirect/'):
+     self.send_response(302);self.send_header('Location','/target');self.end_headers();return
+    self.send_response(401);self.send_header('Content-Type','application/json');self.end_headers()
+    self.wfile.write(json.dumps({'error_id':'authentication_required'}).encode())
+   def log_message(self,*args):pass
+  server=ThreadingHTTPServer(('127.0.0.1',0),Handler);thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+  try:
+   origin='http://127.0.0.1:'+str(server.server_port)
+   record.probe_api({'PUBLICATION':'leave','PUBLIC_SITE_ORIGIN':origin})
+   self.assertEqual(requests,['/api/v1/me/organizations']);requests.clear()
+   with self.assertRaises(record.VerificationError):record.probe_api({'PUBLICATION':'leave','PUBLIC_SITE_ORIGIN':origin+'/redirect'})
+   self.assertEqual(requests,['/redirect/api/v1/me/organizations'])
+  finally:server.shutdown();server.server_close();thread.join(timeout=2)

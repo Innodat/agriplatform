@@ -1,5 +1,29 @@
 # Platform deployment: production on Netlify + Hetzner
 
+Frozen runtime preparation is now an explicit production-CI prerequisite.
+`prepare-runtime-bundles.py` inventories registered PtS, Access, Content and
+Directory owners, retaining each owner's existing frozen lock/package/verifier.
+CI acquires exact uv0.13.1 and managed standalone Python3.15.0, runs
+`--prepare-cache --allow-network`, then `--package-offline`. `ci-build.py` requires
+`RUNTIME_PYTHON`, `RUNTIME_UV` and `RUNTIME_CACHE` and re-verifies all bundles before
+Docker. Package stages refuse existing outputs; an ignored local bundle is never a
+clean-checkout prerequisite. Network/installers stay in explicit build preparation,
+outside Docker and runtime. Unregistered People/Reference bundle owners retain
+their separate scaffold/owner prerequisites.
+
+PtS file activation additionally runs the new immutable Access image's restricted
+one-shot `file_cleanup_preflight.py`, before application migrations or activation.
+It verifies Identity0030 cleanup routines, execution boundary and forced receipt
+RLS using only the existing Identity session runtime DSN. Identity retains its
+separate controlled migration credential; no startup migration is introduced.
+The check and failure evidence do not replace controlled upgrade/recovery proof.
+
+The actual gateway smoke consumes the dedicated PtS file host/certificate and
+narrow POST/GET/HEAD/OPTIONS fixture, including TLS renewal/recovery. API TLS
+renewal selects the unique explicit API certificate and leaves each file
+certificate/SNI unchanged. Keep fixture TLS trust synchronized after rotation;
+never weaken certificate validation to satisfy a smoke test.
+
 This package is preparation, not evidence that an uninspected target is ready.
 Nothing here provisions accounts, DNS, Supabase branches, schemas or production data
 automatically. Obtain final approval for the concrete target plan before enabling
@@ -38,7 +62,9 @@ and verified schema/Auth/Storage/import/recovery evidence. No invented UUIDs.
 
 ## Local verification (no provider credentials)
 
-From repository root:
+Use Node 26.11.1 and npm 12.2.0, matching CI. The frontend installer batches
+registered workspace selectors into one root-locked `npm ci`; prefix-mode owners
+retain their separate locked installs. From repository root:
 
 ```sh
 python3 platform/deployment/release.py check
@@ -50,7 +76,7 @@ python3 platform/deployment/install-frontends.py
 # VITE_SUPABASE_URL and public VITE_SUPABASE_ANON_KEY (never server credentials).
 node platform/deployment/build-release.mjs
 npm run test:browser --workspace=apps/scribeswell/web
-npm run test:browser --prefix apps/pts/web
+npm run test:browser --workspace=apps/pts/web
 npx --prefix apps/scribeswell/web playwright test --config apps/scribeswell/web/playwright.release.config.cjs
 python3 platform/deployment/tests/gateway_smoke.py
 terraform -chdir=platform/deployment/terraform fmt -check
@@ -74,6 +100,164 @@ files are copied into `platform/deployment/public-release`, including shipped fo
 licenses. Never publish repository root or private source/PDF archives. Netlify
 SPA fallback rules are generated from manifests in `_redirects`; root `netlify.toml`
 sets the publish directory and headers. Existing assets take precedence.
+
+### Application subdomains
+
+Register the approved production hostname and hosting mode once in
+[app-domains.json](app-domains.json). The app launch uses the same release
+command to plan, inspect and apply that registration. Scaffolding and
+factory CI exercise the contract offline. Apply runs in the authorized
+app release after its preflight checks and before hosted verification.
+
+```sh
+python3 platform/deployment/release.py app-domain kdg-capture plan
+python3 platform/deployment/release.py app-domain kdg-capture inspect
+python3 platform/deployment/release.py app-domain kdg-capture apply
+python3 platform/deployment/release.py app-domain leave plan --worker-package /path/to/reviewed/worker-package
+python3 platform/deployment/release.py app-domain leave inspect
+```
+
+The command chooses the existing protected Machon credential by operation.
+DNS inventory and record creation use the mode-0600
+`.local/credentials/cloudflare-machon.token`. Worker inventory uses the
+same `.local/credentials/cloudflare-machon-release.token` as the existing
+Worker publication flow. For CI inject `MACHON_CLOUDFLARE_DNS_TOKEN` and,
+for Worker inventory,
+`MACHON_CLOUDFLARE_WORKERS_TOKEN` from the protected release environment.
+These values override the corresponding file. The command injects only the
+selected token into `cf`, along with the registered account and zone. Use
+`cf` 0.15.0 for the verified commands.
+
+The gateway mode creates the exact DNS-only A record and verifies it by
+readback. Apply accepts an exact existing record and stops on a conflict.
+If another writer adds a conflicting record during creation, the command
+reconciles by its unique provider comment, verifies the exact fields and
+withdraws its own record by ID. After a lost create response it checks actual
+state before another write. The KDG release continues from DNS through its
+Certbot and gateway lifecycle.
+
+For a Worker, validate the reviewed prebuilt package with `plan`. Check the
+hostname and existing routes in the controlled Worker publication before
+it attaches the custom domain. The unattended `cf` trigger command can
+replace DNS records or other domains on the Worker. The shared `inspect`
+command checks the edge DNS signal and the named Worker's inventory. The
+app's trusted HTTPS and artifact checks verify which Worker serves the
+hostname.
+
+### Retaining an active KDG gateway
+
+The app-owned `apps/kdg-capture/deployment/prepare_upstreams.py` renders the
+private `kdg-production` Compose project from the reviewed image IDs,
+staging operation IDs and published questionnaire UUID in the binding.
+It writes a new document and performs no Docker operations. Inspect it
+using Compose with `--no-env-resolution --no-interpolate --quiet`. The API
+references the two existing root-only env fragments and verified CA files.
+Keep those inputs on the host and make the existing owner preflight part
+of the guarded operation before attaching the API. Before gateway attachment,
+verify the KDG ingress contains only the two upstreams and the private owner
+bridge contains only the existing carrier and KDG API.
+
+`apps/kdg-capture/deployment/stage_upstreams.py check` validates the exact
+request and rendered Compose definition offline. After the reviewed images
+are loaded, run `stage` on the production host as root with the same
+`--request` and `--sha256`. It holds the existing release lock, creates the
+internal ingress and starts the private upstreams. Bind the immutable IDs
+reported by the host image store. When the host reports an OCI manifest
+digest, verify that the original archive manifest references the reviewed
+image config and layers before binding the host request. The API's
+PostgreSQL TLS probe uses the pinned CA and verifies the hostname under the
+runtime's certificate policy. Use `recover` with that
+request if the operation leaves a pending journal. Supply `--daemon-settled`
+only after verifying Docker has finished the interrupted work. When both
+pending and verified records exist, recovery tries to finalize the verified
+stage. Use `--withdraw-incomplete` to withdraw the upstreams if that
+verification can no longer pass. Recovery checks ownership before removing
+the KDG resources and retains their terminal state.
+
+The first coordinated KDG activation records the staged frontend's
+`artifacts` list as `kdg_frontend` in the existing current release record.
+An active gateway supplies the two app-owned routes, the dedicated
+`kdg` certificate and the external `kdg-production-ingress` internal Docker
+bridge. The KDG `web` and `api` services run in the separate
+`kdg-production` Compose project under the aliases `kdg-web` and `kdg-api`.
+The API also joins the existing KDG owner network. Only the public
+gateway joins both the shared edge and the KDG ingress bridge.
+
+### First KDG gateway activation and recovery
+
+Use the checksum-bound first-gateway request, frontend manifest and runner
+source archive from the KDG handoff. The runner source is the gateway-only
+tool and its verifier dependencies. The retaining shared release remains a
+separate release candidate.
+
+Hosted activation uses request version 3. Bind the observed production
+IPv4 and IPv6 ingress interfaces and addresses in `drain_addresses`.
+The request still binds the protected private stage, currently mounted
+APISIX files and all retained services. The offline check can read earlier
+request versions for their archived evidence.
+
+Run the read-only check from the verified runner source tree.
+
+```sh
+python3 -I -B apps/kdg-capture/deployment/activate_gateway.py check \
+  --request /protected/kdg/request.json --sha256 REQUEST_SHA256 \
+  --frontend-manifest /protected/kdg/artifact.json
+```
+
+Before the authorized production activation, drain earlier shared release
+jobs, install the versioned production config and matching approved
+compatibility evidence, and provision the named KDG Certbot lineage. Install
+separate root-owned managed certificate and key copies at the configured
+`kdg_tls` destinations. Keep the private key and managed copies outside the
+source archive. Verify that the copies match the current lineage and protect
+the managed key with mode 0600. This certificate preparation precedes both
+gateway activation and the renewal service.
+
+Run `activate` with the same request and manifest under root custody, with
+the request at mode 0600. Supply `--host-config-sha256`,
+`--approval-sha256`, and `--certificate-sha256` for the exact canonical
+config, protected versioned bootstrap evidence and Certbot full chain.
+The runner verifies those inputs and compares the staged web image's
+manifest label with the complete frontend manifest. It records fence
+intent before blocking new TLS connections to the bound ingress addresses.
+It confirms two empty socket observations, sends only `SIGQUIT` to the
+exact gateway and verifies a clean exit before replacing it. Shared and
+KDG loopback checks pass before the runner removes the firewall fence by
+its verified handle and promotes the current pointer. Admission and the
+KDG renewal service stay as they were during this operation.
+
+Treat a `release-pending.json` with
+`kdg_gateway.owner = kdg_first_gateway` as KDG gateway work. Use `recover`
+with the same request and digest for any incomplete attempt. Supply
+`--daemon-settled` only after independently confirming Docker finished the
+interrupted replacement or restoration. Use `withdraw` with the same
+request and digest after a completed first activation while its exact
+pointer still holds. If KDG renewal has advanced the pointer, coordinate a
+new withdrawal against that verified release. Stop the KDG renewal job
+before withdrawal. Recovery and withdrawal restore only the exact prior
+gateway, verify shared TLS and private topology, and reinstate the original
+pointer bytes. They keep the private stage and versioned host config.
+After an uncertain signal or replacement, keep the fence and pending
+record until settlement is verified. Recovery reopens public ingress only
+after it verifies the restored gateway. A drain timeout before any signal
+reopens an already-serving gateway after verifying its identity and leaves
+the pending record for guarded reconciliation.
+
+An ordinary production release detects the active binding under the release
+lock. It refuses an incomplete predecessor, mismatched installed certificate
+pair or unexpected network membership before deployment effects. It checks the
+protected KDG context response and exact frontend bytes before deployment and
+again after gateway replacement, alongside the shared Directory probe.
+The successful current record and any pending activation both retain the KDG
+artifact inventory. A failed check after replacement leaves the existing activation
+intent for forward recovery. The first activation and renewal scheduling use a
+separately coordinated KDG operation. A dormant ordinary release renders the
+original shared-only gateway.
+
+First activation also needs a host-side restriction on deploying archived
+release runners that predate KDG retention. CI replays use the coordinator
+from the original release SHA, which can replace the active routing and
+state with the shared-only version.
 
 ## Terraform and host preparation
 
@@ -233,10 +417,18 @@ Do not publish application containers as part of this preparation.
 
 Under separately approved operational installation:
 
-1. Install `tls/renew.py` at `/opt/agriplatform-operations/tls/renew.py` owned by root,
-   and `tls/agriplatform-tls.{service,timer}` under `/etc/systemd/system/`. Keep the
-   external target JSON and TLS files private. Install `tls/deploy-hook.sh` executable
-   as `/etc/letsencrypt/renewal-hooks/deploy/agriplatform-tls`.
+1. On a new API-only host, install `tls/renew.py` at
+   `/opt/agriplatform-operations/tls/renew.py` owned by root,
+   `tls/agriplatform-tls.{service,timer}` under `/etc/systemd/system/`,
+   and the executable `tls/deploy-hook.sh` as
+   `/etc/letsencrypt/renewal-hooks/deploy/agriplatform-tls`. On the existing
+   production host, retain the installed shared hook and units. For a split
+   Compose and APISIX layout, use the source-bound successor of the shared
+   coordinator. The recovery command below uses its mount lookup. Keep the
+   verified executable preimage for recovery. The
+   installed shared coordinator understands the versioned shared journal and
+   optional file-origin renewal. Keep the external target JSON and TLS files
+   private.
 2. With Certbot >=2.3, run `certbot reconfigure --cert-name api.scribeswell.com
    --authenticator standalone --preferred-challenges http` (staging validation).
    Then run `certbot renew --cert-name api.scribeswell.com --dry-run`.
@@ -256,7 +448,7 @@ The hook acquires the existing deployment lock, snapshots and validates hostname
 only installs verified copies and reports `pending_gateway_activation`. After
 activation it copies the current gateway config, replacing only TLS material and
 its bind-mount paths, then recreates **gateway only** with `--no-deps --pull never`.
-It verifies the served fingerprint and `/directory/api/apps` through trusted TLS
+It verifies the served fingerprint and anonymous `/directory/api/v2/me/apps` through trusted TLS
 before updating the current pointer. The leaf fingerprint is extracted from the
 first certificate with OpenSSL; full certificate/key comparison also adopts a changed
 chain with the same leaf. No API restarts, migrations, imports, image
@@ -288,6 +480,62 @@ unneeded pair backups after durable intent removal. Keep the newest 96 routine
 polling records; failures, recovery records and evidence referenced by current/pending
 state are retained for operator review rather than automatic deletion.
 
+The coordinator also supports an explicit `--certificate-id kdg` invocation
+for `/etc/letsencrypt/live/kdg.machon.io`. Production config supplies a
+`kdg_tls` object with absolute `cert` and `key` destination paths distinct from
+Certbot-managed storage and the shared certificate pairs. The active gateway must
+already contain the `kdg` entry with the sole SNI `kdg.machon.io`. Adoption
+verifies the KDG anonymous context response and shared Directory through
+trusted TLS.
+
+### KDG release cutover and renewal
+
+Before first public gateway activation, pause shared CI dispatch and manual
+release invocations. Drain any historical release coordinator that may have
+read the production config before taking `release.lock`. Confirm this on the
+host alongside the release, maintenance and TLS journals. Under the existing
+lock, atomically replace the top-level `bootstrap_evidence` field in
+`/etc/agriplatform/production.json` with this versioned object.
+
+```json
+{
+  "shared_release_protocol": {
+    "version": "kdg-gateway-v1",
+    "bootstrap_evidence": "/absolute/path/to/approved-bootstrap-evidence.json"
+  }
+}
+```
+
+Preserve the existing approval checks and evidence. Requalify the migration
+compatibility fingerprint for the selected retaining runner, since the
+registry includes that runner's source in the fingerprint. Historical
+coordinators require the top-level field and refuse the canonical config
+before reaching Compose, migrations or activation. This covers ordinary CI
+and documented recovery. Use the canonical file for diagnostics and
+recovery instead of passing a saved pre-cutover config to a legacy runner.
+Keep the versioned config through active KDG recovery. Reverting it requires
+confirmed KDG gateway withdrawal and a reconciled shared baseline.
+
+After the named Certbot lineage and the first KDG gateway have been verified,
+install the KDG-capable `tls/renew.py` as
+`/opt/agriplatform-operations/tls/renew-kdg.py` under root ownership. Keep the
+existing shared coordinator and shared Certbot hook installed. Install the
+root-owned `agriplatform-kdg-tls.service` and `.timer` from `tls/` under
+`/etc/systemd/system/`, and the executable `tls/kdg-deploy-hook.sh` as
+`/etc/letsencrypt/renewal-hooks/deploy/agriplatform-kdg-tls`. Run
+`systemctl daemon-reload`, start the service and verify its protected adoption
+evidence, then enable and start the KDG timer. It retries on quarter-hour
+boundaries and after boot. The hook dispatches only for
+`/etc/letsencrypt/live/kdg.machon.io`. The existing Certbot timer remains
+responsible for renewing that lineage.
+
+Both adoption commands use the same lock and journal path. The KDG
+coordinator leaves the installed shared coordinator's versioned journal
+for the shared job. The installed shared coordinator also refuses a KDG
+journal, which the KDG job reconciles. Use the initiating job for manual
+recovery. Disable the KDG timer and its deploy hook before a controlled KDG
+gateway withdrawal and drain any running adoption service.
+
 An expired/untrusted previous certificate makes automatic recovery fail closed.
 Not all failures automatically heal. A timed-out or externally interrupted Docker
 client does not prove the daemon stopped mutating containers. Timeout uncertainty
@@ -297,24 +545,32 @@ repeatedly force-kill clients or clear markers to bypass persistent uncertainty.
 
 For coordinated operator recovery:
 
-1. Pause deployment dispatch and stop `agriplatform-tls.timer`; let the service's
-   bounded stop/recovery finish. Inspect safe failure/recovery codes and retained
+1. Pause deployment dispatch and certificate adoption timers and hooks for the
+   affected gateway. Let any active service finish its bounded stop and recovery.
+   Inspect safe failure/recovery codes and retained
    configuration. Confirm Docker has finished prior mutations. Keep both pending
    files until their corresponding operations are reconciled.
-2. If `release-pending.json` exists, reconcile the application release first under
+2. If `release-pending.json` has `kdg_gateway.owner = kdg_first_gateway`,
+   use the first KDG gateway recovery command above with the same request.
+   If it has `kind = leave_e1_guarded_backend_cutover`, follow the bound Leave
+   operation and its service-specific recovery procedure. Confirm daemon
+   settlement and use the candidate and retained checks in that procedure.
+   [Leave recovery procedure](LEAVE_PILOT.md#compatible-release-recovery-for-leave-epic-1).
+   For remaining release journals, reconcile the application release first under
    `release.lock`: its `candidate` and `previous` records identify the exact Compose
    files/images/evidence. Reconcile migrations against actual database state; do not
    reverse them. Select a compatible release, restore/complete its services using
    its exact Compose file and `up -d --wait --wait-timeout 120 --pull never`, then
    verify every service's health and immutable image identity. Also verify trusted
-   gateway TLS and the real API route. Durably save the verified selected record to
+   gateway TLS and the real API route. For a selected record with a KDG binding,
+   verify its retained route, certificate, network and frontend inventory through the
+   same KDG preflight checks. Durably save the verified selected record to
    `current.json` using `tls.save`, then `tls.durable_unlink(release-pending)`.
-   If certificate expiry prevents that verification, keep the marker and perform
-   the TLS helper sequence below as part of the same locked reconciliation, taking
-   `known` from the selected application-release record instead of stale current
-   state; clear the release marker only after all application and TLS checks pass.
-   Do not use the TLS-only example unchanged while application identity is uncertain.
-3. For TLS-only recovery, the following example uses existing Python helpers and
+   If certificate expiry prevents verification, keep the marker and use a
+   reviewed combined release and certificate recovery. Clear the release marker
+   only after all application and TLS checks pass. The TLS-only example below
+   requires an existing TLS journal and a reconciled application release.
+3. For TLS-only recovery on the existing production host, this example uses installed helpers and
    holds the same lock across gateway, copies, current pointer and intent. Run as
    root only after step 1, with no application pending marker. Leave `use_renewed`
    false to restore a still-valid previous certificate. If previous TLS is expired,
@@ -322,22 +578,41 @@ For coordinated operator recovery:
    previous known routes, images and service configuration. This recreates gateway
    only. A failure preserves pending intent and backups; inspect/reconcile before
    retrying. Before first activation, the same sequence installs verified lineage
-   copies without starting containers.
+   copies without starting containers. The example selects the installed
+   coordinator from the journal's owner.
 
 ```python
 import fcntl, json, sys, tempfile, time
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 sys.path.insert(0, '/opt/agriplatform-operations/tls')
-import renew as tls
+import renew as shared_tls
 
-config = json.loads(Path('/etc/agriplatform/production.json').read_text())
+config = shared_tls.strict_json(Path('/etc/agriplatform/production.json').read_text())
 state = Path(config['state_dir'])
 use_renewed = False  # Set true only for the validated renewed-lineage recovery path.
 with (state/'release.lock').open('a') as lock:
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    if (state/'release-pending.json').exists():
-        raise SystemExit('Reconcile application identity first; keep pending markers')
-    pending = json.loads((state/'tls-pending.json').read_text())
+    if any((state/name).exists() for name in ('release-pending.json', 'maintenance-pending.json',
+                                              'maintenance-forward-pending.json', 'forward-pending.json')):
+        raise SystemExit('Reconcile application and maintenance identity first')
+    pending = shared_tls.strict_json((state/'tls-pending.json').read_text())
+    kdg = pending.get('certificate_id') == 'kdg'
+    if kdg:
+        if 'schema_version' in pending or 'selection' in pending:
+            raise SystemExit('Conflicting TLS recovery owners')
+        spec = spec_from_file_location('kdg_tls_recovery', '/opt/agriplatform-operations/tls/renew-kdg.py')
+        tls = module_from_spec(spec)
+        spec.loader.exec_module(tls)
+        selected = tls.pending_certificate_settings(config, pending)
+        host = tls.KDG_HOST
+        lineage = Path('/etc/letsencrypt/live') / host
+    else:
+        tls = shared_tls
+        selected = tls.recovery_config(config, pending)
+        host = tls.origin(selected['api']).hostname
+        owner = selected['tls_owner']
+        lineage = Path(tls.selections(config)[owner]['lineage'])
     known = pending['previous']
     evidence = state/('tls-operator-'+str(time.time_ns())+'.json')
     report = {'operation': 'operator_tls_recovery', 'outcome': 'failed'}
@@ -346,24 +621,29 @@ with (state/'release.lock').open('a') as lock:
         with tempfile.TemporaryDirectory(dir=state) as directory:
             cert, key = Path(directory)/'cert.pem', Path(directory)/'key.pem'
             if use_renewed or known is None:
-                lineage = Path('/etc/letsencrypt/live/api.scribeswell.com')
                 tls.atomic(cert, (lineage/'fullchain.pem').read_bytes())
                 tls.atomic(key, (lineage/'privkey.pem').read_bytes())
             else:
-                old = json.loads((Path(known['compose']).parent/'apisix.yaml')
-                                 .read_text().removesuffix('\n#END\n'))['ssls'][0]
+                _, _, document = tls.gateway_release_inputs(Path(known['compose']))
+                old = (tls.gateway_certificate(document, host, 'kdg') if kdg else
+                       tls.selected_certificate(document, host, owner))
                 tls.atomic(cert, old['cert'].encode())
                 tls.atomic(key, old['key'].encode())
             budget = tls.Budget(seconds=300)
-            fingerprint = tls.validate(cert, key, tls.urlsplit(config['api']).hostname, budget)
+            fingerprint = tls.validate(cert, key, host, budget)
             if known is not None:
-                compose = tls.prepare_gateway(known, cert, key, state) or Path(known['compose'])
+                compose = (tls.prepare_gateway(known, cert, key, state, host, 'kdg') if kdg else
+                           tls.prepare_gateway(known, cert, key, state, host, owner=owner))
+                compose = compose or Path(known['compose'])
                 pending['operator_compose'] = str(compose)
                 pending['operator_evidence'] = str(evidence)
                 tls.save(state/'tls-pending.json', pending)
                 tls.activate(compose, budget)
-                tls.verify_retry(config['api'], fingerprint, budget)
-            tls.install_pair(config, cert, key, budget)
+                if kdg:
+                    tls.verify_adoption(config, selected, fingerprint, pending['shared_fingerprint'], budget)
+                else:
+                    tls.verify_selected(selected, fingerprint, budget)
+            tls.install_pair(selected, cert, key, budget)
             if known is not None:
                 tls.save(state/'current.json', {**known, 'compose': str(compose),
                                                'tls_evidence': str(evidence)})
@@ -414,7 +694,12 @@ published this ready production deploy and the actual production origin serves t
 exact SHA, workflow attempt and public configuration in `release-identity.json`.
 Retained-frontend releases instead verify the selected existing frontend identity
 and record frontend and backend SHAs separately, as described below. A public HTTPS request from CI to
-`/directory/api/apps` must also pass DNS/TLS, status and exact-origin CORS checks.
+Anonymous `/directory/api/v2/me/apps` must also pass DNS/TLS, status, exact-origin CORS
+and exact empty `sign_in_required` body checks. The full catalogue route is removed.
+When Directory is included, host preflight requires matching dedicated nonempty
+`DIRECTORY_SERVICE_KEY` values in `access.env` and `directory.env`, rejecting missing,
+mismatched, blank or reused caller keys before migration/activation. Access-only releases
+retain their existing runtime requirements.
 Failure messages identify safe verification codes without credentials or response bodies.
 No staging evidence or Supabase
 branch is required. Concurrency never cancels running migrations; GitHub may coalesce
@@ -679,15 +964,26 @@ private path or provider activation. The Mac Mini and its Tailscale network rema
 separate and unchanged.
 
 
-## Planned authenticated download ingress — 2026-10-07
+## Authenticated download ingress — E1-PTS-ADOPT
 
 [Content's direct application ingress design](../docs/architecture/contracts/content-ownership-and-authenticated-read.md#direct-application-download-ingress--direction-accepted-2026-10-07)
-requires private file streams to bypass Netlify's proxy through per-app origins on the
-existing gateway and owning APIs. Proposed origins are not deployed or verified. Extend
-owning manifests/renderer for explicit host/TLS/origin/session/file routes and streaming
-limits; do not modify generated configs. Verify long/slow transfers, auth/cache isolation,
-range/disconnect and release recovery before activation. Current single-origin renderer
-is not evidence this path already works. No standalone public Content endpoint is added.
+requires private file streams to bypass Netlify's proxy through configured per-app
+origins on the existing gateway and owning APIs. PtS's manifest declares narrow
+session POST/OPTIONS and native GET/HEAD/OPTIONS routes. The renderer validates
+dedicated file hosts/certificate coverage, exact credentialed frontend CORS,
+buffering/cache bypass and separate5/30/60-second stream budgets while preserving
+ordinary API budgets. Set `PUBLIC_PTS_FILE_ORIGIN` consistently in release/frontend
+inputs and `PTS_FILE_ORIGIN`/`PTS_FILE_FRONTEND_ORIGIN` in the owner runtime. Missing
+or mismatched configuration blocks activation; no hosted hostname is inferred.
+
+Isolated same-site TLS/browser and the128MiB source-process resource matrix are
+recorded in [PtS's evidence](../../apps/leave/docs/testing/e1-pts-adopt-evidence.md).
+The same frozen PtS runtime also passed fresh resource and provider-session
+qualification; final delivery audit/reviews remain tracked by that delivery.
+These fixtures do not verify production DNS/certificates/provider callbacks or
+authorize installation. Bind and recheck the actual release configuration before
+separately authorized activation. Generate gateway output from owned inputs;
+Content remains private and its credentials never enter browser configuration.
 
 
 ## Planned independent frontend publication — approved 2026-10-08
@@ -703,3 +999,5 @@ Current combined static artifact and manifest base paths must be reconciled thro
 owned release tooling and tests before transition. Use explicit per-app site/domain/API
 configuration, preserve anonymous access and deep links, and verify recovery. This is a
 planning target; manifests, renderer, DNS, hosting sites and live releases are unchanged.
+
+Restricted Leave pilot preparation and exact activation blockers: [LEAVE_PILOT.md](LEAVE_PILOT.md). The default release excludes Leave; the explicit complete pilot profile does not authorize activation.

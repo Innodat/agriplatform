@@ -12,6 +12,8 @@ fi
 if ! [[ "${GITHUB_RUN_ID:-}" =~ ^[0-9]+$ && "${GITHUB_RUN_ATTEMPT:-}" =~ ^[0-9]+$ ]]; then
   echo "Invalid GitHub run identifiers" >&2; exit 1
 fi
+RELEASE_PROFILE=${RELEASE_PROFILE:-default}
+[[ "$RELEASE_PROFILE" == default || "$RELEASE_PROFILE" == leave-pilot ]]
 : "${DEPLOY_ENV:?}" "${RELEASE_SHA:?}" "${DEPLOY_HOST:?}" "${DEPLOY_USER:?}" "${SSH_PRIVATE_KEY:?}" "${SSH_KNOWN_HOSTS:?}"
 [[ "$DEPLOY_ENV" == staging || "$DEPLOY_ENV" == production ]]
 [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
@@ -28,7 +30,9 @@ chmod 600 "$ssh_directory/known_hosts"
 python3 - <<'PYCONFIG'
 import json,os
 from pathlib import Path
-Path('public-config.json').write_text(json.dumps({key:os.environ[field] for key,field in [('environment','DEPLOY_ENV'),('site','PUBLIC_SITE_ORIGIN'),('api','PUBLIC_API_ORIGIN'),('supabase_url','VITE_SUPABASE_URL')]}))
+config={key:os.environ[field] for key,field in [('environment','DEPLOY_ENV'),('site','PUBLIC_SITE_ORIGIN'),('api','PUBLIC_API_ORIGIN'),('supabase_url','VITE_SUPABASE_URL'),('pts_file_origin','PUBLIC_PTS_FILE_ORIGIN')]}
+if os.environ.get('RELEASE_PROFILE')=='leave-pilot':config.update(release_profile='leave-pilot',leave_site='https://leave.machon.io')
+Path('public-config.json').write_text(json.dumps(config))
 PYCONFIG
 # Tracked source only, no local environment, archives or ignored libraries.
 git archive --format=tar "$RELEASE_SHA" > /tmp/release-source.tar
@@ -38,4 +42,4 @@ ssh "${options[@]}" "$remote" true
 ssh "${options[@]}" "$remote" "mkdir -p /srv/agriplatform/incoming/$RELEASE_SHA"
 scp "${options[@]}" /tmp/release-source.tar images.json public-config.json "$remote:/srv/agriplatform/incoming/$RELEASE_SHA/"
 # Target account needs root access; temporary GHCR credentials travel only through strict SSH stdin.
-printf '%s\n%s\n' "$REGISTRY_ACTOR" "$REGISTRY_TOKEN" | ssh "${options[@]}" "$remote" "tar -xf /srv/agriplatform/incoming/$RELEASE_SHA/release-source.tar -C /srv/agriplatform/incoming/$RELEASE_SHA && python3 /srv/agriplatform/incoming/$RELEASE_SHA/platform/deployment/registry-deploy.py --public-config /srv/agriplatform/incoming/$RELEASE_SHA/public-config.json --environment $DEPLOY_ENV --sha $RELEASE_SHA --images /srv/agriplatform/incoming/$RELEASE_SHA/images.json --config /etc/agriplatform/$DEPLOY_ENV.json --release-dir /srv/agriplatform/releases/$RELEASE_SHA-${GITHUB_RUN_ID:?}-${GITHUB_RUN_ATTEMPT:?}"
+printf '%s\n%s\n' "$REGISTRY_ACTOR" "$REGISTRY_TOKEN" | ssh "${options[@]}" "$remote" "tar -xf /srv/agriplatform/incoming/$RELEASE_SHA/release-source.tar -C /srv/agriplatform/incoming/$RELEASE_SHA && python3 /srv/agriplatform/incoming/$RELEASE_SHA/platform/deployment/registry-deploy.py --profile $RELEASE_PROFILE --public-config /srv/agriplatform/incoming/$RELEASE_SHA/public-config.json --environment $DEPLOY_ENV --sha $RELEASE_SHA --images /srv/agriplatform/incoming/$RELEASE_SHA/images.json --config /etc/agriplatform/$DEPLOY_ENV.json --release-dir /srv/agriplatform/releases/$RELEASE_SHA-${GITHUB_RUN_ID:?}-${GITHUB_RUN_ATTEMPT:?}"

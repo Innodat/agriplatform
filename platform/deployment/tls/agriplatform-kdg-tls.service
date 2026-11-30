@@ -1,0 +1,13 @@
+[Unit]
+Description=Adopt the renewed KDG certificate and verify the gateway
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStart=/usr/bin/python3 -I -B /opt/agriplatform-operations/tls/renew-kdg.py --config /etc/agriplatform/production.json --lineage /etc/letsencrypt/live/kdg.machon.io --certificate-id kdg
+TimeoutStartSec=600
+KillMode=mixed
+TimeoutStopSec=240

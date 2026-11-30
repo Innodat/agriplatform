@@ -1,6 +1,6 @@
 """Thin, explicitly selected Supabase CLI lifecycle for disposable local targets.
 
-No historical qualifier receipts, service interception, migrations or cleanup.
+No historical qualifier receipts, service interception, migrations or broad cleanup.
 """
 import fcntl
 import http.client
@@ -154,7 +154,7 @@ def docker_prerequisite(path):
         fail('docker_28_required', 'docker')
 
 
-def network(target, run_id, create, path, allow_absent=False):
+def network(target, run_id, create, path, allow_absent=False, require_empty=False):
     project = dev.project_identity(target, run_id)
     name = project + '-network'
     labels = {LABEL_PREFIX + 'owner': 'platform/deployment', LABEL_PREFIX + 'target': target['target_id'],
@@ -163,7 +163,7 @@ def network(target, run_id, create, path, allow_absent=False):
     raw = docker(inspect, path, missing=True)
     if raw is None and create:
         arguments = ['network', 'create', '--driver', 'bridge', '--opt', BINDING + '=127.0.0.1']
-        if namespace(target) == 'leave':
+        if namespace(target) in ('leave', 'scribeswell'):
             arguments += ['--subnet', target['docker_subnet']]
         for key, value in labels.items():
             arguments += ['--label', key + '=' + value]
@@ -176,17 +176,27 @@ def network(target, run_id, create, path, allow_absent=False):
     value = dev.decode(raw)
     if (type(value) is not dict or value.get('Name') != name or value.get('Driver') != 'bridge'
             or type(value.get('Options')) is not dict or value['Options'].get(BINDING) != '127.0.0.1'
-            or (namespace(target) == 'leave' and (type(value.get('IPAM')) is not dict
+            or (namespace(target) in ('leave', 'scribeswell') and (type(value.get('IPAM')) is not dict
                 or type(value['IPAM'].get('Config')) is not list or len(value['IPAM']['Config']) != 1
                 or type(value['IPAM']['Config'][0]) is not dict
                 or value['IPAM']['Config'][0].get('Subnet') != target['docker_subnet']))
             or type(value.get('Labels')) is not dict
             or any(value['Labels'].get(key) != item for key, item in labels.items())):
         fail('network_not_run_owned')
+    if require_empty and value.get('Containers') != {}:
+        fail('network_not_empty')
     identity = value.get('Id')
     if type(identity) is not str or re.fullmatch('[0-9a-f]{64}', identity) is None:
         fail('network_id_invalid')
     return identity
+
+
+def remove_stopped_network(target, run_id, path, expected_id):
+    # Reinspect ownership after the vendor stop; never remove a name by inference.
+    identity = network(target, run_id, False, path, require_empty=True)
+    if identity != expected_id:
+        fail('network_not_run_owned')
+    docker(['network', 'rm', identity], path)
 
 
 def reachability(target):
@@ -206,14 +216,16 @@ def reachability(target):
 
 
 def namespace(target):
-    return 'leave' if target.get('target_id') == 'leave-local' else 'kdg'
+    return {'leave-local': 'leave', 'scribeswell-local': 'scribeswell'}.get(target.get('target_id'), 'kdg')
 
 
 def validate_target(target):
     if type(target) is not dict:
         fail('schema_mismatch', 'input')
-    schema = ('platform/deployment/schema/leave-development-target-v1.json'
-              if target.get('target_id') == 'leave-local' else dev.SCHEMA)
+    schema = {
+        'leave-local': 'platform/deployment/schema/leave-development-target-v1.json',
+        'scribeswell-local': 'platform/deployment/schema/scribeswell-development-target-v1.json',
+    }.get(target.get('target_id'), dev.SCHEMA)
     dev.validate(target, dev.decode(dev.read(dev.ROOT / schema)))
 
 
@@ -286,6 +298,8 @@ def main(argv=None):
                                 'reset': ['db', 'reset', '--local', '--no-seed', '--yes']}
                     vendor(str(executable), ['--workdir', str(path), '--network-id', network_id,
                                             *commands[args.command]], path, args.command)
+                    if args.command == 'stop' and target['target_id'] == 'scribeswell-local':
+                        remove_stopped_network(target, args.run_id, path, network_id)
                     if args.command == 'verify':
                         reachability(target)
             finally:
