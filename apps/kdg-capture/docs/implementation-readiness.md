@@ -1,5 +1,46 @@
 # KDG Capture — implementation planning readiness
 
+## Public Khula pilot acceptance — 2026-11-30
+
+The guarded gateway cutover served public HTTPS on `kdg.machon.io` and
+preserved the private HTTPS endpoint. The production certificate adoption and
+named ACME renewal dry run passed. The gateway retained the other seven
+services on shared release `bd4387ea1c0a8a7f6bb7108f530942a7304fca93`,
+including People and Leave. The archived coordinator refused replay against
+the versioned layout. The host restriction on the CI key, the empty workflow
+queue and the sole operator's hold on CI, direct releases and retries cover
+the ordinary shared deployment path pending its qualification. The gateway
+and subsequent web-only operations ran zero migrations. [Cutover and renewal evidence](../../../.local/kdg-production-resume-20261130/handoff.md)
+
+The KDG web successor requests an eight-digit email code on both routes using
+the exact KDG redirect. The Supabase template selects a code-only KDG email
+for that destination. The operator confirmed receipt and verification of a
+hosted code. Protected Identity and Access readback then confirmed Khula was
+the sole admitted organization, both existing accounts had the approved roles,
+and temporary operator authority had been retired. [Email correction and recovery](../../../.local/kdg-hosted-email-20261130/handoff.md) · [Pilot admission](../../../.local/kdg-khula-admission-20261130/handoff.md)
+
+The operator subsequently confirmed browsing both role-specific surfaces.
+The Capturer had nothing to capture and the administrator could filter an
+empty list. This closes hosted pilot entry. The observation creation, sync
+and populated audit path still require their own evidence. This report does
+not establish fresh email delivery to both accounts. Installed Android and
+iPhone checks remain open for Story 3.1. [Next session](next-session.md#public-khula-pilot-entry-accepted--2026-11-30)
+
+Local source closeout verified all 14 files from the deployed Auth correction
+against its isolated source commit `3df823a`. The following checks passed on
+the reconciled source with the selected Node 26.11.1 and Python 3.15 tools.
+
+- `node platform/builder-cli/scripts/sync-kdg-auth.mjs --check` and
+  `node --test platform/builder-cli/tests/auth-pattern.test.mjs` verified generated parity.
+- `node apps/kdg-capture/web/tests/auth-proof.mjs` passed 605 tests and 71 proof
+  checks. The original workstation invocation stopped at a missing historical
+  scaffold dependency directory. The successful run mounted the same sources
+  in a fresh local fixture using retained Vite 8.3.4 and React plugin 6.1.2.
+- `npm run --workspace kdg-capture-web test:production` passed all seven
+  production frontend checks in local Chromium.
+- `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 apps/reference/api/.venv/bin/python -B -m pytest -p no:cacheprovider -q apps/kdg-capture/deployment/tests`
+  passed 109 tests and 55 subtests.
+
 ## Integrated gateway rehearsal and shared release gap — 2026-11-30
 
 The full version 3 operation used pinned APISIX and KDG rehearsal images,

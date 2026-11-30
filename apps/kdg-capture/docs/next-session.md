@@ -1,3 +1,29 @@
+## Public Khula pilot entry accepted — 2026-11-30
+
+The hosted launch and two-role entry check are complete. The operator browsed
+the capture app with the Capturer account and the online administrator portal
+with the Questionnaire administrator account. The administrator could filter
+the empty observation list. The Capturer had no eligible child to capture.
+The first four-question questionnaire is already published. Pilot admission
+created two memberships and their grants. It created no child or assignment.
+[Hosted rollout and acceptance](implementation-readiness.md#public-khula-pilot-acceptance--2026-11-30)
+
+**Next KDG work** is to prepare [Story 1.3](story-candidates/1-3-initial-child-assignment.md)
+for its protected initial child and facilitator setup. Verify the intended
+facilitator's current Khula account, membership and capture capability before
+provisioning. The two pilot roles alone do not identify the assignment target.
+The [questionnaire draft editor](story-candidates/4-1-questionnaire-editor.md)
+and [version publication](story-candidates/4-2-publish-version-compatibility.md)
+belong to Epic 4. For full Story 3.1 acceptance, run the
+[installed-device checks](story31-device-operator.md) on a fresh synthetic
+target, including offline save/reopen, reconnect, admin refresh and accessibility.
+
+Keep shared CI, manual production releases and saved-artifact retries paused
+until Platform Deployment qualifies the retaining release path. Production
+email delivery for users outside the Supabase project team is tracked as
+[independent platform work](../../../_bmad-output/implementation-artifacts/deferred-work.md#production-email-delivery).
+Leave E1 is complete and Leave E2 proceeds independently.
+
 ## Launch held after replay safeguard readback — 2026-11-30
 
 The live host still uses the legacy bootstrap field and has no

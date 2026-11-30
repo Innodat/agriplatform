@@ -1160,16 +1160,14 @@ KDG is active, preserve its routes, certificate and ingress attachment too.
 The existing hosted-profile tests still have stale route expectations and
 fixtures missing People runtime inputs.
 
-A separately approved KDG gateway-only launch can precede the shared fix once
-the exact live predecessor and compatibility approval are bound, the
-`kdg-gateway-v1` host guard is verified, and shared CI and manual replay are
-paused and drained. Replay callers must be restricted to the canonical host
-configuration, including saved-artifact recovery. The November 30 production
-readback still showed the legacy top-level bootstrap field. The isolated
-rehearsal verified all three gateway restorations and separate cleanup.
-Keep the shared release hold until the successor path is qualified.
+The KDG gateway-only launch completed on November 30 against the exact
+eight-service predecessor. The host now enforces the verified
+`kdg-gateway-v1` layout. The dedicated CI key is restricted and the sole
+operator confirmed the workflow, manual releases and saved-artifact retries
+are paused. Keep that hold until the successor shared release path is
+qualified with People, Leave and the active KDG routes and TLS.
 [Replay safeguard runbook](README.md#kdg-release-cutover-and-renewal) ·
-[KDG rehearsal](../../apps/kdg-capture/docs/implementation-readiness.md#integrated-gateway-rehearsal-and-shared-release-gap--2026-11-30).
+[Hosted KDG acceptance](../../apps/kdg-capture/docs/implementation-readiness.md#public-khula-pilot-acceptance--2026-11-30).
 
 ## Post-rollout physical mobile run card
 
